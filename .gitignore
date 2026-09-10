@@ -1,0 +1,41 @@
+# --- Node ---
+node_modules/
+dist/
+*.log
+npm-debug.log*
+
+# --- Java / Maven ---
+target/
+*.class
+*.jar
+!.mvn/wrapper/maven-wrapper.jar
+
+# --- Python ---
+__pycache__/
+*.pyc
+.venv/
+
+# --- Env & secrets ---
+.env
+.env.*
+*.pem
+application-local.yml
+
+# --- IDE / OS ---
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
+
+# --- Media (大文件用 Git LFS 或外链,不直接入库) ---
+*.mp4
+!docs/06-deliverables/media/.gitkeep
+
+# --- Others ---
+dist-ssr/
+coverage/
+*.sqlite
+
+# --- Editor personal config ---
+.obsidian/

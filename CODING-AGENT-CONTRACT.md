@@ -1,0 +1,21 @@
+# 编码代理使用契约(Coding Agent Use Contract)
+
+> 课程要求(Slide 27):Delegate bounded tasks with repository context and explicit constraints. Require tests, rationale, and a reviewable pull request. Team members own, challenge, and may reject every output.
+
+## 允许的委托方式
+
+1. 委托的任务必须有界:一个 Issue、明确的验收标准与约束(输入/输出/不许改动的范围);
+2. 委托时提供仓库上下文:相关文件路径、接口契约、风格约定;
+3. 代理产出必须以 PR 形式交付:附测试(或手动验证步骤)与设计 rationale,可评审。
+
+## 团队所有权(不可让渡)
+
+- 每个 AI 产出 PR 必须有一名成员作为 **owner**,owner 通读全部 diff,能逐行解释;
+- owner 有义务**挑战与拒绝**不合理的产出;拒绝理由写入 PR 评论(这是过程证据);
+- 禁止未经评审直接合并 AI 产出;CI 与人工评审双闸门。
+
+## 记录(每次委托追加一行)
+
+| 日期 | 委托人 | Issue | 委托内容(有界任务) | 代理产出 PR | Owner 评审结论(接受/修改后接受/拒绝+理由) |
+|------|--------|-------|----------------------|-------------|---------------------------------------------|
+| | | | | | |
