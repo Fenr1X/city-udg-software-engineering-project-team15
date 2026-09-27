@@ -12,13 +12,13 @@
 |----|------|--------|------|------|
 | TECH-101 | 前端工程骨架(Vue3+Vite+TS+Pinia+Router) | A | 2 | To Do |
 | TECH-102 | 后端工程骨架(Spring Boot 3+MyBatis-Plus+Flyway,四张表含 doc_type) | B+D | 3 | To Do |
-| TECH-103 | 协同服务骨架(Node+Hocuspocus+SQLite 持久化) | E | 2 | To Do |
+| TECH-103 | 协同服务骨架(Node+Hocuspocus+SQLite 持久化) | zhumendi | 2 | To Do |
 | TECH-105 | Docker Compose 一键环境 + README 三步启动 | B+F | 1 | To Do |
 | US-101 | 用户注册 | B/A | 2 | To Do |
 | US-102 | 登录登出与会话 | B/A | 3 | To Do |
 | US-201 | 文档创建与列表(含类型) | D/A | 5 | To Do |
-| US-206 | 富文本编辑器(基础) | C/E | 5 | To Do |
-| US-202 | 多人实时协同编辑 | E/C | 4 | To Do |
+| US-206 | 富文本编辑器(基础) | C/zhumendi | 5 | To Do |
+| US-202 | 多人实时协同编辑 | zhumendi/C | 4 | To Do |
 | | **合计** | | **27** | 容量:4 周 × 6 人,留爬坡余量 |
 
 ## 周计划

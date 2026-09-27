@@ -29,7 +29,7 @@ Spring Boot 3 业务后端(:8080)  ←回调鉴权─  Node 协同服务(:1234,H
 | 认证与安全 | B | 注册/登录/会话、越权防护 |
 | 富文本编辑器与 AI 交互 | C | Tiptap 封装、选区菜单、SSE 渲染 |
 | 业务后端与 AI 网关 | D | 文档/成员 API、LLM 调用 |
-| 实时协同引擎(CRDT) | E | Hocuspocus、看板数据结构、虚拟协作者 |
+| 实时协同引擎(CRDT) | zhumendi | Hocuspocus、看板数据结构、虚拟协作者 |
 | 看板 UI 与测试/DevOps | F | 拖拽交互、CI、测试报告 |
 
 ## 部署视图
