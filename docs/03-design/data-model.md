@@ -10,7 +10,7 @@
 | `sys_session` | token(唯一), user_id, expired_at, revoked | 会话,可撤销 |
 | `doc_document` | doc_id(唯一), title, **doc_type(doc/board)**, owner_id, created/updated_at | 文档元数据;类型自初版即建模 |
 | `doc_member` | doc_id + user_id(唯一), role(owner/editor/viewer) | 成员与权限 |
-| 看板数据 | 列/卡片存于 CRDT 文档(Y.Map/Y.Array),SQLite 持久化快照 | 结构定义见《看板数据结构设计》 |
+| 看板数据 | 列/卡片存于 CRDT 文档(Y.Map/Y.Array),SQLite 持久化快照 | 结构定义见 [board-yjs-data-model.md](./board-yjs-data-model.md) |
 
 ## 设计要点
 
