@@ -9,10 +9,12 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "@hocuspocus/provider": "^2.14.0",
     "axios": "^1.6.8",
     "pinia": "^2.1.7",
     "vue": "^3.4.31",
-    "vue-router": "^4.4.0"
+    "vue-router": "^4.4.0",
+    "yjs": "^13.6.18"
   },
   "devDependencies": {
     "@vitejs/plugin-vue": "^5.1.0",
