@@ -1,9 +1,12 @@
 import { createRouter, createWebHistory } from 'vue-router'
+import TiptapEditor from '../pages/TiptapEditor.vue'
 
-// TODO(TECH-101/US-102): 补齐 /login、/docs、/docs/:docId、/board/:docId 与路由守卫(未登录跳 /login)
 const router = createRouter({
   history: createWebHistory(),
-  routes: [{ path: '/', component: () => import('../pages/Home.vue') }],
+  routes: [
+    { path: '/', redirect: '/editor' },
+    { path: '/editor', component: TiptapEditor },
+  ],
 })
 
 export default router

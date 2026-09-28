@@ -2,7 +2,7 @@
 
 > 负责人:A(框架/页面)、C(编辑器/AI 交互)、F(看板 UI)| 骨架任务:TECH-101
 
-Vue 3 + Vite + TypeScript + Pinia + Vue Router。编辑器相关依赖(Tiptap / yjs / @hocuspocus/provider)在 US-206 实现时按需加入,避免骨架期装无用依赖。
+Vue 3 + Vite + TypeScript + Pinia + Vue Router。当前已迁移 Sprint 1 的 Tiptap 富文本编辑器核心：StarterKit 提供标题、列表、引用、加粗、斜体、撤销/重做，以及 Markdown 风格输入规则和快捷键。
 
 ## 运行
 
@@ -17,7 +17,7 @@ npm run build
 ```
 src/
 ├── api/        # axios 封装与接口层(统一出口,token 注入)
-├── pages/      # Login / DocsList / DocEditor / BoardEditor
+├── pages/      # TiptapEditor
 ├── router/     # 路由与守卫
 ├── stores/     # Pinia(认证状态)
 └── components/ # 复用组件
@@ -26,6 +26,6 @@ src/
 ## TODO(按 Sprint 认领实现)
 
 - [ ] TECH-101(A):目录规范、axios 封装、路由与守卫、全局 UI 规范
-- [ ] US-206(C):Tiptap 编辑器 + Collaboration/CollaborationCaret 接入 ydoc
+- [x] Sprint 1: Tiptap 编辑器核心、基础 Markdown 输入语法与快捷键
 - [ ] US-304/305(F):看板页与拖拽(依赖 US-110 数据结构)
 - [ ] US-401/402(C):选区 AI 菜单、SSE 流式渲染
