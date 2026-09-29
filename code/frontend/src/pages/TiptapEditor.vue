@@ -3,6 +3,9 @@ import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import { Editor, EditorContent } from '@tiptap/vue-3'
 import StarterKit from '@tiptap/starter-kit'
 
+// /docs/:docId 路由注入(US-201 列表页跳转;US-202 协同编辑接入后用于加载指定资源)
+defineProps<{ docId?: string }>()
+
 type HeadingLevel = 1 | 2 | 3
 
 const editor = ref<Editor | null>(null)

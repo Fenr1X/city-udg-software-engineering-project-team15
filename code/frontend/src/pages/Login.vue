@@ -1,0 +1,125 @@
+<script setup lang="ts">
+import { computed, ref } from 'vue'
+import { useRouter } from 'vue-router'
+import { login, register } from '../api/auth'
+import { getApiErrorMessage } from '../api/client'
+import { useAuthStore } from '../stores/auth'
+
+// US-101 注册 + US-102 登录:单页双操作,注册成功自动登录。
+// 校验规则与验收标准一致:userId 非空、密码注册时至少 6 位。
+const router = useRouter()
+const auth = useAuthStore()
+
+const userId = ref(auth.userId)
+const password = ref('')
+const submitting = ref(false)
+const errorMessage = ref('')
+
+const canLogin = computed(
+  () => !submitting.value && userId.value.trim().length > 0 && password.value.length > 0,
+)
+const canRegister = computed(
+  () => !submitting.value && userId.value.trim().length > 0 && password.value.length >= 6,
+)
+
+async function onLogin() {
+  if (!canLogin.value) return
+  submitting.value = true
+  errorMessage.value = ''
+  try {
+    const result = await login(userId.value.trim(), password.value)
+    auth.setAuth(result.token, result.userId)
+    router.push('/')
+  } catch (error) {
+    errorMessage.value = getApiErrorMessage(error, '登录失败,请检查账号密码')
+  } finally {
+    submitting.value = false
+  }
+}
+
+async function onRegister() {
+  if (!canRegister.value) return
+  submitting.value = true
+  errorMessage.value = ''
+  try {
+    await register(userId.value.trim(), password.value)
+    // 注册成功后自动登录,直接进入列表页
+    const result = await login(userId.value.trim(), password.value)
+    auth.setAuth(result.token, result.userId)
+    router.push('/')
+  } catch (error) {
+    errorMessage.value = getApiErrorMessage(error, '注册失败')
+  } finally {
+    submitting.value = false
+  }
+}
+</script>
+
+<template>
+  <main class="auth-page">
+    <section class="card auth-card">
+      <h1 class="title">DevCollab</h1>
+      <p class="muted intro">登录后创建文档与看板,与队友实时协作。</p>
+
+      <form class="form" @submit.prevent="onLogin">
+        <label class="field">
+          <span>账号(userId)</span>
+          <input
+            v-model="userId"
+            class="input"
+            name="userId"
+            autocomplete="username"
+            placeholder="例如 alice"
+          />
+        </label>
+        <label class="field">
+          <span>密码</span>
+          <input
+            v-model="password"
+            class="input"
+            type="password"
+            name="password"
+            autocomplete="current-password"
+            placeholder="注册时至少 6 位"
+          />
+        </label>
+
+        <p v-if="errorMessage" class="error-box">{{ errorMessage }}</p>
+
+        <div class="actions">
+          <button type="submit" class="btn" :disabled="!canLogin">
+            {{ submitting ? '处理中…' : '登录' }}
+          </button>
+          <button type="button" class="btn-ghost" :disabled="!canRegister" @click="onRegister">
+            注册新账号
+          </button>
+        </div>
+        <p class="muted hint">注册要求:密码至少 6 位;登录后 token 有效期 7 天(US-101/102)。</p>
+      </form>
+    </section>
+  </main>
+</template>
+
+<style scoped>
+.auth-page {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 24px 16px;
+}
+.auth-card {
+  width: 100%;
+  max-width: 420px;
+  padding: 28px;
+  box-shadow: var(--shadow-card);
+}
+.title { margin: 0 0 4px; font-size: 24px; }
+.intro { margin: 0 0 18px; font-size: 14px; }
+.form { display: flex; flex-direction: column; gap: 14px; }
+.field { display: flex; flex-direction: column; gap: 6px; font-size: 13px; }
+.field > span { color: var(--color-text-muted); }
+.actions { display: flex; gap: 8px; }
+.actions .btn, .actions .btn-ghost { flex: 1; }
+.hint { margin: 0; font-size: 12px; }
+</style>
