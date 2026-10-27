@@ -1,6 +1,6 @@
 # Sprint 1 E 用户故事（W3–W4）
 
-> 成员：zhumendi（E）  
+> 成员：zhumendi（Developer）  
 > Sprint 范围：Sprint 1 = Week 3–Week 4  
 > 本文件按仓库用户故事模板补充 E 在 Sprint 1 的用户故事。
 

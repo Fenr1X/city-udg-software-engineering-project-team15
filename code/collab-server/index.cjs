@@ -1,5 +1,5 @@
 // Hocuspocus 协同服务骨架 —— 负责 CRDT 文档的实时同步与持久化
-// 负责人:zhumendi | 骨架任务 TECH-103;功能任务 US-202(实时同步)、US-208(鉴权)、US-110(看板数据结构)
+// 负责人:zhumendi（Developer） | 骨架任务 TECH-103;功能任务 US-202(实时同步)、US-208(鉴权)、US-110(看板数据结构)
 //
 // TODO(US-208, Sprint 2):
 //   onAuthenticate 中携带 token 回调业务后端 GET /api/collab/authorize?docId=xxx

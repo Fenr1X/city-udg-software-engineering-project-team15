@@ -1,6 +1,6 @@
 # collab-server —— Node.js Hocuspocus 协同服务
 
-> 负责人:zhumendi | 骨架任务:TECH-103
+> 负责人:zhumendi（Developer） | 骨架任务:TECH-103
 
 基于 Hocuspocus(WebSocket + Yjs CRDT)的实时协同服务。富文本与看板共用这条管道,文档内容以 CRDT 快照存 SQLite,元数据不在这里(在 backend + MySQL)。
 

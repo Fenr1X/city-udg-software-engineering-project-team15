@@ -17,7 +17,7 @@
 | (姓名B) | SM & 后端安全 | | | | | 鉴权架构、越权测试 |
 | (姓名C) | 前端编辑器 | | | | | Tiptap 封装、SSE 流式 |
 | (姓名D) | 后端业务 & AI 网关 | | | | | LLM 网关、数据模型 |
-| zhumendi | 协同引擎 | 4 | | | | Hocuspocus 基础同步、看板 Y.Map/Y.Array 数据层与验证 Demo |
+| zhumendi | Developer | 4 | | | | Hocuspocus 基础同步、看板 Y.Map/Y.Array 数据层与验证 Demo |
 | (姓名F) | 测试 & DevOps | | | | | CI、并发压测、测试报告 |
 
 ## 相对贡献计算(期末填写,公式见课程 Slide 14)
