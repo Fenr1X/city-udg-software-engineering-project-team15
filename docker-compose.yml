@@ -1,0 +1,66 @@
+# docker-compose.yml —— 全栈一键启动(第 8 周初稿 / 第 9 周验证)
+# 服务:MySQL 8 + Spring Boot 后端 + Node 协同服务
+# 启动:docker compose up -d
+# 验证:登录 → 创建文档 → 协同编辑 → 看板拖拽 全链路
+version: "3.9"
+
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: collab-mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: collab_doc
+      TZ: Asia/Shanghai
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql-data:/var/lib/mysql
+    command: --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uroot", "-proot"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  backend:
+    build:
+      context: ./code/backend
+      dockerfile: Dockerfile
+    container_name: collab-backend
+    environment:
+      SPRING_PROFILES_ACTIVE: prod
+      DB_URL: jdbc:mysql://mysql:3306/collab_doc?useSSL=false&allowPublicKeyRetrieval=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai
+      DB_USERNAME: root
+      DB_PASSWORD: root
+      JWT_SECRET: prod-jwt-secret-please-change-this-to-a-long-random-string-32chars
+      COLLAB_INTERNAL_KEY: change-this-internal-key
+      TZ: Asia/Shanghai
+    ports:
+      - "8080:8080"
+    depends_on:
+      mysql:
+        condition: service_healthy
+
+  collab-server:
+    build:
+      context: ./code/collab-server
+      dockerfile: Dockerfile
+    container_name: collab-server
+    environment:
+      PORT: 1234
+      BACKEND_URL: http://backend:8080
+      COLLAB_INTERNAL_KEY: change-this-internal-key
+      SQLITE_DB: /data/hocuspocus.sqlite
+      TZ: Asia/Shanghai
+    ports:
+      - "1234:1234"
+    volumes:
+      - collab-data:/data
+    depends_on:
+      backend:
+        condition: service_started
+
+volumes:
+  mysql-data:
+  collab-data:
