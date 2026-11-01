@@ -46,3 +46,7 @@ F 根据实际入口和已实现的验收标准，给每项功能补一条正常
 - 测其他成员负责的功能时，若缺少可运行入口、测试账号或数据，向该功能负责人索取。双人协同环境不齐时找负责协同服务的 E 协助准备；测试步骤、执行和判定仍由 F 完成。
 
 依据：`../02-requirements/product-backlog.md`、`../04-process/sprint-plans/sprint1.md`、本目录的 `evaluation-contract.md`，以及 F 的实际分工。测试范围随实际实现更新，不预造结果。
+
+## F 第二阶段：看板拖拽与同步
+
+已增加可重复执行的 `npm test`、`npm run typecheck` 和 `npm run test:e2e`。覆盖列内排序、跨列与空列移动、双会话 WebSocket 同步、房间隔离、刷新、断线重连和 SQLite 重启恢复。实际执行结果与范围见 [F 第二阶段测试记录](test-run-member-f-stage2.md)。本轮覆盖独立看板演示，不代表团队其他功能或真实成员权限已通过验收。
