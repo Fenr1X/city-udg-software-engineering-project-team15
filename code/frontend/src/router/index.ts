@@ -5,7 +5,7 @@ const router = createRouter({
   history: createWebHistory(),
   routes: [
     { path: '/', component: () => import('../pages/Home.vue') },
-    { path: '/board/demo', component: () => import('../pages/KanbanBoard.vue') },
+    { path: '/board/:docId', component: () => import('../pages/KanbanBoard.vue'), props: true },
   ],
 })
 

@@ -1,22 +1,63 @@
 <script setup lang="ts">
 import KanbanColumn from '../components/kanban/KanbanColumn.vue'
+import { onBeforeUnmount, ref } from 'vue'
+import { HocuspocusProvider } from '@hocuspocus/provider'
+import { createBoardDoc, observeBoard } from '../collab/boardYjs'
+import { ensureDemoBoard, moveBefore, readColumns, type BoardColumnView } from '../collab/boardView'
 
-const columns = [
-  {
-    id: 'todo',
-    title: 'To Do',
-    cards: [
-      { id: 'demo-1', title: '确认看板验收标准' },
-      { id: 'demo-2', title: '整理测试场景' },
-    ],
+const props = defineProps<{ docId: string }>()
+const doc = createBoardDoc()
+const columns = ref<BoardColumnView[]>([])
+const status = ref('连接中')
+const ready = ref(false)
+const announcement = ref('')
+let dragging = false
+function refresh() {
+  if (!dragging) {
+    columns.value = readColumns(doc)
+  }
+}
+const stopObserving = observeBoard(doc, refresh)
+const provider = new HocuspocusProvider({
+  url: import.meta.env.VITE_COLLAB_URL || `${location.protocol === 'https:' ? 'wss' : 'ws'}://${location.hostname}:1234`,
+  name: props.docId,
+  document: doc,
+  broadcast: false,
+  token: import.meta.env.VITE_COLLAB_TOKEN || localStorage.getItem('token') || 'demo-token',
+  onStatus({ status: connectionStatus }) {
+    if (connectionStatus !== 'connected') {
+      ready.value = false
+      status.value = connectionStatus === 'connecting' ? '连接中' : '连接已断开，等待重连'
+    }
   },
-  {
-    id: 'in-progress',
-    title: 'In Progress',
-    cards: [{ id: 'demo-3', title: '检查卡片样式' }],
+  onSynced({ state }) {
+    if (!state) return
+    ensureDemoBoard(doc)
+    refresh()
+    ready.value = true
+    status.value = '已同步'
   },
-  { id: 'done', title: 'Done', cards: [] },
-]
+  onAuthenticationFailed() {
+    ready.value = false
+    status.value = '连接认证失败，请检查令牌'
+  },
+})
+
+function move(cardId: string, columnId: string, beforeId: string | null) {
+  if (!ready.value) return
+  moveBefore(doc, cardId, columnId, beforeId)
+  announcement.value = '卡片位置已更新'
+}
+function setDragging(active: boolean) {
+  dragging = active
+  if (!active) refresh()
+}
+onBeforeUnmount(() => {
+  stopObserving()
+  provider.destroy()
+  provider.configuration.websocketProvider.destroy()
+  doc.destroy()
+})
 </script>
 
 <template>
@@ -24,15 +65,29 @@ const columns = [
     <div class="board-content">
       <header class="board-heading">
         <div>
-          <p class="board-context">Team15 / Sprint 1</p>
+          <p class="board-context">Team15 / 协同看板</p>
           <h1>任务看板</h1>
-          <p class="board-description">用三列快速查看任务所处阶段。</p>
+          <p class="board-description">拖动卡片右上角的手柄调整位置，也可展开“移动”菜单。</p>
         </div>
         <span class="demo-badge">示例数据 · 非真实进度</span>
       </header>
 
+      <div class="board-status" role="status">
+        <span>{{ status }}</span>
+        <span>房间：{{ docId }}</span>
+      </div>
+      <p class="sr-only" aria-live="polite">{{ announcement }}</p>
+
       <div class="board-grid">
-        <KanbanColumn v-for="column in columns" :key="column.id" :column="column" />
+        <KanbanColumn
+          v-for="column in columns"
+          :key="column.id"
+          :column="column"
+          :columns="columns"
+          :disabled="!ready"
+          @move="move"
+          @dragging="setDragging"
+        />
       </div>
     </div>
   </main>
@@ -105,6 +160,25 @@ h1 {
   margin-top: 36px;
   padding-top: 36px;
   border-top: 1px solid #e3e0db;
+}
+
+.board-status {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 20px;
+  color: #566273;
+  font-size: 0.875rem;
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 @media (max-width: 760px) {
