@@ -29,7 +29,11 @@ public enum ErrorCode {
 
   // 权限 11xx
   NOT_DOC_MEMBER(1101, "您不是该文档的成员"),
-  ROLE_INSUFFICIENT(1102, "角色权限不足");
+  ROLE_INSUFFICIENT(1102, "角色权限不足"),
+
+  // 大模型网关 12xx(ADR-0003)
+  LLM_NOT_CONFIGURED(1201, "大模型服务未配置,请设置 LLM_API_KEY"),
+  LLM_CALL_FAILED(1202, "调用大模型失败,请稍后重试");
 
   private final int code;
   private final String message;

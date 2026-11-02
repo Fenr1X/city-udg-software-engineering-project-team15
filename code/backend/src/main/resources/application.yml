@@ -26,3 +26,10 @@ collab:
   ws-url: ws://127.0.0.1:1234
   # 协同服务内部调用密钥,防外部伪造(与 collab-server 环境变量 COLLAB_INTERNAL_KEY 一致)
   internal-key: dev-internal-key-change-me
+
+# 大模型网关(ADR-0003),OpenAI 兼容接口;密钥一律走环境变量,不硬编码、不入库
+llm:
+  base-url: ${LLM_BASE_URL:https://api.openai.com/v1}
+  api-key: ${LLM_API_KEY:}
+  model: ${LLM_MODEL:gpt-4o-mini}
+  timeout-seconds: ${LLM_TIMEOUT_SECONDS:60}
