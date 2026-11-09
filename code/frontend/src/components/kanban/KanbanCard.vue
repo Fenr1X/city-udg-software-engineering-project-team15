@@ -1,11 +1,13 @@
 <script setup lang="ts">
-defineProps<{ card: { id: string; title: string }; disabled?: boolean }>()
+import type { BoardCardValue } from '../../collab/boardYjs'
+
+defineProps<{ card: BoardCardValue; disabled?: boolean }>()
 </script>
 
 <template>
   <article class="kanban-card">
     <div class="card-top">
-      <p class="card-kind">示例任务</p>
+      <p class="card-kind">{{ card.id.startsWith('demo-') ? '示例任务' : '任务' }}</p>
       <button
         class="drag-handle"
         type="button"
@@ -16,6 +18,11 @@ defineProps<{ card: { id: string; title: string }; disabled?: boolean }>()
       >⠿</button>
     </div>
     <h3>{{ card.title }}</h3>
+    <p v-if="card.description" class="card-description">{{ card.description }}</p>
+    <dl v-if="card.assignee || card.dueDate" class="card-meta">
+      <div v-if="card.assignee"><dt>负责人</dt><dd>{{ card.assignee }}</dd></div>
+      <div v-if="card.dueDate"><dt>截止</dt><dd><time :datetime="card.dueDate">{{ card.dueDate }}</time></dd></div>
+    </dl>
     <slot />
   </article>
 </template>
@@ -75,4 +82,9 @@ h3 {
   font-weight: 600;
   overflow-wrap: anywhere;
 }
+.card-description { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; white-space: pre-wrap; overflow-wrap: anywhere; margin: 10px 0 0; color: #566273; font-size: 13px; line-height: 1.6; }
+.card-meta { display: flex; flex-wrap: wrap; gap: 8px 14px; margin: 12px 0 0; font-size: 12px; }
+.card-meta div { display: flex; flex-wrap: wrap; gap: 5px; min-width: 0; }
+.card-meta dt { color: #697482; }
+.card-meta dd { margin: 0; overflow-wrap: anywhere; }
 </style>

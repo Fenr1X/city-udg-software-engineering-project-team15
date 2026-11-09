@@ -50,9 +50,9 @@ powershell -NoProfile -ExecutionPolicy Bypass -File scripts/start-local.ps1 -Ski
 
 本地脚本采用新增的 `standalone` 配置：H2 文件库存账号、资源元数据和成员关系，SQLite 存协同内容，无需安装 MySQL。原有 MySQL 的 dev/prod 配置保留；本次没有验证 Docker/MySQL 部署。
 
-当前已接通登录注册、资源列表与创建、多标签、富文本实时协作、看板拖拽同步与成员只读权限。看板仍使用三张示例任务，尚无卡片增删改界面；AI 网关需要单独配置 `LLM_API_KEY`，前端 AI 菜单尚未实现。
+当前已接通登录注册、资源列表与创建、多标签、富文本实时协作、看板卡片增删改、拖拽同步与成员只读权限。看板卡片可填写标题、描述、负责人、截止日期和所属列，删除前需确认；新看板初始化三个空列，已有看板内容保留。AI 网关需要单独配置 `LLM_API_KEY`，前端 AI 菜单尚未实现。
 
-各模块手动启动与测试见 [frontend](code/frontend/README.md)、[backend](code/backend/README.md)、[collab-server](code/collab-server/README.md)。本次合并范围、验证证据与限制见 [本地集成记录](docs/05-evaluation/integration-2026-11-09.md)。CI 仍是占位配置，本地测试通过不代表远程 CI 已通过。
+各模块手动启动与测试见 [frontend](code/frontend/README.md)、[backend](code/backend/README.md)、[collab-server](code/collab-server/README.md)。合并范围与初次验证见 [本地集成记录](docs/05-evaluation/integration-2026-11-09.md)，后续增删改功能见 [看板卡片验证记录](docs/05-evaluation/kanban-card-crud-2026-11-09.md)。CI 仍是占位配置，本地测试通过不代表远程 CI 已通过。
 
 ## Weekly Evidence Convention(周证据约定)
 

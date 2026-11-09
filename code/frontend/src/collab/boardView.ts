@@ -1,10 +1,12 @@
 import * as Y from 'yjs'
-import { getBoardMap, getBoardSnapshot, getColumns, moveCard } from './boardYjs'
+import { addCard, getBoardMap, getBoardSnapshot, getColumns, moveCard, updateCard, type BoardCardValue } from './boardYjs'
+
+export type CardDraft = Omit<BoardCardValue, 'id'>
 
 export interface BoardColumnView {
   id: string
   title: string
-  cards: { id: string; title: string }[]
+  cards: BoardCardValue[]
 }
 
 export function readColumns(doc: Y.Doc): BoardColumnView[] {
@@ -20,7 +22,12 @@ export function readColumns(doc: Y.Doc): BoardColumnView[] {
       if (!snapshot.cards[id] || snapshot.cards[id].columnId !== column.id || seen.has(id)) return false
       seen.add(id)
       return true
-    }).map((id: string) => ({ id, title: snapshot.cards[id].title })),
+    }).map((id: string) => ({
+      ...snapshot.cards[id],
+      description: snapshot.cards[id].description ?? '',
+      assignee: snapshot.cards[id].assignee ?? null,
+      dueDate: snapshot.cards[id].dueDate ?? null,
+    })),
   }))
 }
 
@@ -48,7 +55,27 @@ export function moveBefore(doc: Y.Doc, cardId: string, columnId: string, beforeI
   })
 }
 
-export function ensureDemoBoard(doc: Y.Doc): void {
+// 只写入用户实际改动的字段，保留弹窗打开后其他成员修改的字段与位置。
+export function saveCardDraft(doc: Y.Doc, draft: CardDraft, original?: BoardCardValue): string {
+  const snapshot = getBoardSnapshot(doc)
+  if (!draft.title.trim() || (original && !snapshot.cards[original.id])) return ''
+  const changedColumn = !original || draft.columnId !== original.columnId
+  if (changedColumn && !snapshot.columns.some(column => column.id === draft.columnId)) return ''
+  let id = original?.id ?? ''
+  doc.transact(() => {
+    if (!original) id = addCard(doc, draft.columnId, draft.title.trim())
+    if (!id) return
+    const fields = ['title', 'description', 'assignee', 'dueDate'] as const
+    const patch = Object.fromEntries(fields
+      .filter(field => !original || draft[field] !== original[field])
+      .map(field => [field, field === 'title' ? draft.title.trim() : draft[field]]))
+    updateCard(doc, id, patch)
+    if (original && changedColumn) moveBefore(doc, id, draft.columnId, null)
+  })
+  return id
+}
+
+export function ensureBoard(doc: Y.Doc): void {
   if (getBoardMap(doc).has('columns')) return
   // 种子内容与 ID 固定，让同时进入的新客户端合并同一份初始更新。
   // 固定 ID 只用于临时种子文档，不用于真实连接中的文档。
@@ -57,11 +84,10 @@ export function ensureDemoBoard(doc: Y.Doc): void {
   const board = seed.getMap('board')
   const columns = new Y.Array<Y.Map<unknown>>()
   const cards = new Y.Map<Y.Map<unknown>>()
-  board.set('meta', new Y.Map([['title', '协同看板演示']]))
+  board.set('meta', new Y.Map([['title', '任务看板']]))
   board.set('columns', columns)
   board.set('cards', cards)
   const titles = ['To Do', 'In Progress', 'Done']
-  const tasks = [['确认看板验收标准', '整理测试场景'], ['检查卡片样式'], []]
   titles.forEach((title, index) => {
     const columnId = ['todo', 'in-progress', 'done'][index]
     const column = new Y.Map<unknown>()
@@ -70,14 +96,6 @@ export function ensureDemoBoard(doc: Y.Doc): void {
     column.set('title', title)
     column.set('cardIds', cardIds)
     columns.push([column])
-    tasks[index].forEach((task, taskIndex) => {
-      const id = `demo-${index}-${taskIndex}`
-      cards.set(id, new Y.Map<unknown>([
-        ['id', id], ['columnId', columnId], ['title', task],
-        ['description', ''], ['assignee', null], ['dueDate', null],
-      ]))
-      cardIds.push([id])
-    })
   })
   Y.applyUpdate(doc, Y.encodeStateAsUpdate(seed))
   seed.destroy()

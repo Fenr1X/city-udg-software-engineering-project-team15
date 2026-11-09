@@ -3,6 +3,7 @@ import KanbanCard from './KanbanCard.vue'
 import { onMounted, onBeforeUnmount, ref, watch } from 'vue'
 import Sortable from 'sortablejs'
 import type { BoardColumnView } from '../../collab/boardView'
+import type { BoardCardValue } from '../../collab/boardYjs'
 
 const props = defineProps<{
   column: BoardColumnView
@@ -12,6 +13,9 @@ const props = defineProps<{
 const emit = defineEmits<{
   move: [cardId: string, columnId: string, beforeId: string | null]
   dragging: [active: boolean]
+  create: [columnId: string]
+  edit: [card: BoardCardValue]
+  delete: [card: BoardCardValue]
 }>()
 const cardList = ref<HTMLElement>()
 let sortable: Sortable | undefined
@@ -57,6 +61,10 @@ onBeforeUnmount(() => sortable?.destroy())
     <ul ref="cardList" class="cards" :data-column-id="column.id" :aria-label="`${column.title}任务`">
       <li v-for="(card, index) in column.cards" :key="card.id" :data-card-id="card.id">
         <KanbanCard :card="card" :disabled="disabled">
+          <div class="card-actions">
+            <button class="edit-card" type="button" :disabled="disabled" :aria-label="`编辑${card.title}`" @click="emit('edit', card)">编辑</button>
+            <button class="delete-card" type="button" :disabled="disabled" :aria-label="`删除${card.title}`" @click="emit('delete', card)">删除</button>
+          </div>
           <details class="move-menu">
             <summary :aria-label="`移动${card.title}`">移动</summary>
             <div class="move-actions">
@@ -83,7 +91,8 @@ onBeforeUnmount(() => sortable?.destroy())
         </KanbanCard>
       </li>
     </ul>
-    <p v-if="!column.cards.length" class="empty">暂无任务 · 可拖入卡片</p>
+    <p v-if="!column.cards.length" class="empty">暂无任务{{ disabled ? '' : ' · 添加或拖入卡片' }}</p>
+    <button class="add-card" type="button" :disabled="disabled" :aria-label="`在${column.title}新增卡片`" @click="emit('create', column.id)">＋ 新增卡片</button>
   </section>
 </template>
 
@@ -162,7 +171,7 @@ h2::before {
   opacity: 0.3;
 }
 .move-menu {
-  margin-top: 14px;
+  margin-top: 4px;
   color: #566273;
   font-size: 0.8rem;
 }
@@ -187,7 +196,13 @@ button, select {
 }
 button:disabled {
   opacity: 0.5;
+  cursor: not-allowed;
 }
+button { cursor: pointer; }
+.card-actions { display: flex; gap: 8px; margin-top: 16px; }
+.card-actions button { flex: 1; }
+.delete-card { color: #a53434; }
+.add-card { flex: none; width: 100%; margin-top: 14px; border-style: dashed; background: #ffffff80; text-align: left; }
 button:focus-visible, select:focus-visible, summary:focus-visible {
   outline: 2px solid #276b73;
   outline-offset: 3px;

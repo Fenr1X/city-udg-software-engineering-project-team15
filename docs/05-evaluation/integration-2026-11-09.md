@@ -1,5 +1,7 @@
 # 2026-11-09 本地集成与验证记录
 
+本记录保留首次集成时的结果与限制。同日后续已增加看板卡片增删改界面，最新说明与 31 项端到端验证见 [看板卡片验证记录](kanban-card-crud-2026-11-09.md)。
+
 ## 集成范围
 
 远程仓库：`https://gitee.com/Fenr1X/city-udg-software-engineering-project-team15.git`。

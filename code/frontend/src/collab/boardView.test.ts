@@ -1,9 +1,9 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import * as Y from 'yjs'
-import { addCard, createBoardDoc, getBoardSnapshot, initBoard, moveCard } from './boardYjs'
+import { addCard, createBoardDoc, deleteCard, getBoardSnapshot, initBoard, moveCard, updateCard } from './boardYjs'
 import { runBoardYjsTests } from './boardYjs.test'
-import { ensureDemoBoard, moveBefore, readColumns } from './boardView'
+import { ensureBoard, moveBefore, readColumns, saveCardDraft } from './boardView'
 
 test('E data layer retains its existing behavior', () => {
   assert.equal(runBoardYjsTests().failed, 0)
@@ -25,21 +25,75 @@ test('drop positions support moving down, up, and into an empty column', () => {
   doc.destroy()
 })
 
-test('simultaneous first visits merge into exactly one demo board', () => {
+test('simultaneous first visits merge into one empty board and never reseed deleted cards', () => {
   const a = createBoardDoc()
   const b = createBoardDoc()
-  ensureDemoBoard(a)
-  ensureDemoBoard(b)
+  ensureBoard(a)
+  ensureBoard(b)
   Y.applyUpdate(a, Y.encodeStateAsUpdate(b))
   Y.applyUpdate(b, Y.encodeStateAsUpdate(a))
-  assert.deepEqual(readColumns(a).map(column => column.cards.length), [2, 1, 0])
+  assert.deepEqual(readColumns(a).map(column => column.cards.length), [0, 0, 0])
   assert.deepEqual(readColumns(a), readColumns(b))
-  const first = readColumns(a)[0].cards[0]
-  moveBefore(a, first.id, readColumns(a)[2].id, null)
-  ensureDemoBoard(a)
-  assert.deepEqual(readColumns(a).map(column => column.cards.length), [1, 1, 1])
+  const id = addCard(a, readColumns(a)[0].id, 'Real task')
+  moveBefore(a, id, readColumns(a)[2].id, null)
+  ensureBoard(a)
+  assert.deepEqual(readColumns(a).map(column => column.cards.length), [0, 0, 1])
+  deleteCard(a, id)
+  ensureBoard(a)
+  Y.applyUpdate(b, Y.encodeStateAsUpdate(a))
+  assert.deepEqual(readColumns(a).map(column => column.cards.length), [0, 0, 0])
+  assert.deepEqual(readColumns(a), readColumns(b))
   a.destroy()
   b.destroy()
+})
+
+test('saving an open draft preserves remote changes to untouched fields and the column', () => {
+  const a = createBoardDoc()
+  ensureBoard(a)
+  const draft = { title: 'Task', description: 'Original', assignee: 'Alice', dueDate: '2026-12-01', columnId: 'todo' }
+  const id = saveCardDraft(a, draft)
+  const original = readColumns(a)[0].cards[0]
+  const b = createBoardDoc()
+  Y.applyUpdate(b, Y.encodeStateAsUpdate(a))
+  updateCard(b, id, { description: 'Remote description', assignee: 'Bob' })
+  moveBefore(b, id, 'done', null)
+  Y.applyUpdate(a, Y.encodeStateAsUpdate(b))
+  saveCardDraft(a, { ...draft, title: 'Renamed' }, original)
+  Y.applyUpdate(b, Y.encodeStateAsUpdate(a))
+  assert.deepEqual(readColumns(a), readColumns(b))
+  assert.deepEqual(readColumns(a)[2].cards[0], {
+    ...original, title: 'Renamed', description: 'Remote description', assignee: 'Bob', columnId: 'done',
+  })
+  const latest = readColumns(a)[2].cards[0]
+  saveCardDraft(a, { ...latest, assignee: null, dueDate: null, columnId: 'in-progress' }, latest)
+  assert.equal(readColumns(a)[1].cards[0].assignee, null)
+  assert.equal(readColumns(a)[1].cards[0].dueDate, null)
+  deleteCard(a, id)
+  assert.equal(saveCardDraft(a, { ...draft, title: 'Stale save' }, original), '')
+  assert.deepEqual(readColumns(a).map(column => column.cards.length), [0, 0, 0])
+  a.destroy()
+  b.destroy()
+})
+
+test('deleting after concurrent moves removes stale references and converges without resurrection', () => {
+  const a = createBoardDoc()
+  ensureBoard(a)
+  const id = addCard(a, 'todo', 'Shared task')
+  const b = createBoardDoc()
+  Y.applyUpdate(b, Y.encodeStateAsUpdate(a))
+  moveCard(a, id, 'in-progress', 0)
+  moveCard(b, id, 'done', 0)
+  Y.applyUpdate(a, Y.encodeStateAsUpdate(b))
+  Y.applyUpdate(b, Y.encodeStateAsUpdate(a))
+  deleteCard(a, id)
+  updateCard(b, id, { title: 'Concurrent stale edit' })
+  Y.applyUpdate(a, Y.encodeStateAsUpdate(b))
+  Y.applyUpdate(b, Y.encodeStateAsUpdate(a))
+  for (const doc of [a, b]) {
+    assert.deepEqual(getBoardSnapshot(doc).cards, {})
+    assert.deepEqual(getBoardSnapshot(doc).columns.map(column => column.cardIds), [[], [], []])
+    doc.destroy()
+  }
 })
 
 test('concurrent moves of one card converge to one visible card', () => {

@@ -1,10 +1,11 @@
 <script setup lang="ts">
 import KanbanColumn from '../components/kanban/KanbanColumn.vue'
-import { onBeforeUnmount, ref } from 'vue'
+import CardDialog from '../components/kanban/CardDialog.vue'
+import { computed, onBeforeUnmount, ref, shallowRef } from 'vue'
 import { HocuspocusProvider } from '@hocuspocus/provider'
 import { readToken } from '../api/client'
-import { createBoardDoc, observeBoard } from '../collab/boardYjs'
-import { ensureDemoBoard, moveBefore, readColumns, type BoardColumnView } from '../collab/boardView'
+import { createBoardDoc, deleteCard, observeBoard, type BoardCardValue } from '../collab/boardYjs'
+import { ensureBoard, moveBefore, readColumns, saveCardDraft, type BoardColumnView, type CardDraft } from '../collab/boardView'
 
 const props = defineProps<{ docId: string; title?: string; readOnly?: boolean; wsUrl?: string }>()
 const doc = createBoardDoc()
@@ -12,6 +13,12 @@ const columns = ref<BoardColumnView[]>([])
 const status = ref('连接中')
 const ready = ref(false)
 const announcement = ref('')
+const canEdit = computed(() => ready.value && !props.readOnly)
+const cardCount = computed(() => columns.value.reduce((count, column) => count + column.cards.length, 0))
+const dialog = shallowRef<{ mode: 'create' | 'edit' | 'delete'; columnId: string; card?: BoardCardValue }>()
+const dialogError = ref('')
+const missingCard = computed(() => Boolean(dialog.value?.card && !columns.value.some(column =>
+  column.cards.some(card => card.id === dialog.value!.card!.id))))
 let dragging = false
 function refresh() {
   if (!dragging) {
@@ -33,7 +40,7 @@ const provider = new HocuspocusProvider({
   },
   onSynced({ state }) {
     if (!state) return
-    if (!props.readOnly) ensureDemoBoard(doc)
+    if (!props.readOnly) ensureBoard(doc)
     refresh()
     ready.value = true
     status.value = props.readOnly ? '已同步 · 只读' : '已同步'
@@ -48,6 +55,29 @@ function move(cardId: string, columnId: string, beforeId: string | null) {
   if (!ready.value || props.readOnly) return
   moveBefore(doc, cardId, columnId, beforeId)
   announcement.value = '卡片位置已更新'
+}
+function openCreate(columnId: string) {
+  if (!canEdit.value) return
+  dialogError.value = ''
+  dialog.value = { mode: 'create', columnId }
+}
+function openCard(mode: 'edit' | 'delete', card: BoardCardValue) {
+  if (!canEdit.value) return
+  dialogError.value = ''
+  dialog.value = { mode, columnId: card.columnId, card: { ...card } }
+}
+function save(draft: CardDraft) {
+  if (!canEdit.value || !dialog.value || missingCard.value) return
+  const id = saveCardDraft(doc, draft, dialog.value.card)
+  if (!id) { dialogError.value = '卡片或所属列已变化，请关闭弹窗后重试。'; return }
+  announcement.value = dialog.value.mode === 'create' ? '卡片已创建' : '卡片已更新'
+  dialog.value = undefined
+}
+function remove() {
+  if (!canEdit.value || !dialog.value?.card || missingCard.value) return
+  deleteCard(doc, dialog.value.card.id)
+  announcement.value = '卡片已删除'
+  dialog.value = undefined
 }
 function setDragging(active: boolean) {
   dragging = active
@@ -68,9 +98,9 @@ onBeforeUnmount(() => {
         <div>
           <p class="board-context">Team15 / 协同看板</p>
           <h1>{{ title || '任务看板' }}</h1>
-          <p class="board-description">拖动卡片右上角的手柄调整位置，也可展开“移动”菜单。</p>
+          <p class="board-description">添加任务、编辑详情，拖动卡片安排进度。修改会同步给所有成员。</p>
         </div>
-        <span class="demo-badge">示例数据 · 非真实进度</span>
+        <span class="board-badge">{{ cardCount }} 张卡片{{ readOnly ? ' · 只读' : '' }}</span>
       </header>
 
       <div class="board-status" role="status">
@@ -85,12 +115,29 @@ onBeforeUnmount(() => {
           :key="column.id"
           :column="column"
           :columns="columns"
-          :disabled="!ready || readOnly"
+          :disabled="!canEdit"
           @move="move"
           @dragging="setDragging"
+          @create="openCreate"
+          @edit="openCard('edit', $event)"
+          @delete="openCard('delete', $event)"
         />
       </div>
+      <p v-if="ready && !columns.length" class="board-status">暂无任务列，请等待可编辑成员初始化看板。</p>
     </div>
+    <CardDialog
+      v-if="dialog"
+      :mode="dialog.mode"
+      :card="dialog.card"
+      :column-id="dialog.columnId"
+      :columns="columns"
+      :disabled="!canEdit"
+      :missing="missingCard"
+      :error="dialogError"
+      @close="dialog = undefined"
+      @save="save"
+      @delete="remove"
+    />
   </main>
 </template>
 
@@ -145,7 +192,7 @@ h1 {
   font-size: 0.875rem;
 }
 
-.demo-badge {
+.board-badge {
   flex: none;
   padding: 10px 14px;
   border-radius: 7px;

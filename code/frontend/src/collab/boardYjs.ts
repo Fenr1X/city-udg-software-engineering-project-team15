@@ -171,13 +171,11 @@ export function deleteCard(doc: Y.Doc, cardId: string): void {
       return
     }
 
-    const columnId = card.get('columnId')
-    const column = getColumns(doc).toArray().find((item) => item.get('id') === columnId)
-    if (column) {
+    // 并发移动可能留下其他列中的引用，删除时一并清理。
+    for (const column of getColumns(doc).toArray()) {
       const cardIds = column.get('cardIds') as Y.Array<any>
-      const index = cardIds.toArray().indexOf(cardId)
-      if (index !== -1) {
-        cardIds.delete(index, 1)
+      for (let index = cardIds.length - 1; index >= 0; index--) {
+        if (cardIds.get(index) === cardId) cardIds.delete(index, 1)
       }
     }
 
