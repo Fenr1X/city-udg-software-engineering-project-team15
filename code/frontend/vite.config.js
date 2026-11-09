@@ -9,7 +9,7 @@ export default defineConfig({
     // 需要直连其他地址时,用环境变量 VITE_API_BASE 覆盖(见 src/api/client.ts)。
     proxy: {
       '/api': {
-        target: 'http://localhost:8080',
+        target: process.env.BACKEND_URL || 'http://127.0.0.1:8080',
         changeOrigin: true,
       },
     },

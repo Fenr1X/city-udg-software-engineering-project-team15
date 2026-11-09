@@ -28,20 +28,31 @@
 | Issues & PRs | 需求→结果的可追溯链(issue 记录问题与验收标准,PR 关联代码/测试/评审) | Slide 25 |
 | `.github/` | Issue/PR 模板、CI 状态检查 | Slides 25, 29 |
 
-## Quick Start(骨架已可启动;一键 docker compose 由 TECH-105 合入)
+## Quick Start（已合并的本地联调版本）
 
-```bash
-# 1) 业务后端(需本地 3306 MySQL)
-cd code/backend && mvn spring-boot:run          # http://localhost:8080
+Windows 在仓库根目录执行：
 
-# 2) 协同服务
-cd code/collab-server && npm i && npm run dev   # ws://127.0.0.1:1234
-
-# 3) 前端
-cd code/frontend && npm i && npm run dev        # http://localhost:5173
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File scripts/start-local.ps1
 ```
 
-> 代码骨架仅含框架与入口,功能按 Sprint Backlog 认领实现(各模块 README 有 TODO 清单)。首次提交 lockfile 后,取消 `ci.yml` 中的注释即可启用 CI。
+访问 **http://127.0.0.1:5173**，注册账号后即可创建文档或看板。脚本启动后端（8080）、协同服务（1234）和前端（5173），日志与数据库保存在 `.local-run/`。关闭终端不会停止这三个服务。
+
+需要 Node.js（本次验证为 24.x）、JDK 17 和 Maven 3.9。脚本优先使用本机 `.local-tools/` 内已有的便携 Java/Maven，也支持 `JAVA_HOME` 和 `PATH`；便携工具没有提交到仓库，其他机器需要自行安装。首次启动自动安装缺失的 npm 依赖并打包后端；已有构建可加 `-SkipBuild`，重装 npm 依赖可加 `-Install`。端口被占用时会报告错误。
+
+```powershell
+# 停止本脚本启动的服务，保留数据
+powershell -NoProfile -ExecutionPolicy Bypass -File scripts/stop-local.ps1
+
+# 后端代码未变时快速启动
+powershell -NoProfile -ExecutionPolicy Bypass -File scripts/start-local.ps1 -SkipBuild
+```
+
+本地脚本采用新增的 `standalone` 配置：H2 文件库存账号、资源元数据和成员关系，SQLite 存协同内容，无需安装 MySQL。原有 MySQL 的 dev/prod 配置保留；本次没有验证 Docker/MySQL 部署。
+
+当前已接通登录注册、资源列表与创建、多标签、富文本实时协作、看板拖拽同步与成员只读权限。看板仍使用三张示例任务，尚无卡片增删改界面；AI 网关需要单独配置 `LLM_API_KEY`，前端 AI 菜单尚未实现。
+
+各模块手动启动与测试见 [frontend](code/frontend/README.md)、[backend](code/backend/README.md)、[collab-server](code/collab-server/README.md)。本次合并范围、验证证据与限制见 [本地集成记录](docs/05-evaluation/integration-2026-11-09.md)。CI 仍是占位配置，本地测试通过不代表远程 CI 已通过。
 
 ## Weekly Evidence Convention(周证据约定)
 

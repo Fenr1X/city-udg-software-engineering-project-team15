@@ -2,10 +2,11 @@
 import KanbanColumn from '../components/kanban/KanbanColumn.vue'
 import { onBeforeUnmount, ref } from 'vue'
 import { HocuspocusProvider } from '@hocuspocus/provider'
+import { readToken } from '../api/client'
 import { createBoardDoc, observeBoard } from '../collab/boardYjs'
 import { ensureDemoBoard, moveBefore, readColumns, type BoardColumnView } from '../collab/boardView'
 
-const props = defineProps<{ docId: string }>()
+const props = defineProps<{ docId: string; title?: string; readOnly?: boolean; wsUrl?: string }>()
 const doc = createBoardDoc()
 const columns = ref<BoardColumnView[]>([])
 const status = ref('连接中')
@@ -19,11 +20,11 @@ function refresh() {
 }
 const stopObserving = observeBoard(doc, refresh)
 const provider = new HocuspocusProvider({
-  url: import.meta.env.VITE_COLLAB_URL || `${location.protocol === 'https:' ? 'wss' : 'ws'}://${location.hostname}:1234`,
+  url: import.meta.env.VITE_COLLAB_URL || props.wsUrl || `${location.protocol === 'https:' ? 'wss' : 'ws'}://${location.hostname}:1234`,
   name: props.docId,
   document: doc,
   broadcast: false,
-  token: import.meta.env.VITE_COLLAB_TOKEN || localStorage.getItem('token') || 'demo-token',
+  token: readToken,
   onStatus({ status: connectionStatus }) {
     if (connectionStatus !== 'connected') {
       ready.value = false
@@ -32,10 +33,10 @@ const provider = new HocuspocusProvider({
   },
   onSynced({ state }) {
     if (!state) return
-    ensureDemoBoard(doc)
+    if (!props.readOnly) ensureDemoBoard(doc)
     refresh()
     ready.value = true
-    status.value = '已同步'
+    status.value = props.readOnly ? '已同步 · 只读' : '已同步'
   },
   onAuthenticationFailed() {
     ready.value = false
@@ -44,7 +45,7 @@ const provider = new HocuspocusProvider({
 })
 
 function move(cardId: string, columnId: string, beforeId: string | null) {
-  if (!ready.value) return
+  if (!ready.value || props.readOnly) return
   moveBefore(doc, cardId, columnId, beforeId)
   announcement.value = '卡片位置已更新'
 }
@@ -66,7 +67,7 @@ onBeforeUnmount(() => {
       <header class="board-heading">
         <div>
           <p class="board-context">Team15 / 协同看板</p>
-          <h1>任务看板</h1>
+          <h1>{{ title || '任务看板' }}</h1>
           <p class="board-description">拖动卡片右上角的手柄调整位置，也可展开“移动”菜单。</p>
         </div>
         <span class="demo-badge">示例数据 · 非真实进度</span>
@@ -84,7 +85,7 @@ onBeforeUnmount(() => {
           :key="column.id"
           :column="column"
           :columns="columns"
-          :disabled="!ready"
+          :disabled="!ready || readOnly"
           @move="move"
           @dragging="setDragging"
         />

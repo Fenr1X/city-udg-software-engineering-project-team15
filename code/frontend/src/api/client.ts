@@ -36,6 +36,7 @@ export function clearStoredAuth(): void {
 interface ApiEnvelope {
   code: number
   message?: unknown
+  data?: unknown
 }
 
 interface RetryableConfig extends InternalAxiosRequestConfig {
@@ -146,6 +147,7 @@ api.interceptors.response.use(
       return Promise.reject(businessError)
     }
 
+    if (isApiEnvelope(body)) response.data = body.data
     return response
   },
   async (error: unknown) => {

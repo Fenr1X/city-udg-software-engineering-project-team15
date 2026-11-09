@@ -37,6 +37,10 @@ dist-ssr/
 coverage/
 test-results/
 *.sqlite
+*.mv.db
+*.trace.db
+.local-tools/
+.local-run/
 
 # --- Editor personal config ---
 .obsidian/

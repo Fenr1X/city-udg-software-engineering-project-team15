@@ -18,7 +18,20 @@ B 负责:认证与会话(US-101/102)、权限中间件(NFR-03)、协同鉴权回
 
 ## 快速启动
 
-### 方式一:Docker Compose(推荐)
+### 方式一：本地独立运行（无需 MySQL）
+
+推荐从仓库根目录运行 `scripts/start-local.ps1`，一次启动三个服务。也可在 `code/backend` 手动执行：
+
+```bash
+mvn package
+java -jar target/collab-doc-backend-0.1.0-SNAPSHOT.jar --spring.profiles.active=standalone
+```
+
+依赖 JDK 17、Maven 3.9。`standalone` 监听 `127.0.0.1:8080`，使用 H2 文件数据库，数据保存在启动工作目录下的 `data/collab_doc.mv.db`；根目录脚本固定工作目录为 `.local-run/backend`。Flyway 使用 `db/standalone`，与 MySQL 的 `db/migration` 分开。停机后保留文件即可保留账号、资源及成员关系。
+
+本次已验证打包、迁移和真实 API 联调；后端当前没有 JUnit 用例，不能把 Maven 成功解释为后端单元测试通过。
+
+### 方式二:Docker Compose（已有配置，本次未验证）
 
 ```bash
 # 在仓库根目录执行
@@ -27,7 +40,7 @@ docker compose up -d
 
 服务:MySQL 8 + 后端(:8080)+ 协同服务(:1234)。
 
-### 方式二:本地运行
+### 方式三:本地 MySQL
 
 前置:本地 3306 有 MySQL,创建 `collab_doc` 库。
 

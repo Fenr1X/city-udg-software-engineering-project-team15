@@ -7,7 +7,7 @@ import { useAuthStore } from '../stores/auth'
 import { sanitizeRedirect } from '../utils/navigation'
 
 // US-101 注册 + US-102 登录:单页双操作,注册成功自动登录。
-// 校验规则与验收标准一致:userId 非空、密码注册时至少 6 位。
+// 注册长度校验与后端 RegisterRequest 保持一致。
 const router = useRouter()
 const route = useRoute()
 const auth = useAuthStore()
@@ -23,7 +23,8 @@ const canLogin = computed(
   () => !submitting.value && userId.value.trim().length > 0 && password.value.length > 0,
 )
 const canRegister = computed(
-  () => !submitting.value && userId.value.trim().length > 0 && password.value.length >= 6,
+  () => !submitting.value && userId.value.trim().length >= 3 && userId.value.trim().length <= 32
+    && password.value.length >= 6 && password.value.length <= 64,
 )
 
 async function onLogin() {
@@ -67,7 +68,7 @@ async function onRegister() {
 
       <form class="form" @submit.prevent="onLogin">
         <label class="field">
-          <span>账号(userId)</span>
+          <span>账号</span>
           <input
             v-model="userId"
             class="input"
@@ -98,7 +99,7 @@ async function onRegister() {
             注册新账号
           </button>
         </div>
-        <p class="muted hint">注册要求:密码至少 6 位;登录后 token 有效期 7 天(US-101/102)。</p>
+        <p class="muted hint">注册要求：账号 3–32 位，密码 6–64 位。</p>
       </form>
     </section>
   </main>

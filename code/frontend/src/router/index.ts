@@ -11,6 +11,10 @@ const router = createRouter({
   history: createWebHistory(),
   routes: [
     {
+      path: '/board/:docId',
+      redirect: (to) => `/workspace/${encodeURIComponent(String(to.params.docId))}`,
+    },
+    {
       path: '/',
       name: 'home',
       component: () => import('../pages/DocsList.vue'),

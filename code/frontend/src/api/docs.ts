@@ -22,6 +22,14 @@ export interface DocInfo {
   ownerId?: string
   role?: DocRole
   updatedAt?: string
+  wsUrl?: string
+  room?: string
+}
+
+type DocResponse = Omit<DocInfo, 'ownerId'> & { ownerId?: number | string; myRole?: DocRole }
+
+function normalizeDoc(doc: DocResponse): DocInfo {
+  return { ...doc, ownerId: doc.ownerId == null ? undefined : String(doc.ownerId), role: doc.myRole ?? doc.role }
 }
 
 export interface CreateDocPayload {
@@ -38,11 +46,11 @@ export async function createDoc(payload: CreateDocPayload) {
 // 列表:包含"我的 + 分享给我的"(后端按 doc_member 汇总)
 export async function listDocs() {
   const { data } = await api.get('/api/docs')
-  return data as DocInfo[]
+  return (data as DocResponse[]).map(normalizeDoc)
 }
 
 // 单个资源详情(打开文档时使用,协同信息由 US-202 扩展)
 export async function getDoc(docId: string) {
   const { data } = await api.get(`/api/docs/${encodeURIComponent(docId)}`)
-  return data as DocInfo
+  return normalizeDoc(data as DocResponse)
 }

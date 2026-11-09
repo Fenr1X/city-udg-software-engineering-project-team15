@@ -13,8 +13,11 @@ const output = new URL('../test-results/', import.meta.url)
 await mkdir(output, { recursive: true })
 const database = fileURLToPath(new URL(`board-${Date.now()}.sqlite`, output))
 const { Database, OPEN_READONLY } = createRequire(`${serverRoot}/package.json`)('sqlite3')
-const room = `f-check-${Date.now()}`
-const url = `http://127.0.0.1:5175/board/${room}`
+const backend = process.env.BACKEND_URL || 'http://127.0.0.1:8080'
+const origin = 'http://127.0.0.1:5175'
+const username = `e2e_${Date.now()}`
+const password = 'Integration123!'
+let room, url, ownerToken, editorToken, viewerToken, otherRoom, docRoom
 const results = []
 const errors = []
 let logs = ''
@@ -54,6 +57,28 @@ const ready = page => page.getByRole('status').filter({ hasText: '已同步' }).
 function pass(name) {
   results.push({ name, status: 'PASS' })
   console.log(`PASS ${name}`)
+}
+async function api(path, token, body, method = body ? 'POST' : 'GET') {
+  const response = await fetch(`${backend}/api${path}`, {
+    method,
+    headers: { 'Content-Type': 'application/json', ...(token ? { Authorization: `Bearer ${token}` } : {}) },
+    body: body ? JSON.stringify(body) : undefined,
+  })
+  const data = await response.json()
+  return { status: response.status, ...data }
+}
+async function okApi(...args) {
+  const result = await api(...args)
+  assert.equal(result.code, 0, JSON.stringify(result))
+  return result.data
+}
+async function contextFor(token, name = username) {
+  return browser.newContext({
+    viewport: { width: 1440, height: 1000 },
+    storageState: { cookies: [], origins: [{ origin, localStorage: [
+      { name: 'AUTH_TOKEN', value: token }, { name: 'AUTH_USER_ID', value: name },
+    ] }] },
+  })
 }
 async function drag(page, title, columnIndex, beforeIndex = null, dropInColumnBody = false) {
   await page.bringToFront()
@@ -103,22 +128,104 @@ async function storedShape() {
 }
 
 try {
+  assert.equal((await api('/docs')).status, 401)
+  pass('protected REST endpoint rejects anonymous access')
+  const owner = await okApi('/auth/register', null, { username, password })
+  ownerToken = owner.token
+  const editorUser = await okApi('/auth/register', null, { username: `${username}_e`, password })
+  editorToken = editorUser.token
+  const viewerUser = await okApi('/auth/register', null, { username: `${username}_v`, password })
+  viewerToken = viewerUser.token
+  const editorId = (await okApi('/users/me', editorToken)).id
+  const viewerId = (await okApi('/users/me', viewerToken)).id
+  room = (await okApi('/docs', ownerToken, { title: 'Integration board', docType: 'board' })).docId
+  otherRoom = (await okApi('/docs', ownerToken, { title: 'Isolated board', docType: 'board' })).docId
+  docRoom = (await okApi('/docs', ownerToken, { title: 'Integration document', docType: 'doc' })).docId
+  assert.notEqual((await api(`/docs/${room}`, viewerToken)).code, 0)
+  for (const id of [room, docRoom]) {
+    await okApi(`/docs/${id}/members`, ownerToken, { userId: editorId, role: 'editor' })
+    await okApi(`/docs/${id}/members`, ownerToken, { userId: viewerId, role: 'viewer' })
+  }
+  assert.equal((await okApi(`/docs/${room}`, viewerToken)).myRole, 'viewer')
+  assert.notEqual((await api(`/docs/${room}`, viewerToken, { title: 'forbidden' }, 'PATCH')).code, 0)
+  assert.notEqual((await api(`/docs/${room}`, editorToken, undefined, 'DELETE')).code, 0)
+  await okApi(`/docs/${docRoom}`, editorToken, { title: 'Edited document title' }, 'PATCH')
+  pass('resource membership, editor update, viewer denial and owner-only deletion')
+  url = `${origin}/board/${room}`
   server = start(serverRoot, ['index.cjs'], { PORT: '1235', SQLITE_DB: database })
   frontend = start(root, ['node_modules/vite/bin/vite.js', '--host', '127.0.0.1', '--port', '5175', '--strictPort'], { VITE_COLLAB_URL: 'ws://127.0.0.1:1235' })
   await until(async () => (await fetch('http://127.0.0.1:1235')).ok, 'WebSocket service')
   await until(async () => (await fetch(url)).ok, 'frontend')
   browser = await chromium.launch({ channel: process.env.BROWSER_CHANNEL || (process.platform === 'win32' ? 'msedge' : 'chromium'), headless: true })
   const a = await browser.newContext({ viewport: { width: 1440, height: 1000 } })
-  const b = await browser.newContext({ viewport: { width: 1440, height: 1000 } })
+  const b = await contextFor(editorToken, `${username}_e`)
   const p = await a.newPage()
   const q = await b.newPage()
   for (const page of [p, q]) page.on('pageerror', error => errors.push(error.message))
+  for (const page of [p, q]) page.on('response', async response => {
+    if (response.url().includes('/api/') && response.status() >= 400) {
+      console.error('API failure:', response.status(), response.url(), await response.text().catch(() => 'unavailable'))
+    }
+  })
+  const registration = await browser.newContext()
+  const signup = await registration.newPage()
+  signup.on('pageerror', error => errors.push(error.message))
+  await signup.goto(`${origin}/login`)
+  await signup.locator('input[name="userId"]').fill(`${username}_ui`)
+  await signup.locator('input[name="password"]').fill(password)
+  await signup.getByRole('button', { name: '注册新账号' }).click()
+  await signup.getByRole('heading', { name: '文档和看板', exact: true }).waitFor()
+  for (const type of ['文档', '看板']) {
+    await signup.getByRole('button', { name: '新建', exact: true }).click()
+    const dialog = signup.getByRole('dialog')
+    await dialog.getByLabel('标题').fill(`Browser-created ${type}`)
+    await dialog.getByRole('button', { name: type, exact: true }).click()
+    await dialog.getByRole('button', { name: '创建', exact: true }).click()
+    await signup.getByRole('heading', { name: `Browser-created ${type}` }).click()
+    await ready(signup)
+    await signup.goto(origin)
+  }
+  await registration.close()
+  pass('browser registration, automatic login, resource creation and list opening')
+
+  await p.goto(url)
+  await p.locator('input[name="userId"]').fill(username)
+  await p.locator('input[name="password"]').fill(password)
+  await p.getByRole('button', { name: '登录', exact: true }).click()
+  // Match the full URL: /login?redirect=/workspace/:id also matches a suffix glob.
+  await p.waitForURL(`${origin}/workspace/${room}`)
+  await ready(p)
+  pass('browser login unwraps API response and returns to requested resource')
+
+  await p.goto(`${origin}/workspace/${docRoom}`)
+  await q.goto(`${origin}/workspace/${docRoom}`)
+  await Promise.all([ready(p), ready(q)])
+  const content = `Collaborative document ${Date.now()}`
+  await p.locator('.tiptap').fill(content)
+  await until(async () => (await q.locator('.tiptap').innerText()) === content, 'document sync')
+  await p.reload()
+  await ready(p)
+  assert.equal(await p.locator('.tiptap').innerText(), content)
+  await p.screenshot({ path: fileURLToPath(new URL('editor.png', output)), fullPage: true })
+  pass('rich text synchronizes across members and survives refresh')
+
+  const viewerContext = await contextFor(viewerToken, `${username}_v`)
+  const viewer = await viewerContext.newPage()
+  viewer.on('pageerror', error => errors.push(error.message))
+  await viewer.goto(`${origin}/workspace/${docRoom}`)
+  await ready(viewer)
+  assert.equal(await viewer.locator('.tiptap').getAttribute('contenteditable'), 'false')
+  assert.equal(await viewer.locator('.tiptap').innerText(), content)
+  await viewer.goto(`${origin}/workspace/${otherRoom}`)
+  await viewer.getByRole('heading', { name: '无法打开该资源' }).waitFor()
+  pass('viewer document is read-only and non-member resource remains inaccessible')
+
   await Promise.all([p.goto(url), q.goto(url)])
   await Promise.all([ready(p), ready(q)])
   const initial = [['确认看板验收标准', '整理测试场景'], ['检查卡片样式'], []]
   await expectShape(p, initial)
   await expectShape(q, initial)
-  pass('simultaneous first visits create three columns and three cards')
+  pass('two member sessions see the same three columns and three cards')
 
   await drag(p, '确认看板验收标准', 0)
   let expected = [['整理测试场景', '确认看板验收标准'], ['检查卡片样式'], []]
@@ -167,7 +274,7 @@ try {
   pass('move menu offers a non-drag alternative')
   const isolated = await a.newPage()
   isolated.on('pageerror', error => errors.push(error.message))
-  await isolated.goto(`${url}-other`)
+  await isolated.goto(`${origin}/board/${otherRoom}`)
   await ready(isolated)
   await expectShape(isolated, initial)
   await isolated.close()
@@ -176,6 +283,12 @@ try {
   await ready(p)
   await expectShape(p, expected)
   pass('refresh retains shared card positions')
+  await viewer.goto(url)
+  await ready(viewer)
+  await expectShape(viewer, expected)
+  assert.equal(await viewer.locator('.drag-handle:disabled').count(), 3)
+  pass('viewer receives synchronized board with editing controls disabled')
+  await viewerContext.close()
   await p.screenshot({ path: fileURLToPath(new URL('desktop.png', output)), fullPage: true })
   await p.setViewportSize({ width: 375, height: 812 })
   assert.equal(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true)
@@ -196,18 +309,33 @@ try {
   await stop(server)
   server = start(serverRoot, ['index.cjs'], { PORT: '1235', SQLITE_DB: database })
   await until(async () => (await fetch('http://127.0.0.1:1235')).ok, 'SQLite recovery service')
-  const fresh = await browser.newContext()
+  const fresh = await contextFor(ownerToken)
   const restored = await fresh.newPage()
   restored.on('pageerror', error => errors.push(error.message))
   await restored.goto(url)
   await ready(restored)
   await expectShape(restored, expected)
   pass('new session after server restart restores SQLite data')
+  await restored.goto(`${origin}/workspace/${docRoom}`)
+  await ready(restored)
+  assert.equal(await restored.locator('.tiptap').innerText(), content)
+  pass('document content also survives server restart without old clients')
+  const revoked = await okApi('/auth/login', null, { username, password })
+  await okApi('/auth/logout', revoked.token, {})
+  assert.equal((await api('/users/me', revoked.token)).status, 401)
+  pass('logout revokes the token on the backend')
   assert.deepEqual(errors, [])
   pass('no browser JavaScript errors')
 } catch (error) {
   results.push({ name: error.message, status: 'FAIL' })
   console.error(error, '\nService output:\n', logs)
+  let index = 0
+  for (const context of browser?.contexts() ?? []) {
+    for (const page of context.pages()) {
+      console.error('Failure page:', page.url(), await page.locator('body').innerText().catch(() => 'unavailable'))
+      await page.screenshot({ path: fileURLToPath(new URL(`failure-${index++}.png`, output)), fullPage: true }).catch(() => {})
+    }
+  }
   process.exitCode = 1
 } finally {
   await browser?.close()

@@ -1,0 +1,93 @@
+param([switch]$SkipBuild, [switch]$Install)
+$ErrorActionPreference = 'Stop'
+$repo = Split-Path $PSScriptRoot -Parent
+$run = Join-Path $repo '.local-run'
+$stateFile = Join-Path $run 'processes.json'
+New-Item -ItemType Directory -Force -Path $run | Out-Null
+if (Test-Path $stateFile) {
+    throw 'Run scripts/stop-local.ps1 before starting again.'
+}
+foreach ($port in @(8080, 1234, 5173)) {
+    if (Get-NetTCPConnection -State Listen -LocalPort $port -ErrorAction SilentlyContinue) {
+        throw "Port $port is occupied. Close that service or use the manual startup instructions."
+    }
+}
+
+$node = (Get-Command node.exe -ErrorAction Stop).Source
+$npm = (Get-Command npm.cmd -ErrorAction Stop).Source
+$portableJava = Get-ChildItem (Join-Path $repo '.local-tools/jdk-*/bin/java.exe') -ErrorAction SilentlyContinue | Select-Object -First 1
+if ($portableJava) { $java = $portableJava.FullName }
+elseif ($env:JAVA_HOME -and (Test-Path "$env:JAVA_HOME/bin/java.exe")) { $java = "$env:JAVA_HOME/bin/java.exe" }
+else { $java = (Get-Command java.exe -ErrorAction Stop).Source }
+$portableMaven = Join-Path $repo '.local-tools/apache-maven-3.9.9/bin/mvn.cmd'
+
+foreach ($module in @('frontend', 'collab-server')) {
+    $moduleDir = Join-Path $repo "code/$module"
+    if ($Install -or !(Test-Path "$moduleDir/node_modules")) {
+        Push-Location $moduleDir
+        try {
+            & $npm ci --no-audit --no-fund --cache (Join-Path $repo '.local-tools/npm-cache')
+            if ($LASTEXITCODE -ne 0) { throw "npm ci failed in $module" }
+        } finally { Pop-Location }
+    }
+}
+$jar = Join-Path $repo 'code/backend/target/collab-doc-backend-0.1.0-SNAPSHOT.jar'
+if (!$SkipBuild -or !(Test-Path $jar)) {
+    if (Test-Path $portableMaven) { $maven = $portableMaven }
+    else { $maven = (Get-Command mvn.cmd -ErrorAction Stop).Source }
+    $oldJavaHome = $env:JAVA_HOME
+    $env:JAVA_HOME = Split-Path (Split-Path $java -Parent) -Parent
+    Push-Location (Join-Path $repo 'code/backend')
+    try {
+        $mavenArgs = @('-B', '-ntp')
+        $localSettings = Join-Path $repo '.local-tools/maven-settings.xml'
+        if (Test-Path $localSettings) { $mavenArgs += @('-s', $localSettings) }
+        & $maven @mavenArgs package
+        if ($LASTEXITCODE -ne 0) { throw 'Backend build failed.' }
+    } finally { Pop-Location; $env:JAVA_HOME = $oldJavaHome }
+}
+
+$script:services = @()
+function Start-ServiceProcess($name, $exe, $arguments, $directory, $environment = @{}) {
+    $exe = [System.IO.Path]::GetFullPath($exe)
+    New-Item -ItemType Directory -Force -Path $directory | Out-Null
+    $previous = @{}
+    foreach ($key in $environment.Keys) {
+        $previous[$key] = [Environment]::GetEnvironmentVariable($key, 'Process')
+        [Environment]::SetEnvironmentVariable($key, $environment[$key], 'Process')
+    }
+    try {
+        $process = Start-Process -FilePath $exe -ArgumentList $arguments -WorkingDirectory $directory -WindowStyle Hidden -PassThru -RedirectStandardOutput "$run/$name.log" -RedirectStandardError "$run/$name.error.log"
+    } finally {
+        foreach ($key in $previous.Keys) { [Environment]::SetEnvironmentVariable($key, $previous[$key], 'Process') }
+    }
+    $script:services += [pscustomobject]@{ Name = $name; Id = $process.Id; StartTicks = $process.StartTime.ToUniversalTime().Ticks; Executable = $exe }
+    ConvertTo-Json -InputObject @($script:services) | Set-Content -Encoding UTF8 $stateFile
+    return $process
+}
+function Wait-Service($process, $url, $expectedStatus = 200) {
+    $deadline = (Get-Date).AddSeconds(90)
+    while ((Get-Date) -lt $deadline) {
+        if ($process.HasExited) { throw "Service exited. Check logs under $run" }
+        $status = 0
+        try { $status = (Invoke-WebRequest -UseBasicParsing -Uri $url -TimeoutSec 2).StatusCode }
+        catch { if ($_.Exception.Response) { $status = [int]$_.Exception.Response.StatusCode } }
+        if ($status -eq $expectedStatus) { return }
+        Start-Sleep -Milliseconds 500
+    }
+    throw "Service did not become ready: $url. Check logs under $run"
+}
+try {
+    $backend = Start-ServiceProcess 'backend' $java "-jar `"$jar`" --spring.profiles.active=standalone --server.port=8080" "$run/backend"
+    Wait-Service $backend 'http://127.0.0.1:8080/api/users/me' 401
+    $collab = Start-ServiceProcess 'collab' $node "`"$repo/code/collab-server/index.cjs`"" "$run/collab" @{ PORT = '1234'; BACKEND_URL = 'http://127.0.0.1:8080'; SQLITE_DB = "$run/collab/hocuspocus.sqlite" }
+    Wait-Service $collab 'http://127.0.0.1:1234'
+    $frontend = Start-ServiceProcess 'frontend' $node "`"$repo/code/frontend/node_modules/vite/bin/vite.js`" --host 127.0.0.1 --port 5173 --strictPort" "$repo/code/frontend" @{ BACKEND_URL = 'http://127.0.0.1:8080'; VITE_COLLAB_URL = 'ws://127.0.0.1:1234' }
+    Wait-Service $frontend 'http://127.0.0.1:5173'
+    Write-Host 'DevCollab is ready: http://127.0.0.1:5173'
+    Write-Host "Logs and persistent data: $run"
+    Write-Host 'Stop with: powershell -ExecutionPolicy Bypass -File scripts/stop-local.ps1'
+} catch {
+    & "$PSScriptRoot/stop-local.ps1"
+    throw
+}

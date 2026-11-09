@@ -1,5 +1,5 @@
-// 前端 Mock(仅 dev 环境生效)—— 后端 US-101/102/201 就绪前,
-// 用本地数据实现与后端完全相同的接口契约,便于独立联调前端页面。
+// 前端 Mock(仅 dev 环境生效)：用于登录与列表页面的独立演示。
+// Mock 令牌不能连接真实协同服务；编辑器/看板联调必须关闭 Mock 并启动后端。
 //
 // 启用(二选一,启用后需刷新页面):
 //   1. 浏览器控制台:localStorage.setItem('USE_MOCK_API', '1')
@@ -7,11 +7,11 @@
 //   2. 项目根 .env.development 写入:VITE_USE_MOCK=1
 //
 // 数据保存在 localStorage.MOCK_DB(删除即重置);内置演示账号 demo / 123456。
-// 接口契约(与 B/D 的后端实现保持一致,路径/请求体/响应体均相同):
-//   POST /api/auth/register  { userId, password } → { ok, userId }
-//   POST /api/auth/login     { userId, password } → { token, userId }
+// Mock 返回已解包的数据；真实后端的 ApiResponse 由 client.ts 统一解包：
+//   POST /api/auth/register  { username, password } → { token }
+//   POST /api/auth/login     { username, password } → { token }
 //   POST /api/auth/logout                         → { ok }
-//   GET  /api/auth/me                             → { userId }
+//   GET  /api/users/me                            → { username }
 //   GET  /api/docs                                → DocInfo[]
 //   GET  /api/docs/:docId                         → DocInfo
 //   POST /api/docs           { title, docType }   → { docId, title, docType }
@@ -50,19 +50,19 @@ export function createMockAdapter(): AxiosAdapter {
     // ---------- 认证(US-101/102) ----------
     if (method === 'post' && url === '/api/auth/register') {
       const body = parseBody(config.data)
-      const userId = String(body.userId ?? '').trim()
+      const userId = String(body.username ?? body.userId ?? '').trim()
       const password = String(body.password ?? '')
       if (!userId) return fail(config, 400, '请输入账号')
       if (password.length < 6) return fail(config, 400, '密码至少 6 位')
       if (db.users[userId]) return fail(config, 409, '该账号已存在')
       db.users[userId] = password
       saveDb(db)
-      return ok(config, { ok: true, userId })
+      return ok(config, { token: `${TOKEN_PREFIX}${userId}` })
     }
 
     if (method === 'post' && url === '/api/auth/login') {
       const body = parseBody(config.data)
-      const userId = String(body.userId ?? '').trim()
+      const userId = String(body.username ?? body.userId ?? '').trim()
       const password = String(body.password ?? '')
       if (!userId || db.users[userId] !== password) return fail(config, 401, '账号或密码错误')
       return ok(config, { token: `${TOKEN_PREFIX}${userId}`, userId })
@@ -73,9 +73,9 @@ export function createMockAdapter(): AxiosAdapter {
       return ok(config, { ok: true })
     }
 
-    if (method === 'get' && url === '/api/auth/me') {
+    if (method === 'get' && url === '/api/users/me') {
       const userId = requireUser(config, db)
-      return ok(config, { userId })
+      return ok(config, { username: userId })
     }
 
     // ---------- 文档/看板(US-201) ----------

@@ -1,19 +1,15 @@
 import { api } from './client'
 
-// 认证接口(US-101/102),契约与后端约定:
-//   POST /api/auth/register { userId, password } → { ok, userId }
-//   POST /api/auth/login    { userId, password } → { token, userId }
-//   POST /api/auth/logout                        → { ok }(会话立即失效)
-//   GET  /api/auth/me                            → { userId }(会话校验)
+// 页面沿用 userId 表示登录账号，HTTP 请求按后端契约使用 username。
 
 export async function register(userId: string, password: string) {
-  const { data } = await api.post('/api/auth/register', { userId, password })
-  return data as { ok: boolean; userId: string }
+  const { data } = await api.post('/api/auth/register', { username: userId, password })
+  return data as { token: string }
 }
 
 export async function login(userId: string, password: string) {
-  const { data } = await api.post('/api/auth/login', { userId, password })
-  return data as { token: string; userId: string }
+  const { data } = await api.post('/api/auth/login', { username: userId, password })
+  return { token: data.token as string, userId }
 }
 
 export async function logout() {
@@ -22,6 +18,6 @@ export async function logout() {
 }
 
 export async function me() {
-  const { data } = await api.get('/api/auth/me')
-  return data as { userId: string }
+  const { data } = await api.get('/api/users/me')
+  return { userId: data.username as string }
 }

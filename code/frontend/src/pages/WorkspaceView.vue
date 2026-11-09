@@ -29,11 +29,10 @@ const activeTabId = computed(() => props.docId)
 
 async function load(docId: string) {
   const seq = ++requestSeq
-  // 已打开的标签先用缓存元数据占位,避免切换标签时闪烁
-  const cached = workspace.tabs.find((tab) => tab.docId === docId)
-  detail.value = cached ? { ...cached } : null
+  // 重新确认成员权限后再连接协同服务，缓存标签不作为授权来源。
+  detail.value = null
   loadError.value = ''
-  loading.value = !cached
+  loading.value = true
 
   try {
     const info = await getDoc(docId)
@@ -146,7 +145,7 @@ function closeAll() {
         </div>
       </section>
 
-      <TiptapEditor v-else-if="doc.docType === 'doc'" :key="`doc-${doc.docId}`" :doc-id="doc.docId" />
+      <TiptapEditor v-else-if="doc.docType === 'doc'" :key="`doc-${doc.docId}`" :doc-id="doc.docId" :read-only="doc.role === 'viewer'" :ws-url="doc.wsUrl" />
       <BoardPanel v-else :key="`board-${doc.docId}`" :doc="doc" />
     </main>
   </div>
