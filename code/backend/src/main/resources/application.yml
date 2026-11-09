@@ -2,19 +2,34 @@ server:
   port: 8080
 
 spring:
-  datasource:
-    # TECH-105 会提供 docker compose 起 MySQL;连接信息后续改为环境变量注入
-    url: jdbc:mysql://localhost:3306/collab_doc?useSSL=false&allowPublicKeyRetrieval=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai
-    username: root
-    password: root
-  flyway:
-    enabled: true
-    baseline-on-migrate: true
+  profiles:
+    active: dev
+  jackson:
+    time-zone: Asia/Shanghai
+    date-format: yyyy-MM-dd HH:mm:ss
 
 mybatis-plus:
   configuration:
     map-underscore-to-camel-case: true
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+  mapper-locations: classpath*:mapper/**/*.xml
+  global-config:
+    db-config:
+      id-type: auto
 
+# JWT 配置(单令牌,7 天有效,对应 FR-01 会话 7 天)
 collab:
-  # 协同服务地址,GET /api/docs/{docId} 返回给前端用(US-201)
+  jwt:
+    # 生产环境务必通过环境变量覆盖
+    secret: dev-secret-key-please-change-in-production-at-least-32-chars-long
+    expire-days: 7
   ws-url: ws://127.0.0.1:1234
+  # 协同服务内部调用密钥,防外部伪造(与 collab-server 环境变量 COLLAB_INTERNAL_KEY 一致)
+  internal-key: dev-internal-key-change-me
+
+# 大模型网关(ADR-0003),OpenAI 兼容接口;密钥一律走环境变量,不硬编码、不入库
+llm:
+  base-url: ${LLM_BASE_URL:https://api.openai.com/v1}
+  api-key: ${LLM_API_KEY:}
+  model: ${LLM_MODEL:gpt-4o-mini}
+  timeout-seconds: ${LLM_TIMEOUT_SECONDS:60}
