@@ -1,5 +1,5 @@
 import { defineStore } from 'pinia'
-import { AUTH_TOKEN_KEY, AUTH_USER_ID_KEY } from '../api/client'
+import { AUTH_TOKEN_KEY, AUTH_USER_ID_KEY, clearStoredAuth } from '../api/client'
 
 // 认证状态(US-101/102):token 持久化在 localStorage,刷新后保持登录;
 // 与 api/client.ts 共用存储键,401 时由拦截器统一清除。
@@ -21,8 +21,7 @@ export const useAuthStore = defineStore('auth', {
     clearAuth() {
       this.token = ''
       this.userId = ''
-      localStorage.removeItem(AUTH_TOKEN_KEY)
-      localStorage.removeItem(AUTH_USER_ID_KEY)
+      clearStoredAuth()
     },
   },
 })

@@ -1,9 +1,11 @@
 <script setup lang="ts">
-import { computed, nextTick, onMounted, ref } from 'vue'
+import { computed, nextTick, onBeforeUnmount, onMounted, ref } from 'vue'
 import { useRouter } from 'vue-router'
 import { createDoc, listDocs, type DocInfo, type DocType } from '../api/docs'
 import { getApiErrorMessage } from '../api/client'
 import { useAuthStore } from '../stores/auth'
+import { useWorkspaceStore } from '../stores/workspace'
+import { onReconnect } from '../services/feedback'
 
 // US-201:文档和看板创建与列表页。
 // 含类型筛选、创建弹窗、排序徽标;列表为"我的 + 分享给我的"。
@@ -11,11 +13,13 @@ type Filter = 'all' | DocType
 
 const router = useRouter()
 const auth = useAuthStore()
+const workspace = useWorkspaceStore()
 
 const docs = ref<DocInfo[]>([])
 const loading = ref(false)
 const loadError = ref('')
 const filter = ref<Filter>('all')
+let stopReconnect: (() => void) | null = null
 
 const showCreate = ref(false)
 const createTitle = ref('')
@@ -83,9 +87,11 @@ async function submitCreate() {
   }
 }
 
-// 文档打开编辑器(/docs/:docId);看板页由 US-304/305 提供,暂不可打开
+// 打开统一外壳(/workspace/:docId);文档与看板都支持,
+// 先把列表项元数据写入标签页,外壳首屏无需等待详情接口。
 function openResource(doc: DocInfo) {
-  if (doc.docType === 'doc') router.push(`/docs/${encodeURIComponent(doc.docId)}`)
+  workspace.openTab(doc)
+  router.push(`/workspace/${encodeURIComponent(doc.docId)}`)
 }
 
 function isMine(doc: DocInfo) {
@@ -100,7 +106,15 @@ function formatTime(value?: string) {
   return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())} ${pad(date.getHours())}:${pad(date.getMinutes())}`
 }
 
-onMounted(load)
+onMounted(() => {
+  load()
+  // 网络恢复时自动重试上次失败的列表加载,无需用户手动点“重试”
+  stopReconnect = onReconnect(() => {
+    if (loadError.value && !loading.value) load()
+  })
+})
+
+onBeforeUnmount(() => stopReconnect?.())
 </script>
 
 <template>
@@ -144,10 +158,13 @@ onMounted(load)
         <article
           v-for="doc in filtered"
           :key="doc.docId"
-          class="card resource-card"
-          :class="{ clickable: doc.docType === 'doc' }"
-          :title="doc.docType === 'doc' ? '打开文档' : '看板页开发中(US-304/305),暂不可打开'"
+          class="card resource-card clickable"
+          :title="`打开${doc.docType === 'doc' ? '文档' : '看板'}`"
+          tabindex="0"
+          role="button"
           @click="openResource(doc)"
+          @keydown.enter="openResource(doc)"
+          @keydown.space.prevent="openResource(doc)"
         >
           <div class="card-top">
             <span
@@ -268,6 +285,7 @@ onMounted(load)
 .resource-card { padding: 14px 16px; }
 .resource-card.clickable { cursor: pointer; }
 .resource-card.clickable:hover { border-color: var(--color-primary); }
+.resource-card.clickable:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 2px; }
 .card-top { display: flex; gap: 6px; margin-bottom: 10px; }
 .resource-title { margin: 0 0 10px; font-size: 16px; word-break: break-word; }
 .meta { display: flex; flex-direction: column; gap: 3px; color: var(--color-text-muted); font-size: 12px; }

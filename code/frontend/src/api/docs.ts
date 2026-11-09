@@ -7,6 +7,14 @@ export type DocType = 'doc' | 'board'
 // 当前用户在资源中的角色(来自 doc_member 表)
 export type DocRole = 'owner' | 'editor' | 'viewer'
 
+// 统一外壳与列表共用的展示文案
+export const DOC_TYPE_LABEL: Record<DocType, string> = { doc: '文档', board: '看板' }
+export const DOC_ROLE_LABEL: Record<DocRole, string> = {
+  owner: '所有者',
+  editor: '可编辑',
+  viewer: '只读',
+}
+
 export interface DocInfo {
   docId: string
   title: string

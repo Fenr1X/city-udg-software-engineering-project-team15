@@ -1,14 +1,18 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
-import { useRouter } from 'vue-router'
+import { useRoute, useRouter } from 'vue-router'
 import { login, register } from '../api/auth'
 import { getApiErrorMessage } from '../api/client'
 import { useAuthStore } from '../stores/auth'
+import { sanitizeRedirect } from '../utils/navigation'
 
 // US-101 注册 + US-102 登录:单页双操作,注册成功自动登录。
 // 校验规则与验收标准一致:userId 非空、密码注册时至少 6 位。
 const router = useRouter()
+const route = useRoute()
 const auth = useAuthStore()
+// 401/路由守卫带过来的回跳地址(仅允许站内路径)
+const redirectTarget = computed(() => sanitizeRedirect(route.query.redirect))
 
 const userId = ref(auth.userId)
 const password = ref('')
@@ -29,7 +33,7 @@ async function onLogin() {
   try {
     const result = await login(userId.value.trim(), password.value)
     auth.setAuth(result.token, result.userId)
-    router.push('/')
+    router.push(redirectTarget.value)
   } catch (error) {
     errorMessage.value = getApiErrorMessage(error, '登录失败,请检查账号密码')
   } finally {
@@ -43,10 +47,10 @@ async function onRegister() {
   errorMessage.value = ''
   try {
     await register(userId.value.trim(), password.value)
-    // 注册成功后自动登录,直接进入列表页
+    // 注册成功后自动登录,进入回跳页或列表页
     const result = await login(userId.value.trim(), password.value)
     auth.setAuth(result.token, result.userId)
-    router.push('/')
+    router.push(redirectTarget.value)
   } catch (error) {
     errorMessage.value = getApiErrorMessage(error, '注册失败')
   } finally {

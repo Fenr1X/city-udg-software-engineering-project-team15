@@ -3,11 +3,13 @@ import { computed } from 'vue'
 import { useRouter } from 'vue-router'
 import { logout } from '../api/auth'
 import { useAuthStore } from '../stores/auth'
+import { useWorkspaceStore } from '../stores/workspace'
 
 // 全局头部(自参考项目 App.vue 迁移):品牌 + 当前用户 + 登出。
 // US-102:登出需让后端撤销会话,接口失败也不阻塞本地清理。
 const router = useRouter()
 const auth = useAuthStore()
+const workspace = useWorkspaceStore()
 
 const loggedIn = computed(() => auth.loggedIn)
 const currentUser = computed(() => auth.userId || '-')
@@ -27,6 +29,8 @@ async function onLogout() {
     // 网络或接口异常不阻塞登出:本地会话照常清除
   }
   auth.clearAuth()
+  // 登出后清空统一外壳的标签页,避免下一个账号看到上一个账号打开的资源
+  workspace.closeAll()
   router.push('/login')
 }
 </script>
