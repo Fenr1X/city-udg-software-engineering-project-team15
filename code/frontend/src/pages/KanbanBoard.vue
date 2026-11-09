@@ -1,0 +1,194 @@
+<script setup lang="ts">
+import KanbanColumn from '../components/kanban/KanbanColumn.vue'
+import { onBeforeUnmount, ref } from 'vue'
+import { HocuspocusProvider } from '@hocuspocus/provider'
+import { createBoardDoc, observeBoard } from '../collab/boardYjs'
+import { ensureDemoBoard, moveBefore, readColumns, type BoardColumnView } from '../collab/boardView'
+
+const props = defineProps<{ docId: string }>()
+const doc = createBoardDoc()
+const columns = ref<BoardColumnView[]>([])
+const status = ref('连接中')
+const ready = ref(false)
+const announcement = ref('')
+let dragging = false
+function refresh() {
+  if (!dragging) {
+    columns.value = readColumns(doc)
+  }
+}
+const stopObserving = observeBoard(doc, refresh)
+const provider = new HocuspocusProvider({
+  url: import.meta.env.VITE_COLLAB_URL || `${location.protocol === 'https:' ? 'wss' : 'ws'}://${location.hostname}:1234`,
+  name: props.docId,
+  document: doc,
+  broadcast: false,
+  token: import.meta.env.VITE_COLLAB_TOKEN || localStorage.getItem('token') || 'demo-token',
+  onStatus({ status: connectionStatus }) {
+    if (connectionStatus !== 'connected') {
+      ready.value = false
+      status.value = connectionStatus === 'connecting' ? '连接中' : '连接已断开，等待重连'
+    }
+  },
+  onSynced({ state }) {
+    if (!state) return
+    ensureDemoBoard(doc)
+    refresh()
+    ready.value = true
+    status.value = '已同步'
+  },
+  onAuthenticationFailed() {
+    ready.value = false
+    status.value = '连接认证失败，请检查令牌'
+  },
+})
+
+function move(cardId: string, columnId: string, beforeId: string | null) {
+  if (!ready.value) return
+  moveBefore(doc, cardId, columnId, beforeId)
+  announcement.value = '卡片位置已更新'
+}
+function setDragging(active: boolean) {
+  dragging = active
+  if (!active) refresh()
+}
+onBeforeUnmount(() => {
+  stopObserving()
+  provider.destroy()
+  provider.configuration.websocketProvider.destroy()
+  doc.destroy()
+})
+</script>
+
+<template>
+  <main class="board-page">
+    <div class="board-content">
+      <header class="board-heading">
+        <div>
+          <p class="board-context">Team15 / 协同看板</p>
+          <h1>任务看板</h1>
+          <p class="board-description">拖动卡片右上角的手柄调整位置，也可展开“移动”菜单。</p>
+        </div>
+        <span class="demo-badge">示例数据 · 非真实进度</span>
+      </header>
+
+      <div class="board-status" role="status">
+        <span>{{ status }}</span>
+        <span>房间：{{ docId }}</span>
+      </div>
+      <p class="sr-only" aria-live="polite">{{ announcement }}</p>
+
+      <div class="board-grid">
+        <KanbanColumn
+          v-for="column in columns"
+          :key="column.id"
+          :column="column"
+          :columns="columns"
+          :disabled="!ready"
+          @move="move"
+          @dragging="setDragging"
+        />
+      </div>
+    </div>
+  </main>
+</template>
+
+<style scoped>
+:global(body:has(.board-page)) {
+  margin: 0;
+}
+
+.board-page {
+  min-height: 100vh;
+  box-sizing: border-box;
+  padding: 24px clamp(20px, 5vw, 76px) 70px;
+  background: #f6f4f0;
+  color: #253247;
+  font-family: system-ui, sans-serif;
+}
+
+.board-content {
+  max-width: 1288px;
+  margin: 0 auto;
+}
+
+.board-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  min-height: 132px;
+  box-sizing: border-box;
+  padding: 24px 30px;
+  border-radius: 14px;
+  background: #253247;
+  color: #fff;
+}
+
+.board-context {
+  margin: 0 0 8px;
+  color: #c6cfdd;
+  font-size: 0.8rem;
+  letter-spacing: 0.02em;
+}
+
+h1 {
+  margin: 0 0 6px;
+  font-size: 2rem;
+  line-height: 1.2;
+}
+
+.board-description {
+  margin: 0;
+  color: #d6dce5;
+  font-size: 0.875rem;
+}
+
+.demo-badge {
+  flex: none;
+  padding: 10px 14px;
+  border-radius: 7px;
+  background: #35445b;
+  color: #fff;
+  font-size: 0.8rem;
+}
+
+.board-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  margin-top: 36px;
+  padding-top: 36px;
+  border-top: 1px solid #e3e0db;
+}
+
+.board-status {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 20px;
+  color: #566273;
+  font-size: 0.875rem;
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (max-width: 760px) {
+  .board-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .board-grid {
+    grid-template-columns: 1fr;
+  }
+}
+</style>

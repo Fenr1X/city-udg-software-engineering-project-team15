@@ -6,19 +6,30 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "test": "tsx --test src/collab/*.test.ts",
+    "typecheck": "vue-tsc --noEmit",
+    "test:e2e": "node tests/kanban.e2e.mjs"
   },
   "dependencies": {
-    "@tiptap/starter-kit": "^3.0.0",
-    "@tiptap/vue-3": "^3.0.0",
+    "@hocuspocus/provider": "^2.15.3",
     "axios": "^1.6.8",
     "pinia": "^2.1.7",
+    "sortablejs": "^1.15.7",
     "vue": "^3.4.31",
-    "vue-router": "^4.4.0"
+    "vue-router": "^4.4.0",
+    "yjs": "^13.6.33",
+    "@tiptap/starter-kit": "^3.0.0",
+    "@tiptap/vue-3": "^3.0.0"
   },
   "devDependencies": {
+    "@types/node": "^26.6.6",
+    "@types/sortablejs": "^1.15.9",
     "@vitejs/plugin-vue": "^5.1.0",
+    "playwright": "^1.64.1",
+    "tsx": "^4.23.15",
     "typescript": "^5.5.4",
-    "vite": "^5.3.4"
+    "vite": "^5.3.4",
+    "vue-tsc": "^3.3.14"
   }
 }
