@@ -1,0 +1,6 @@
+date,baseline_points,remaining_points,evidence,status
+2026-09-10,27,,74bbb17,skeleton_exists_acceptance_not_recorded
+2026-09-28,27,,018a5f7,frontend_subset_delivered_story_incomplete
+2026-09-29,27,,cbc4f81,frontend_framework_mock_branch_unmerged_acceptance_not_recorded
+2026-09-30,27,,00cb80d,kanban_demo_branch_unmerged_outside_original_s1_scope
+2026-09-30,27,,2be8f18,testing_record_for_2026_09_29_committed_no_story_acceptance
