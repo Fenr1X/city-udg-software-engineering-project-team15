@@ -3,6 +3,15 @@ import vue from '@vitejs/plugin-vue'
 
 export default defineConfig({
   plugins: [vue()],
-  // TODO(TECH-101): 如需用 /api 代理规避跨域,在此加 server.proxy;
-  // 当前方案由后端 CORS 放行 http://localhost:5173(见 backend README)
+  server: {
+    port: 5173,
+    // 开发环境把 /api 转发到业务后端(TECH-102,:8080),规避跨域;
+    // 需要直连其他地址时,用环境变量 VITE_API_BASE 覆盖(见 src/api/client.ts)。
+    proxy: {
+      '/api': {
+        target: 'http://localhost:8080',
+        changeOrigin: true,
+      },
+    },
+  },
 })
