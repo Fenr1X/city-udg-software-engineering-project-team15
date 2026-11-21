@@ -14,6 +14,7 @@ defineEmits<{
   reload: []
   close: []
   closeAll: []
+  members: []
 }>()
 
 const typeLabel = computed(() => (props.doc ? DOC_TYPE_LABEL[props.doc.docType] : ''))
@@ -55,6 +56,7 @@ function formatTime(value?: string) {
     </div>
 
     <div class="actions">
+      <button type="button" class="btn-ghost action" :disabled="!doc || loading" @click="$emit('members')">成员</button>
       <span v-if="loading" class="status" aria-live="polite">加载中…</span>
       <button type="button" class="btn-ghost action" :disabled="!doc || loading" @click="$emit('reload')">
         刷新

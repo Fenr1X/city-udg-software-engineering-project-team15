@@ -1,3 +1,5 @@
+> 状态更新（2026-11-21）：Yjs/Provider 与 SQLite 已接入；实测方法/限制见[结果](../../05-evaluation/results.md)。下文保留原始论证时间。
+
 # ADR-0001：实时协同采用 Yjs CRDT
 
 - 状态：提案；骨架已有 Hocuspocus 依赖，完整协同尚未验证。

@@ -136,8 +136,17 @@ public class DocController {
     return ApiResponse.ok(docMemberService.listMembers(doc.getId()));
   }
 
+  /** 移除成员,仅 owner; 不允许移除所有者 */
+  @DeleteMapping("/{docId}/members/{userId}")
+  public ApiResponse<Void> removeMember(@PathVariable("docId") String docId,
+                                        @PathVariable("userId") Long userId,
+                                        @CurrentUser com.example.collabdoc.security.CurrentUser currentUser) {
+    DocDocument doc = documentService.getByDocIdOrThrow(docId);
+    requireAtLeast(doc, currentUser.getUserId(), "owner", "只有 owner 可以移除成员");
+    docMemberService.removeMember(doc.getId(), userId);
+    return ApiResponse.ok();
+  }
   // ---------- 权限辅助 ----------
-
   /** 要求是文档成员,返回其角色 */
   private String requireMember(DocDocument doc, Long userId) {
     String role = permissionService.getRole(doc.getId(), userId);

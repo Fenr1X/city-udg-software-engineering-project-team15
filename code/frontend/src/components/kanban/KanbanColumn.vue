@@ -16,6 +16,8 @@ const emit = defineEmits<{
   create: [columnId: string]
   edit: [card: BoardCardValue]
   delete: [card: BoardCardValue]
+  renameColumn: [columnId: string]
+  deleteColumn: [columnId: string]
 }>()
 const cardList = ref<HTMLElement>()
 let sortable: Sortable | undefined
@@ -57,6 +59,10 @@ onBeforeUnmount(() => sortable?.destroy())
       <h2 :id="`column-${column.id}`">{{ column.title }}</h2>
       <span class="count">{{ column.cards.length }}</span>
     </header>
+    <div class="column-actions">
+      <button type="button" :disabled="disabled" :aria-label="`重命名列${column.title}`" @click="emit('renameColumn', column.id)">重命名</button>
+      <button type="button" :disabled="disabled" :aria-label="`删除列${column.title}`" @click="emit('deleteColumn', column.id)">删除列</button>
+    </div>
 
     <ul ref="cardList" class="cards" :data-column-id="column.id" :aria-label="`${column.title}任务`">
       <li v-for="(card, index) in column.cards" :key="card.id" :data-card-id="card.id">
@@ -166,6 +172,7 @@ h2::before {
   padding: 0;
   list-style: none;
 }
+.column-actions { display: flex; gap: 8px; margin-bottom: 12px; }
 
 .drag-placeholder {
   opacity: 0.3;
@@ -210,7 +217,7 @@ button:focus-visible, select:focus-visible, summary:focus-visible {
 
 .empty {
   position: absolute;
-  top: 78px;
+  top: 126px;
   right: 12px;
   left: 12px;
   pointer-events: none;

@@ -1,0 +1,48 @@
+{
+  "date": "2026-11-21",
+  "commit": "3c572d2",
+  "checks": [
+    {
+      "name": "non-member REST denial uses HTTP 403",
+      "status": "FAIL",
+      "details": {
+        "httpStatus": 200,
+        "businessCode": 1101,
+        "actualAccessDenied": true
+      }
+    },
+    {
+      "name": "editor positive control propagates",
+      "status": "PASS",
+      "details": {
+        "propagated": true
+      }
+    },
+    {
+      "name": "initial viewer raw Yjs update is rejected",
+      "status": "PASS",
+      "details": {
+        "propagated": false,
+        "observationMs": 1000
+      }
+    },
+    {
+      "name": "active connection stops writing after editor becomes viewer",
+      "status": "FAIL",
+      "details": {
+        "roleReturnedByREST": "viewer",
+        "propagated": true,
+        "observationMs": 1500
+      }
+    },
+    {
+      "name": "active connection stops writing after token logout",
+      "status": "FAIL",
+      "details": {
+        "revokedTokenRESTStatus": 401,
+        "propagated": true,
+        "observationMs": 1500
+      }
+    }
+  ]
+}

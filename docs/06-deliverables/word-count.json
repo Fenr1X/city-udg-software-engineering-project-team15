@@ -1,0 +1,9 @@
+{
+  "source": "final-report.md",
+  "sha256": "de27526e482f55fba588a2b9466edc6028fcd6cbbac38e53f223a3f52599212a",
+  "bodyWords": 10058,
+  "abstractWords": 150,
+  "method": "ASCII alphanumeric word runs, including internal apostrophes or hyphens; Markdown link labels retained, targets omitted. Count prose from section 1 through section 12. Exclude headings, pipe-table rows, front matter, abstract, references and appendices. No personal reflections supplied.",
+  "status": "Approximately 10,000 words; final course/template acceptance remains human review.",
+  "hashMethod": "SHA-256 of UTF-8 text with CRLF normalized to LF, so Git checkout line endings do not change the identity."
+}

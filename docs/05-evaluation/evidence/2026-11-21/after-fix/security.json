@@ -1,0 +1,116 @@
+{
+  "date": "2026-11-21T13:35:51.531Z",
+  "baseCommit": "b44112cf07439d3149e0931d907315c0fcaa8eae",
+  "workingTree": true,
+  "checks": [
+    {
+      "name": "editor update propagates (positive control)",
+      "status": "PASS"
+    },
+    {
+      "name": "viewer can read REST",
+      "status": "PASS"
+    },
+    {
+      "name": "viewer cannot update REST",
+      "status": "PASS"
+    },
+    {
+      "name": "viewer cannot manage members",
+      "status": "PASS"
+    },
+    {
+      "name": "viewer raw update is rejected",
+      "status": "PASS",
+      "details": {
+        "propagated": false,
+        "observationMs": 450
+      }
+    },
+    {
+      "name": "non-member REST read is denied without data",
+      "status": "PASS"
+    },
+    {
+      "name": "empty WS is denied",
+      "status": "PASS"
+    },
+    {
+      "name": "random WS is denied",
+      "status": "PASS"
+    },
+    {
+      "name": "non-member WS is denied",
+      "status": "PASS"
+    },
+    {
+      "name": "empty REST token denied",
+      "status": "PASS"
+    },
+    {
+      "name": "random REST token denied",
+      "status": "PASS"
+    },
+    {
+      "name": "owner cannot be demoted or removed",
+      "status": "PASS"
+    },
+    {
+      "name": "active editor downgrade blocks next raw write",
+      "status": "PASS",
+      "details": {
+        "propagated": false,
+        "observationMs": 450
+      }
+    },
+    {
+      "name": "logout of active editor blocks next raw write",
+      "status": "PASS",
+      "details": {
+        "propagated": false,
+        "observationMs": 450
+      }
+    },
+    {
+      "name": "revoked token cannot reconnect",
+      "status": "PASS"
+    },
+    {
+      "name": "removing active member blocks writes and reads",
+      "status": "PASS",
+      "details": {
+        "propagated": false,
+        "observationMs": 450,
+        "notificationMs": 475.86479999999983
+      }
+    },
+    {
+      "name": "idle viewer logout closes receiving connection",
+      "status": "PASS",
+      "details": {
+        "notificationMs": 717.9198000000001
+      }
+    },
+    {
+      "name": "expired REST and WS token denied",
+      "status": "PASS"
+    },
+    {
+      "name": "active session expiry stops idle receiving",
+      "status": "PASS",
+      "details": {
+        "expiredAt": "2026-11-21T13:35:58.000Z",
+        "notifiedAt": "2026-11-21T13:35:58.586Z"
+      }
+    },
+    {
+      "name": "authorization outage fails closed and preserves document",
+      "status": "PASS",
+      "details": {
+        "notificationMs": 50.954099999999926,
+        "restoredSessionHasUnauthorizedUpdate": false
+      }
+    }
+  ],
+  "errors": []
+}

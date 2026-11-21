@@ -1,34 +1,14 @@
-# DevCollab —— AI 驱动的敏捷开发团队协作空间
+# DevCollab — 软件开发团队协作空间
 
-> **Software Engineering Tool for developer teams**: real-time collaborative documentation + sprint kanban + AI virtual teammate, for software development teams to run their Agile workflow.
->
-> 面向软件开发团队的工程协作工具:协同撰写需求/设计文档与会议纪要、看板管理 Sprint 任务、AI 虚拟队友从文档中提取任务并协助写作。定位是 **scrum / project management / requirement tracking tool**(见课程 Slide 8 示例),服务开发者工作流,而非普通大众应用。
+面向小型软件项目组的协同文档与 Sprint 看板。当前集成版本接通真实账号、成员权限、富文本/看板同步和本地文件存储；AI 网关已有后端实现，AI 前端和“纪要→候选→人工确认→任务来源”闭环仍待完成。
 
-## Team *(Week 1 填写)*
+## 团队与版本
 
-| 项目 | 内容 |
-|------|------|
-| Team name | *(待定,如 Panda)* |
-| Project name | DevCollab |
-| Members | *(姓名 + 学号,按 CHAN Tai Man 54321987 格式)* |
-| Repository | *(GitHub 链接)* |
-| Task board | *(GitHub Projects 链接)* |
+Team15：吴凌云 72610720（A）、韩文健 学号待定（B）、肖人元 72610884（C）、孙瑞延 72610534（D）、朱门第 学号待定（E）、温尔轩 72610048（F）。Git 作者 Capybaza 的实名待确认，不能直接计为朱门第或额外成员。归属见[贡献记录](docs/04-process/contributions.md)。
 
-## Repository Map(周证据索引 Weekly Evidence Index)
+仓库：[Gitee Team15](https://gitee.com/Fenr1X/city-udg-software-engineering-project-team15)。当前完整集成在 `codex/submission-ready-20261121` 供评审；main 保留 Sprint 1 历史快照。课程要求中的 GitHub 托管是否可由 Gitee 替代，需团队确认。
 
-| 目录 | 内容 | 对应课程要求 |
-|------|------|--------------|
-| `code/` | 工程源码:`backend/`(Spring Boot 3)、`collab-server/`(Hocuspocus)、`frontend/`(Vue3) | 项目源代码 |
-| `docs/01-charter/` | 有界问题定义(bounded problem statement) | Slide 23 |
-| `docs/02-requirements/` | Product Backlog、用户故事、非功能需求 + 架构选型论证 | Slide 4 |
-| `docs/03-design/` | 架构设计、数据模型、ADR 决策记录 | NFR → 架构选项 + rationale |
-| `docs/04-process/` | Sprint 计划、会议纪要、燃尽图、风险登记册、贡献度表 | Slides 5, 14, 26, 28 |
-| `docs/05-evaluation/` | 评估契约、测试计划与结果 | Slides 24, 29 |
-| `docs/06-deliverables/` | 最终报告(IEEE ToSE 格式)、答辩 slides、演示视频脚本 | Slides 16-20 |
-| Issues & PRs | 需求→结果的可追溯链(issue 记录问题与验收标准,PR 关联代码/测试/评审) | Slide 25 |
-| `.github/` | Issue/PR 模板、CI 状态检查 | Slides 25, 29 |
-
-## Quick Start（已合并的本地联调版本）
+## 本地启动
 
 Windows 在仓库根目录执行：
 
@@ -36,27 +16,33 @@ Windows 在仓库根目录执行：
 powershell -NoProfile -ExecutionPolicy Bypass -File scripts/start-local.ps1
 ```
 
-访问 **http://127.0.0.1:5173**，注册账号后即可创建文档或看板。脚本启动后端（8080）、协同服务（1234）和前端（5173），日志与数据库保存在 `.local-run/`。关闭终端不会停止这三个服务。
+打开 **http://127.0.0.1:5173**，注册新账号后创建文档或看板。后端 8080、协同 1234、前端 5173；数据/日志在忽略的 `.local-run/`。关闭启动终端后服务仍运行。
 
-需要 Node.js（本次验证为 24.x）、JDK 17 和 Maven 3.9。脚本优先使用本机 `.local-tools/` 内已有的便携 Java/Maven，也支持 `JAVA_HOME` 和 `PATH`；便携工具没有提交到仓库，其他机器需要自行安装。首次启动自动安装缺失的 npm 依赖并打包后端；已有构建可加 `-SkipBuild`，重装 npm 依赖可加 `-Install`。端口被占用时会报告错误。
+需要 Node.js（本次 24.21.0）、JDK 17、Maven 3.9。脚本优先使用 `.local-tools/` 中本机便携工具，也支持 `JAVA_HOME`/`PATH`；便携工具不提交，其他机器需自行准备。首次自动安装缺失的 npm 依赖并打包；`-Install` 强制重装依赖，后端代码未变可用 `-SkipBuild`。脚本设置保守 JVM 内存默认值；可用 `MAVEN_OPTS` / `DEVCOLLAB_JAVA_OPTS` 覆盖。
 
 ```powershell
-# 停止本脚本启动的服务，保留数据
+# 仅停止该脚本记录且身份匹配的进程，保留数据
 powershell -NoProfile -ExecutionPolicy Bypass -File scripts/stop-local.ps1
-
-# 后端代码未变时快速启动
-powershell -NoProfile -ExecutionPolicy Bypass -File scripts/start-local.ps1 -SkipBuild
+# 基础类型、Node 测试及构建检查
+powershell -NoProfile -ExecutionPolicy Bypass -File scripts/verify-local.ps1
 ```
 
-本地脚本采用新增的 `standalone` 配置：H2 文件库存账号、资源元数据和成员关系，SQLite 存协同内容，无需安装 MySQL。原有 MySQL 的 dev/prod 配置保留；本次没有验证 Docker/MySQL 部署。
+本地 `standalone` 采用 H2 文件库（账号/资源/成员）和 SQLite（Yjs 内容），不需要 MySQL。失效进程记录会归档，端口冲突会报错。MySQL/Compose 配置保留，本轮未运行验证。
 
-当前已接通登录注册、资源列表与创建、多标签、富文本实时协作、看板卡片增删改、拖拽同步与成员只读权限。看板卡片可填写标题、描述、负责人、截止日期和所属列，删除前需确认；新看板初始化三个空列，已有看板内容保留。AI 网关需要单独配置 `LLM_API_KEY`，前端 AI 菜单尚未实现。
+## 当前功能与验证
 
-各模块手动启动与测试见 [frontend](code/frontend/README.md)、[backend](code/backend/README.md)、[collab-server](code/collab-server/README.md)。合并范围与初次验证见 [本地集成记录](docs/05-evaluation/integration-2026-11-09.md)，后续增删改功能见 [看板卡片验证记录](docs/05-evaluation/kanban-card-crud-2026-11-09.md)。CI 仍是占位配置，本地测试通过不代表远程 CI 已通过。
+已接通注册/登录/登出、资源列表/创建、多标签、富文本实时协作、卡片详情增改删、拖拽/菜单移动、列增改删及非空删除确认。成员弹窗支持查看自己的数字账号 ID；owner 按 ID 邀请、改角色和移除，owner 不可被降权或移除。viewer 只读；已有连接在权限/会话变化后被重新校验并关闭。授权采用逐消息检查、约 1 秒空闲轮询和 2 秒请求限时，存在检测延迟及并发时序边界。
 
-## Weekly Evidence Convention(周证据约定)
+2026-11-21 本地结果：浏览器 **34 PASS**、权限专项 **20 PASS**、Node 测试报告 **9 PASS**；前端类型检查/构建和 Maven 打包成功（后端没有 JUnit 用例）。2/6 客户端各三轮共 1,200 次回环网络标记传播测量无超时，P95 为 3.744–6.559 ms；该结果不代表跨设备/DOM/生产性能。工作区 bundle 仍有 >500 kB 提醒。
 
-1. 所有工作以 Issue 可见:用户故事、缺陷、技术债各用对应模板;
-2. 每周至少一次 standing meeting,纪要当周提交到 `docs/04-process/meeting-minutes/`;
-3. 每个 Sprint 末更新:燃尽图归档、风险登记册、贡献度表(故事点/小时);
-4. PR 必须关联 Issue(`Closes #N`),通过 CI 状态检查后方可合并。
+详细方法、范围和原始证据见[结果](docs/05-evaluation/results.md)与[修复后证据](docs/05-evaluation/evidence/2026-11-21/after-fix/README.md)。远端光标、AI 前端/虚拟协作者、EVAL-01 真实用户价值比较尚未完成。同步状态不等于服务端持久化确认。
+
+## 交付入口
+
+- [文档总索引](docs/README.md)与[当前差距/责任](docs/06-deliverables/submission-status-2026-11-21.md)
+- [英文报告](docs/06-deliverables/final-report.md) / [阅读版 HTML](docs/06-deliverables/final-report.html) / [PDF](docs/06-deliverables/final-report.pdf)
+- [七分钟 HTML 演示](docs/06-deliverables/presentation.html) / [演示 PDF](docs/06-deliverables/presentation.pdf) / [讲稿](docs/06-deliverables/presentation.md) / [录屏脚本](docs/06-deliverables/demo-video-script.md)
+- [词数核算](docs/06-deliverables/word-count.json) / [交付复核](docs/06-deliverables/validation/README.md)：正文 10,058 词、摘要 150 词，报告 PDF 16 页、演示 PDF 7 页
+- [前端](code/frontend/README.md)、[后端](code/backend/README.md)、[协同服务](code/collab-server/README.md)
+
+`.github/workflows/ci.yml` 已配置构建与隔离联调/权限检查；Gitee 不会自动运行 GitHub Actions。本轮没有远程 CI 通过或实际 PR/owner 接受记录，见[评审请求草稿](docs/06-deliverables/review-request.md)。每周会议、燃尽实际值和个人反思仍需真实资料，不能由提交数推算。

@@ -15,6 +15,7 @@ const editor = shallowRef<Editor>()
 const document = new Y.Doc()
 let provider: HocuspocusProvider | undefined
 const ready = ref(false)
+const accessChanged = ref(false)
 const status = ref('连接中')
 const version = ref(0)
 const textLength = ref(0)
@@ -64,13 +65,14 @@ onMounted(() => {
     broadcast: false,
     token: readToken,
     onStatus({ status: connectionStatus }) {
+      if (accessChanged.value) return
       if (connectionStatus === 'connected') return
       ready.value = false
       editor.value?.setEditable(false)
       status.value = connectionStatus === 'connecting' ? '连接中' : '连接已断开，等待重连'
     },
     onSynced({ state }) {
-      if (!state) return
+      if (!state || accessChanged.value) return
       ready.value = true
       editor.value?.setEditable(!props.readOnly)
       status.value = props.readOnly ? '已同步 · 只读' : '已同步'
@@ -79,6 +81,16 @@ onMounted(() => {
       ready.value = false
       editor.value?.setEditable(false)
       status.value = '连接认证失败，请重新登录或检查访问权限'
+    },
+    onStateless({ payload }) {
+      try {
+        if (JSON.parse(payload).type !== 'access-changed') return
+        accessChanged.value = true
+        ready.value = false
+        editor.value?.setEditable(false)
+        status.value = '访问权限或会话已变化，请刷新资源；必要时重新登录'
+        provider?.disconnect()
+      } catch {}
     },
   })
 })

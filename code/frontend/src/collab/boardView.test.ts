@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import * as Y from 'yjs'
-import { addCard, createBoardDoc, deleteCard, getBoardSnapshot, initBoard, moveCard, updateCard } from './boardYjs'
+import { addCard, createBoardDoc, deleteCard, deleteColumn, getBoardSnapshot, initBoard, moveCard, updateCard } from './boardYjs'
 import { runBoardYjsTests } from './boardYjs.test'
 import { ensureBoard, moveBefore, readColumns, saveCardDraft } from './boardView'
 
@@ -115,6 +115,33 @@ test('concurrent moves of one card converge to one visible card', () => {
   Y.applyUpdate(b, Y.encodeStateAsUpdate(a))
   assert.deepEqual(readColumns(a).map(column => column.cards.length), [1, 0, 0])
   assert.deepEqual(readColumns(a), readColumns(b))
+  a.destroy()
+  b.destroy()
+})
+
+test('column deletion preserves cards whose concurrent move won elsewhere, and zero columns stay empty', () => {
+  const a = createBoardDoc()
+  ensureBoard(a)
+  const id = addCard(a, 'todo', 'Shared task')
+  const b = createBoardDoc()
+  Y.applyUpdate(b, Y.encodeStateAsUpdate(a))
+  moveCard(a, id, 'in-progress', 0)
+  moveCard(b, id, 'done', 0)
+  Y.applyUpdate(a, Y.encodeStateAsUpdate(b))
+  Y.applyUpdate(b, Y.encodeStateAsUpdate(a))
+  const winner = getBoardSnapshot(a).cards[id].columnId
+  const loser = winner === 'done' ? 'in-progress' : 'done'
+  assert.ok(getBoardSnapshot(a).columns.find(column => column.id === loser)!.cardIds.includes(id))
+  assert.deepEqual(deleteColumn(a, loser), [])
+  assert.equal(readColumns(a).flatMap(column => column.cards)[0].id, id)
+  assert.deepEqual(deleteColumn(a, winner), [id])
+  deleteColumn(a, 'todo')
+  ensureBoard(a)
+  Y.applyUpdate(b, Y.encodeStateAsUpdate(a))
+  ensureBoard(b)
+  assert.deepEqual(readColumns(a), [])
+  assert.deepEqual(readColumns(b), [])
+  assert.deepEqual(getBoardSnapshot(b).cards, {})
   a.destroy()
   b.destroy()
 })

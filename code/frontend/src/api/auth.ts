@@ -19,5 +19,5 @@ export async function logout() {
 
 export async function me() {
   const { data } = await api.get('/api/users/me')
-  return { userId: data.username as string }
+  return { userId: data.username as string, accountId: String(data.id) }
 }

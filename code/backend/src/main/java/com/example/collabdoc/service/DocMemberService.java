@@ -105,6 +105,18 @@ public class DocMemberService {
     }).toList();
   }
 
+  /** 移除普通成员；拥有者不能移除。 */
+  public void removeMember(Long docId, Long userId) {
+    DocMember member = find(docId, userId);
+    if (member == null) {
+      throw new BusinessException(ErrorCode.NOT_FOUND, "成员不存在");
+    }
+    if ("owner".equals(member.getRole())) {
+      throw new BusinessException(ErrorCode.ROLE_INSUFFICIENT, "不能移除文档拥有者");
+    }
+    docMemberMapper.deleteById(member.getId());
+  }
+
   /** 删除文档时级联清理成员记录 */
   public void removeAllOfDoc(Long docId) {
     docMemberMapper.delete(new LambdaQueryWrapper<DocMember>().eq(DocMember::getDocId, docId));

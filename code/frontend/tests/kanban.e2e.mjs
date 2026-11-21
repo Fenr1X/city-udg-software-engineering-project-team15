@@ -4,12 +4,14 @@ import { once } from 'node:events'
 import { mkdir, writeFile } from 'node:fs/promises'
 import { createRequire } from 'node:module'
 import { fileURLToPath } from 'node:url'
+import { version } from './collab-harness.mjs'
 import { chromium } from 'playwright'
 import * as Y from 'yjs'
 
 const root = fileURLToPath(new URL('../', import.meta.url))
 const serverRoot = fileURLToPath(new URL('../../collab-server/', import.meta.url))
 const output = new URL('../test-results/', import.meta.url)
+const startedAt = new Date().toISOString()
 await mkdir(output, { recursive: true })
 const database = fileURLToPath(new URL(`board-${Date.now()}.sqlite`, output))
 const { Database, OPEN_READONLY } = createRequire(`${serverRoot}/package.json`)('sqlite3')
@@ -152,6 +154,7 @@ try {
   const viewerUser = await okApi('/auth/register', null, { username: `${username}_v`, password })
   viewerToken = viewerUser.token
   const editorId = (await okApi('/users/me', editorToken)).id
+  const ownerId = String((await okApi('/users/me', ownerToken)).id)
   const viewerId = (await okApi('/users/me', viewerToken)).id
   room = (await okApi('/docs', ownerToken, { title: 'Integration board', docType: 'board' })).docId
   otherRoom = (await okApi('/docs', ownerToken, { title: 'Isolated board', docType: 'board' })).docId
@@ -246,6 +249,76 @@ try {
   await p.keyboard.press('Escape')
   assert.equal(await p.getByRole('dialog').count(), 0)
   pass('new boards start empty; blank titles are blocked and Escape cancels creation')
+
+  await p.getByRole('button', { name: '新增列', exact: true }).click()
+  assert.equal(await p.getByRole('button', { name: '创建列', exact: true }).isDisabled(), true)
+  await p.getByLabel('列名称').fill('   ')
+  assert.equal(await p.getByRole('button', { name: '创建列', exact: true }).isDisabled(), true)
+  await p.keyboard.press('Escape')
+  await p.getByRole('button', { name: '新增列', exact: true }).click()
+  await p.getByLabel('列名称').fill('Temporary')
+  await p.getByRole('button', { name: '创建列', exact: true }).click()
+  await q.getByRole('button', { name: '重命名列Temporary', exact: true }).click()
+  await q.getByLabel('列名称').fill('Review')
+  await q.getByRole('button', { name: '保存列名', exact: true }).click()
+  await p.getByRole('button', { name: '在Review新增卡片', exact: true }).waitFor()
+  await q.reload()
+  await ready(q)
+  await createCard(p, 'Review', 'Temporary card')
+  await cardOn(q, 'Temporary card').waitFor()
+  await q.getByRole('button', { name: '重命名列Review', exact: true }).click()
+  await p.getByRole('button', { name: '删除列Review', exact: true }).click()
+  assert.equal(await p.getByRole('button', { name: '确认删除列', exact: true }).isDisabled(), true)
+  await p.getByRole('checkbox').check()
+  await p.getByRole('button', { name: '确认删除列', exact: true }).click()
+  await q.getByRole('alert').filter({ hasText: '此列已被其他成员删除' }).waitFor()
+  assert.equal(await q.getByRole('button', { name: '保存列名', exact: true }).isDisabled(), true)
+  await q.keyboard.press('Escape')
+  await expectShape(q, [[], [], []])
+  pass('column create, rename, persistence, confirmed cascading delete and stale-dialog protection')
+
+  const guestName = `${username}_guest`
+  const guestUser = await okApi('/auth/register', null, { username: guestName, password })
+  const guestId = String((await okApi('/users/me', guestUser.token)).id)
+  await p.getByRole('button', { name: '成员', exact: true }).click()
+  const members = p.getByRole('dialog')
+  await members.locator('[data-account-id]').waitFor()
+  await members.locator(`li[data-member-id="${ownerId}"]`).waitFor()
+  assert.equal(await members.locator(`li[data-member-id="${ownerId}"] select`).count(), 0)
+  await members.getByLabel('对方账号 ID').fill(guestId)
+  await members.locator('[name="memberRole"]').selectOption('editor')
+  await members.getByRole('button', { name: '保存成员', exact: true }).click()
+  const guestRow = members.locator(`li[data-member-id="${guestId}"]`)
+  await guestRow.waitFor()
+  assert.equal(await guestRow.getByRole('combobox').inputValue(), 'editor')
+  const guestContext = await contextFor(guestUser.token, guestName)
+  const guest = await guestContext.newPage()
+  guest.on('pageerror', error => errors.push(error.message))
+  await guest.goto(url)
+  await ready(guest)
+  assert.equal(await guest.getByRole('button', { name: '新增列', exact: true }).isEnabled(), true)
+  await guestRow.getByRole('combobox').selectOption('viewer')
+  await guest.getByRole('status').filter({ hasText: '权限' }).waitFor()
+  assert.equal(await guest.getByRole('button', { name: '新增列', exact: true }).isDisabled(), true)
+  await guest.reload()
+  await ready(guest)
+  assert.equal(await guest.getByRole('button', { name: '新增列', exact: true }).isDisabled(), true)
+  await guest.getByRole('button', { name: '成员', exact: true }).click()
+  await guest.getByRole('dialog').getByText('只有资源所有者可以添加、移除成员或修改角色。').waitFor()
+  assert.equal(await guest.getByRole('dialog').getByRole('combobox').count(), 0)
+  await guest.keyboard.press('Escape')
+  await members.getByRole('button', { name: `移除${guestName}`, exact: true }).click()
+  await guestRow.getByRole('button', { name: '确认移除', exact: true }).click()
+  await guestRow.waitFor({ state: 'hidden' })
+  await guest.reload()
+  await guest.getByRole('heading', { name: '无法打开该资源' }).waitFor()
+  await p.setViewportSize({ width: 375, height: 812 })
+  assert.equal(await members.evaluate(el => el.scrollWidth <= el.clientWidth), true)
+  await p.screenshot({ path: fileURLToPath(new URL('members-mobile.png', output)), fullPage: true })
+  await members.getByRole('button', { name: '关闭', exact: true }).click()
+  await p.setViewportSize({ width: 1440, height: 1000 })
+  await guestContext.close()
+  pass('member invitation, live demotion, read-only member list, removal and mobile dialog')
 
   await createCard(p, 'To Do', '确认看板验收标准')
   await createCard(p, 'To Do', '整理测试场景')
@@ -363,6 +436,18 @@ try {
   await ready(isolated)
   await expectShape(isolated, [[], [], []])
   pass('deleting the last card keeps the board empty after refresh')
+  for (const title of ['To Do', 'In Progress', 'Done']) {
+    await isolated.getByRole('button', { name: `删除列${title}`, exact: true }).click()
+    await isolated.getByRole('button', { name: '确认删除列', exact: true }).click()
+  }
+  await isolated.reload()
+  await ready(isolated)
+  await expectShape(isolated, [])
+  await isolated.getByRole('button', { name: '新增列', exact: true }).click()
+  await isolated.getByLabel('列名称').fill('Restart')
+  await isolated.getByRole('button', { name: '创建列', exact: true }).click()
+  await expectShape(isolated, [[]])
+  pass('deleting every column persists an empty board and permits adding a new column')
   await isolated.close()
   pass('different rooms retain independent task state')
   await p.reload()
@@ -380,6 +465,8 @@ try {
   assert.equal(await viewer.locator('.add-card:disabled').count(), 3)
   assert.equal(await viewer.locator('.edit-card:disabled').count(), 3)
   assert.equal(await viewer.locator('.delete-card:disabled').count(), 3)
+  assert.equal(await viewer.getByRole('button', { name: '新增列', exact: true }).isDisabled(), true)
+  assert.equal(await viewer.getByRole('button', { name: '重命名列To Do', exact: true }).isDisabled(), true)
   pass('viewer receives synchronized board with editing controls disabled')
   await viewerContext.close()
   await p.screenshot({ path: fileURLToPath(new URL('desktop.png', output)), fullPage: true })
@@ -447,5 +534,9 @@ try {
   await browser?.close()
   await stop(frontend)
   await stop(server)
-  await writeFile(new URL('kanban.json', output), JSON.stringify({ results, errors }, null, 2))
+  await writeFile(new URL('kanban.json', output), JSON.stringify({
+    date: startedAt, baseCommit: version(), workingTree: true,
+    environment: { node: process.version, platform: process.platform, browser: browser?.version(), backend },
+    results, errors,
+  }, null, 2))
 }

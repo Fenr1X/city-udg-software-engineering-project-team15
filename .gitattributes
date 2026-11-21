@@ -1,0 +1,3 @@
+# Preserve the exact bytes of archived raw measurements and validation records.
+docs/05-evaluation/evidence/** -text whitespace=trailing-space,space-before-tab,cr-at-eol
+docs/06-deliverables/validation/** -text whitespace=trailing-space,space-before-tab,cr-at-eol

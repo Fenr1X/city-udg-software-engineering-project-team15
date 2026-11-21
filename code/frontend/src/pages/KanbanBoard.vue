@@ -1,10 +1,11 @@
 <script setup lang="ts">
 import KanbanColumn from '../components/kanban/KanbanColumn.vue'
 import CardDialog from '../components/kanban/CardDialog.vue'
+import ColumnDialog from '../components/kanban/ColumnDialog.vue'
 import { computed, onBeforeUnmount, ref, shallowRef } from 'vue'
 import { HocuspocusProvider } from '@hocuspocus/provider'
 import { readToken } from '../api/client'
-import { createBoardDoc, deleteCard, observeBoard, type BoardCardValue } from '../collab/boardYjs'
+import { addColumn, renameColumn, deleteColumn, createBoardDoc, deleteCard, observeBoard, type BoardCardValue } from '../collab/boardYjs'
 import { ensureBoard, moveBefore, readColumns, saveCardDraft, type BoardColumnView, type CardDraft } from '../collab/boardView'
 
 const props = defineProps<{ docId: string; title?: string; readOnly?: boolean; wsUrl?: string }>()
@@ -12,11 +13,15 @@ const doc = createBoardDoc()
 const columns = ref<BoardColumnView[]>([])
 const status = ref('连接中')
 const ready = ref(false)
+const accessChanged = ref(false)
 const announcement = ref('')
 const canEdit = computed(() => ready.value && !props.readOnly)
 const cardCount = computed(() => columns.value.reduce((count, column) => count + column.cards.length, 0))
 const dialog = shallowRef<{ mode: 'create' | 'edit' | 'delete'; columnId: string; card?: BoardCardValue }>()
 const dialogError = ref('')
+const columnDialog = ref<{ mode: 'create' | 'rename' | 'delete'; id?: string }>()
+const selectedColumn = computed(() => columns.value.find(column => column.id === columnDialog.value?.id))
+const missingColumn = computed(() => Boolean(columnDialog.value?.id && !selectedColumn.value))
 const missingCard = computed(() => Boolean(dialog.value?.card && !columns.value.some(column =>
   column.cards.some(card => card.id === dialog.value!.card!.id))))
 let dragging = false
@@ -33,13 +38,14 @@ const provider = new HocuspocusProvider({
   broadcast: false,
   token: readToken,
   onStatus({ status: connectionStatus }) {
+    if (accessChanged.value) return
     if (connectionStatus !== 'connected') {
       ready.value = false
       status.value = connectionStatus === 'connecting' ? '连接中' : '连接已断开，等待重连'
     }
   },
   onSynced({ state }) {
-    if (!state) return
+    if (!state || accessChanged.value) return
     if (!props.readOnly) ensureBoard(doc)
     refresh()
     ready.value = true
@@ -48,6 +54,15 @@ const provider = new HocuspocusProvider({
   onAuthenticationFailed() {
     ready.value = false
     status.value = '连接认证失败，请检查令牌'
+  },
+  onStateless({ payload }) {
+    try {
+      if (JSON.parse(payload).type !== 'access-changed') return
+      accessChanged.value = true
+      ready.value = false
+      status.value = '访问权限或会话已变化，请刷新资源；必要时重新登录'
+      provider.disconnect()
+    } catch {}
   },
 })
 
@@ -83,6 +98,22 @@ function setDragging(active: boolean) {
   dragging = active
   if (!active) refresh()
 }
+function openColumn(mode: 'create' | 'rename' | 'delete', id?: string) {
+  if (canEdit.value) columnDialog.value = { mode, id }
+}
+function saveColumn(title: string) {
+  if (!canEdit.value || !columnDialog.value || missingColumn.value) return
+  if (columnDialog.value.mode === 'create') addColumn(doc, title)
+  else renameColumn(doc, columnDialog.value.id!, title)
+  columnDialog.value = undefined
+  announcement.value = '列已更新'
+}
+function removeColumn() {
+  if (!canEdit.value || !columnDialog.value?.id || missingColumn.value) return
+  deleteColumn(doc, columnDialog.value.id)
+  columnDialog.value = undefined
+  announcement.value = '列及所属卡片已删除'
+}
 onBeforeUnmount(() => {
   stopObserving()
   provider.destroy()
@@ -107,6 +138,7 @@ onBeforeUnmount(() => {
         <span>{{ status }}</span>
         <span>房间：{{ docId }}</span>
       </div>
+      <button class="add-column" type="button" aria-label="新增列" :disabled="!canEdit" @click="openColumn('create')">＋ 新增列</button>
       <p class="sr-only" aria-live="polite">{{ announcement }}</p>
 
       <div class="board-grid">
@@ -121,9 +153,11 @@ onBeforeUnmount(() => {
           @create="openCreate"
           @edit="openCard('edit', $event)"
           @delete="openCard('delete', $event)"
+          @rename-column="openColumn('rename', $event)"
+          @delete-column="openColumn('delete', $event)"
         />
       </div>
-      <p v-if="ready && !columns.length" class="board-status">暂无任务列，请等待可编辑成员初始化看板。</p>
+      <p v-if="ready && !columns.length" class="board-status">暂无任务列{{ readOnly ? '，请联系可编辑成员添加。' : '，点击“新增列”开始安排任务。' }}</p>
     </div>
     <CardDialog
       v-if="dialog"
@@ -138,6 +172,8 @@ onBeforeUnmount(() => {
       @save="save"
       @delete="remove"
     />
+    <ColumnDialog v-if="columnDialog" :mode="columnDialog.mode" :column="selectedColumn"
+      :disabled="!canEdit" :missing="missingColumn" @close="columnDialog = undefined" @save="saveColumn" @delete="removeColumn" />
   </main>
 </template>
 
@@ -203,12 +239,14 @@ h1 {
 
 .board-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
   gap: 18px;
   margin-top: 36px;
   padding-top: 36px;
   border-top: 1px solid #e3e0db;
 }
+.add-column { margin-top: 18px; min-height: 40px; padding: 8px 16px; border: 1px solid #c7cbd1; border-radius: 7px; background: white; color: #253247; cursor: pointer; }
+.add-column:disabled { opacity: .5; cursor: not-allowed; }
 
 .board-status {
   display: flex;

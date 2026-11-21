@@ -1,228 +1,435 @@
-# DevCollab：面向小型软件团队的协同文档与任务工作流——团队前端阶段报告
+# DevCollab: Engineering an Authorized Collaborative Workspace for Small Software Teams
 
-> 报告性质：阶段正文稿，覆盖 2026-09-08 至 2026-09-30；整理日期：2026-10-13。main 基线为 `018a5f7`，另汇总吴凌云 `cbc4f81` 和温尔轩 `2be8f18` 两个尚未合并的成员分支。三份个人周记录仍截至 9 月 28 日。本稿不宣称课程全部目标已完成；正式终期稿仍需按课程要求排入 IEEE ToSE 模板、补齐后续 Sprint 和实测数据，并达到约 10000 词等要求。
+**Team 15 · Integrated project report draft · 21 November 2026**
 
-## Team & Authors
+Review branch: `codex/submission-ready-20261121`. The evaluated implementation is commit `b44112c` plus the archived repair working tree, identified by source hashes in the [evidence manifest](../05-evaluation/evidence/2026-11-21/after-fix/manifest.json). The release commit packages those changes; the measurements do not describe unmodified `b44112c` or `main`.
 
-项目名称：DevCollab。仓库标识：Team15（来源于仓库名称）。本轮汇总已有提交的三位成员；Git 作者 `wly` 的实名吴凌云由用户确认。未提交成员按本轮要求暂不纳入，学号等未提供资料留待正式提交时完善。
-
-| 成员 | 职责与实际成果 | 提交依据 |
+| Member | Student number | Role / attribution status |
 | --- | --- | --- |
-| 肖人元 | C：前端编辑器；初始工程与文档骨架整理 | `74bbb17`、`018a5f7` |
-| 吴凌云（wly） | 按产出对应 A 的前端职责：认证页、资源页、API、状态、守卫与 Mock | `cbc4f81` |
-| 温尔轩 | F：三列示例看板、组件、团队测试方法及执行记录 | `00cb80d`、`2be8f18` |
+| 吴凌云 (Wu Lingyun) | 72610720 | A; Git author `wly` confirmed |
+| 韩文健 (Han Wenjian) | Pending | B |
+| 肖人元 (Xiao Renyuan) | 72610884 | C; integration and editor |
+| 孙瑞延 (Sun Ruiyan) | 72610534 | D |
+| 朱门第 (Zhu Mendi) | Pending | E; Git identity not yet confirmed |
+| 温尔轩 (Wen Erxuan) | 72610048 | F |
+
+Romanizations accompany the supplied Chinese names and require member confirmation for formal authorship. `Capybaza` is a separately recorded Git author awaiting a real-name mapping, not an additional member. Personal biographies, reflections, and relative contribution statements await the six members' approval. This draft and its PDF use an IEEE-inspired layout; compliance with the official IEEE Transactions on Software Engineering template remains a submission task.
 
 ## Abstract
 
-本项目面向小型软件开发团队，尝试连接需求讨论、任务整理与看板执行三个环节。目标方案采用协同文档承载讨论，使用受人工确认的 AI 结果生成任务候选，再将任务放入看板并保留来源。当前已有三类前端成果：肖人元在 main 交付 Vue 3/Tiptap 基础编辑器，吴凌云在成员分支补充登录注册、资源管理页面和开发 Mock，温尔轩在另一分支交付三列示例看板及测试材料。编辑器有历史构建与 Chromium 冒烟摘要；看板有五项历史 UI/构建通过记录；框架分支仍待运行与后端联调验证。各分支尚未形成统一版本，正文保存、真实会话和成员鉴权、实时协同及 AI 链路均未完成。报告按提交归属说明工作、测试范围与集成依赖，保留三周个人回顾，并提出后续价值评估协议。
+Small software teams often separate shared discussion from task execution, creating opportunities for manual transcription errors and inconsistent access control. DevCollab explores a workspace combining collaborative rich text, a shared Kanban board, and centralized membership decisions. The integrated implementation uses Vue, Tiptap, Yjs, Hocuspocus, and Spring Boot, with relational metadata and SQLite document storage. This report documents integration across member branches, card and column management, member administration, and a repair for authorization changes on established connections. Local validation produced thirty-four passing browser checks, twenty passing permission checks, and successful builds. An experiment recorded twelve hundred successful update propagations with no timeouts. These results support a limited local demonstration, not production readiness or general performance claims. The proposed assisted meeting-to-task workflow, remote cursors, and user-value comparison remain incomplete. The report separates reproducible implementation evidence from missing process records, unverified deployment assumptions, and member statements requiring confirmation before formal submission and review.
 
 ## 1. Introduction
 
-### 1.1 背景与问题
+### 1.1 Problem and intended users
 
-软件开发小组需要不断把讨论转化为可执行工作。会议纪要和需求说明通常包含背景、决策、疑问与待办，任务看板则要求明确标题、负责人、状态和验收条件。两种材料之间存在结构差异：若依赖成员逐条转录，可能遗漏条件、重复创建任务，或在讨论更新后忘记同步任务描述。DevCollab 将这段交接流程作为研究对象，而非尝试构建通用办公套件。
+Software project groups maintain several representations of the same work. A discussion document captures context, alternatives, unanswered questions, and decisions. A task board compresses selected decisions into short items with a status, an owner, and a due date. A source repository captures implementation changes. Moving between these representations is necessary, but their connection is often informal. A task may lose its original acceptance condition when copied into a board, and a later document edit may leave the copied description outdated. These are the motivating scenarios for DevCollab; they are project hypotheses rather than findings from a completed interview study.
 
-本项目的用户画像是约 5–8 人的软件课程或小型开发团队。当前痛点来自项目假设和任务分析，尚未通过正式访谈或实际计时证实。因此报告把“减少转录成本”写作待验证目标，不预先宣称工具一定优于现有流程。初期评估优先在同等资料、相同任务要求下比较手工和辅助方式，再讨论结果能否推广。
+The intended setting is a small software team, broadly matching the course's five-to-eight-person group size. Such a team needs understandable permissions and a demonstration that can run without a large operations environment. It also needs to distinguish a participant who can read from one who can edit, and to remove access when collaboration ends. Even a modest workspace therefore combines interaction design, distributed state, identity management, storage, and integration work. A single attractive board screen does not resolve the full engineering problem.
 
-### 1.2 方案与范围
+The proposed product connects shared notes with task execution inside one workspace. Its eventual assisted workflow would extract task candidates from meeting notes, show their source passages, ask a human to correct and confirm them, and create board cards only after approval. The current integrated release implements the underlying authenticated document and board workspace. It does not yet implement that assisted workflow. Describing the distinction early prevents a reader from treating backend AI endpoints, design diagrams, or an evaluation plan as evidence of a completed user feature.
 
-目标工作流是：成员共同编辑需求纪要，触发任务提取，逐条修改和确认候选，随后创建看板卡片并维护执行状态。每个候选保留来源片段，缺失负责人或日期时明确提示未指定，避免把模型推测当成团队决定。权限贯穿文档、协同连接和任务写入，不仅依靠页面按钮限制。
+### 1.2 Questions and contributions
 
-9 月 28 日的交付聚焦基础编辑器：按迁移范围整理 Tiptap 核心、基础输入规则、快捷键、路由、依赖和说明。9 月 29–30 日的团队增量则补充了认证/资源页面、API 与状态管理、Mock，以及示例看板和测试方法。后两者位于独立分支，不能据此扩大此前五文件迁移的范围。完整产品仍需统一入口并接通真实身份、文档 API、保存、协同、看板业务和 AI。
+The report addresses three engineering questions. First, can independently developed authentication, document, editor, collaboration, and board modules form a runnable local system with a coherent account and resource model? Second, how should an established collaboration connection react when its member role or session becomes invalid? Third, what can local functional tests and controlled update measurements establish about the result, and what remains outside their scope? These questions direct attention to observable behavior and integration decisions rather than a count of implemented screens.
 
-### 1.3 阶段贡献
+The resulting contribution is an integrated demonstrator with real account registration and login, resource creation and listing, collaborative rich text, shared card and column operations, and owner-managed resource membership. The repair work adds server-side reauthorization across the connection lifecycle and a frontend state that stays disabled after access changes. Reproducible scripts exercise the browser and raw collaboration protocol against an isolated business backend. Archived JSON, CSV, screenshots, and hashes connect the reported outcomes to the relevant working tree.
 
-本阶段可核查的贡献包括五次提交：肖人元的初始骨架与独立编辑器，吴凌云的前端框架与业务页面，温尔轩的看板演示与测试材料。继承的编辑器代码仍归原作者，Mock 和示例卡片只计入对应前端子范围。文档层面补充了团队台账、分支关系和测试来源，区分代码已提交、历史验证、正式验收与计划。详见[成员贡献](../04-process/contributions.md)和[团队台账](../04-process/team-work-log.md)。
+A second contribution is the explicit separation of claims. Synchronization is distinguished from durable acknowledgement, CRDT convergence from board business invariants, and automatic test success from human acceptance. Historical frontend materials remain archived instead of being silently rewritten as completed full-stack work. The report records important incompleteness: no remote cursor feature, no completed AI interface, no user-value experiment, and incomplete original process evidence. This is a report about an integrated increment and its remaining work, rather than a claim that the original vision has been fully delivered.
 
-## 2. Related Work
+### 1.3 Scope and reading guide
 
-### 2.1 富文本编辑基础设施
+The implementation baseline preserves the earlier frontend submission on `main` and combines subsequent member work on a review branch. The current local startup path targets Windows, Node, Java, and Maven, with H2 for business metadata and SQLite for collaborative state. Existing MySQL and container configurations are retained but were not executed during this validation. The security model and measurements are evaluated on local services, not a public deployment with production credentials or hostile network conditions.
 
-Tiptap 提供可扩展的编辑器集成方式，StarterKit 汇集常用节点、标记和编辑能力 [1]。本项目复用这些能力，在 Vue 页面中负责初始化、命令绑定、选区状态和释放资源，减少从零实现文本编辑行为的成本。复用库并不免除验证义务：标题层级、输入法、撤销和组件生命周期仍需在实际页面中测试。Markdown 风格输入规则也不等同于完整 Markdown 文件往返转换。
+The remaining sections compare relevant tool capabilities, define the system's concepts, trace requirements into architecture, explain integration, and report evidence. Process discussion uses repository artifacts without inventing meetings or acceptance decisions. Evaluation treats controlled observations as bounded results. The final discussion prioritizes work needed for a defensible course submission and future product development. Member declarations and formal template verification remain pending so that the team can review and complete them itself.
 
-### 2.2 协同数据与服务
+## 2. Related Work and Comparison Baselines
 
-Yjs 的共享类型和更新合并机制为实时协作提供基础 [2]，Hocuspocus 提供与连接生命周期相关的服务钩子 [3]。这些基础设施有助于把工作集中到业务集成，但不能直接给出本项目的成员权限、保存状态或看板规则。尤其是“所有副本最终内容相同”和“每张卡片具有有效唯一归属”是不同层次的要求，需要分别验证。
+### 2.1 Collaboration infrastructure
 
-### 2.3 流式交互与工具比较方法
+Yjs provides shared data types and mechanisms for merging concurrent updates, including familiar map and array abstractions and bindings for collaborative editors. These capabilities make it a relevant implementation foundation for both text and structured board state. They do not specify this project's membership rules or board semantics. The project uses the library's shared structures while defining resource authorization, card ownership, and user-facing state separately. The official documentation is the capability reference; local dependency locks and source inspection determine the version actually evaluated. [Yjs documentation](https://docs.yjs.dev/)
 
-SSE 可用于服务器持续向浏览器发送事件 [4]，适合本项目的生成过程预览。实际实现还必须决定认证方式、取消行为和断线后的状态，不能仅展示逐字输出便认为 AI 工作流已经完成。
+Hocuspocus exposes server lifecycle hooks that can integrate application-specific decisions into collaboration handling. Its documentation describes asynchronous hooks and payloads that allow external requests. Here those hooks connect collaboration to the Spring authorization service. The public documentation covers a newer release line, so it is not sufficient evidence that a particular hook in locked version 2.15.3 is awaited before message handling. That behavior was checked in the installed source and exercised by permission tests. The distinction matters because an unawaited authorization request could finish after an update had already been accepted. [Hocuspocus hooks](https://tiptap.dev/docs/hocuspocus/server/hooks)
 
-终期阶段拟围绕文档、任务管理和代码协作类工具开展同任务比较，评价来源追踪、人工转录成本、权限一致性和错误恢复。本阶段没有完成竞品实测或系统性调研，因此不对 Notion、飞书、Jira 或 GitHub Projects 的当前功能作未经核实的优劣断言，也不以产品名称代替相关工作证据。
+### 2.2 Existing workspace and board tools
 
-## 3. Preliminaries
+Notion's sharing documentation supplies an example of permission settings presented as part of a collaborative workspace. It motivates examining who can open a resource and what each participant can do, rather than treating authentication as the entire access model. DevCollab uses a smaller owner/editor/viewer model and a numeric-account invitation interface. This report does not infer that its model is more capable, easier to use, or equivalent to Notion's permission system. No participant study or controlled task comparison against Notion was conducted. [Notion sharing and permissions](https://www.notion.com/help/sharing-and-permissions)
 
-### 3.1 编辑器状态与 Vue 生命周期
+Trello's automation documentation describes rules, buttons, scheduled actions, and due-date actions for board workflows. This establishes an existing tool baseline for connecting board events with actions. DevCollab's proposed contribution would center on traceable human confirmation of candidates derived from shared notes. That distinction remains a hypothesis because the extraction interface and confirmation-to-card path are missing. A comparison table therefore records available categories and verification status, rather than assigning unsupported usability scores or declaring a competitive advantage. [Trello automation overview](https://support.atlassian.com/trello/docs/automation-overview/)
 
-编辑器维护独立的文档和选区状态，页面工具栏通过命令接口修改这些状态。Vue 的视图更新需要与编辑器事件建立连接，否则光标移动后格式按钮可能显示旧状态。本实现用更新/选区事件触发响应式刷新，并在卸载时销毁实例。释放编辑器的目的是终止相关资源与监听器；是否存在多次挂载泄漏仍需通过重复进入/退出页面测试。
+| Comparison dimension | Existing capability reference | Current DevCollab evidence | Required comparison work |
+| --- | --- | --- | --- |
+| Workspace permissions | Notion sharing settings | Three resource roles; browser and raw-protocol checks | Same-task usability and permission comprehension |
+| Board workflow automation | Trello automation | Manual card/column operations; AI path incomplete | Implement candidate confirmation before timing it |
+| Concurrent shared state | Yjs shared types | Text/board synchronization and selected concurrency checks | Broader workloads and invariant testing |
+| Collaboration lifecycle | Hocuspocus hooks | Central callback; locked-version inspection | Deployed fault and load experiments |
 
-### 3.2 CRDT 与业务一致性
+### 2.3 What a fair comparison would require
 
-CRDT 用于在分布式副本间合并更新，其有效性需要满足具体数据类型和更新投递等前提。它不等于分布式事务，也不自行判断某次写入是否有权限。对于看板，如果同一张卡片被复制到多个列数组，即便底层数组分别收敛，业务上仍可能出现重复归属。因此目标模型为卡片设置单一 placement，以稳定 ID 维护实体，再为并发移动与列删除设计确定的处置规则。
+An informative comparison should hold the source material and desired tasks constant. Participants would receive the same meeting notes, produce a board with the same required fields, and resolve deliberately ambiguous statements. Completion time alone would be inadequate: a tool could appear faster by creating incomplete tasks. The planned protocol therefore includes correctness and source traceability, plus time spent correcting candidates. A manual baseline should be documented well enough that another group could repeat the procedure without guessing what counted as completion.
 
-### 3.3 会话、授权与持久化
+The available work does not satisfy those conditions. There is no completed candidate workflow, no frozen meeting-note dataset, and no completed blinded scoring exercise. Consequently, this report makes no numerical claim about productivity, task-extraction accuracy, or superiority over existing products. The comparison informs design choices and future evaluation. The present evaluation instead asks whether the implemented workspace behaves correctly in specified scenarios and how quickly tiny shared updates propagate in a controlled local setup. Those are useful prerequisites, but they answer a different question from whether the product improves a team's work.
 
-登录态、成员角色和房间准入是不同校验层。会话有效不能推出用户有权读取任意文档，文档可读也不能推出允许写入。后端应作为会话与成员事实来源，协同服务执行其结果。已有连接在用户被移除后如何停止访问，需要明确通知或重新授权策略。
+## 3. Preliminaries and System Concepts
 
-同步与持久化也应区分。某个客户端看到更新，只说明更新到达该端，不证明服务器已将状态可靠保存。保存状态必须绑定实际存储确认，恢复目标应描述为最近一次确认持久化的状态，并说明未确认更新在异常终止时的窗口。
+### 3.1 Identity, resources, and roles
 
-### 3.4 AI 结果的生命周期
+An account has a username for recognition and a numeric identifier used by membership operations. The frontend needed a careful distinction between these values: a string called `userId` in an authentication abstraction could contain the username, whereas the member API expected the numeric account identifier. The integration now exposes a separate `accountId` string and displays it in the member dialog. A participant can share that identifier with the owner, who can invite the correct account. This avoids silently sending a display name where a database identity is required.
 
-AI 输出经过“生成中、预览、用户确认、提交完成或取消”等状态。预览内容不能直接覆盖协作文档；提交时需重新检查权限和目标位置。对于任务提取，模型结果是候选结构，人工确认才构成团队任务。此区分有助于测量实际审阅与纠错成本，避免只报告模型响应时间。
+A resource is either a document or a board. Its relational row has an internal primary key, while the public `docId` is a UUID used in routes, APIs, and collaboration room names. Those identifiers serve different purposes and must not be substituted. Resource membership associates an account with an owner, editor, or viewer role. The owner can administer membership; an editor can modify content; a viewer can read content. A person who owns one resource does not thereby gain access to another room.
 
-## 4. Solution
+The roles describe application policy rather than merely visual states. Hiding a button helps explain the permitted interaction, but an independently constructed HTTP request or collaboration client must receive the same denial. The system therefore checks membership in the backend and passes read-only decisions to the collaboration server. Role changes also affect connections that are already open. A successful handshake grants access under one decision at one time, and cannot be treated as permission to continue indefinitely after membership or session state changes.
 
-### 4.1 main 的基础编辑器实现
+### 3.2 Shared state and business meaning
 
-前端采用 Vue 3、Vite、TypeScript、Pinia 与 Vue Router 骨架，新增 Tiptap 编辑页面。首页重定向至 `/editor`。页面 mounted 时创建 Editor，使用默认内容和 StarterKit，并将标题级别限制为 1、2、3。工具栏覆盖加粗、斜体、删除线、三种标题、有序/无序列表、引用及撤销/重做。
+The browser holds a Yjs document for a collaboration room. For rich text, Tiptap's collaboration extension binds editor content to that document. For the board, shared maps hold metadata and cards, while shared arrays represent columns and ordering references. Operations change local shared structures and are transmitted to other participants. The same mechanism supports both free-form content and structured tasks, but the application imposes different interpretation rules on each.
 
-关键生命周期逻辑可概括为以下实际实现结构：
+A card has a stable identifier, title, description, optional assignee text, optional due date, and a current column identifier. Columns hold stable identifiers, titles, and ordered card references. A card's current `columnId` expresses its resolved destination. An array reference alone is insufficient evidence that the card still belongs to a column, because concurrent movement can leave stale references. The board view filters and deduplicates references according to effective ownership. This is a business-level interpretation layered on shared data, not an automatic consequence of using a CRDT.
 
-```ts
-onMounted(() => {
-  editor.value = new Editor({
-    content: '<h1>富文本编辑器</h1>...', // 省略默认提示文本
-    extensions: [StarterKit.configure({ heading: { levels: [1, 2, 3] } })],
-    onCreate: refreshStats,
-    onUpdate: refreshStats,
-    onSelectionUpdate: () => { version.value += 1 },
-  })
-})
-onBeforeUnmount(() => { editor.value?.destroy() })
-```
+Convergence means replicas receiving the relevant updates settle on compatible shared state. A business invariant, such as displaying a card once in its effective column or avoiding deletion of a card that has moved elsewhere, is a separate property. A converged map and array can still encode undesirable relationships if application operations are poorly designed. Selected data-layer tests and browser scenarios examine those relationships. They do not constitute a proof over every possible interleaving, disconnection pattern, and malformed client operation.
 
-此处是说明性节选，完整源码以仓库为准。按钮通过命令链聚焦编辑器再执行操作，选中状态由 `isActive` 读取。字符统计取 `getText().length`，统计的是 UTF-16 单元长度，不是严格的自然语言字数或可见字符数。页面有小屏布局样式，但可访问性与多浏览器兼容尚未完整验证。
+### 3.3 Synchronization, acknowledgement, and recovery
 
-### 4.2 迁移决策
+The frontend distinguishes connecting, synchronized, disconnected, read-only, and access-changed states. It disables normal editing before synchronization and after connection loss. A synchronized provider state indicates progress in the collaboration protocol; it is not a separate acknowledgement that a particular edit has reached stable storage. Calling the state “saved to disk” would require stronger evidence and a persistence protocol that the interface does not expose.
 
-搬运完整业务前端可能减少短期拆分工作，但会把登录、文档管理和协同依赖一起引入，超出本次范围。只复制一个组件又不足以保证在目标仓库可直接访问。最终选择独立页面加最小路由、依赖和说明，形成可运行且可复核的交付。
+SQLite persistence is provided by the collaboration service, while H2 or MySQL stores business data. A normal restart test can establish that content was recovered under the tested sequence. It cannot establish crash consistency, protection against disk failure, correct backup retention, or recovery of both databases to one mutually consistent point. The restart scenario closes old clients before starting a fresh reader so that client memory cannot repopulate the server and conceal a persistence failure.
 
-肖人元的 `018a5f7` 提交包括 `TiptapEditor.vue`、`router/index.ts`、`package.json`、`package-lock.json` 与前端 README，共五个前端文件。没有将源项目的完整业务能力写作该次迁移成果。编辑内容当前只保存在页面内存中，刷新后重新初始化，因此“刷新恢复”的验收项明确保留为未完成。
+The two storage domains have different lifecycles. An account or membership change belongs to the business backend; rich text and board content belong to collaborative state. There is no distributed transaction across them. A future deletion or backup operation must coordinate both explicitly. The local startup keeps their files under an ignored runtime directory for convenience, but directory proximity does not provide atomicity. Operational claims must therefore be narrower than “all project state is safely stored.”
 
-### 4.3 目标架构与关键决策
+### 3.4 Evidence levels
 
-目标方案由浏览器、Spring Boot 业务服务、Hocuspocus 协同服务、MySQL 与 SQLite 组成。MySQL 保存用户、会话、文档目录和成员；协同存储承载文本或看板状态。AI 密钥留在业务服务，前端接收流式预览。详见[架构图](../03-design/architecture.md)与[数据模型](../03-design/data-model.md)。
+This report uses several evidence levels. Source inspection establishes that a mechanism exists and reveals intended control flow. Data-layer tests examine selected transformations. Browser tests connect controls to actual services. Raw-provider tests bypass the interface to probe server behavior. A controlled performance experiment measures a deliberately limited workload. Human review and user evaluation would establish additional properties, but neither can be inferred from the automated layers.
 
-ADR-0001 提议采用 Yjs，而非自行实现 OT 转换或限制为单人写锁；验证重点是版本组合、双端收敛、撤销与恢复。ADR-0002 提议统一授权来源，回调异常默认拒绝，并处理已连接用户的过期、撤销和降权。ADR-0003 提议隔离 AI 预览和写入，加入取消、幂等和选区变化处理。后三条仍是目标方案，不能据此宣称功能已部署。
+Evidence is version-specific. A passing result on a repaired working tree cannot be assigned to an earlier commit merely because the tree was based on it. The archived manifest records the base commit and hashes of relevant sources and result artifacts. Documentation edits after that snapshot are recorded separately. This supports review without pretending tests were executed after every wording change. The release packages the matching executable sources, while members remain responsible for examining the diff and accepting or rejecting the result.
 
-当前服务骨架检查 token 是否非空并允许写入，尚未验证会话或成员。这与目标授权模型存在明确差距，须先修复再开展协同验收。当前 CI 构建任务也未启用，不具备可引用的自动化通过记录。
+## 4. Requirements and Acceptance Boundaries
 
-### 4.4 与软件工程方法的对应
+### 4.1 Functional requirements
 
-需求工程体现在用户故事、可验证 AC 和非目标边界；架构设计体现在组件职责、数据所有权和 ADR 取舍；敏捷开发体现在阶段增量与原 27 点 Sprint 基线；质量管理体现在测试层次、缺陷记录和证据限制。将“有代码”与“故事完成”分开，是本阶段最直接的过程约束。后续任何范围变化都应追踪对容量与验收的影响。
+The functional core starts with registration, login, and logout. A logged-in participant can list accessible resources and create a document or board. The owner can invite an existing account by numeric identifier, choose editor or viewer access, change that role, and remove a member. The owner cannot be demoted or removed through membership operations. These restrictions preserve an administrator; ownership transfer is outside the interface and should not be implied by the role selector.
 
-### 4.5 吴凌云的前端框架与资源页面
+Inside a document, participants use headings, lists, quotations, inline formatting, and collaborative editing. The editor relies on Tiptap rather than a custom text engine. Markdown-style input rules are convenience interactions, not complete Markdown import/export fidelity. Selected synchronization and refresh checks pass, but all formatting combinations, input methods, and browser accessibility paths were not exhaustively evaluated. Remote cursors remain absent, so the broader collaboration story is only partially satisfied.
 
-`cbc4f81` 在编辑器基线上增加登录/注册页、公共页头、Pinia 认证状态、Axios 接口层与路由守卫。界面处理输入检查、提交等待和错误展示，token 存入 localStorage，接口附 Bearer，非登录/注册请求出现 401 时清理本地状态并跳转。资源页支持 doc/board 筛选、更新时间排序、自有/分享标识、新建弹窗及加载、错误、空状态；路由采用 `/login`、`/` 和 `/docs/:docId`。
+Inside a board, participants create, edit, move, and delete cards, and create, rename, and delete columns. Card editing supports title, description, assignee text, and due date. The assignee field does not create an account assignment or send notifications. Movement is available by drag interaction and a menu alternative. Empty boards and zero-column boards remain empty after reload rather than being reseeded with demonstration content. Deleting a nonempty column requires confirmation because its currently assigned cards are removed as well.
 
-开发 Mock 在开发模式下由 `VITE_USE_MOCK=1` 或 localStorage `USE_MOCK_API=1` 启用，使用 `MOCK_DB` 保存演示账号和资源。API 基址可配置，`/api` 可代理至 :8080。Mock 的明文演示密码、可推导 token 和资源访问逻辑未实现真实安全会话、到期撤销及成员隔离；前端 token 存在检查也不是服务端授权。
+The original AI requirements go further: stream a preview, allow cancellation, insert only after confirmation, model an authorized virtual collaborator, and derive task candidates with source links. Backend actions and streaming infrastructure exist, but the frontend and end-to-end task pipeline do not. The backlog marks those stories partial or unimplemented. Deferring provider credentials at the user's request does not convert missing interaction logic into a completed feature, nor does it justify making real model calls during this phase.
 
-编辑器新增可选 docId 属性，但尚未用它加载或保存正文；列表中的看板资源尚不能打开，`board.ts` 为接口占位。本轮完成代码静态核查，未取得该分支独立运行或真实后端联调通过记录。它为 US-101/102/201 提供了前端子范围，尚未满足完整 AC。
+### 4.2 Nonfunctional requirements and alternatives
 
-### 4.6 温尔轩的看板演示与测试材料
+Access control and interactive synchronization are the two principal nonfunctional concerns addressed with choices and measurements. Access control requires backend enforcement for REST and WebSocket paths, including established sessions. A frontend-only approach is simpler but cannot constrain an independent client. Handshake-only checking reduces overhead but leaves stale grants active. The selected approach centralizes policy and rechecks at message handling and during idle periods. Limitations include extra backend calls, temporary failure affecting availability, and races around concurrent revocation.
 
-`00cb80d` 增加 `/board/demo`、KanbanBoard、KanbanColumn 和 KanbanCard，并调整路由及锁文件。页面显示 To Do、In Progress、Done 三列，常量示例卡片数为 2、1、0，提供计数、空列提示及示例数据标识，窄屏采用纵向排列。该版本没有任务增删改、拖拽、持久化、权限或多人同步，卡片也不是团队实际进度。
+Synchronization responsiveness has a local target of a P95 below 500 milliseconds in the controlled evaluation range. The experiment measures all-peer receipt of tiny shared markers with two and six clients. This is a precise subset of a broader user-facing latency requirement. It excludes DOM rendering, human perception, large documents, wide-area networks, and sustained simultaneous editing. Meeting the local threshold supports feasibility within that setup, while the full requirement needs deployment-specific evidence.
 
-`2be8f18` 补充团队测试方法及 9 月 29 日执行记录，包含正常/异常流程、结果状态和证据保存要求。该分支从 `74bbb17` 分叉，不包含后续编辑器和认证框架；其原记录的“编辑器无入口”只适用于当时分支。两成员分支尚未合并 main，下一次集成须统一路由、组件参数和依赖锁文件后重新验证。
+Maintainability and reproducibility are additional concerns. The repository separates business metadata, collaboration, and presentation so integration contracts are visible. Dependency locks, startup scripts, verification commands, and archived results support inspection. The cost is a three-process local system and multiple storage formats. A single-server implementation might reduce operational complexity, while a managed collaboration service might reduce infrastructure work. Neither alternative was experimentally compared here, so the rationale rests on existing team modules and inspectable control flow rather than proven total cost.
 
-## 5. Software Process
+### 4.3 Acceptance matrix and exclusions
 
-### 5.1 项目节奏与时间口径
-
-项目沿用三个 Sprint：S1 为课程 W2–5，S2 为 W6–9，S3 为 W10–13，W12 演示、W13 报告。个人周记录覆盖 9 月 8–14 日、15–21 日、22–28 日；由于正式开课日期未提供，不把这三个自然周直接换成课程 W1–W3，也不由 9 月 28 日提交推断 S1 已结束。
-
-五次可核查提交为 9 月 10 日的 `74bbb17`、9 月 28 日的 `018a5f7`、9 月 29 日的 `cbc4f81`，以及 9 月 30 日的 `00cb80d`、`2be8f18`。温尔轩测试原记录日期为 9 月 29 日，次日提交。肖人元三周内的准备、开发、迁移和验证日期除 Git 节点外为回顾估计；没有每日工时或真实会议签到记录。
-
-### 5.2 三周个人回顾与团队后续产出
-
-下列三周为肖人元个人回顾，保留原 9 月 8–28 日区间。
-
-| 周区间 | 活动回顾 | 结果与限制 |
+| Area | Current acceptance evidence | Remaining boundary |
 | --- | --- | --- |
-| 9 月 8–14 日 | 梳理基础编辑器范围，阅读工程骨架，确定接入步骤 | 有后续实现可印证方向；准备活动无独立提交 |
-| 9 月 15–21 日 | 接入 Editor/StarterKit、绑定格式命令、更新状态与统计、处理卸载 | 实现集中在最终提交中，无法证明逐日修改时间 |
-| 9 月 22–28 日 | 迁移到目标仓库、清理范围、补路由依赖和说明、验证并提交 | 五文件交付可核查；历史运行原始材料未完整归档 |
+| Accounts and resources | Real registration, login, listing, creation, logout | Full input audit; production account policy |
+| Text collaboration | Two-client content and refresh scenarios | Remote cursors; broad IME and browser matrix |
+| Cards and columns | CRUD, movement, empty states, selected concurrency | Arbitrary concurrent business invariants |
+| Membership | Owner controls, viewer/nonmember probes, live changes | Ownership transfer; search; all timing races |
+| Storage | Fresh-reader recovery after normal restart | Crash, disk failure, coordinated backup |
+| Performance | 1,200 local measured propagations | Multi-device, DOM, long-document workloads |
+| AI assistance | Backend source only | UI, candidates, confirmation, sources, value study |
 
-吴凌云和温尔轩的后续提交另行登记，不倒填进以上三周：
+Acceptance is scenario-based. There is no defensible overall completion percentage derived from story counts, commit counts, or passing assertions. Stories differ in size, and some contain multiple unfulfilled conditions. The relevant question is whether a claim has an implementation and an observation that matches it. A broad “real-time collaboration complete” label would conceal the missing cursor feature and performance limits; a qualified content-collaboration claim is more informative.
 
-| 日期 | 成员 | 产出 |
-| --- | --- | --- |
-| 9 月 29 日 | 吴凌云 | 前端认证与资源页、API、状态、守卫、Mock，18 条改动路径 |
-| 9 月 30 日 | 温尔轩 | 看板页面/组件等 5 文件；测试计划与 9 月 29 日记录共 2 文档 |
+Course acceptance includes process and communication requirements. Three sprint structures, weekly records, alternatives and rationale, testing, a seven-minute presentation, and a substantial report are not interchangeable with code. Original attendance, actual burndown values, member reflections, and contribution explanations must come from participants or contemporaneous records. This draft organizes available material and identifies gaps. It cannot retrospectively manufacture the social process that the course expects teams to demonstrate.
 
-### 5.3 Sprint 状态与技术债
+## 5. Architecture and Design Rationale
 
-S1 原计划为 27 点，其中五个用户故事 19 点、四个技术任务 8 点。当前有基础编辑器和认证/资源页面的前端子范围，温尔轩另提交看板 UI 探索与测试材料，各分支未集成且完整故事未验收。US-206 包含保存，不能直接燃尽其 5 点；Mock 认证和列表也不能满足真实会话与成员隔离标准。看板探索不在原 S1 清单内，本轮不追加点数。后续纳入 US-208 等工作时需明确调整范围。
+### 5.1 Service boundaries
 
-技术债包括分支入口尚未统一、Mock 与真实接口的差距、非空 token 准入、正文无保存、CI 不可用及测试证据不足。后续优先完成真实核心链路，再推进看板业务与 AI。S2 已有静态看板前期探索，但 CRUD、拖拽、同步等故事未验收；S3 仍属计划，无已完成的 Review 或 Retro 记录。
+The browser application is built with Vue and TypeScript. It provides authentication pages, a resource list, a workspace with resource tabs, the rich-text editor, and the board. REST requests go to Spring Boot for accounts, resource metadata, and membership. Collaborative document updates go to Hocuspocus over WebSocket. Before granting access, the collaboration service asks the business backend to evaluate the user token against the requested resource. The backend remains the policy authority instead of duplicating member tables and token interpretation in the Node service.
 
-### 5.4 燃尽、协作与 AI 辅助
+This division follows the delivered team modules while making their contracts explicit. The business backend owns password and session decisions as well as resource membership. The collaboration service owns update exchange and document snapshots. The browser owns interaction state and renders the current role, but cannot authorize itself. An external model gateway is present in the backend source yet outside the demonstrated route. Keeping that dependency inactive allows the implemented workspace to run without obtaining or testing a provider key.
 
-没有逐日验收数据，无法给出可信的实际燃尽图。资料中保存五个提交检查点与一条明确标注“规划”的理想线，实际剩余点数留空。看板的 2/1/0 卡片数是演示数据，不能代替验收或实际燃尽。未来按整故事验收记录剩余点数，并将范围增减单独列出。
+The separation introduces failure boundaries. A frontend may load while the business service is unavailable, and a valid account may fail to join if collaboration cannot reach authorization. Metadata and content can be unavailable independently. Error presentation should therefore identify the affected action rather than collapse every failure into “login failed.” Existing API error mapping and connection messages improve that distinction. A future operational deployment would additionally need health checks and service monitoring; a successful local startup is not a substitute for those controls.
 
-本项目使用 AI 辅助进行迁移、检查和文档整理。成员仍负责理解与挑战输出，不能把生成的说明当作实际实验。本轮文档整理发生于 10 月 13 日，不计入 9 月开发工时。仓库规定 PR owner、人工评审和 CI 门槛；当前没有本轮实际 PR 或评审通过证据，材料按可评审草稿交付。
+### 5.2 Central policy instead of parallel permission stores
 
-### 5.5 过程改进
+Duplicating authorization inside the collaboration service would remove a network request but create a second interpretation of membership and token revocation. A JWT signature alone cannot express every subsequent server-side change, especially removal from one resource or logout through a blacklist. Central callbacks let REST and WebSocket access use the same business decision. The callback carries the user's bearer token and an internal service credential; these are service inputs rather than content broadcast to other participants.
 
-有效做法是先核对授权范围，再验证目标工程可以独立运行。需要改进的是提交粒度和证据采集：后续按可验收子任务提交，记录版本、环境、步骤与真实结果；每周会议使用真实日期和参与记录；故事完成由 AC 决定，不由页面看起来完整决定。贡献统计应结合代码、评审、测试和问题解决，不能用行数或名义角色直接分配百分比。
+The callback uses the resource UUID as `docId`, receives allowed and read-only information plus the role, and has a two-second timeout. An unavailable or invalid response rejects access. This choice favors denying uncertain operations over continuing with an indefinitely stale grant. It also couples collaboration availability to the backend's health. The report therefore records backend-outage denial as an intended observed behavior, while recognizing that a production team may require a more nuanced availability policy and carefully bounded caching.
 
-## 6. Evaluation
+The internal credential in development configuration is a local convenience, not a production secret-management design. Runtime credentials and databases are excluded from the release. A deployed service would need intentional secret provisioning, transport protection, credential rotation, and configuration review. Those tasks were not exercised here. The repair is specifically about authorization correctness in the local integrated system, and should not be expanded into a broad assertion that the service is safe to expose unchanged on the public internet.
 
-### 6.1 已执行验证
+### 5.3 Reauthorization across a connection lifecycle
 
-肖人元编辑器历史 `npm run build` 成功，提交前再次检查通过。Playwright/Chromium 检查根路径跳转、编辑区与工具栏渲染、`# ` 转标题、Ctrl+B 加粗和 H2 操作通过，观察范围内没有 JavaScript 错误。提交范围与暂存 diff 格式也经过核对。
+The discovered defect was that successful connection authentication could outlive the condition that justified it. An editor demoted to viewer, logged out, or removed from a resource could retain an established connection. A browser might hide editing controls after a separate UI refresh, but an existing provider could still transmit updates. The repair therefore acts where the server handles messages, not only where the browser chooses to render controls. It also considers idle readers, who may otherwise continue receiving content after access is removed.
 
-这些结果支持“基础编辑器具备可运行的核心路径”，不能支持“所有功能正常”。构建命令只运行 Vite，不包括独立类型检查或测试套件；列表、引用、撤销、输入法、多浏览器和多次挂载等场景需要补充。历史脚本、完整日志和截图未随仓库归档，复核能力有限；本轮仅整理既有记录，没有重跑这些应用检查。
+On authentication, the server calls the backend and sets the connection's read-only property. It retains the token in server context for later checks. Before handling an incoming protocol message, it awaits reauthorization. The installed Hocuspocus 2.15.3 implementation was inspected to confirm that this hook participates before message processing and that read-only state constrains writes. An additional check after document loading covers changes during that interval. These checks are important because the document-loading path is not instantaneous even when the initial callback succeeds.
 
-温尔轩的[看板测试记录](../05-evaluation/test-run-2026-09-29.md)记载五项 PASS：三列/卡片、空列提示、375×800 窄屏、直达刷新、构建。环境为 Windows、本地 Vite 和 Codex 浏览器；被测版本为 `74bbb17` 加当时未提交的看板等改动。首次构建因受限环境 spawn EPERM 未成功，重跑后 Vite 5.4.21 转换 43 个模块、退出 0，耗时 524 ms，stdout 已归档。直达刷新只是重新显示常量，不是正文或任务持久化验证。
+Idle connections are checked approximately once per second. A guard prevents overlapping idle checks for the same connection. A timer is released on close so disconnected clients do not accumulate recurring requests. If authorization fails, membership disappears, or the role differs from the role captured at connection establishment, the connection is latched closed, made read-only, sent an `access-changed` notification, and closed with code 4403. Any role change requires a fresh resource view, including a promotion, so the old connection is not silently reused under changed assumptions.
 
-五项结果只覆盖 F 分支的示例 UI。原记录中 US-101/102/201/206/202 的 Blocked 由该分支缺少入口导致，不能外推为 main 编辑器测试失败。吴凌云框架本轮仅静态核查，运行和真实后端联调待验证；本轮没有重新执行任何应用测试，也没有三分支集成通过的结果。
+There are explicit timing limits. Revocation may occur immediately after a successful callback, while a message is already in flight. An idle participant can remain connected until a subsequent check completes. The two-second request timeout bounds an individual pending request, not the complete time from every possible revocation event to every client reaction. There is no transactional permission version barrier spanning authorization and content application. The chosen design improves the observed defect without claiming instant or linearizable revocation under arbitrary concurrency.
 
-### 6.2 计划中的价值评估
+### 5.4 State storage and deployment alternatives
 
-任务提取评估拟使用至少三份真实纪要与三名评审者，比较候选可接受比例和参考任务覆盖，目标宏平均精确率不低于 80%。时间比较包含模型等待、人工审阅、修改和确认，目标中位完成时间降低至少 50%。当前没有 AI/看板链路，也没有样本评分，因此没有准确率或提升数值。
+H2 file storage supports the standalone business profile. It avoids requiring a separate MySQL server for the demonstration and makes the local setup reproducible with the available Java runtime. MySQL remains an intended deployment option in existing configuration. Using H2 in compatibility mode is not evidence that every MySQL behavior, schema migration, or container startup path works. The report restricts its execution claims to H2 because that is the database used in the completed integration checks.
 
-协同评估拟在两客户端与约 5–8 客户端条件下记录传播延迟，目标 P95 小于 500 ms，并独立验证最终收敛。采用同一测试进程的单调时钟记录观测端到端延迟，避免直接相减不同设备的未校准时间。超时、丢失和不收敛单独报告，不通过删除失败样本美化分位数。当前前端尚未接入 provider，故未测。
+SQLite snapshots store the collaboration documents. Board cards are consequently not mirrored into a separate REST card database. Maintaining both copies would create another consistency problem unless one were clearly authoritative and updates were coordinated. The chosen design keeps shared card content in the same document as its columns and ordering. It simplifies live interaction but leaves questions about server-side schema validation, garbage collection, and coordinated metadata deletion. Those questions are technical debt, not reasons to present an unimplemented second store as a completed safeguard.
 
-权限评估覆盖 owner、editor、viewer、非成员、过期/撤销/随机 token，以及已连接后降权。REST 和原始 WS 更新都需验证，目标是未授权操作成功数为 0，同时合法请求应成功。当前业务鉴权未实现、WS 骨架不足，不能宣布安全通过。
+A single database and a single service could simplify backup and transactional operations, but would require a different integration effort for live text and board updates. A managed service could offer operational features while changing cost and trust assumptions. The project did not benchmark these alternatives. Its rationale is pragmatic: reuse the working member modules, expose their boundaries, and make the local demonstration inspectable. Architecture decisions record this context so future changes can revisit the rationale without assuming that the original choice was universally optimal.
 
-### 6.3 有效性威胁
+## 6. Implementation of the Integrated Workspace
 
-现有浏览器检查覆盖少，无法代表复杂文档、输入法和多平台场景。编辑器缺少历史环境版本、原始脚本和日志；看板保留了文字记录及构建 stdout，但截图/可访问性树未入库，且基线包含当时未提交改动。两者的可重现性限制不同，不能合并成一次完整系统实验。后续用户样本较小且可能来自熟悉项目的同学，应平衡顺序、保留独立评分和分歧。局域网性能也不能直接推广到公网环境。
+### 6.1 Account and resource entry
 
-回顾日期的估计会影响过程分析精度，因此报告只用 Git 时间断言提交节点。本轮按用户要求汇总三位已有提交的成员，未提交成员暂不纳入；未列入不能解释为没有工作。分支继承关系、Mock 和常量数据也限制了验收结论，所有结论应限定在实际版本、测量环境和观察范围内。
+The integrated entry path uses actual backend accounts rather than the earlier mock flow. Registration returns a token, login establishes a session, and the current-user endpoint returns both account identity and username. The API layer stores and supplies the token for subsequent requests. Resource listing and creation call the backend and use the returned resource UUID when opening a workspace tab. This unifies the route identity, member API identity, and collaboration room identity instead of allowing separate demonstration values to drift apart.
 
-## 7. Conclusion
+The workspace can open documents and boards through a common shell while rendering different content components. A member button exposes resource membership without requiring users to construct API calls. The dialog is keyed by resource so state from one resource is not reused as if it described another. This matters for both correctness and explanation: an owner in one tab may be a viewer in another. The controls derive from the active resource's role, while backend enforcement remains decisive if a stale page or independent request bypasses the controls.
 
-本阶段形成了基础编辑器、认证/资源框架与 Mock、三列看板演示三类前端成果，并积累了编辑器冒烟摘要和看板测试记录。三人的贡献均可对应到提交；成员分支尚未合并，完整业务仍待集成与验收。工程经验是将交付边界和验收条件对应起来：格式操作、Mock 页面和示例看板各自解决部分问题，保存、真实授权和协同仍需单独实现及测试。
+The numeric account identifier is visible in the member dialog. Invitations use a positive integer format and do not reinterpret arbitrary text as a username. User search, email invitations, and organization-wide directories are outside the implemented scope. The modest interface is sufficient to demonstrate membership with accounts created for the test, but it introduces a usability step: an invitee must tell the owner their identifier. A later usability study should include that step rather than timing only the final button press.
 
-下一阶段优先补齐身份、文档与最低协同授权契约，接入保存和双端同步，再扩展看板和 AI。终期结论应以真实样本和实验数据更新，保留失败与限制，而不是用目标指标替代结果。当前稿可作为后续报告的正文基础，但尚不能视为完整课程终期交付。
+### 6.2 Collaborative editor lifecycle
 
-## Student Bio、Self-reflection 与贡献声明
+The editor creates a Yjs document and a Tiptap instance with collaboration enabled. Common nodes and marks come from StarterKit, with heading levels restricted to the visible toolbar choices. Its regular history extension is disabled in favor of the collaboration integration's history behavior. The toolbar reflects formatting state after transactions and selection changes. Character count is derived from editor text and refreshed on changes. These are interaction details of the application; the team did not implement the underlying rich-text engine.
 
-肖人元：对应角色 C，提交初始工程/文档骨架与基础编辑器；本阶段工作包括格式交互、路由与依赖整理、迁移边界检查和本地验证。
+The provider initially leaves editing disabled. A successful synchronized event enables editing only if the resource is writable and access has not been invalidated. Disconnection disables editing and displays a reconnecting state. Authentication failure produces a permission or login prompt. When the server sends `access-changed`, the component latches that state, disables the editor, disconnects, and asks the user to refresh or log in again. A later synchronized event cannot override that latch and re-enable a revoked session.
 
-吴凌云：Git 作者 `wly`，按产出对应 A 的前端框架职责；提交认证与资源页面、API/状态/守卫、公共导航及开发 Mock，为后续集成提供页面容器。
+On component teardown, the editor, provider, WebSocket provider, and shared document are destroyed. This release path matters when switching tabs or navigating away: otherwise obsolete listeners and connections could keep applying updates or requesting authorization. Selected browser tests exercise opening, writing, synchronizing, and refreshing text. They do not establish every keyboard shortcut, Chinese input-method composition sequence, clipboard format, or assistive-technology interaction. Those remaining checks are documented so a reviewer can separate tested lifecycle behavior from assumed library functionality.
 
-温尔轩：对应角色 F；提交看板页面与组件、测试方法及执行记录，为后续看板交互和团队回归提供基础。以上成员的学号、专业年级及吴/温个人反思未提供，不代拟为本人经历。
+### 6.3 Card editing and collaborative drafts
 
-个人反思草稿：实现编辑器后，我认识到组件能输入和用户故事完成之间仍有距离。最初迁移需要额外清理其他业务，这说明应先列出交付文件与依赖边界。后续需要把验证覆盖到完整工具栏、中文输入法和生命周期，并及时保存脚本、日志与小步提交。接入协同时，我需要主动确认文档数据、只读权限和保存状态，不能只等待其他模块完成后再集中联调。本段根据工作回顾整理，最终个人表述由本人确认。
+Card editing uses a local draft rather than binding every keystroke in a modal directly to shared state. Saving validates the required title and applies the fields the user actually changed. Cancelling abandons the draft. This interaction prevents an unfinished edit from appearing as a committed change on another participant's screen. It also gives a clear point for title validation and destructive confirmation. Assignee and date fields can be cleared, so an empty optional value is a meaningful update rather than an instruction to retain stale content.
 
-相对贡献：按上述五次提交记录三人的实际产出，保留编辑器原作者归属，不把继承代码重复计入吴凌云贡献。未提交成员本轮暂不纳入；不填写未经核定的比例或工时。统计规则见[贡献记录](../04-process/contributions.md)，AI 辅助整理时间也不作为 9 月已经发生的会议或实验活动。
+The save operation is careful about concurrent changes outside the user's edit. If another participant changes the description while the local user changes only the title, saving the title should not restore an old description from the original draft. Likewise, moving the card remotely should not be undone by an unrelated field edit. The implementation computes a patch from modified fields and checks that the card still exists. If another participant deleted it, the old modal does not recreate it. These behaviors are directly represented in regression scenarios.
+
+There is no complete conflict-resolution interface for two users intentionally changing the same field. Their updates follow the shared structure's resolution behavior. The project does not present a three-way textual merge or an audit history for card fields. This distinction is useful during the demonstration: preserving untouched remote fields is an implemented safeguard, while explaining and choosing between competing edits to one field is future work. The existing tests support the former claim without implying the latter.
+
+### 6.4 Movement, ordering, and column operations
+
+Movement changes a card's effective column and its ordering reference. Drag interactions cover same-column sorting, cross-column movement, and movement into an empty destination. A menu offers an alternative to dragging. Display normalization handles stale and duplicate references so the effective card is shown once according to its current destination. Stable identifiers keep edits attached to the same logical card even when its position changes. Selected concurrent-movement tests exercise this interpretation separately from the visible drag controls.
+
+The new column dialog supports creation and renaming with trimmed, required titles and a maximum of eighty characters. It can delete an empty column directly after the relevant confirmation interaction and requires an explicit checkbox when cards will also be deleted. The dialog shows the current affected count. If that count changes while the modal is open, confirmation resets, preventing a previous acknowledgement from being reused without noticing that the affected set has changed. Permission and stale-resource checks are repeated when applying an action.
+
+Column deletion uses each card's current `columnId` as the deletion criterion. Iterating only the deleted column's historical reference array could wrongly delete a card that had already moved to another column but left a stale reference. The revised operation removes cards still assigned to the target and cleans card references across columns when deleting a card. This is a concrete example of translating a concurrency concern into an application rule. It does not prove that all possible concurrent deletion and movement interleavings satisfy every desired invariant.
+
+Board initialization distinguishes a new board from an intentionally emptied one. A new resource starts with three empty workflow columns rather than demonstration cards. Removing all cards or all columns does not cause a later synchronization or reload to repopulate sample content. That behavior is important because an empty state can be an intentional outcome, especially after a deletion test. The browser regression includes both an empty board and a zero-column state so that initialization is not accepted solely from its first successful appearance.
+
+### 6.5 Member administration and read-only behavior
+
+The membership dialog lists current participants and shows the local numeric account identifier. Owners can add an account, change a nonowner between editor and viewer, or remove a member after confirmation. Owner rows are protected in both UI and service logic. Editors and viewers see the list without administration controls. Busy state suppresses duplicate submissions, errors remain visible, and successful operations refresh the list rather than relying only on an optimistic local row update.
+
+The removal endpoint is owner-only and returns an error for missing members. It does not silently remove the owner or treat a malformed account identifier as a successful operation. Existing upsert behavior also protects ownership. On the collaboration side, changing a member causes the old connection to lose its authorization assumption and close. The affected participant must refresh to establish a new valid role. This makes the visible transition conservative and avoids an obsolete metadata value independently re-enabling content editing.
+
+At a 375-pixel viewport, the dialog wraps controls and permits scrolling instead of expanding beyond the screen. Screenshots and browser assertions cover this particular mobile-sized layout, including member actions and card editing. They do not constitute a complete responsive-device certification. Full keyboard navigation, focus return, screen-reader announcements, and touch dragging merit further manual testing. The menu movement alternative and labelled controls are useful foundations, but accessibility acceptance requires observation across the intended interaction methods.
+
+### 6.6 Supported local operations
+
+The startup script prepares a three-service local environment and checks readiness. It uses project-local portable Java and Maven when available, otherwise documented system tools. Conservative JVM defaults make the backend build and runtime usable on this machine, with explicit environment overrides for other environments. Tool binaries, dependencies, databases, credentials, and logs remain outside version control. The release includes source, dependency locks, scripts, and selected sanitized evidence, not a copy of the user's running data.
+
+The script records process identity using more than a numeric PID. A later invocation can identify stale records without stopping an unrelated process that reused a PID. If none of the recorded processes match, the stale record is archived before startup. Shutdown similarly acts only on recorded identities that still match. This operational change is deliberately narrow: it supports repeatable local work without presenting the script as a general process manager. The tested machine already had tools and dependencies, so a completely fresh machine's download and installation path remains unverified.
+
+## 7. Development Process, Integration, and Ownership
+
+### 7.1 Three increments and the available chronology
+
+The course identifies three sprint ranges, W2–5, W6–9, and W10–13. The repository now contains a plan or retrospective document for each. A verified mapping between these teaching weeks and calendar dates is not available, so this report does not infer deadlines from the current date. It organizes delivered increments by their observable content and uses Git dates only for source events. A commit date is evidence that a snapshot was recorded, not that every associated task was performed on that exact day or discussed in a meeting.
+
+The first increment established the engineering and documentation skeleton, the initial editor, authentication-related frontend work, and a board demonstration. Xiao Renyuan's initial skeleton is recorded at `74bbb17`; the frontend submission at `018a5f7` preserves the requested migration scope. Wu Lingyun's `cbc4f81` adds account and resource frontend work, and Wen Erxuan's September commits add the board interface and test materials. The CRDT data work recorded under `Capybaza` is retained with its original author. These components were not yet one verified full-stack product at that stage.
+
+The second increment added the services needed to move beyond mocks and static demonstration data. Han Wenjian's authentication and permission work appears at `70b84d5`. Sun Ruiyan's resource/member and AI-gateway work appears at `18e731f` and `6daf57f`. Further board movement and testing work is recorded by Wen Erxuan. This created substantial modules, but a module's presence on a member branch did not prove end-to-end compatibility. Resource identifiers, response wrappers, service configuration, and collaboration authorization still needed integration.
+
+The third increment includes the November integration, card interface, later backend security changes, and the current repair and delivery work. Integration commits such as `ee42fa5` and `3c572d2` connect the earlier modules rather than replacing their authorship. The current branch also contains Han Wenjian's `89ffafa` and `15807a4` updates. The final local audit found an established-connection authorization defect, which prompted the repair and new regression probes. The sequence is a retrospective reconstruction from source evidence, not a claim that all three sprint reviews or retrospectives were held as specified.
+
+### 7.2 Integration practice and contract mismatches
+
+The main integration challenge was making independently plausible assumptions consistent. A frontend can compile while expecting a different response envelope from the real backend. A resource route can work with a local identifier while the permission callback expects a business UUID. A login abstraction can expose a username under an identifier-like name while a membership API needs the numeric account key. These are contract mismatches: they are not solved by merging files alone, and may remain hidden when each branch uses a mock of its own assumptions.
+
+The integrated startup and real-service browser tests provide a common execution path for those assumptions. Registering actual accounts and creating actual resources ensures the test uses values produced by the backend. Joining through the returned UUID exercises the callback and room naming together. Member invitation through the displayed account identifier exercises the identity distinction. Refreshing and restarting with fresh readers checks that content is not merely retained by the currently open page. Each scenario crosses a boundary that a single-component demonstration could avoid.
+
+Future integration should occur earlier and more frequently. A small vertical slice containing registration, one resource, one edit, one permission denial, and one reload would reveal more contract risk than a large collection of isolated mock screens. That recommendation follows from the observed integration boundaries; it is not a retrospective claim that the team already followed continuous integration throughout the project. The current GitHub Actions configuration adds useful automation, but it has not been executed remotely and will not automatically run merely because the code is hosted on Gitee.
+
+### 7.3 Records, burndown, and attribution
+
+The documentation includes earlier personal weekly records, a team work log, risk tracking, and sprint materials. Some records were reconstructed later at the user's request. They are labelled as retrospective organization where applicable and cannot serve as contemporaneous attendance evidence. A reasonable narrative timeline is not equivalent to a verified list of meetings, hours, or decisions. This report keeps source milestones separate from estimated daily activity and does not infer a member's effort from the number of commits carrying their name.
+
+The burndown directory contains an ideal plan and a checkpoint structure, but actual remaining-work measurements are incomplete. Blank values mean unknown, not zero remaining work. No actual Sprint 2, Sprint 3, or overall completion curve is invented to make the figures look finished. A valid burn chart would need a stated unit, an initial scope, dated observations, and a rule for scope changes. Members should supply original records if they exist; otherwise the submission should explain the missing evidence rather than draw a smooth fictional curve.
+
+Attribution follows traceable outputs. Wu Lingyun is confirmed as `wly`; Xiao Renyuan's student number is confirmed as 72610884; four student numbers are known. Han Wenjian's and Zhu Mendi's numbers remain pending. The mapping from `Capybaza` to Zhu Mendi remains unconfirmed and is not filled by assumption. Relative contributions require a shared explanation across implementation, testing, documentation, review, and coordination. The report therefore leaves percentages and personal reflections to the members instead of presenting generated statements as their own views.
+
+### 7.4 Coding-agent use and review status
+
+The repository's coding-agent contract calls for bounded tasks, repository context, tests, rationale, and a reviewable pull request. It also reserves ownership for the team: an owner must read the diff, challenge the output, and accept, revise, or reject it. The current assistance was authorized to advance the documented gaps, integrate updates, repair behavior, and prepare evidence and delivery materials. It did not authorize bypassing the contract's human review requirement by declaring automatic test success to be acceptance.
+
+The work is therefore packaged on `codex/submission-ready-20261121`, with a review-request draft and explicit limitations. A branch and a draft description are not an already-created or approved pull request. No review comment, owner acceptance, or remote CI result is fabricated. The proposed owner should inspect authorization timing, board deletion rules, credential handling, and evidence correspondence, and record real objections or changes. The agent-assistance log captures what was delegated and produced, while the final decision to merge and submit remains with the team.
+
+## 8. Evaluation Methodology
+
+### 8.1 Objectives and environment
+
+Evaluation asks whether the implemented local increment supports specified workflows, whether permission rules hold in selected independent-client scenarios, and how small shared updates propagate under controlled conditions. The evidence is split into build/data checks, browser integration, raw-protocol authorization, and synchronization measurements. This avoids combining unlike observations into a single inflated “test total.” It also lets a reviewer identify which result supports a specific claim and which part of the architecture that observation actually exercises.
+
+The recorded machine runs Windows 11, version 10.0.26100, with an Intel i7-11800H, sixteen logical processors, and approximately 15.79 GB of memory. The JavaScript runtime is Node 24.21.0; Java and Maven are JDK 17 and Maven 3.9.9. Browser checks use Edge 157.0.4341.60 through Chromium automation. The business service for audit runs separately on port 18080 with H2 data. Test collaboration services use isolated SQLite files and separate ports. The tests do not use the user's ordinary application database.
+
+No external model was invoked. Docker, MySQL deployment, public networking, and multi-device scenarios were not executed. The environment is sufficient to observe the implemented local behavior, but it is a favorable setting for network delay and operational reliability. Another machine may produce different latency values or installation issues. The scripts and evidence preserve enough detail to repeat the method, while the interpretation remains bounded by these conditions and by the workloads selected.
+
+### 8.2 Build and data-layer checks
+
+Frontend type checking and the production build pass. The build transforms 233 modules and reports a workspace bundle of approximately 617.83 kB, or 198.81 kB compressed. The over-500-kB warning is retained as a performance concern. A successful build establishes that the checked sources can be transformed and linked under this dependency set. It does not measure first interaction, prove that every route behaves correctly, or establish an acceptable download experience on a slower network.
+
+The Node test runner reports nine passing entries and no failures. Eight are explicit tests; one is an older discovered test module. Internal assertions inside that module are not counted again as independent runner tests. Data-level checks are useful for board projections and selected concurrent transformations because they can construct stale references without relying on difficult browser timing. Their scope remains selected transformations, not exhaustive model checking. The report uses the runner's actual accounting rather than adding nested assertion counts to enlarge the result.
+
+Maven packaging succeeds and compiles fifty-three source files. Its output states that there are no tests to run: no JUnit suite is present. Runtime REST and WebSocket probes exercise the packaged backend in integration, but they do not change that fact. Describing the build as a passing backend unit-test suite would be misleading. Adding service-level unit tests for membership and token lifecycle remains a useful next step, especially where integration probes currently cover only a few representative inputs.
+
+### 8.3 Browser integration method
+
+The browser script creates real accounts and resources against the isolated backend. It opens multiple browser contexts to exercise owner, editor, viewer, and other-user paths. It interacts with the visible controls for cards, columns, and members, observes changes on another client, and checks refresh behavior. This provides stronger evidence of integration than a static component render or a mocked API response. It also exposes accessible names and status messages as part of the automation contract.
+
+The final report contains thirty-four passing checks, no failed checks, and zero captured JavaScript errors. Covered paths include text synchronization, resource creation, card fields and cancellation, preservation of another user's untouched changes, stale deletion protection, same-column and cross-column movement, empty destinations, and column management. It also includes room isolation, permission behavior, a 375-pixel viewport, disconnection and reconnection, and fresh-reader recovery after a normal collaboration-service restart. The test file and JSON enumerate the exact scenarios rather than implying coverage of every possible input.
+
+Some intermediate failures came from selectors for the new column control and revoked-access status role. Those were automation mismatches; the selectors were corrected and the complete browser run was repeated successfully. In contrast, the earlier raw-provider revocation failure represented a product defect and was repaired in server logic. Keeping this distinction matters when interpreting an audit trail. Not every red test means a new product bug, but a test adjustment must not be used to conceal a genuine unauthorized update.
+
+### 8.4 Independent authorization probes
+
+The security script uses REST and raw collaboration providers so that a disabled button cannot make the test pass. A permitted editor is a positive control: if all writes were broken, rejected viewer writes alone would be uninformative. The probes include viewer read and denied write, nonmember access, missing and random tokens, owner protection, active demotion, logout and old-token reconnection, member removal, idle logout, token expiry, and authorization-backend interruption. Twenty assertions pass in the final archived run.
+
+The script signs short-lived tokens only for the isolated test backend using a test secret supplied through its environment. Tokens and secrets are not copied into the evidence. Expiry time values can be recorded without recording the credential itself. This setup permits a controlled expiry scenario, but is not a production token issuance path or a reason to run the probe against real accounts. Reproduction instructions explicitly require a dedicated backend and corresponding test configuration.
+
+Negative observations have finite windows. Many raw-write probes watch for 450 milliseconds and then verify that an unauthorized update has not propagated; a subsequent fresh connection is used where appropriate. Such a result supports denial in the tested sequence, not a proof that no delayed update could ever occur. Idle logout closure, removal closure, and expiry notification are recorded as particular observed delays. The methodology does not treat the polling interval as a mathematical guarantee over arbitrary request scheduling or network failure.
+
+### 8.5 Controlled synchronization experiment
+
+The synchronization experiment evaluates two and six connected clients, with three rounds for each scenario. Each round has ten warm-up operations followed by two hundred measured operations. A writer adds a uniquely identified marker to a shared map, and the harness waits until every other client observes that marker before starting the next measurement. The writer rotates among clients. This gives six hundred measured operations per client-count scenario and twelve hundred overall, excluding sixty warm-up operations from the latency sample.
+
+All client objects run in one Node process and use one monotonic `performance.now()` clock. The measured interval starts at the local write and ends when the last other client's callback observes the corresponding marker. It is therefore an all-peer propagation measure for this harness, not an estimate formed by subtracting unsynchronized machine clocks. It includes the local callback and protocol path, but no browser DOM update, human action, or rendered editor frame. Sequential measurement intentionally avoids ambiguous overlap between marker completion times.
+
+Each operation has a five-second timeout. Failed or timed-out operations would be reported separately rather than silently removed from the sample. The final run has no timeouts. The script records raw values in CSV and round summaries in JSON, using a nearest-rank P95 calculation. At the end, each scenario's replicas agree on six hundred thirty markers, including warm-up entries. This convergence check confirms receipt of the complete marker set under the test sequence; it does not establish board-field correctness or concurrent text-edit semantics.
+
+The design is reproducible but intentionally narrow. Shared event-loop scheduling, loopback transport, a tiny document, warm-up effects, and sequential writes all influence the values. Six clients do not model six independent users on separate machines. More clients producing a smaller measured P95 would not demonstrate better scalability because the experiment is not a controlled load-scaling study. The result can be compared with the local 500-millisecond threshold, while broader latency and capacity claims require different workloads and deployment measurements.
+
+### 8.6 Reproduction and artifact integrity
+
+The archived evidence directory contains the browser JSON, security JSON, latency JSON and CSV, and six application screenshots. Its manifest stores source and artifact SHA-256 hashes together with the base commit and an explicit working-tree flag. The earlier failed permission probe and browser snapshot remain in the parent directory. This arrangement allows a reviewer to inspect both the defect and the repaired result without replacing the historical record with the final green run.
+
+Reproduction begins with the documented local setup and a separate test backend. The verification script runs frontend type checks, Node tests, and the production build, with options for integration and evaluation. Security testing additionally requires the isolated backend's test signing configuration. Tests create accounts and resources, so the ordinary application database should not be used casually. The scripts clean up their child services, while diagnostic runtime files remain ignored. Only selected credential-free artifacts are included in the release.
+
+The source manifest is preserved as an observation-time record. Three module README files were revised afterward to match the current implementation; a release check records those documentation-only differences. Executable source, test harness, and workflow hashes remain subject to comparison. This avoids two errors: pretending the manifest describes every later sentence, or discarding useful functional results because unrelated prose changed. The final commit can be checked against the archived source list and the documented exceptions without requiring a redundant full functional run for report editing alone.
+
+## 9. Results and Interpretation
+
+### 9.1 Integrated behavior
+
+The combined build and runtime evidence supports a local end-to-end path: register or log in, create a document or board, invite another account, collaborate on content, maintain cards and columns, change permissions, and reopen persisted state. Browser and raw-provider checks both pass in the final run. This directly addresses the first engineering question about integration. The result goes beyond merely placing member branches in one directory because it exercises the returned account and resource identities through actual service calls and synchronization.
+
+The result remains bounded by tested scenarios. It does not establish universal browser compatibility, perfect recovery, or complete compliance with all backlog conditions. For example, content collaboration works in the selected paths while remote cursors are still missing. Card assignee text works as a field while account assignment and notifications do not exist. These distinctions matter more than an overall green status label. The acceptance matrix identifies which operational claims are supported and which broader stories remain only partially delivered.
+
+### 9.2 Permission repair outcome
+
+Before repair, an established connection could retain stale write capability after an access change. After repair, all twenty specified permission assertions pass, including positive editor behavior and independent denial probes. The tested unauthorized updates were not propagated. Active expiry, demotion, removal, and logout cause the relevant old connections to become unusable under the tested sequences. The frontend also stays disabled after the server's access-change signal rather than allowing a later synchronization event to restore editing.
+
+Observed idle logout closure was approximately 717.9 milliseconds, member-removal closure approximately 475.9 milliseconds, and active expiry notification approximately 586 milliseconds after the recorded expiry. These are individual observations, not measured worst-case bounds. They support the conclusion that the idle and lifecycle mechanisms operate in the audited setup. They do not eliminate the documented interval between authorization and a simultaneous revocation, nor prove behavior under every stalled request. Stronger transactional guarantees would require a redesigned permission barrier and additional evidence.
+
+### 9.3 Synchronization results
+
+| Clients | Round | Successful samples | Median (ms) | P95 (ms) | Maximum (ms) |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 2 | 1 | 200 | 5.063 | 6.559 | 9.823 |
+| 2 | 2 | 200 | 3.908 | 5.319 | 7.998 |
+| 2 | 3 | 200 | 3.398 | 4.569 | 7.427 |
+| 6 | 1 | 200 | 3.521 | 5.224 | 8.051 |
+| 6 | 2 | 200 | 2.962 | 4.077 | 6.382 |
+| 6 | 3 | 200 | 2.601 | 3.744 | 6.905 |
+
+Every round is below the local 500-millisecond target, with round P95 values from approximately 3.744 to 6.559 milliseconds. All twelve hundred measured operations succeed with zero timeouts, and each scenario converges on the expected marker set. These findings answer the controlled performance part of the third engineering question. They show that the integrated local path can exchange small updates promptly in this setup, including its authorization mechanism, without an observed timeout in the experiment.
+
+No inference of production capacity follows from these numbers. The later rounds are faster, and the six-client scenario is not slower than the two-client scenario, but runtime warm-up and scheduling can affect such a small local test. There is no randomized deployment trial or independent machine replication. Reporting the per-round distributions is more useful than selecting the fastest round or combining all observations into one promotional number. Raw values permit a reviewer to recompute the summary and inspect outliers.
+
+### 9.4 Unanswered value question
+
+The intended EVAL-01 comparison asks whether assisted task extraction achieves acceptable correctness and reduces total work, including correction. It was not executed. The implementation lacks the source-linked candidate and human-confirmation path, and the project has no completed participant dataset or scoring result. Consequently, targets such as at least eighty-percent precision or fifty-percent time reduction are not findings. They remain proposed criteria that may need refinement when the experiment is implemented and piloted.
+
+This absence changes how the project should be presented. The current evidence supports engineering feasibility of an authorized collaborative foundation. It does not validate the central product hypothesis that assistance reduces transcription effort. A seven-minute demonstration should spend its time on implemented behavior and show the missing workflow as future scope. Presenting the gateway source or a streaming protocol diagram as proof of user benefit would obscure the most important remaining question rather than answer it.
+
+## 10. Discussion and Threats to Validity
+
+### 10.1 Correctness beyond library guarantees
+
+The board illustrates why selecting a synchronization library is only part of application correctness. Stable identifiers, effective card ownership, ordering references, draft fields, and destructive actions interact under concurrency. The stale-reference deletion repair has a concrete rationale: a card that moved away should not be deleted because an old array still names it. Preserving another user's untouched draft field is similarly an application decision. These safeguards express intended behavior that would remain necessary even if the underlying library always converged exactly as designed.
+
+The current representation still deserves broader adversarial testing. A custom editor client could construct unusual shared-map values or large updates rather than using the normal form controls. The authorization layer constrains who may write, but is not a complete server-side board schema validator. Simultaneous column deletion and movement, repeated reconnection, and long histories could expose relationships outside the tested examples. Future work should define invariants in executable form and generate operation sequences, while keeping network authorization tests separate from data-model tests.
+
+### 10.2 Authorization and availability trade-offs
+
+Per-message callbacks make the current policy easy to trace: an established connection is not trusted solely because it once passed authentication. The cost is an external request before every inbound protocol message and additional idle traffic. A slow or unavailable business service can therefore interrupt otherwise healthy collaboration. The local marker results do not quantify callback throughput under many rooms, account changes, or a loaded backend. Production sizing would need measurements that vary connection count, operation rate, callback delay, and failure frequency.
+
+A possible future alternative is a short-lived authorization cache with a permission version or invalidation channel. Such a design could reduce request overhead but would need explicit rules for stale decisions and missed invalidations. Another alternative is serializing authorization changes and content application through a resource-level barrier. That could provide stronger ordering at the cost of coordination complexity. Neither is implemented here. The report records them as alternatives to evaluate, rather than using their names to imply that the present polling solution has their guarantees.
+
+Logout revocation also has a storage boundary. The backend blacklist is in memory, with cleanup behavior in the delivered backend update. Restarting the business service does not provide a demonstrated persistent revocation guarantee. The normal collaboration restart test concerns content and does not answer token-blacklist recovery. A public deployment should specify whether tokens remain valid after backend restart, how logout is represented durably, and which service owns revocation. That policy should be tested as a separate lifecycle requirement.
+
+### 10.3 Internal, construct, and external validity
+
+Internal validity is limited by finite scenario coverage and shared test infrastructure. A test can accidentally pass if it observes the wrong room, an unrelated stale value, or an overly short window. Positive controls, unique markers, fresh readers, isolated databases, and retained raw results reduce these risks without removing them. Some browser selector failures required correction, which also illustrates that automation is maintained software. A reviewer should inspect the assertions and fixture construction instead of treating the final pass count as self-explanatory.
+
+Construct validity concerns what was actually measured. Marker propagation represents receipt by callbacks, not the time until a user sees a changed card. A normal restart represents a controlled recovery sequence, not power-loss durability. Rejected unauthorized writes in selected windows represent observed policy enforcement, not a comprehensive penetration test. Explicit names and limitations help ensure that the reported construct matches the requirement subset being claimed. Where it does not match, the requirement remains open rather than being quietly redefined as satisfied.
+
+External validity is limited by one machine, loopback networking, one automated browser family, small data, and locally provisioned accounts. Larger teams, mobile networks, shared hosting, substantial documents, and simultaneous work may behave differently. The project's six-member context gives a sensible demonstration scale but is not a representative user sample. There are no interviews, production logs, or comparative participant outcomes supporting broad generalization. Reproduction on another environment would strengthen confidence in the method, while a deployed workload and user study would address different generalization questions.
+
+### 10.4 Process validity and responsible authorship
+
+Process claims face their own validity problem. Commit histories show authored snapshots, not attendance, time on task, or the quality of discussion. Retrospective weekly records can help members remember work, but cannot establish that a planning or review event occurred. Smooth burndown lines would be especially misleading without actual measurements. The report therefore exposes gaps in meeting, review, and contribution evidence rather than repairing their appearance with fabricated values. This may make the submission less complete, but makes its claims more reviewable.
+
+Generated prose creates a related ownership issue. An assistant can organize facts and draft explanations, but cannot supply a member's authentic learning experience or approval. Each member needs to confirm their identity, describe a real difficulty and decision, and justify contribution relative to the group. The owner must also understand the generated implementation well enough to explain and challenge it. Documenting these pending actions is not a replacement for them; it is a way to keep the remaining responsibility visible and prevent accidental misrepresentation.
+
+## 11. Remaining Work and Submission Plan
+
+### 11.1 Product priorities
+
+The immediate product priority is to preserve the verified foundation while closing high-value gaps incrementally. Remote cursors would improve awareness during text collaboration, but must not accidentally expose identities across rooms. Their implementation should follow the same membership lifecycle and teardown rules as content. Full keyboard and input-method checks should accompany editor work, because a collaboration demo based only on typed Latin text can overlook problems important to the intended users. These tasks can be bounded by observable acceptance scenarios before another broad feature is added.
+
+The AI interface should begin with a noncommitting preview and explicit cancellation. Generated content should not be inserted merely because a stream completed. A candidate task needs source evidence, editable fields, uncertainty handling, and an explicit human confirmation step. The board write must be checked against current permissions, with a clear response if the source or membership changes during generation. A virtual collaborator would need its own constrained authority and cancellation lifecycle. These are missing implementation tasks; obtaining a provider key alone would not complete them.
+
+Storage and operational work should define what “saved” means, coordinate backup of metadata and CRDT state, and test failure recovery independently from normal restart. The workspace bundle should be inspected for route or feature splitting, with loading measurements used to evaluate any change. Backend unit coverage should target membership protections and token transitions. None of these improvements should be claimed from the existing local pass counts. They require their own implementation and evidence because they address different risks from the scenarios already exercised.
+
+### 11.2 Evaluation priorities
+
+A broader synchronization experiment should vary data size, simultaneous writers, network delay, and service load, and should measure browser-rendered completion separately from protocol receipt. Reporting warm-up, timeouts, sample counts, and distributions should remain mandatory. A multi-device run would remove the shared-event-loop assumption, though it would require careful clock or round-trip measurement design. Fault experiments should include authorization delay, service restart, and interrupted storage, each with a clear expected outcome rather than a vague resilience label.
+
+EVAL-01 should follow only after the assisted workflow exists. The group should freeze representative notes, establish a reference task set with independent human judgement, and pilot the scoring rubric. Participants should perform both baseline and assisted tasks with ordering effects considered. Time should include reading, reviewing, correcting, and resolving missing fields. Accuracy, omissions, duplicates, and source correctness should be reported alongside completion time. Until then, the report can justify the experiment but cannot honestly predict its result or declare the original value proposition validated.
+
+### 11.3 Course materials and human review
+
+The delivery package contains the source review branch, report source and readable exports, an offline seven-minute presentation, a recording script, and test artifacts. The presentation timing is a planned allocation of four hundred twenty seconds, not evidence of a completed rehearsal. The video script is not an actual recording. The team should rehearse with two fresh accounts, keep any visible credentials private, and verify access to the chosen repository and artifacts before class. The course's GitHub hosting expectation versus the current Gitee repository also needs confirmation or an accepted mirror.
+
+For the report, approximately ten thousand body words are counted with a documented method that excludes tables, references, and personal reflection sections. This check is distinct from compliance with the official journal template. The HTML/PDF is a readable draft export, and the final submission should be checked in the required IEEE template. The members should supply missing student numbers, biographies, reflections, actual process evidence, and contribution explanations. Missing original data should remain acknowledged if it cannot be recovered; it should not be backfilled as if observed.
+
+The review branch is intended to make the final decision concrete. An owner should read the implementation and evidence, request changes where necessary, and record a real acceptance decision through the repository's review process. The remote workflow must run in a compatible host before remote CI success is reported. Only after those steps should the team decide what to merge and submit. Keeping review separate from preparation protects both technical quality and the members' ability to explain the work as their own responsibility.
+
+## 12. Conclusion
+
+DevCollab now has a runnable integrated local foundation combining real accounts, resources, collaborative text, a shared board, and resource membership. The most significant repair addresses stale authorization on established collaboration connections through awaited message checks, idle rechecks, and a latched frontend response. Card and column operations include concrete safeguards for stale drafts and references, while the supported startup and verification paths make the result easier to inspect and reproduce.
+
+The available evidence is substantial within its scope: successful builds, nine Node runner entries, thirty-four browser checks, twenty permission assertions, and twelve hundred controlled marker propagations with no timeouts. These observations support the selected local workflows and a narrow synchronization target. They do not establish universal security, production performance, crash durability, or an improvement in team productivity. The report preserves those boundaries and retains the earlier failure evidence so that the repaired result can be assessed honestly.
+
+The original vision still requires remote awareness, assisted candidate review, source-linked task creation, and a real user-value study. The course submission also needs authentic member statements, process evidence, formal review, rehearsal or recording as chosen, and template verification. The review package provides a concrete basis for that work. Completing it requires the team to challenge the implementation, confirm the evidence, and explicitly accept the resulting scope rather than treating automatic success as the final judgement.
 
 ## References
 
-以下为官方技术文档，查阅日期为 2026-10-13；不声称团队在 9 月已经查阅过这些具体网页。
+1. Yjs. Official documentation, accessed 21 November 2026. [Introduction and shared types](https://docs.yjs.dev/).
+2. Tiptap. Hocuspocus official documentation, accessed 21 November 2026. [Server hooks](https://tiptap.dev/docs/hocuspocus/server/hooks). The tested dependency is 2.15.3; current online documentation is not substituted for inspection of that version.
+3. Notion. Official help, accessed 21 November 2026. [Sharing and permissions](https://www.notion.com/help/sharing-and-permissions).
+4. Atlassian. Trello official support, accessed 21 November 2026. [Automation overview](https://support.atlassian.com/trello/docs/automation-overview/).
+5. Team 15. [Verification results and limitations](../05-evaluation/results.md), 21 November 2026; includes links to raw evidence.
+6. Team 15. [Architecture](../03-design/architecture.md), [authorization ADR](../03-design/adr/ADR-0002-authorization-model.md), and [CRDT ADR](../03-design/adr/ADR-0001-crdt-vs-ot.md).
+7. Team 15. [Contribution record](../04-process/contributions.md), [team chronology](../04-process/team-work-log.md), and [agent assistance](../04-process/agent-assistance.md).
 
-1. Tiptap. “StarterKit.” [官方文档](https://tiptap.dev/docs/editor/extensions/functionality/starterkit).
-2. Yjs. “Yjs Documentation.” [官方文档](https://docs.yjs.dev/).
-3. Tiptap. “Hocuspocus Server Hooks.” [官方文档](https://tiptap.dev/docs/hocuspocus/server/hooks). 当前网页版本可能高于仓库 v2.14 依赖范围，实施时需核对版本。
-4. MDN Web Docs. “Using server-sent events.” [技术文档](https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events/Using_server-sent_events).
-5. Team15 项目仓库. [018a5f7：提交sprint1，前端](https://gitee.com/Fenr1X/city-udg-software-engineering-project-team15/commit/018a5f7fc2bce53264dfe5aee81ce6bc03ab1d3b), 2026-09-28.
-6. Team15 项目仓库. [cbc4f81：吴凌云前端骨架](https://gitee.com/Fenr1X/city-udg-software-engineering-project-team15/commit/cbc4f81979b9604019bb37af70369b114c3d2d70), 2026-09-29.
-7. Team15 项目仓库. [00cb80d：温尔轩三列看板](https://gitee.com/Fenr1X/city-udg-software-engineering-project-team15/commit/00cb80d412095e32cc796fd39086745ec3268df7), 2026-09-30.
-8. Team15 项目仓库. [2be8f18：温尔轩测试计划与记录](https://gitee.com/Fenr1X/city-udg-software-engineering-project-team15/commit/2be8f18b41dccade1e090507c19a580e1df1cbb0), 2026-09-30；[测试原文归档](../05-evaluation/test-run-2026-09-29.md)，测试日期 2026-09-29。
+## Appendix A. Member Statements Awaiting Confirmation
 
-## 正式提交前的补证要求
+| Member | Biography | Personal reflection | Relative contribution and rationale |
+| --- | --- | --- | --- |
+| 吴凌云 | Pending member input | Pending member input | Pending group confirmation |
+| 韩文健 | Pending member input | Pending member input | Pending group confirmation |
+| 肖人元 | Pending member input | Pending member input | Pending group confirmation |
+| 孙瑞延 | Pending member input | Pending member input | Pending group confirmation |
+| 朱门第 | Pending member input | Pending member input | Pending group confirmation |
+| 温尔轩 | Pending member input | Pending member input | Pending group confirmation |
 
-将真实作者信息、后续 Sprint 产出与评审、实际燃尽、三项评估原始数据及局限补入对应章节；按课程模板排版并核对字数要求。当前未提供的资料已明确说明，不能用虚构姓名、会议、指标或验收签字填满终期稿。
+Each statement should identify an actual responsibility, a linked output, a decision or difficulty the member can explain, what they learned, and a justified contribution assessment agreed by the team. This is a collection guide, not a set of declarations already made by the members.
+
+## Appendix B. Process Evidence Still Required
+
+Actual sprint and overall burndown observations, original weekly meeting records and attendance, authentic review outcomes, and final owner acceptance have not been supplied. Existing plans and retrospective summaries must not be relabelled as those observations. See the [burndown notes](../04-process/burndown/README.md) and [submission status](submission-status-2026-11-21.md) for the current gaps. Earlier frontend-stage materials are preserved in the archive and are historical, not the current integration report.

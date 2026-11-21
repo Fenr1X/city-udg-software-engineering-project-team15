@@ -54,3 +54,19 @@ export async function getDoc(docId: string) {
   const { data } = await api.get(`/api/docs/${encodeURIComponent(docId)}`)
   return normalizeDoc(data as DocResponse)
 }
+
+export interface DocMember {
+  userId: string | number
+  username: string
+  role: DocRole
+}
+export async function listMembers(docId: string): Promise<DocMember[]> {
+  const { data } = await api.get(`/api/docs/${encodeURIComponent(docId)}/members`)
+  return data
+}
+export async function setMember(docId: string, userId: string, role: 'editor' | 'viewer') {
+  await api.post(`/api/docs/${encodeURIComponent(docId)}/members`, { userId, role })
+}
+export async function removeMember(docId: string, userId: string) {
+  await api.delete(`/api/docs/${encodeURIComponent(docId)}/members/${encodeURIComponent(userId)}`)
+}

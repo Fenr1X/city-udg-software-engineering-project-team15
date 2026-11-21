@@ -5,7 +5,15 @@ $run = Join-Path $repo '.local-run'
 $stateFile = Join-Path $run 'processes.json'
 New-Item -ItemType Directory -Force -Path $run | Out-Null
 if (Test-Path $stateFile) {
-    throw 'Run scripts/stop-local.ps1 before starting again.'
+    $recorded = @(Get-Content -Raw -Encoding UTF8 $stateFile | ConvertFrom-Json)
+    foreach ($service in $recorded) {
+        $process = Get-Process -Id $service.Id -ErrorAction SilentlyContinue
+        if ($process -and $process.StartTime.ToUniversalTime().Ticks -eq [long]$service.StartTicks -and $process.Path -eq $service.Executable) {
+            throw 'Run scripts/stop-local.ps1 before starting again.'
+        }
+    }
+    # A reboot or exited process may leave an obsolete record. Keep it for diagnosis.
+    Move-Item -LiteralPath $stateFile -Destination (Join-Path $run ("processes-stale-{0}.json" -f (Get-Date -Format 'yyyyMMdd-HHmmss-fff')))
 }
 foreach ($port in @(8080, 1234, 5173)) {
     if (Get-NetTCPConnection -State Listen -LocalPort $port -ErrorAction SilentlyContinue) {
@@ -36,6 +44,10 @@ if (!$SkipBuild -or !(Test-Path $jar)) {
     if (Test-Path $portableMaven) { $maven = $portableMaven }
     else { $maven = (Get-Command mvn.cmd -ErrorAction Stop).Source }
     $oldJavaHome = $env:JAVA_HOME
+    $oldMavenOpts = $env:MAVEN_OPTS
+    if (!$env:MAVEN_OPTS) {
+        $env:MAVEN_OPTS = '-Xms16m -Xmx192m -Xss256k -XX:MaxMetaspaceSize=128m -XX:+UseSerialGC -XX:ActiveProcessorCount=2 -XX:ReservedCodeCacheSize=32m'
+    }
     $env:JAVA_HOME = Split-Path (Split-Path $java -Parent) -Parent
     Push-Location (Join-Path $repo 'code/backend')
     try {
@@ -44,7 +56,7 @@ if (!$SkipBuild -or !(Test-Path $jar)) {
         if (Test-Path $localSettings) { $mavenArgs += @('-s', $localSettings) }
         & $maven @mavenArgs package
         if ($LASTEXITCODE -ne 0) { throw 'Backend build failed.' }
-    } finally { Pop-Location; $env:JAVA_HOME = $oldJavaHome }
+    } finally { Pop-Location; $env:JAVA_HOME = $oldJavaHome; $env:MAVEN_OPTS = $oldMavenOpts }
 }
 
 $script:services = @()
@@ -78,7 +90,11 @@ function Wait-Service($process, $url, $expectedStatus = 200) {
     throw "Service did not become ready: $url. Check logs under $run"
 }
 try {
-    $backend = Start-ServiceProcess 'backend' $java "-jar `"$jar`" --spring.profiles.active=standalone --server.port=8080" "$run/backend"
+    $localJavaOptions = $env:DEVCOLLAB_JAVA_OPTS
+    if (!$localJavaOptions) {
+        $localJavaOptions = '-Xms32m -Xmx192m -Xss256k -XX:MaxMetaspaceSize=128m -XX:+UseSerialGC -XX:ActiveProcessorCount=2 -XX:ReservedCodeCacheSize=32m'
+    }
+    $backend = Start-ServiceProcess 'backend' $java "$localJavaOptions -jar `"$jar`" --spring.profiles.active=standalone --server.port=8080" "$run/backend"
     Wait-Service $backend 'http://127.0.0.1:8080/api/users/me' 401
     $collab = Start-ServiceProcess 'collab' $node "`"$repo/code/collab-server/index.cjs`"" "$run/collab" @{ PORT = '1234'; BACKEND_URL = 'http://127.0.0.1:8080'; SQLITE_DB = "$run/collab/hocuspocus.sqlite" }
     Wait-Service $collab 'http://127.0.0.1:1234'

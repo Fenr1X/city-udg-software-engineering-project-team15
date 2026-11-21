@@ -7,6 +7,7 @@ import { useWorkspaceStore } from '../stores/workspace'
 import { onReconnect } from '../services/feedback'
 import WorkspaceToolbar from '../components/workspace/WorkspaceToolbar.vue'
 import WorkspaceTabs from '../components/workspace/WorkspaceTabs.vue'
+import MemberDialog from '../components/workspace/MemberDialog.vue'
 import BoardPanel from '../components/workspace/BoardPanel.vue'
 import TiptapEditor from './TiptapEditor.vue'
 
@@ -21,6 +22,7 @@ const workspace = useWorkspaceStore()
 const detail = ref<DocInfo | null>(null)
 const loading = ref(false)
 const loadError = ref('')
+const showMembers = ref(false)
 let requestSeq = 0
 let stopReconnect: (() => void) | null = null
 
@@ -28,6 +30,7 @@ const doc = computed<DocInfo | null>(() => detail.value)
 const activeTabId = computed(() => props.docId)
 
 async function load(docId: string) {
+  showMembers.value = false
   const seq = ++requestSeq
   // 重新确认成员权限后再连接协同服务，缓存标签不作为授权来源。
   detail.value = null
@@ -115,6 +118,7 @@ function closeAll() {
       @reload="reload"
       @close="closeCurrent"
       @close-all="closeAll"
+      @members="showMembers = true"
     />
 
     <WorkspaceTabs
@@ -148,6 +152,7 @@ function closeAll() {
       <TiptapEditor v-else-if="doc.docType === 'doc'" :key="`doc-${doc.docId}`" :doc-id="doc.docId" :read-only="doc.role === 'viewer'" :ws-url="doc.wsUrl" />
       <BoardPanel v-else :key="`board-${doc.docId}`" :doc="doc" />
     </main>
+    <MemberDialog v-if="showMembers && doc" :key="doc.docId" :doc="doc" @close="showMembers = false" />
   </div>
 </template>
 

@@ -10,6 +10,31 @@ const { SQLite } = require('@hocuspocus/extension-sqlite')
 const port = Number(process.env.PORT || 1234)
 const BACKEND_URL = process.env.BACKEND_URL || 'http://127.0.0.1:8080'
 const INTERNAL_KEY = process.env.COLLAB_INTERNAL_KEY || 'dev-internal-key-change-me'
+const AUTH_TIMEOUT_MS = 2000
+const AUTH_RECHECK_MS = 1000
+
+function deny(context, connection) {
+  if (context.closed) return
+  context.closed = true
+  connection.readOnly = true
+  connection.sendStateless(JSON.stringify({ type: 'access-changed' }))
+  connection.close({ code: 4403, reason: 'Access changed; reload to reconnect' })
+}
+
+// No cached decision on incoming messages: an established socket is not a grant.
+async function reauthorize(context, connection, documentName) {
+  if (context.closed) throw new Error('access closed')
+  try {
+    const auth = await authorizeWithBackend(context.token, documentName)
+    if (context.closed || !auth.allowed || auth.role !== context.user.role) {
+      throw new Error('access changed')
+    }
+    connection.readOnly = Boolean(auth.readOnly)
+  } catch {
+    deny(context, connection)
+    throw new Error('access denied')
+  }
+}
 
 /**
  * 回调业务后端校验用户对文档的访问权限。
@@ -18,6 +43,7 @@ const INTERNAL_KEY = process.env.COLLAB_INTERNAL_KEY || 'dev-internal-key-change
 async function authorizeWithBackend(token, documentName) {
   const url = `${BACKEND_URL}/api/collab/authorize?docId=${encodeURIComponent(documentName)}`
   const res = await fetch(url, {
+    signal: AbortSignal.timeout(AUTH_TIMEOUT_MS),
     headers: {
       Authorization: `Bearer ${token}`,
       'X-Collab-Internal-Key': INTERNAL_KEY,
@@ -43,11 +69,34 @@ const server = Server.configure({
       }
       // viewer 协议层只读
       connection.readOnly = Boolean(auth.readOnly)
-      return { user: { id: auth.userId, name: auth.username, role: auth.role } }
+      // Context stays on the server; never send or log the bearer token.
+      return { token, closed: false, user: { id: auth.userId, name: auth.username, role: auth.role } }
     } catch (err) {
       console.error('[collab] authorize failed:', err.message)
       throw err
     }
+  },
+
+  async beforeHandleMessage({ context, connection, documentName }) {
+    await reauthorize(context, connection, documentName)
+  },
+
+  async connected({ context, connectionInstance, documentName }) {
+    // Idle sessions must also lose read access after logout/removal/expiry.
+    let checking = false
+    const timer = setInterval(async () => {
+      if (checking || context.closed) return
+      checking = true
+      try { await reauthorize(context, connectionInstance, documentName) } catch {}
+      finally { checking = false }
+    }, AUTH_RECHECK_MS)
+    timer.unref()
+    connectionInstance.onClose(() => {
+      context.closed = true
+      clearInterval(timer)
+    })
+    // Cover changes that happened while the document was loading.
+    try { await reauthorize(context, connectionInstance, documentName) } catch {}
   },
 
   async onConnect(data) {

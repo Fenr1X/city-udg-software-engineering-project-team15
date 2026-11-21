@@ -108,12 +108,13 @@ export function deleteColumn(doc: Y.Doc, columnId: string): string[] {
       return
     }
 
-    const column = columns.get(index) as Y.Map<any>
-    const cardIds = column.get('cardIds') as Y.Array<any>
-    cardIds.toArray().forEach((cardId) => {
-      cards.delete(cardId)
-      deletedCardIds.push(cardId)
-    })
+    // 以当前归属为准，避免并发移动留下的旧引用误删其他列卡片。
+    for (const [cardId, card] of Array.from(cards.entries())) {
+      if (card.get('columnId') === columnId) {
+        deleteCard(doc, cardId)
+        deletedCardIds.push(cardId)
+      }
+    }
     columns.delete(index, 1)
   })
   return deletedCardIds

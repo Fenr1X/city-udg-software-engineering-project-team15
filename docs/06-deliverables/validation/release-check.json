@@ -1,0 +1,272 @@
+{
+  "checkedAt": "2026-11-21T14:37:27.382075+00:00",
+  "baseCommit": "b44112cf07439d3149e0931d907315c0fcaa8eae",
+  "branch": "codex/submission-ready-20261121",
+  "checks": {
+    "markdownLinks": true,
+    "jsonParse": true,
+    "sourceSnapshot": true,
+    "evidenceArtifacts": true,
+    "evidenceCounts": true,
+    "wordCount": true,
+    "pdfReadability": true,
+    "browserExport": true,
+    "workflowYaml": true,
+    "powershellSyntax": true,
+    "addedTextCredentialPatterns": true,
+    "runtimeFilesExcluded": true,
+    "gitDiffCheck": true
+  },
+  "markdown": {
+    "files": 56,
+    "localLinks": 147,
+    "broken": []
+  },
+  "json": {
+    "files": 10,
+    "errors": []
+  },
+  "manifest": {
+    "sourceEntries": 122,
+    "artifactEntries": 10,
+    "documentationOnlyChanges": [
+      {
+        "path": "code/backend/README.md",
+        "testedSha256": "39b2ff68dfb9c9577802363e9bca804b13904d6fdc4de012156ed95a4872335f",
+        "currentSha256": "c9d633e074af1f7b7da78e97ac144a1f2d99034f71795d2bfdb227406c3e76b3"
+      },
+      {
+        "path": "code/collab-server/README.md",
+        "testedSha256": "411dcc8e655e44037e34422506d399152dfce09134e12b38c253fb78174a8251",
+        "currentSha256": "4bb8be243f9c1def275b3c5f9ef75ce2b1520a3d4aa485a5c54f71929c00c2ff"
+      },
+      {
+        "path": "code/frontend/README.md",
+        "testedSha256": "8d6c08f9e19fd3dafb3f4eebbfe1b4ae901cf2058a20a33b92232e8a07bca87b",
+        "currentSha256": "5be874c41efc00f19e3fdba158391a883b9fa2757f676c4dee0c9e09f659c575"
+      }
+    ],
+    "unchangedSourcesSha256Lf": {
+      "code/frontend/src/components/kanban/ColumnDialog.vue": "044bb0dce43993e18a0ef53e393eba608c25591d1b53807a4b9af394df960977",
+      "code/frontend/src/components/workspace/MemberDialog.vue": "e31538761bed12ae8225b283575f4eaee985bb41b5352e59bf30f7072ffcb616",
+      "code/frontend/tests/collab-harness.mjs": "5d5aa57bee6453b320376c819e8c6e968bc8a9543e9e0b9f09cbc70c8bf432d2",
+      "code/frontend/tests/collab.evaluation.mjs": "b90d16707b1f8d76181d6f92f7ed73dbb71f67b66bcfbdf0284dc4b2a1c396c4",
+      "code/frontend/tests/security.e2e.mjs": "b0b98b10df0d82afb1086c48b2161eefe62c92f3b998a1ac9cd669217dbad702",
+      "scripts/verify-local.ps1": "2b14317301c4c520f1221c31ea624ef6cf59e45b830d6931221915eb4be5bc4b",
+      ".github/workflows/ci.yml": "4720ddedd8a69ac6abf7529371d9f4acb373c66f598944cc86896d2e19258e7f",
+      "code/backend/.dockerignore": "81fd297a87ffa804ba488a00e6d85837c709bf72504626ddbd6ff26dfd856b55",
+      "code/backend/Dockerfile": "a5b8ce9ab5ef999542bd43ee6d63764715b11c10aa575259e7d04236cca6d713",
+      "code/backend/pom.xml": "0632adbc8972f28bfd7a89afcf6270696cbd8d7fd9581b71a9a1795b0c785fa7",
+      "code/backend/src/main/java/com/example/collabdoc/CollabDocApplication.java": "bc9784ca2d5faf90e6ceb41285df82dd6e80f58297c745ce1bba25532da68666",
+      "code/backend/src/main/java/com/example/collabdoc/annotation/CurrentUser.java": "4bd24b3cb15d81021ef0ec8855fe6567d25c204d8a04b4c1a788646e1037a0f9",
+      "code/backend/src/main/java/com/example/collabdoc/annotation/RequireRole.java": "3c7e7454b23c3b0dcff8d8f711933c810b8da984c66c25b9b8da082b625589cb",
+      "code/backend/src/main/java/com/example/collabdoc/aop/RequireRoleAspect.java": "a34a06925a02b5c5ba650de345c985094c766d0333eb90b85371596fd7aaa545",
+      "code/backend/src/main/java/com/example/collabdoc/common/ApiResponse.java": "68a196ec6a12a4037f45d5d9c7538272a2ba922a2380a5215dc019eaa29fa593",
+      "code/backend/src/main/java/com/example/collabdoc/common/BusinessException.java": "856ffbef8c6e05338590aaade3b3527f1d6572dece9ceeb24307a9c8094251d4",
+      "code/backend/src/main/java/com/example/collabdoc/common/ErrorCode.java": "3fd594a7c171b10ff8f9f58f8b84a2c99dcb9628994227d618be1c44a1ae022e",
+      "code/backend/src/main/java/com/example/collabdoc/config/CorsConfig.java": "f6e0e0a30ac99b8ca899997f8d8cc1d056786cd6178f157c1bc3132b09106cf9",
+      "code/backend/src/main/java/com/example/collabdoc/config/CurrentUserArgumentResolver.java": "38248c31368503b830c422d2f8d458fad343a8fe0d8d52d74c94335f103b6a66",
+      "code/backend/src/main/java/com/example/collabdoc/config/LlmProperties.java": "c6a43d258ce4a4ffa308a0be6674c8b9fc42f840ba60ba91ae6b5898eda36955",
+      "code/backend/src/main/java/com/example/collabdoc/config/MyBatisPlusConfig.java": "9c8937c8f460f76e152f945998a28829fba5e1fb5f3f720f3f9c865c2bd0f117",
+      "code/backend/src/main/java/com/example/collabdoc/config/SecurityConfig.java": "07abc285160fc0f49adcccdfe75aa4ab259b884825ff13a9458ba6460320756e",
+      "code/backend/src/main/java/com/example/collabdoc/config/WebMvcConfig.java": "fc99869d04202d8010fda8454569c83aa7eb1b1924162bafe66f20e72fba00ec",
+      "code/backend/src/main/java/com/example/collabdoc/controller/AgentController.java": "7bfe3dff7813d2c02b317a55a7dc18f84dc01dbaaed7c78f2307d8fb66872d64",
+      "code/backend/src/main/java/com/example/collabdoc/controller/AuthController.java": "22fb3c3b7ff16554a7647499cf7c652c8dbc3bbd3e74742f5f91ea0458097024",
+      "code/backend/src/main/java/com/example/collabdoc/controller/CollabController.java": "0795040a08fd01cbff5852b40e03bfcde0d77692b5fb6deff62b983a5dd1376e",
+      "code/backend/src/main/java/com/example/collabdoc/controller/DocController.java": "481c7ddac9c35fb4be395603b3bcac2aa33c4584a0e7b21fb38af66a094d606f",
+      "code/backend/src/main/java/com/example/collabdoc/controller/UserController.java": "15f1fcce088ee72a10008f48195e5581040d086c53ed16a2931140bf53653fab",
+      "code/backend/src/main/java/com/example/collabdoc/domain/DocDocument.java": "174c11f70987d9a598ba48455aeb7bf7bc8bfef5b2d9f46c97c8d80b397dc59a",
+      "code/backend/src/main/java/com/example/collabdoc/domain/DocMember.java": "3134bbb78fc60f3eb396224fe871358f8540657153bff4c9c5ffe547883d9ba3",
+      "code/backend/src/main/java/com/example/collabdoc/domain/User.java": "7434ce2fd75a6ff07db2ed41cd4eb8f2b56e0ab06598d6ff02fd1b293f893af2",
+      "code/backend/src/main/java/com/example/collabdoc/dto/AddMemberRequest.java": "3a2bad2876bcd0c9a0f78a9ca2f6e5f77305096feb5ca32e57c0000e3eea59bf",
+      "code/backend/src/main/java/com/example/collabdoc/dto/AgentRequest.java": "5452a01f4b9984dcff5d0a5412d004d185ae076d4e0b8db52972f60d706831c2",
+      "code/backend/src/main/java/com/example/collabdoc/dto/AgentResultVO.java": "71b85be1f675b583e5043762766a831a61a07a7e08e71136796bc86f7cde0138",
+      "code/backend/src/main/java/com/example/collabdoc/dto/CollabAuthResponse.java": "b27135d7c1017b38c57f69696e8c983bee7003e789b5526e608c379ba32544b6",
+      "code/backend/src/main/java/com/example/collabdoc/dto/CreateDocRequest.java": "8caa1fbac858a39d0e3499f2a9fd4f7fe38ef4fde675f61f340f78f630852bf6",
+      "code/backend/src/main/java/com/example/collabdoc/dto/DocDetailVO.java": "0f3d83b4d7b8a1b1cacb52feb77f78d0ed22341d778d034194df5284be4d5659",
+      "code/backend/src/main/java/com/example/collabdoc/dto/DocMemberVO.java": "ccb29b5b4f71e3ab760cdb23bd8b94f721d5080be47ef0117200b935313c8a13",
+      "code/backend/src/main/java/com/example/collabdoc/dto/DocVO.java": "574f1997dd2ff425a62c1a61125ed0564cc7f6ffe682de4eaebe161ef1d2290d",
+      "code/backend/src/main/java/com/example/collabdoc/dto/LoginRequest.java": "a731983ee27bd3f66967d45733bc61e4636ffe03b4afa282732113136a57a788",
+      "code/backend/src/main/java/com/example/collabdoc/dto/RegisterRequest.java": "edcdd53a88356bd78fc876ae965583a3f444f8038411971cc4cd17a3881c1936",
+      "code/backend/src/main/java/com/example/collabdoc/dto/TokenResponse.java": "a48d9bf346e7897a92d2507a5d6ac1a107e1fbccab785978f8639750b26f0b93",
+      "code/backend/src/main/java/com/example/collabdoc/dto/UpdateDocRequest.java": "728caafcaabe385e323097555a5457d880f0a7d0b59b2d7010cff1a50b43ef0d",
+      "code/backend/src/main/java/com/example/collabdoc/dto/UserInfoDTO.java": "c8740884cea41621e44a5c7528f71fc97628bb6d3982c7ae4c46cd52f9f696bc",
+      "code/backend/src/main/java/com/example/collabdoc/exception/GlobalExceptionHandler.java": "3cd3bbe4dea78860acb3e63a78ba352cc3d698f858527c6bbd7ebd4df17f0d91",
+      "code/backend/src/main/java/com/example/collabdoc/mapper/DocDocumentMapper.java": "0921751da12249cb2d9395b98356cc37d2d0eaaaf9c181a13389346ad753c64f",
+      "code/backend/src/main/java/com/example/collabdoc/mapper/DocMemberMapper.java": "02b31a1f04538565f7b89fb9377fce8adc290f235c1cc036f88e2ab1ac4eecc8",
+      "code/backend/src/main/java/com/example/collabdoc/mapper/UserMapper.java": "3ee12c9b2c07b7bb187fdb856bf8a4d4c2554445827e7f455dbbfcb3c403a6e5",
+      "code/backend/src/main/java/com/example/collabdoc/security/CurrentUser.java": "7f6323f5b771c209ace0c0331b7670f5bba618a74272eff3f37e2b7b6b6a5910",
+      "code/backend/src/main/java/com/example/collabdoc/security/JwtAccessDeniedHandler.java": "5a65b8daeffbde81eab76f6fd570b3f7c481fb7356f08ca33889ffdc595584ac",
+      "code/backend/src/main/java/com/example/collabdoc/security/JwtAuthFilter.java": "3a05e3b6acfd218c3fb0182b52bfa22f9420cb7e770ba646203c14ce398e98d2",
+      "code/backend/src/main/java/com/example/collabdoc/security/JwtAuthenticationEntryPoint.java": "b87db3a368e2239c0063391351816aba127c129945ea34544edc1d9d52b70737",
+      "code/backend/src/main/java/com/example/collabdoc/security/JwtTokenException.java": "9822c8daf0b0af0c325cf41eee092c56670d28d9babfb8a4f66fd95c0c18d328",
+      "code/backend/src/main/java/com/example/collabdoc/security/JwtTokenProvider.java": "a01208279440955aca104e6a0b759cc545a2e6f38a83f9b3d3dcf23772c91983",
+      "code/backend/src/main/java/com/example/collabdoc/security/TokenService.java": "f2f91124848bf2a3fa3832dfcaae292cb5cbd2f1f95caef7b16d87b1c14dc2b7",
+      "code/backend/src/main/java/com/example/collabdoc/service/AgentService.java": "6abe73949e050e0b202078e499e275b0243d891a082ee54a22e9be41d20d6073",
+      "code/backend/src/main/java/com/example/collabdoc/service/AuthService.java": "38f8a6b7f0ee99b1fbdc8eba41edbb5ed95c93069f00bfa863a10931fd4dbf71",
+      "code/backend/src/main/java/com/example/collabdoc/service/DocMemberService.java": "eff5357526a89af7dcdde9fb51c16e029b9fb2c6f0efcab80179c22b6c47476d",
+      "code/backend/src/main/java/com/example/collabdoc/service/DocumentService.java": "02476bb659d4e5a37c72b42ecf8aa4355953725bbb4049eb5a2ddee6ea028817",
+      "code/backend/src/main/java/com/example/collabdoc/service/LlmService.java": "85973c93c5a5e7fbf7d230bba8659c226d4bd4d7b9dda491912f61b21b19d35c",
+      "code/backend/src/main/java/com/example/collabdoc/service/PermissionService.java": "4d34e7ec974c8c66d3fec8f81ec930727884fe07289b139c77435535a313173c",
+      "code/backend/src/main/java/com/example/collabdoc/service/PromptTemplateService.java": "f8af5ab3682a3cf5869cc9b34f0ef549aaa2d2503ba5e7950bfe42fc6770c3e1",
+      "code/backend/src/main/java/com/example/collabdoc/service/UserService.java": "8d93744c0a3b846280bcc5e2fced19097cd3adc7af1ad4fda7cf088af30b8d87",
+      "code/backend/src/main/resources/application-dev.yml": "73b0da552b2a4823768a4a3f1cac3578a5022185565c3fbd783795a5ed26145b",
+      "code/backend/src/main/resources/application-prod.yml": "756063b999d2285c1c0683bc33fc2c314ed1917f8df03ba0276a87bb9ffac825",
+      "code/backend/src/main/resources/application-standalone.yml": "3ffcff44706eb1db9473c2b8b6193e1344177a1220af3f01c8870fe02927cc9e",
+      "code/backend/src/main/resources/application.yml": "289407c9574a715b3ace5eb6d9e5f3a61fd9d542db956bb0f25c3b4b78ed406f",
+      "code/backend/src/main/resources/db/migration/V1__init.sql": "a562969cbfbb9702df68a0e85e324cc4d3759670ed20d00f1bcd1aa970c38cb4",
+      "code/backend/src/main/resources/db/migration/V2__demo_seed.sql": "bf76d57fe3175de99e885265e1cda0d760cdd4c1f0e38ccd36ec5d86e1a4b879",
+      "code/backend/src/main/resources/db/standalone/V1__init.sql": "cc22eb97fd893d7fd73290f451e320251b22623ed9bce74e4ab31be532eb30b6",
+      "code/backend/src/main/resources/prompts/continue.txt": "aa9658937bfde677ca2864b44b5db634e4b109628ec64ee84e2998c934ee3af4",
+      "code/backend/src/main/resources/prompts/polish.txt": "edf8949da3dc2b45299cb36dcbdd4181f21fc080347207e7fd87b7167fada26d",
+      "code/backend/src/main/resources/prompts/summarize.txt": "7fb08b536767661deebfee8090bbd62cdbef8d838c9770eb6914a40e2346bb4b",
+      "code/backend/src/main/resources/prompts/translate.txt": "2f4cc284aa875e9e1504b50681064b5720d3677599a2d6351d01613908248d5c",
+      "code/collab-server/Dockerfile": "835289330ac701d9bd3b835352a69f3c56d75b14f50e8a3b35adad8332963f8e",
+      "code/collab-server/index.cjs": "f89c100a044c529ddb374951768caa37c60844a88a32954dbefac43d5eaa9851",
+      "code/collab-server/package-lock.json": "56dfe3f7b3a0f644f93f44aca5ac4315aafefac46c73f0bf6a0adcbb25b7bd89",
+      "code/collab-server/package.json": "1034f149f25c3645711d8c2e7103e24d6969211e32d764123dea3809e30fb507",
+      "code/frontend/index.html": "0e113732eabca8d0f2b1ab61207c29bddc65fb6bc66c9f78d09f26310e859beb",
+      "code/frontend/package-lock.json": "c80e4337b22e6d3a2465488622d0dc1d50b7b457e8e126bb09f9c30224adf0ff",
+      "code/frontend/package.json": "05305eecf6bab97d758ffd8308804df5f583b983b542b459d41050e8f7ad67a5",
+      "code/frontend/src/App.vue": "48b33ca8240f6360d6e7e51079f194ce7c7666d73f84cd29da2d89532a271e43",
+      "code/frontend/src/api/auth.ts": "bf34c57041812b96ec3afdc674d2aac4624f362c5512b436dbb97cfb7be81b5b",
+      "code/frontend/src/api/board.ts": "be3d5dee2552b8dca006472b084c2bccbd3ebe4ed15402ee60a9e202480a3c5f",
+      "code/frontend/src/api/client.ts": "427ba9575ba647f3e39abb650a86c8f216592ec2233d2e2d3964ce40c38714ee",
+      "code/frontend/src/api/docs.ts": "1edfd597b15bd375ea8105ca5b72039a3751f7dcc1b8ca23e91a0c13188738ca",
+      "code/frontend/src/api/mock.ts": "ec598cb06c06f8b1727d8d716f95ef83661b110d3193f9b2eb97046148cef9a7",
+      "code/frontend/src/collab/boardSpike.ts": "274b0e426f23022437073dba5d252c790bcacc43cfffb06591d3203931e8196e",
+      "code/frontend/src/collab/boardView.test.ts": "f2704de9e4668a1f0456e5533bd95ad5612400aa12f9195e7c9a63413c06bc23",
+      "code/frontend/src/collab/boardView.ts": "4a94e84fc0529d9b1aae8746f6c14fd13f8cd7be21c30952434d708c5c9d9263",
+      "code/frontend/src/collab/boardYjs.test.ts": "d2fdbfd33c1cdef5e0e66bad5dc4e219b56c1b9efb72613c75dfe81e3ac5267a",
+      "code/frontend/src/collab/boardYjs.ts": "22a017ccb57658e0a2d319639df927d2ee08c2040ae48d763916d3d82d299cbd",
+      "code/frontend/src/components/AppHeader.vue": "bc9a68fd77152a050175a2b1d35c5d66e2bf3eeeecf830dae75c89abb420c1fe",
+      "code/frontend/src/components/feedback/GlobalFeedback.vue": "79e88e67ea88ec7dd11d5b172531ead534cdbc2f75429575bec3f1b03235e9c7",
+      "code/frontend/src/components/kanban/CardDialog.vue": "c76bae86d62ca1c33842da958af422e40b36f0c9c012609731ea18d8960e863a",
+      "code/frontend/src/components/kanban/KanbanCard.vue": "468ccb6a4f164b1dd0c63a262c3a67c13d1132b6dc6e64c1328e69a7ac9e2d93",
+      "code/frontend/src/components/kanban/KanbanColumn.vue": "97f87cfa66e3c4d5c32492dfd935bde9317c7a1c347cfb085bb29b70d59b5971",
+      "code/frontend/src/components/workspace/BoardPanel.vue": "8ba226b4366f02582fd571d8014002770680d2eae551a180cbe34a072119f561",
+      "code/frontend/src/components/workspace/WorkspaceTabs.vue": "5fce1cf2b62199749516b6396fd7f5ee5418427acf26fb1dc33105631f58d3d6",
+      "code/frontend/src/components/workspace/WorkspaceToolbar.vue": "1919bc26bc39f33b7c9e279873f8456e70a50e0d7c7c2220b3673c6c100c36d3",
+      "code/frontend/src/main.ts": "814172e93f901b7925a22ebb0d1f7d535c4b2ed21f2c81fbaecae19307d39726",
+      "code/frontend/src/pages/DocsList.vue": "b544c652cd02ce53dd4ea7543e876404d8f1a4541e53ccd047b398d620a3f842",
+      "code/frontend/src/pages/KanbanBoard.vue": "a0c278f1b3c40ebc8b8631fa7609d487b2ea15072d8dc84dd435140074e8edd7",
+      "code/frontend/src/pages/Login.vue": "8561bb6dc31bffca98a3e86c3fcea0ea326d7535cd97e39645fd660100f3f494",
+      "code/frontend/src/pages/TiptapEditor.vue": "e9ae3bce1911e679ece6677ff249ba005e63ae01cfde4ce81c24334b927276a0",
+      "code/frontend/src/pages/WorkspaceView.vue": "f7d4213cfc0b5c3f9137ca3798533a38f09e2321d75057321e7cbed5f55a3fdb",
+      "code/frontend/src/router/index.ts": "52a35138d8c47deb96081da3d86717620d7c50dbc39f04ade0715e5ade12ba44",
+      "code/frontend/src/services/appBridge.ts": "5e1286a3bcd3b29debf6807112a559006c5a436205e71c035283fcf04f212891",
+      "code/frontend/src/services/feedback.ts": "969c7b9b38c38e1c129a019b287857bfe48d80869ab29d62d609bfd7fcd4826e",
+      "code/frontend/src/stores/auth.ts": "02ea6099499580eed65d0af8bc8362cf2f6a09796f59b307e080c5ec0c4dd0b8",
+      "code/frontend/src/stores/workspace.ts": "007d369284364c4ee3810547f31b61c2f999b2d18b4c8f1c767e1c1b156fe011",
+      "code/frontend/src/style.css": "2a33b059d429ae363b7e8329402fde091f418a90ada48d6687507e9edaf13fbd",
+      "code/frontend/src/utils/navigation.ts": "f96b5024d3ac7b0068bc73fd782077837e0f06f08c55dc4ee52a45ad6a0938f0",
+      "code/frontend/tests/kanban.e2e.mjs": "d1d629603dca148824a42c16e8c78f6a54f35e61b1eceacad602b92f0ac39c5e",
+      "code/frontend/tsconfig.json": "d44ad37c21886ac545192d38d66d6610413f84ffee5153568dbb3156634bb4fa",
+      "code/frontend/vite.config.js": "a55f7e4e0ed67a0bfa81a32cb164cb11fff0abb799de214878f84496884ab4c9",
+      "scripts/security-tests.ps1": "61352dfc91610b970e0d7720d55229d6e9d8c4e5708b337e4bafe03713c3b5d0",
+      "scripts/start-local.ps1": "26378e6ac34d4e2786fa1983373483d74af34d5d23f351927656a40205889ea3",
+      "scripts/stop-local.ps1": "300724bff3ee91a85411fb3ef3b59cac8e56ea0f43422e21d262d864b037a091"
+    },
+    "note": "Original tested snapshot is preserved; the three README changes only update instructions and scope."
+  },
+  "evidence": {
+    "browserPass": 34,
+    "browserFail": 0,
+    "browserErrors": 0,
+    "securityPass": 20,
+    "securityFail": 0,
+    "csvMeasurements": 1200,
+    "csvNonPass": 0,
+    "csvScenarios": [
+      {
+        "clients": 2,
+        "round": 1,
+        "samples": 200
+      },
+      {
+        "clients": 2,
+        "round": 2,
+        "samples": 200
+      },
+      {
+        "clients": 2,
+        "round": 3,
+        "samples": 200
+      },
+      {
+        "clients": 6,
+        "round": 1,
+        "samples": 200
+      },
+      {
+        "clients": 6,
+        "round": 2,
+        "samples": 200
+      },
+      {
+        "clients": 6,
+        "round": 3,
+        "samples": 200
+      }
+    ],
+    "reportedTimeouts": 0,
+    "jsonSamples": 1200
+  },
+  "wordCount": {
+    "source": "final-report.md",
+    "sha256": "de27526e482f55fba588a2b9466edc6028fcd6cbbac38e53f223a3f52599212a",
+    "bodyWords": 10058,
+    "abstractWords": 150,
+    "method": "ASCII alphanumeric word runs, including internal apostrophes or hyphens; Markdown link labels retained, targets omitted. Count prose from section 1 through section 12. Exclude headings, pipe-table rows, front matter, abstract, references and appendices. No personal reflections supplied.",
+    "status": "Approximately 10,000 words; final course/template acceptance remains human review.",
+    "hashMethod": "SHA-256 of UTF-8 text with CRLF normalized to LF, so Git checkout line endings do not change the identity."
+  },
+  "pdf": [
+    {
+      "path": "docs/06-deliverables/final-report.pdf",
+      "pages": 16,
+      "expectedPages": 16,
+      "allPagesNonempty": true,
+      "minPageTextLength": 1571
+    },
+    {
+      "path": "docs/06-deliverables/presentation.pdf",
+      "pages": 7,
+      "expectedPages": 7,
+      "allPagesNonempty": true,
+      "minPageTextLength": 152
+    }
+  ],
+  "exportHashesSha256": {
+    "final-report.md": "de27526e482f55fba588a2b9466edc6028fcd6cbbac38e53f223a3f52599212a",
+    "final-report.html": "4e76d15ddef142c0c46590b327bf0370ed63bcb974a2693bc0af2e96350623d9",
+    "final-report.pdf": "78e7ba1b1cc3329cf3987cb6d3c978a6adf177036954e51c4347e9b7970dd8e5",
+    "presentation.md": "615208379a005be16472ecc3002bc21ea6b40cd8a545dea05a21975582d45e8a",
+    "presentation.html": "e9fc682a03c09c7230b56afc4dfc3246e7ca4578e180efa3dc49a8664d9cc9aa",
+    "presentation.pdf": "9642ab6d5b210343b05b567e8ce995b9fa2453bbf183a13b8b1a429b130e4136",
+    "demo-video-script.md": "83ada4fae7b70ad01722d80f94ba3be76133aa89e29b0053a276feedffab04ad",
+    "word-count.json": "b1fbb1fc7d77f480776ad450409ae2a7ef90e01874373ecf4281e2335288931b"
+  },
+  "exportHashMethod": "PDF: raw bytes; other exported text: UTF-8 bytes with CRLF normalized to LF. Archived raw evidence is preserved by .gitattributes. Source snapshot hashes retain original Windows bytes; supplemental LF hashes cover unchanged tested sources for cross-platform comparison.",
+  "secretScan": {
+    "scope": "Added tracked lines and untracked text candidates; private-key/JWT/API-token patterns only, not a complete security audit.",
+    "matchedFiles": [],
+    "runtimeCandidates": []
+  },
+  "gitDiffCheckExitCode": 0,
+  "limitations": [
+    "No remote CI or owner review is asserted.",
+    "PDF readability and navigation are local automated checks; official template and live rehearsal remain pending.",
+    "No functional rerun for documentation-only changes after the archived tests."
+  ],
+  "stagedFileVerification": {
+    "unchangedTestedSources": 119,
+    "evidenceArtifacts": 10,
+    "exportedFiles": 8,
+    "sourceMismatches": [],
+    "evidenceMismatches": [],
+    "exportMismatches": [],
+    "originalManifestBytesPreserved": true,
+    "gitCachedDiffCheckExitCode": 0
+  }
+}
