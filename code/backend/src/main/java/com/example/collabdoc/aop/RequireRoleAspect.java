@@ -40,9 +40,9 @@ public class RequireRoleAspect {
 
     Long docId = resolveDocId(pjp, requireRole.docIdParam());
     if (docId == null) {
-      // 找不到 docId 参数,放行(由业务自行校验)
-      log.warn("@RequireRole 方法未找到 docId 参数: {}", pjp.getSignature());
-      return pjp.proceed();
+      // 无法定位文档 ID 时拒绝访问(fail-closed),避免鉴权被静默跳过
+      log.error("@RequireRole 无法解析文档 ID,拒绝访问: {}", pjp.getSignature());
+      throw new BusinessException(ErrorCode.FORBIDDEN, "无法确定目标文档");
     }
 
     String role = permissionService.getRole(docId, currentUser.getUserId());
@@ -66,7 +66,7 @@ public class RequireRoleAspect {
       return null;
     }
     for (int i = 0; i < names.length; i++) {
-      if (paramName.equals(names[i]) || "id".equals(names[i])) {
+      if (paramName.equals(names[i])) {
         Object v = args[i];
         if (v instanceof Long l) {
           return l;

@@ -49,9 +49,64 @@ cd code/backend
 mvn spring-boot:run
 ```
 
+## 部署说明(第 9 周)
+
+### 服务与端口
+
+| 服务 | 容器名 | 端口 | 说明 |
+|------|--------|------|------|
+| MySQL 8 | `collab-mysql` | 3306 | 库 `collab_doc`,Flyway 启动时自动建表并灌入演示数据 |
+| 后端 | `collab-backend` | 8080 | REST `/api/**` |
+| 协同服务 | `collab-server` | 1234 | WebSocket(Hocuspocus) |
+
+镜像构建:后端 [Dockerfile](Dockerfile) 为多阶段构建(Maven 构建层 + `eclipse-temurin:17-jre` 运行层),依赖层单独缓存。
+
+### 环境变量
+
+| 变量 | compose 默认值 | 说明 |
+|------|----------------|------|
+| `SPRING_PROFILES_ACTIVE` | `prod` | 生效 `application-prod.yml` |
+| `DB_URL` | `jdbc:mysql://mysql:3306/collab_doc...` | 数据源地址 |
+| `DB_USERNAME` / `DB_PASSWORD` | `root` / `root` | 数据源账号 |
+| `JWT_SECRET` | `prod-jwt-secret-...` | **演示前替换为随机长串** |
+| `COLLAB_INTERNAL_KEY` | `change-this-internal-key` | 后端与协同服务共享密钥,两侧必须一致 |
+
+### 演示账号(第 10 周环境冻结)
+
+由 `V2__demo_seed.sql` 灌入,统一密码 `Demo@123456`;演示文档 `doc-demo-001`。
+
+| 账号 | 角色 |
+|------|------|
+| `alice` | owner |
+| `bob` | editor |
+| `carol` | viewer |
+| `dave` | 非成员(用于越权验证) |
+
+### 越权测试脚本
+
+后端启动后执行(脚本为 12 个场景,定义见 [security-test-cases.md](../../docs/05-evaluation/security-test-cases.md)):
+
+```powershell
+powershell -ExecutionPolicy Bypass -File scripts/security-tests.ps1 -InternalKey change-this-internal-key
+```
+
+用例 3(过期 Token)需 `-ExpiredToken`;用例 6/7/8(文档写接口)依赖 US-201,需 `-DocWriteApi /api/docs`,未提供时记为 SKIP。
+
+### 常见问题
+
+| 现象 | 原因 | 处理 |
+|------|------|------|
+| 启动报 Flyway validate 失败 | V1/V2 已执行后脚本又被改动 | `docker compose down -v` 清卷后重启 |
+| 8080 或 3306 端口被占用 | 本机已有同名服务 | 修改 `docker-compose.yml` 的 `ports` 左侧端口 |
+| 协同服务握手 403 | 两侧 `COLLAB_INTERNAL_KEY` 不一致 | 统一密钥后重启两个服务 |
+| 登录返回 1002 | 演示账号未灌入 | 查 `flyway_schema_history` 确认 V2 已执行 |
+
+> 说明:Compose 全链路(`up -d` → 登录 → 协同 → 越权测试)需在装有 Docker 的机器上执行,当前仓库只做静态校验,验证结论记录在 `docs/05-evaluation/security-test-cases.md`。
+
 ## 已实现(B 负责)
 
 - [x] V1 迁移脚本:sys_user / doc_document / doc_member
+- [x] V2 演示种子数据:alice / bob / carol / dave + `doc-demo-001`
 - [x] 统一异常 JSON + CORS
 - [x] 注册 `/api/auth/register`(用户名唯一、密码≥6位、BCrypt)
 - [x] 登录 `/api/auth/login`(返回 JWT,7 天有效)
@@ -60,6 +115,7 @@ mvn spring-boot:run
 - [x] `@RequireRole` 权限切面(非成员 403、viewer 只读,NFR-03)
 - [x] 协同鉴权回调 `GET /api/collab/authorize`(WS 成员校验,ADR-0002)
 - [x] Docker Compose 一键部署(US-502)
+- [x] 越权测试脚本 `scripts/security-tests.ps1`(12 场景)
 
 ## 已实现(D 负责,基于 B 的框架)
 

@@ -35,9 +35,16 @@ public class TokenService {
       if (expireMs > System.currentTimeMillis()) {
         blacklist.put(jwtProvider.getJti(claims), expireMs);
       }
+      pruneExpired();
     } catch (JwtTokenException ignored) {
       // 已过期无需拉黑
     }
+  }
+
+  /** 清理已过期的黑名单条目,避免条目随登出次数无界增长 */
+  private void pruneExpired() {
+    long now = System.currentTimeMillis();
+    blacklist.entrySet().removeIf(e -> e.getValue() < now);
   }
 
   /**
