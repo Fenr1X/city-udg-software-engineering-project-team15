@@ -220,10 +220,11 @@ try {
   await Promise.all([ready(p), ready(q)])
   const content = `Collaborative document ${Date.now()}`
   await p.locator('.tiptap').fill(content)
-  await until(async () => (await q.locator('.tiptap').innerText()) === content, 'document sync')
+  // Collaboration caret labels are DOM decorations, not document content.
+  await until(async () => (await q.locator('.tiptap').evaluate(el => el.editor.getText())) === content, 'document sync')
   await p.reload()
   await ready(p)
-  assert.equal(await p.locator('.tiptap').innerText(), content)
+  assert.equal(await p.locator('.tiptap').evaluate(el => el.editor.getText()), content)
   await p.screenshot({ path: fileURLToPath(new URL('editor.png', output)), fullPage: true })
   pass('rich text synchronizes across members and survives refresh')
 
@@ -233,7 +234,7 @@ try {
   await viewer.goto(`${origin}/workspace/${docRoom}`)
   await ready(viewer)
   assert.equal(await viewer.locator('.tiptap').getAttribute('contenteditable'), 'false')
-  assert.equal(await viewer.locator('.tiptap').innerText(), content)
+  assert.equal(await viewer.locator('.tiptap').evaluate(el => el.editor.getText()), content)
   await viewer.goto(`${origin}/workspace/${otherRoom}`)
   await viewer.getByRole('heading', { name: '无法打开该资源' }).waitFor()
   pass('viewer document is read-only and non-member resource remains inaccessible')
@@ -511,7 +512,7 @@ try {
   pass('new session after server restart restores SQLite data')
   await restored.goto(`${origin}/workspace/${docRoom}`)
   await ready(restored)
-  assert.equal(await restored.locator('.tiptap').innerText(), content)
+  assert.equal(await restored.locator('.tiptap').evaluate(el => el.editor.getText()), content)
   pass('document content also survives server restart without old clients')
   const revoked = await okApi('/auth/login', null, { username, password })
   await okApi('/auth/logout', revoked.token, {})

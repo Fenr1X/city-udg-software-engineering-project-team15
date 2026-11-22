@@ -2,6 +2,7 @@
 import KanbanColumn from '../components/kanban/KanbanColumn.vue'
 import CardDialog from '../components/kanban/CardDialog.vue'
 import ColumnDialog from '../components/kanban/ColumnDialog.vue'
+import TaskImportPanel from '../components/kanban/TaskImportPanel.vue'
 import { computed, onBeforeUnmount, ref, shallowRef } from 'vue'
 import { HocuspocusProvider } from '@hocuspocus/provider'
 import { readToken } from '../api/client'
@@ -139,6 +140,7 @@ onBeforeUnmount(() => {
         <span>房间：{{ docId }}</span>
       </div>
       <button class="add-column" type="button" aria-label="新增列" :disabled="!canEdit" @click="openColumn('create')">＋ 新增列</button>
+      <TaskImportPanel :doc-id="docId" :doc="doc" :columns="columns" :can-edit="canEdit" />
       <p class="sr-only" aria-live="polite">{{ announcement }}</p>
 
       <div class="board-grid">

@@ -1,10 +1,14 @@
 # DevCollab 文档索引
 
-更新：2026-11-21。当前交付基于 `codex/submission-ready-20261121`，整合 A–F 已提交模块及 B 的 11 月 17 日更新，包含本轮修复。远程 main 仍是 Sprint 1，不应作为完整演示入口。
+更新：2026-11-22。当前 C 增量在 `codex/member-c-editor-ai-20261122`，基于 `codex/submission-ready-20261121`；整合 A–F 已提交模块及 B 的 11 月 17 日更新，包含本轮修复。远程 main 仍是 Sprint 1，不应作为完整演示入口。
 
 | 阅读入口 | 用途 |
 | --- | --- |
-| [交付状态与剩余项](06-deliverables/submission-status-2026-11-21.md) | 当前成果、课程提交缺口、责任与验收条件 |
+| [C 完成清单与剩余项](06-deliverables/member-c-status-2026-11-22.md) | 本轮范围、验收状态及外部依赖 |
+| [11 月 22 日报告补充](06-deliverables/member-c-addendum-2026-11-22.md) / [HTML](06-deliverables/member-c-addendum-2026-11-22.html) / [PDF](06-deliverables/member-c-addendum-2026-11-22.pdf) | 当前功能与测试；与 11 月 21 日报告一起阅读 |
+| [C 个人材料草稿](06-deliverables/member-c-personal-draft.md) / [评审请求](06-deliverables/member-c-review-request-2026-11-22.md) | 事实简介、反思提纲、待本人确认；未批准 PR |
+| [11 月 22 日证据](05-evaluation/evidence/2026-11-22/README.md) | 25 编辑器/AI、34 浏览器、20 权限及源文件哈希 |
+| [11 月 21 日交付快照](06-deliverables/submission-status-2026-11-21.md) | 历史成果与当时缺口；AI UI/光标状态由本次清单更新 |
 | [路线图](roadmap.md) / [产品待办](02-requirements/product-backlog.md) | 三阶段范围、已验证与部分实现 |
 | [NFR](02-requirements/nfr-architecture.md) / [架构](03-design/architecture.md) / [数据模型](03-design/data-model.md) | 真实部署、取舍、授权和存储边界 |
 | [团队台账](04-process/team-work-log.md) / [贡献](04-process/contributions.md) | Git 归属、完整已知名单、待确认身份 |
@@ -18,6 +22,8 @@
 | [词数核算](06-deliverables/word-count.json) / [交付复核](06-deliverables/validation/README.md) | 导出、导航、本地链接与证据哈希等实际检查 |
 | [演示录制脚本](06-deliverables/demo-video-script.md) | 真实功能的录屏步骤；脚本不等于视频 |
 | [文档复核](06-deliverables/document-review.md) / [AI 辅助记录](04-process/agent-assistance.md) | 本轮修改与人工评审待办 |
+
+**日期口径：**原 final-report、presentation、word-count 和 validation 目录仍是 11 月 21 日快照，未覆盖本次新增功能。当前交付必须包含 11 月 22 日补充报告、证据与演示步骤，旧词数不包含补充稿。
 
 已实现、测试通过、人工验收是不同状态。构建成功不代表后端单元测试通过；本地结果不代表远程 CI 或生产环境通过。早期测试和个人回顾保留原日期，不能替代每周真实会议、工时和实际燃尽。9 月阶段报告归档至 `06-deliverables/archive/`。
 

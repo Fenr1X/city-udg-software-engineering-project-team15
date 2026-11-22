@@ -5,6 +5,10 @@ import com.example.collabdoc.common.ApiResponse;
 import com.example.collabdoc.dto.AgentRequest;
 import com.example.collabdoc.dto.AgentResultVO;
 import com.example.collabdoc.service.AgentService;
+import com.example.collabdoc.service.DocumentService;
+import com.example.collabdoc.service.PermissionService;
+import com.example.collabdoc.common.BusinessException;
+import com.example.collabdoc.common.ErrorCode;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.MediaType;
@@ -17,8 +21,7 @@ import org.springframework.web.servlet.mvc.method.annotation.SseEmitter;
 /**
  * AI 虚拟队友接口(ADR-0003)。
  *
- * <p>鉴权由 Spring Security 的 JWT 过滤器统一完成(SecurityConfig 要求 anyRequest 已认证),
- * Controller 里显式声明 {@code @CurrentUser} 是为了让「此接口依赖登录态」在签名上可见。
+ * <p>JWT 过滤器验证会话，此处验证来源文档成员与操作角色；AI 只生成预览，不直接写文档。
  */
 @RestController
 @RequestMapping("/api/agent")
@@ -26,13 +29,31 @@ import org.springframework.web.servlet.mvc.method.annotation.SseEmitter;
 public class AgentController {
 
   private final AgentService agentService;
+  private final DocumentService documentService;
+  private final PermissionService permissionService;
+  private static final java.util.Set<String> OWNER_ACTIONS = java.util.Set.of("instruction", "tasks");
+
+  private void authorize(AgentRequest req, Long userId) {
+    var doc = documentService.getByDocIdOrThrow(req.getDocId());
+    if (permissionService.getRole(doc.getId(), userId) == null) {
+      throw new BusinessException(ErrorCode.NOT_DOC_MEMBER);
+    }
+    String role = OWNER_ACTIONS.contains(req.getAction()) ? "owner" : "editor";
+    if (!permissionService.hasRoleOrHigher(doc.getId(), userId, role)) {
+      throw new BusinessException(ErrorCode.ROLE_INSUFFICIENT, "当前角色不可执行此 AI 操作");
+    }
+    if (!"doc".equals(doc.getDocType())) {
+      throw new BusinessException(ErrorCode.BAD_REQUEST, "AI 操作需要来源文档");
+    }
+  }
 
   /** 非流式:一次性返回完整处理结果 */
   @PostMapping("/run")
   public ApiResponse<AgentResultVO> run(
       @Valid @RequestBody AgentRequest req,
       @CurrentUser com.example.collabdoc.security.CurrentUser currentUser) {
-    String result = agentService.run(req.getAction(), req.getText(), req.getTargetLang());
+    authorize(req, currentUser.getUserId());
+    String result = agentService.run(req.getAction(), req.getText(), req.getTargetLang(), req.getInstruction());
     return ApiResponse.ok(new AgentResultVO(req.getAction(), result));
   }
 
@@ -41,6 +62,7 @@ public class AgentController {
   public SseEmitter stream(
       @Valid @RequestBody AgentRequest req,
       @CurrentUser com.example.collabdoc.security.CurrentUser currentUser) {
-    return agentService.stream(req.getAction(), req.getText(), req.getTargetLang());
+    authorize(req, currentUser.getUserId());
+    return agentService.stream(req.getAction(), req.getText(), req.getTargetLang(), req.getInstruction());
   }
 }

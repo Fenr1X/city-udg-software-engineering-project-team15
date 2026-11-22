@@ -1,0 +1,38 @@
+{
+  "checkedAt": "2026-11-22T13:12:49.087Z",
+  "browserVersion": "158.0.4370.33",
+  "layouts": [
+    {
+      "width": 1280,
+      "horizontalOverflow": false,
+      "imageCount": 2,
+      "imagesLoaded": true,
+      "textLength": 10858
+    },
+    {
+      "width": 375,
+      "horizontalOverflow": false,
+      "imageCount": 2,
+      "imagesLoaded": true,
+      "textLength": 10858
+    }
+  ],
+  "pageErrors": [],
+  "originalDeliverables": "Not rendered or overwritten by this exporter.",
+  "pdf": "member-c-addendum-2026-11-22.pdf; page count/content verified separately",
+  "pdfContentCheck": {
+    "tool": "PyMuPDF",
+    "pages": 4,
+    "pageTextLengths": [
+      1976,
+      2741,
+      3206,
+      3100
+    ],
+    "allPagesNonempty": true,
+    "finalParagraphPresent": true,
+    "textOutsidePage": [],
+    "visualInspection": "Pages 1-4 inspected as rendered images; readable, no visible clipping.",
+    "formalTemplateApproval": false
+  }
+}

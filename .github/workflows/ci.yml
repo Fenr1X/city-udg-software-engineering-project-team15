@@ -68,6 +68,7 @@ jobs:
           cd code/frontend
           npm run test:e2e
           node tests/security.e2e.mjs
+          npm run test:editor
       - uses: actions/upload-artifact@v4
         if: always()
         with:

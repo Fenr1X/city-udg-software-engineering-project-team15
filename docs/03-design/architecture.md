@@ -1,6 +1,6 @@
 # 当前系统架构
 
-更新：2026-11-21；对应 `codex/submission-ready-20261121`。基础链路已完成真实集成，AI UI/远端光标仍未实现。
+更新：2026-11-22；C 增量分支 `codex/member-c-editor-ai-20261122`。真实业务/协作链路接入 AI 预览、任务导入及远端光标；AI 仅以本地模型桩验证。
 
 ```mermaid
 flowchart LR
@@ -9,7 +9,8 @@ flowchart LR
   WS -->|内部服务凭据和用户 JWT / 授权回调| API
   API --> META[(H2 standalone / MySQL dev-prod)]
   WS --> SNAP[(SQLite CRDT 快照)]
-  API -.->|后端网关已有 / 本轮未调用| LLM[外部模型]
+  UI -->|Bearer fetch SSE / 仅预览| API
+  API -.->|测试时为本地模型桩| LLM[OpenAI 兼容模型接口]
 ```
 
 资源目录、成员资格、密码和权限在 Spring；文档正文与看板列/卡片在共享 Y.Doc。`doc_document.id` 是关系主键，`doc_id` 是业务 UUID/房间名，不能混用。看板状态不再同时写另一份 REST 卡片库。关系库和 SQLite 没有分布式事务，跨库删除/备份协调仍是技术债。

@@ -1,4 +1,30 @@
-# 验证与评估结果（2026-11-21）
+# 验证与评估结果
+
+## 当前增量：组员 C（2026-11-22）
+
+代码范围：`codex/member-c-editor-ai-20261122`，基于 `586293cda03c6c2fd2d371a903c8df3e0e6cd013` 的修改工作树。以下结果不能归到未含修改的基线或 main。[原始证据与 SHA-256](evidence/2026-11-22/README.md)、[完成清单](../06-deliverables/member-c-status-2026-11-22.md)和[英文补充报告](../06-deliverables/member-c-addendum-2026-11-22.md)对应本次实现。
+
+| 检查 | 实际结果 | 边界 |
+| --- | --- | --- |
+| 前端类型检查 / 构建 | 通过；255 模块；Workspace 730.79 kB / gzip 236.64 kB | >500 kB 警告仍在 |
+| Node runner | 19 PASS、0 FAIL | 包含被发现的旧脚本；内部 7 项断言不重复相加 |
+| Maven package | BUILD SUCCESS | 没有 JUnit，不是后端单元测试通过 |
+| 编辑器 / AI 联调 | 25 PASS、0 FAIL | 真实后端 + 本地模拟模型服务；无真实模型调用 |
+| 原有浏览器 / REST 回归 | 34 PASS、0 FAIL | 与新套件在隔离后端上运行 |
+| 权限专项 | 20 PASS、0 FAIL | REST / 原始 WebSocket；有限场景和观察窗口 |
+| 浏览器页面错误 | 0 | 本轮自动化场景范围 |
+
+环境：Windows、Edge 158.0.4370.33、Node v24.21.0、JDK 17、Maven 3.9.9。编辑器脚本自管后端 18082、协同 1237、Vite 5177、模拟 OpenAI 兼容服务 18765；H2/SQLite 和 JWT 均隔离，不使用正常业务库。结果 JSON 的 UTC 时间对应北京时间 11 月 22 日晚间。
+
+本轮覆盖协作用户名/颜色/光标/选区、本人撤销保留他人修改、快捷键、浮动菜单再次打开、四类选区 AI、Owner 指令、流式预览/确认/取消/停止/重试、过期范围保护、HTML 按纯文本写入、任务候选编辑/勾选/新建或选择看板/导入/来源/去重、表格/图片刷新、375px 和在线降权。中文输入法仅做合成 composition 事件 smoke check，真人协作与实体输入法仍待验收。
+
+复现：先打包后端并安装前端/协同依赖，在 `code/frontend` 设置 `$env:EDITOR_FULL_REGRESSION='1'` 后运行 `npm run test:editor`，完成后清除该环境变量。该脚本自行启动、清理隔离服务；单独 `npm run test:editor` 只跑 25 项新套件。基础检查仍可使用根目录 `scripts/verify-local.ps1`。
+
+EVAL-01 仍未执行：UI 与模拟流程已完成，但没有真实模型、样本、三位参与者、盲评或效率数据。独立 AI 协作者待 D/E；来源是文档链接，不是冻结片段；停止不保证立即打断阻塞上游读取。无远程 CI/人工批准。以下 11 月 21 日性能与历史缺口保留原貌，不能作为当前版本的新性能或功能结论。
+
+---
+
+# 历史快照：验证与评估结果（2026-11-21）
 
 当前依据：`b44112c` 加修复工作树，最终代码见 `codex/submission-ready-20261121`；[manifest](evidence/2026-11-21/after-fix/manifest.json) 保存测试相关源文件与证据 SHA-256。不能把这些结果归到未含修复的 b44112c 或 main。历史审计与失败保留在[修复前核查](../06-deliverables/submission-gap-audit-2026-11-21.md)。
 

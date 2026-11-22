@@ -1,0 +1,150 @@
+{
+  "date": "2026-11-22T12:57:29.011Z",
+  "baseCommit": "586293cda03c6c2fd2d371a903c8df3e0e6cd013",
+  "workingTree": true,
+  "environment": {
+    "node": "v24.21.0",
+    "platform": "win32",
+    "browser": "158.0.4370.33",
+    "backend": "http://127.0.0.1:18082"
+  },
+  "results": [
+    {
+      "name": "protected REST endpoint rejects anonymous access",
+      "status": "PASS"
+    },
+    {
+      "name": "resource membership, editor update, viewer denial and owner-only deletion",
+      "status": "PASS"
+    },
+    {
+      "name": "browser registration, automatic login, resource creation and list opening",
+      "status": "PASS"
+    },
+    {
+      "name": "browser login unwraps API response and returns to requested resource",
+      "status": "PASS"
+    },
+    {
+      "name": "rich text synchronizes across members and survives refresh",
+      "status": "PASS"
+    },
+    {
+      "name": "viewer document is read-only and non-member resource remains inaccessible",
+      "status": "PASS"
+    },
+    {
+      "name": "new boards start empty; blank titles are blocked and Escape cancels creation",
+      "status": "PASS"
+    },
+    {
+      "name": "column create, rename, persistence, confirmed cascading delete and stale-dialog protection",
+      "status": "PASS"
+    },
+    {
+      "name": "member invitation, live demotion, read-only member list, removal and mobile dialog",
+      "status": "PASS"
+    },
+    {
+      "name": "members create cards in selected columns and see the same board",
+      "status": "PASS"
+    },
+    {
+      "name": "card creation synchronizes title, description, assignee and due date",
+      "status": "PASS"
+    },
+    {
+      "name": "edit cancellation, optional-field clearing, column changes and refresh persistence",
+      "status": "PASS"
+    },
+    {
+      "name": "saving a draft preserves another member’s changes to untouched fields and position",
+      "status": "PASS"
+    },
+    {
+      "name": "confirmed deletion synchronizes and blocks stale edits without recreating the card",
+      "status": "PASS"
+    },
+    {
+      "name": "drag down within a column and synchronize over WebSocket",
+      "status": "PASS"
+    },
+    {
+      "name": "drag up within a column",
+      "status": "PASS"
+    },
+    {
+      "name": "drag between populated columns",
+      "status": "PASS"
+    },
+    {
+      "name": "drag into an empty column from the second session",
+      "status": "PASS"
+    },
+    {
+      "name": "drag Done to populated In Progress through column body",
+      "status": "PASS"
+    },
+    {
+      "name": "drag Done directly to populated To Do through column body",
+      "status": "PASS"
+    },
+    {
+      "name": "drag In Progress to populated To Do through column body",
+      "status": "PASS"
+    },
+    {
+      "name": "move menu offers a non-drag alternative",
+      "status": "PASS"
+    },
+    {
+      "name": "deleting the last card keeps the board empty after refresh",
+      "status": "PASS"
+    },
+    {
+      "name": "deleting every column persists an empty board and permits adding a new column",
+      "status": "PASS"
+    },
+    {
+      "name": "different rooms retain independent task state",
+      "status": "PASS"
+    },
+    {
+      "name": "refresh retains shared card positions",
+      "status": "PASS"
+    },
+    {
+      "name": "viewer receives synchronized board with editing controls disabled",
+      "status": "PASS"
+    },
+    {
+      "name": "375px layout has no horizontal overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "server disconnect disables editing and reconnect restores synchronized state",
+      "status": "PASS"
+    },
+    {
+      "name": "created and edited card details persist after restart; deleted cards stay deleted",
+      "status": "PASS"
+    },
+    {
+      "name": "new session after server restart restores SQLite data",
+      "status": "PASS"
+    },
+    {
+      "name": "document content also survives server restart without old clients",
+      "status": "PASS"
+    },
+    {
+      "name": "logout revokes the token on the backend",
+      "status": "PASS"
+    },
+    {
+      "name": "no browser JavaScript errors",
+      "status": "PASS"
+    }
+  ],
+  "errors": []
+}

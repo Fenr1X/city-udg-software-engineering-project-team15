@@ -72,12 +72,14 @@ public class LlmService {
     try (BufferedReader reader = new BufferedReader(
         new InputStreamReader(resp.body(), StandardCharsets.UTF_8))) {
       String line;
+      boolean completed = false;
       while ((line = reader.readLine()) != null) {
         if (line.isBlank() || !line.startsWith("data:")) {
           continue;
         }
         String data = line.substring(5).trim();
         if ("[DONE]".equals(data)) {
+          completed = true;
           break;
         }
         String delta = extractDelta(data);
@@ -85,6 +87,7 @@ public class LlmService {
           onDelta.accept(delta);
         }
       }
+      if (!completed) throw new BusinessException(ErrorCode.LLM_CALL_FAILED, "大模型响应中断，未收到结束标记");
     } catch (BusinessException e) {
       throw e;
     } catch (Exception e) {
@@ -162,7 +165,7 @@ public class LlmService {
       JsonNode delta = root.path("choices").path(0).path("delta").path("content");
       return delta.isMissingNode() ? "" : delta.asText("");
     } catch (Exception e) {
-      return "";
+      throw new BusinessException(ErrorCode.LLM_CALL_FAILED, "大模型流式响应格式错误");
     }
   }
 

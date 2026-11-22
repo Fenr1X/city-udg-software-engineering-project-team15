@@ -68,7 +68,7 @@ function currentRedirectPath(): string {
 }
 
 // 401 统一处理:清会话 + 全局提示 + 带回跳地址跳登录;并发 401 只提示/跳转一次
-function handleUnauthorized(): void {
+export function handleUnauthorized(): void {
   clearStoredAuth()
   const now = Date.now()
   if (now - lastUnauthorizedAt < 1000) return

@@ -1,3 +1,11 @@
+# 2026-11-22 实现补充（下方初稿保留历史）
+
+当前实际结构以 `code/frontend/src/collab/boardYjs.ts` 为准。根共享类型为 `board: Y.Map`，其内包含 `meta: Y.Map`、`columns: Y.Array<Y.Map>`、`cards: Y.Map<Y.Map>`。下方是早期草案，字段和初始化逻辑需以代码核对。`assignee` 当前为自由文本，非账户 ID。非空列删除经确认后按有效 `columnId` 清理；并发移动按有效归属去重，页面对已初始化的零列看板不重新播种。
+
+新增 `task-imports: Y.Map<boolean>` 保存确认导入回执。卡片可选 `sourceDocId`、`sourceTitle`、`importBatchId`；历史卡片无这些字段仍可使用。AI 卡片 ID 为 `ai-<batchId>-<candidateId>`。在单次本地 Yjs 事务内新增卡片、列引用和回执；同批次重试跳过已有回执，即使卡片后来删除也不复活。此事务是 CRDT 本地操作边界，不是跨客户端数据库串行事务，重复并发导入由稳定 ID/归属投影收敛。
+
+候选草稿仅存 sessionStorage，绑定账号、目标看板和 24 小时期限；前往目标后仍需手动确认。负责人/截止日期保持空。来源链接指向当前文档，不是冻结原文片段；来源权限仍由文档接口校验。同步提示不是磁盘 ACK。自动化覆盖重复/并发导入、保留原卡片及人工修改、删除后重试、非法候选不部分写入；见[本次证据](../05-evaluation/evidence/2026-11-22/README.md)。
+
 # 看板 Yjs 数据层设计文档（初稿）
 > 关联用户故事：US-305、US-204、US-307
 

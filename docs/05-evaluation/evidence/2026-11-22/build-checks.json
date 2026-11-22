@@ -1,0 +1,32 @@
+{
+  "date": "2026-11-22",
+  "timezone": "Asia/Shanghai",
+  "baseCommit": "586293cda03c6c2fd2d371a903c8df3e0e6cd013",
+  "workingTree": true,
+  "provenance": "Summary transcribed from successful CLI executions in this task; exact execution timestamps and full console logs are not archived.",
+  "typecheck": {
+    "command": "npm run typecheck",
+    "status": "PASS"
+  },
+  "nodeTests": {
+    "command": "npm test",
+    "passed": 19,
+    "failed": 0,
+    "note": "Legacy discovered script includes 7 internal assertions; do not add them again."
+  },
+  "build": {
+    "command": "npm run build",
+    "status": "PASS",
+    "modules": 255,
+    "workspaceKB": 730.79,
+    "workspaceGzipKB": 236.64,
+    "warning": "Chunk exceeds 500 kB."
+  },
+  "backend": {
+    "command": "mvn package",
+    "status": "BUILD SUCCESS",
+    "junitTests": 0
+  },
+  "remoteCI": "not run",
+  "realModel": "not called"
+}

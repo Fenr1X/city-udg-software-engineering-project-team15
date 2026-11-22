@@ -149,7 +149,7 @@ function closeAll() {
         </div>
       </section>
 
-      <TiptapEditor v-else-if="doc.docType === 'doc'" :key="`doc-${doc.docId}`" :doc-id="doc.docId" :read-only="doc.role === 'viewer'" :ws-url="doc.wsUrl" />
+      <TiptapEditor v-else-if="doc.docType === 'doc'" :key="`doc-${doc.docId}`" :doc-id="doc.docId" :title="doc.title" :role="doc.role" :read-only="doc.role === 'viewer'" :ws-url="doc.wsUrl" />
       <BoardPanel v-else :key="`board-${doc.docId}`" :doc="doc" />
     </main>
     <MemberDialog v-if="showMembers && doc" :key="doc.docId" :doc="doc" @close="showMembers = false" />

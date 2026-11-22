@@ -19,6 +19,7 @@ defineProps<{ card: BoardCardValue; disabled?: boolean }>()
     </div>
     <h3>{{ card.title }}</h3>
     <p v-if="card.description" class="card-description">{{ card.description }}</p>
+    <RouterLink v-if="card.sourceDocId" class="card-source" :to="`/workspace/${encodeURIComponent(card.sourceDocId)}`">来源：{{ card.sourceTitle || card.sourceDocId }}</RouterLink>
     <dl v-if="card.assignee || card.dueDate" class="card-meta">
       <div v-if="card.assignee"><dt>负责人</dt><dd>{{ card.assignee }}</dd></div>
       <div v-if="card.dueDate"><dt>截止</dt><dd><time :datetime="card.dueDate">{{ card.dueDate }}</time></dd></div>
@@ -87,4 +88,5 @@ h3 {
 .card-meta div { display: flex; flex-wrap: wrap; gap: 5px; min-width: 0; }
 .card-meta dt { color: #697482; }
 .card-meta dd { margin: 0; overflow-wrap: anywhere; }
+.card-source { display: block; margin-top: 8px; font-size: 12px; overflow-wrap: anywhere; }
 </style>

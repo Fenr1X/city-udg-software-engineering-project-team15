@@ -68,6 +68,7 @@ function formatTime(value?: string) {
         关闭全部
       </button>
     </div>
+    <p v-if="doc" class="doc-id">文档编号：<code>{{ doc.docId }}</code></p>
   </header>
 </template>
 
@@ -99,6 +100,7 @@ function formatTime(value?: string) {
 .actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 .action { padding: 6px 10px; font-size: 13px; }
 .status { color: var(--color-text-muted); font-size: 12px; }
+.doc-id { width: 100%; margin: 0; font-size: 12px; color: #64748b; overflow-wrap: anywhere; user-select: all; }
 @media (max-width: 720px) {
   .workspace-toolbar { padding: 10px 12px; }
   .title { max-width: 100%; font-size: 15px; }

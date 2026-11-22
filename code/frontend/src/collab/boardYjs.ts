@@ -12,6 +12,9 @@ export interface BoardCardValue {
   description: string
   assignee: string | null
   dueDate: string | null
+  sourceDocId?: string
+  sourceTitle?: string
+  importBatchId?: string
 }
 
 function newId(prefix: string): string {
@@ -247,7 +250,10 @@ export function getBoardSnapshot(doc: Y.Doc) {
         title: card.get('title'),
         description: card.get('description'),
         assignee: card.get('assignee'),
-        dueDate: card.get('dueDate')
+        dueDate: card.get('dueDate'),
+        sourceDocId: card.get('sourceDocId'),
+        sourceTitle: card.get('sourceTitle'),
+        importBatchId: card.get('importBatchId')
       }
     ])
   )

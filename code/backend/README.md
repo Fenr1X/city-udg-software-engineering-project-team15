@@ -35,14 +35,18 @@ standalone 监听 127.0.0.1:8080，使用 H2 文件库与 `db/standalone` 迁移
 | POST /api/docs/{docId}/members | owner | 按数字账号 ID 邀请/更改 editor、viewer |
 | DELETE /api/docs/{docId}/members/{userId} | owner | 移除其他成员；不存在 404、owner 403 |
 | GET /api/collab/authorize?docId=... | 服务身份和用户 token | 返回当前成员/只读事实 |
-| POST /api/agent/run | 已登录 | polish/translate/summarize/continue |
-| POST /api/agent/stream | 已登录 | SSE delta/done；本轮未调用模型 |
+| POST /api/agent/run | 来源 doc 的 editor/owner；instruction/tasks 仅 owner | 六类动作，非流式结果 |
+| POST /api/agent/stream | 同上，viewer/非成员拒绝 | SSE delta/done/error；本轮使用本地模型桩 |
 
 `docId` 是业务键，成员 `userId` 是账号数字 ID；不是用户名或文档数据库自增主键。权限来自 `doc_member`，由 PermissionService/权限切面执行。资源 REST 删除没有跨 SQLite 存储的原子清理协议，这仍是生命周期技术债。
 
 ## AI 与会话边界
 
-LLM 配置使用 `LLM_BASE_URL`、`LLM_API_KEY`、`LLM_MODEL`、`LLM_TIMEOUT_SECONDS`。未配置返回业务错误 1201；失败映射为 1202。网关存在不代表 AI 预览、确认插入、取消、任务提取或受限虚拟协作者完成。用户本轮暂缓密钥，未发起外部模型请求。
+LLM 配置使用 `LLM_BASE_URL`、`LLM_API_KEY`、`LLM_MODEL`、`LLM_TIMEOUT_SECONDS`。未配置返回业务错误 1201；失败映射为 1202。11 月 22 日已连接前端预览/确认/取消、所有者指令和任务候选；受限自主虚拟协作者仍未实现。用户暂缓密钥，未发起外部模型请求。
+
+请求包含必填 `docId`（最多 64 字符）、`action`、`text`（1–20000 字符），可选 `targetLang`（≤40）、`instruction`（≤2000；instruction 动作必填）。来源必须是当前可编辑 doc，不能是 board。四类文本动作为 polish/translate/summarize/continue；instruction/tasks 需要 owner。run/stream 在调用模型前做同样授权，返回结果本身不修改 CRDT；正文和卡片写入经过用户确认及原有 WS 授权。
+
+流式上游必须以 `[DONE]` 完成，非法 JSON 和提前 EOF 报错。客户端中止后丢弃迟到结果；服务端在下一次发送/回调时识别断开，不能保证立即打断上游阻塞读取。接口与权衡见 [ADR-0003](../../docs/03-design/adr/ADR-0003-ai-streaming.md)。
 
 JWT 默认 7 天；登出黑名单为内存实现并清理过期项，后端重启后的撤销保持未验证/未提供持久化保证。协同服务逐消息与空闲重查该后端，具体语义见[ADR-0002](../../docs/03-design/adr/ADR-0002-authorization-model.md)。
 
