@@ -2,6 +2,8 @@
 
 源分支：`codex/member-c-editor-ai-20261122` → 目标分支：`codex/submission-ready-20261121`。Owner：肖人元 / 72610884。此文件是可复制的评审正文，不是实际 PR、审批或远程 CI 记录；未合并 main。
 
+提交状态：实现与验证材料已在 `9c9a752` 提交并推送到上述源分支。2026-11-22 再次尝试创建 PR 时，浏览器连接返回“requires reauthentication”；正式 PR 未创建。重新认证后可使用本正文创建评审，目标仍为 `codex/submission-ready-20261121`。
+
 ## 关联需求（必填）
 
 US-202、US-206、US-401、US-402、US-403 的 Owner 指令界面、US-404 的候选确认与来源文档链接。未核实这些故事对应的远程 Issue 编号，创建 PR 时关联实际 Issue；不虚构 `Closes #N`。
