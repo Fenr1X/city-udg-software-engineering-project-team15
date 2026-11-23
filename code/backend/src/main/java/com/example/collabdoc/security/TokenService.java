@@ -2,7 +2,6 @@ package com.example.collabdoc.security;
 
 import io.jsonwebtoken.Claims;
 import lombok.RequiredArgsConstructor;
-import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 
 import java.util.concurrent.ConcurrentHashMap;
@@ -12,7 +11,6 @@ import java.util.concurrent.ConcurrentHashMap;
  *
  * <p>单实例演示环境:jti -> 过期时间戳,访问时惰性清理过期项。
  */
-@Slf4j
 @Service
 @RequiredArgsConstructor
 public class TokenService {

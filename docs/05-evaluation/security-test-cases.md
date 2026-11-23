@@ -39,7 +39,7 @@ powershell -ExecutionPolicy Bypass -File scripts/security-tests.ps1 -InternalKey
 
 - 脚本自动完成 1、2、4、5、9、10、11、12，输出 PASS/FAIL/SKIP 汇总，FAIL 时退出码为 1；
 - 用例 3（过期 Token，有效期 7 天）通过 `-ExpiredToken` 传入手工构造的过期令牌；
-- 用例 6/7/8（文档写接口）依赖组员 D 的 US-201，接口就绪后用 `-DocWriteApi /api/docs` 启用，否则记为 SKIP；
+- 用例 6/7/8 需要“文档内容写接口”。US-201 已提供 `/api/docs` 元数据 CRUD（重命名/删除为 owner-only），文档正文经协同服务（Yjs/CRDT）同步，REST 侧没有正文写接口，因此三者保持 SKIP；若后续新增正文写接口，用 `-DocWriteApi <路径>` 启用；
 - 演示数据由 `V2__demo_seed.sql` 灌入（alice/bob/carol/dave，密码 `Demo@123456`）。
 
 ## 执行记录（第 9 周填写）
@@ -53,9 +53,9 @@ powershell -ExecutionPolicy Bypass -File scripts/security-tests.ps1 -InternalKey
 | 3 | 待执行 | | 需 `-ExpiredToken` |
 | 4 | 待执行 | | 脚本覆盖 |
 | 5 | 待执行 | | 脚本覆盖 |
-| 6 | 待执行 | | 依赖 US-201 |
-| 7 | 待执行 | | 依赖 US-201 |
-| 8 | 待执行 | | 依赖 US-201 |
+| 6 | 待执行 | | 需文档正文写接口（当前经 CRDT 同步，REST 无该接口） |
+| 7 | 待执行 | | 需文档正文写接口（当前经 CRDT 同步，REST 无该接口） |
+| 8 | 待执行 | | 需文档正文写接口（当前经 CRDT 同步，REST 无该接口） |
 | 9 | 待执行 | | 脚本覆盖 |
 | 10 | 待执行 | | 脚本覆盖 |
 | 11 | 待执行 | | 脚本覆盖 |

@@ -1,6 +1,6 @@
 # API Spec 最终核对版（后端）
 
-> 负责人：B ｜ 第 11 周接口文档核对产出
+> 负责人：B ｜ 第 11 周接口文档核对产出，第 12 周补齐未实现接口后同步
 > 核对基准：`feat/member-b` 分支当前代码（Controller / DTO / ErrorCode 逐项比对）
 > 用途：作为 Apifox 的同步源；Apifox 中不得出现本文件之外的“已实现”接口。
 
@@ -14,7 +14,9 @@
 | 成功结构 | `{ "code": 0, "message": "success", "data": ..., "timestamp": "yyyy-MM-dd HH:mm:ss" }` |
 | 失败结构 | `{ "code": 1004, "message": "令牌无效", "data": null, "path": "/api/users/me", "timestamp": "..." }` |
 | 空字段 | `data` 为空时不输出（`@JsonInclude(NON_NULL)`） |
+| 时间格式 | `LocalDateTime` 统一序列化为 `yyyy-MM-dd HH:mm:ss`（`JacksonConfig`） |
 | 协同鉴权回调 | 成功时直接返回 `CollabAuthResponse`，**不包** `ApiResponse` 外壳 |
+| 文档路径参数 | `{docId}` 为业务唯一键 `doc_document.doc_id`（如 `doc-demo-001`），不是自增主键 |
 
 ### 错误码与 HTTP 状态映射
 
@@ -37,7 +39,7 @@
 | 1101 | 您不是该文档的成员 | 403 |
 | 1102 | 角色权限不足 | 403 |
 
-## 2. 已实现接口（5 个）
+## 2. 已实现接口（16 个）
 
 ### 2.1 注册
 
@@ -94,7 +96,30 @@
 
 - 失败：401（未登录 / Token 无效 / 过期 / 已撤销）、404（用户不存在）
 
-### 2.5 协同服务鉴权回调（内部接口）
+### 2.5 更新当前用户资料
+
+- `PUT /api/users/me`
+- 认证：`Authorization: Bearer <JWT>`
+- 请求体（字段均可选，`null` 表示不修改）：
+
+| 字段 | 类型 | 约束 |
+|------|------|------|
+| nickname | string | 非空，≤64 |
+| email | string | 邮箱格式，≤128 |
+| avatar | string | ≤512 |
+
+- 成功 `data`：同 2.4 的用户信息
+- 失败：401、400（昵称为空 / 校验失败）
+
+### 2.6 最近协作文档
+
+- `GET /api/users/me/history?limit=10`
+- 认证：`Authorization: Bearer <JWT>`
+- 参数：`limit` 默认 10，范围 1–50
+- 成功 `data`：`DocDTO` 数组（按更新时间倒序），字段见 2.9
+- 失败：401
+
+### 2.7 协同服务鉴权回调（内部接口）
 
 - `GET /api/collab/authorize?docId=doc-demo-001`
 - 认证：
@@ -124,25 +149,143 @@
 
 - 失败：403（内部密钥缺失/错误）、401（用户 Token 缺失/无效/过期/已撤销）
 
+### 2.8 创建文档
+
+- `POST /api/docs`
+- 认证：`Authorization: Bearer <JWT>`
+- 请求体：
+
+| 字段 | 类型 | 必填 | 约束 |
+|------|------|------|------|
+| title | string | 是 | 1–255 |
+| docType | string | 否 | `doc` / `board`，默认 `doc` |
+
+- 行为：创建文档并自动写入 owner 成员关系；`docId` 由服务端生成（`doc-` + UUID）
+- 成功 `data`：`DocDTO`，`role` 为 `owner`
+- 失败：401、400（标题为空 / 类型非法）
+
+### 2.9 文档列表
+
+- `GET /api/docs?type=doc&page=1&size=20`
+- 认证：`Authorization: Bearer <JWT>`
+- 参数：`type` 可选（`doc` / `board`）；`page` ≥1；`size` 1–100
+- 范围：我创建的 + 分享给我的（`doc_member` 中所有角色）
+- 成功 `data`：
+
+```json
+{
+  "records": [
+    {
+      "docId": "doc-demo-001",
+      "title": "演示文档：周会纪要",
+      "docType": "doc",
+      "ownerId": 1,
+      "role": "editor",
+      "createdAt": "2026-11-17 15:00:00",
+      "updatedAt": "2026-11-18 09:30:00"
+    }
+  ],
+  "total": 1,
+  "page": 1,
+  "size": 20
+}
+```
+
+- 失败：401、400（类型非法）
+
+### 2.10 文档详情
+
+- `GET /api/docs/{docId}`
+- 认证：`Authorization: Bearer <JWT>`
+- 权限：文档任意成员（owner / editor / viewer）
+- 成功 `data`：`DocDTO`（含当前用户 `role`）
+- 失败：401、403（1101 非成员；文档不存在时按 fail-closed 返回 403）
+
+### 2.11 重命名文档
+
+- `PUT /api/docs/{docId}`
+- 认证：`Authorization: Bearer <JWT>`
+- 权限：仅 owner
+- 请求体：`{ "title": "新标题" }`（1–255）
+- 成功 `data`：`DocDTO`
+- 失败：401、403（1102 角色不足）、400（标题为空）
+
+### 2.12 删除文档
+
+- `DELETE /api/docs/{docId}`
+- 认证：`Authorization: Bearer <JWT>`
+- 权限：仅 owner；同时删除 `doc_member` 成员关系
+- 成功：`{ "code": 0, "message": "success" }`
+- 失败：401、403
+
+### 2.13 成员列表
+
+- `GET /api/docs/{docId}/members`
+- 认证：`Authorization: Bearer <JWT>`
+- 权限：任意成员
+- 成功 `data`：
+
+```json
+[
+  { "userId": 1, "username": "alice", "nickname": "Alice", "role": "owner" },
+  { "userId": 2, "username": "bob", "nickname": "Bob", "role": "editor" },
+  { "userId": 3, "username": "carol", "nickname": "Carol", "role": "viewer" }
+]
+```
+
+- 排序：owner → editor → viewer
+- 失败：401、403
+
+### 2.14 添加成员
+
+- `POST /api/docs/{docId}/members`
+- 认证：`Authorization: Bearer <JWT>`
+- 权限：仅 owner
+- 请求体：
+
+| 字段 | 类型 | 必填 | 约束 |
+|------|------|------|------|
+| username | string | 是 | 已存在的用户名 |
+| role | string | 否 | `editor` / `viewer`，默认 `viewer` |
+
+- 成功 `data`：`{ "userId": 4, "username": "dave", "nickname": "Dave", "role": "viewer" }`
+- 失败：401、403（1102）、404（用户不存在）、400（该用户已是成员 / 角色非法 / 试图授予 owner）
+
+### 2.15 修改成员角色
+
+- `PUT /api/docs/{docId}/members/{userId}`
+- 认证：`Authorization: Bearer <JWT>`
+- 权限：仅 owner
+- 请求体：`{ "role": "editor" }`（`editor` / `viewer`）
+- 成功：`{ "code": 0, "message": "success" }`
+- 失败：401、403、404（成员不存在）、400（不能修改 owner 角色 / 角色非法）
+
+### 2.16 移除成员
+
+- `DELETE /api/docs/{docId}/members/{userId}`
+- 认证：`Authorization: Bearer <JWT>`
+- 权限：仅 owner
+- 成功：`{ "code": 0, "message": "success" }`
+- 失败：401、403、404（成员不存在）、400（不能移除 owner）
+
 ## 3. 未实现接口（不得在 Apifox 标为已实现）
 
 | 接口 | 来源 | 状态 |
 |------|------|------|
-| `POST /api/auth/refresh` | 早期周报的双令牌方案 | 未实现；当前为单令牌 7 天，无刷新接口 |
-| `PUT /api/users/me` | 第 7 周周报“用户中心 API” | 未实现；`UserController` 只有 `GET /me` |
-| `GET /api/users/me/history` | 第 7 周周报“协同历史” | 未实现；属停车场条目 |
-| `/api/docs/**` 文档创建/列表/写接口 | US-201，组员 D | 未实现；越权用例 6/7/8 因此只能 SKIP |
+| `POST /api/auth/refresh` | 早期周报的双令牌方案 | 未实现；当前为单令牌 7 天，无刷新接口（设计选择） |
+| `/api/agent/**` AI 网关 SSE | US-401 / US-402，组员 D | 未实现 |
+| 看板列/卡片 REST 读写 | US-301~307 | 不设 REST 接口；看板数据存于 CRDT（Yjs / SQLite），经协同服务同步 |
 
 ## 4. 核对结论
 
-1. **以代码为准收敛为 5 个已实现接口**：注册、登录、登出、当前用户、协同鉴权回调。Apifox 的 Auth 分组不应再有第 6 个接口，用户中心只有 `GET /me`。
-2. **统一响应结构核对通过**：除协同鉴权回调外，所有 Controller 返回 `ApiResponse<T>`；异常统一经 `GlobalExceptionHandler`。
+1. **已实现接口 16 个**：认证 3、用户中心 3、协同鉴权回调 1、文档 5、成员管理 4。文档与成员接口的 `{docId}` 均为业务键，`@RequireRole` 切面支持数字主键与业务键两种解析。
+2. **统一响应结构核对通过**：除协同鉴权回调外，所有 Controller 返回 `ApiResponse<T>`；异常统一经 `GlobalExceptionHandler`；401/403 由 `JwtAuthenticationEntryPoint` / `JwtAccessDeniedHandler` 输出同结构 JSON。
 3. **错误码核对通过**：`ErrorCode` 与 `GlobalExceptionHandler.mapStatus` 一一对应；1007 为预留码，无接口使用。
-4. **字段核对通过**：`TokenResponse` 为 `token / expiresIn / tokenType`；`UserInfoDTO` 不含密码字段；`CollabAuthResponse` 为 6 字段。
-5. **发现并关闭的文档差异**：
-   - 早期周报声称“双令牌 + Redis + Bucket4j 限流”，实际代码为单令牌 + 进程内黑名单，无刷新与限流。已按实际实现修正本文件与最终报告章节。
-   - 早期周报声称 `PUT /api/users/me` 与 `/history` 已实现，实际未实现，已列入“未实现接口”。
-6. **同步动作（Apifox 侧，需人工执行）**：按本文件重建 Auth / User / Collab 三个分组；删除 refresh、PUT me、history 三个“假接口”；环境变量使用 `{{baseUrl}}` 与 `{{token}}`。
+4. **字段核对通过**：`TokenResponse` 为 `token / expiresIn / tokenType`；`UserInfoDTO` 不含密码字段；`CollabAuthResponse` 为 6 字段；`DocDTO` 含 `role`；`PageResult` 为 `records / total / page / size`。
+5. **文档差异已关闭**：
+   - 早期周报声称“双令牌 + Redis + Bucket4j 限流”，实际代码为单令牌 + 进程内黑名单，无刷新与限流，本文件与最终报告均按实际实现描述。
+   - 第 7 周周报声称的 `PUT /api/users/me` 与 `/api/users/me/history` 现已实现；仅 `POST /api/auth/refresh` 保持未实现。
+6. **同步动作（Apifox 侧，需人工执行）**：按本文件重建 Auth / User / Collab / Doc / Member 五个分组；删除 refresh“假接口”；环境变量使用 `{{baseUrl}}` 与 `{{token}}`。
 
 ## 5. 复现核对命令
 
@@ -152,8 +295,20 @@ curl.exe -s -X POST http://localhost:8080/api/auth/login `
   -H "Content-Type: application/json" `
   -d "{\"username\":\"alice\",\"password\":\"Demo@123456\"}"
 
-# 当前用户
+# 当前用户 / 修改资料 / 最近协作
 curl.exe -s http://localhost:8080/api/users/me -H "Authorization: Bearer <token>"
+curl.exe -s -X PUT http://localhost:8080/api/users/me -H "Authorization: Bearer <token>" `
+  -H "Content-Type: application/json" -d "{\"nickname\":\"Alice\"}"
+curl.exe -s "http://localhost:8080/api/users/me/history?limit=10" -H "Authorization: Bearer <token>"
+
+# 文档创建 / 列表 / 详情
+curl.exe -s -X POST http://localhost:8080/api/docs -H "Authorization: Bearer <token>" `
+  -H "Content-Type: application/json" -d "{\"title\":\"周会纪要\",\"docType\":\"doc\"}"
+curl.exe -s "http://localhost:8080/api/docs?page=1&size=20" -H "Authorization: Bearer <token>"
+curl.exe -s http://localhost:8080/api/docs/doc-demo-001 -H "Authorization: Bearer <token>"
+
+# 成员管理（owner=alice）
+curl.exe -s http://localhost:8080/api/docs/doc-demo-001/members -H "Authorization: Bearer <token>"
 
 # 协同鉴权（内部接口）
 curl.exe -s "http://localhost:8080/api/collab/authorize?docId=doc-demo-001" `

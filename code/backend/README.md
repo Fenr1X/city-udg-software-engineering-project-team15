@@ -77,7 +77,7 @@ mvn spring-boot:run
 powershell -ExecutionPolicy Bypass -File scripts/security-tests.ps1 -InternalKey change-this-internal-key
 ```
 
-用例 3(过期 Token)需 `-ExpiredToken`;用例 6/7/8(文档写接口)依赖 US-201,需 `-DocWriteApi /api/docs`,未提供时记为 SKIP。
+用例 3(过期 Token)需 `-ExpiredToken`;用例 6/7/8 针对“文档正文写接口”,当前正文经协同服务(CRDT)同步、REST 无正文写接口,未提供 `-DocWriteApi` 时记为 SKIP。
 
 ### 常见问题
 
@@ -101,13 +101,14 @@ powershell -ExecutionPolicy Bypass -File scripts/security-tests.ps1 -InternalKey
 - [x] 当前用户信息 `GET /api/users/me`
 - [x] `@RequireRole` 权限切面(非成员 403、viewer 只读,NFR-03)
 - [x] 协同鉴权回调 `GET /api/collab/authorize`(WS 成员校验,ADR-0002)
+- [x] 文档创建/列表/详情/重命名/删除 `/api/docs`(US-201,本轮补齐,待 D 复核)
+- [x] 文档成员管理 `/api/docs/{docId}/members`(US-203,本轮补齐,待 D 复核)
+- [x] 用户资料更新 `PUT /api/users/me`、最近协作 `GET /api/users/me/history`
 - [x] Docker Compose 一键部署(US-502)
 - [x] 越权测试脚本 `scripts/security-tests.ps1`(12 场景)
 
 ## 待实现(D 负责)
 
-- [ ] 文档创建与列表(US-201)
-- [ ] 成员管理(US-203)
 - [ ] AI 网关 SSE(US-401)
 
 ## 约定

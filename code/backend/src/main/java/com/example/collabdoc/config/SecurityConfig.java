@@ -18,7 +18,7 @@ import org.springframework.security.web.authentication.UsernamePasswordAuthentic
 /**
  * Spring Security 配置:无状态会话 + JWT 过滤器链 + 白名单路径。
  *
- * <p>白名单:/api/auth/**(注册/登录/刷新)、/ws/**(协同服务直连,鉴权由协同服务回调后端)。
+ * <p>白名单:/api/auth/**(注册/登录/登出)、/ws/**(协同服务直连,鉴权由协同服务回调后端)。
  */
 @Configuration
 @RequiredArgsConstructor
