@@ -4,6 +4,7 @@ import type { Editor } from '@tiptap/vue-3'
 import { BubbleMenu } from '@tiptap/vue-3/menus'
 import { useRouter } from 'vue-router'
 import { streamAgent, type AgentAction } from '../../api/agent'
+import { invokeVirtualPeer } from '../../api/collab'
 import { AUTH_USER_ID_KEY, getApiErrorMessage } from '../../api/client'
 import { createDoc, listDocs, type DocInfo } from '../../api/docs'
 import { parseTaskCandidates, saveTaskBatch, type TaskCandidate } from '../../ai/tasks'
@@ -13,7 +14,7 @@ const router = useRouter()
 const labels: Record<AgentAction, string> = { polish: '润色', translate: '翻译', summarize: '总结', continue: '续写', instruction: 'AI 指令', tasks: '生成任务' }
 const actions = ['polish', 'translate', 'summarize', 'continue'] as const
 const action = ref<AgentAction>('polish')
-const open = ref(false), busy = ref(false), complete = ref(false), transferring = ref(false)
+const open = ref(false), busy = ref(false), complete = ref(false), transferring = ref(false), virtualPeerBusy = ref(false)
 const preview = ref(''), error = ref(''), message = ref(''), targetLang = ref('英文'), instruction = ref('')
 const candidates = ref<TaskCandidate[]>([]), boards = ref<DocInfo[]>([]), boardId = ref(''), boardTitle = ref('')
 const source = ref({ text: '', json: '', from: 0, to: 0 })
@@ -116,6 +117,21 @@ async function prepareImport() {
   } catch (e) { error.value = e instanceof Error ? e.message : '准备导入失败，请重试' }
   finally { transferring.value = false }
 }
+
+async function runVirtualPeerDirect() {
+  if (!allowed.value || !props.owner || !instruction.value.trim() || virtualPeerBusy.value) return
+  virtualPeerBusy.value = true
+  error.value = ''
+  try {
+    await invokeVirtualPeer(props.docId, instruction.value.trim())
+    message.value = 'AI 虚拟协作者已直接写入文档'
+    close()
+  } catch (e) {
+    error.value = e instanceof Error ? e.message : 'AI 虚拟协作者写入失败，请重试'
+  } finally {
+    virtualPeerBusy.value = false
+  }
+}
 watch(allowed, value => { if (!value && open.value) { stop(); error.value = '当前连接或权限不允许执行 AI，请刷新后重试' } })
 watch([open, () => props.canEdit], () => {
   if (open.value || !props.canEdit) props.editor.commands.setMeta('ai-selection-menu', 'hide')
@@ -160,6 +176,9 @@ onBeforeUnmount(stop)
     <footer>
       <button v-if="busy" type="button" @click="stop(); error = '已停止生成，未写入文档'">停止生成</button>
       <button v-else type="button" :disabled="!allowed" @click="generate">{{ preview || error ? '重新生成' : '开始生成' }}</button>
+      <button v-if="action === 'instruction'" type="button" :disabled="!allowed || !instruction.trim() || virtualPeerBusy" @click="runVirtualPeerDirect">
+        {{ virtualPeerBusy ? 'AI 正在写入…' : 'AI 直接写入' }}
+      </button>
       <template v-if="action !== 'tasks'">
         <button type="button" :disabled="!insertable || stale" @click="insert('replace')">替换原文</button>
         <button type="button" :disabled="!insertable" @click="insert('append')">追加到文末</button>

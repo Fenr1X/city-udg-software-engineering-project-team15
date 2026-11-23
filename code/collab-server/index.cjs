@@ -6,8 +6,11 @@
 // viewer 在协议层拒写(connection.readOnly = true)。
 const { Server } = require('@hocuspocus/server')
 const { SQLite } = require('@hocuspocus/extension-sqlite')
+const http = require('http')
+const { runVirtualPeer } = require('./virtual-peer.cjs')
 
 const port = Number(process.env.PORT || 1234)
+const virtualPeerPort = Number(process.env.VIRTUAL_PEER_PORT || 1235)
 const BACKEND_URL = process.env.BACKEND_URL || 'http://127.0.0.1:8080'
 const INTERNAL_KEY = process.env.COLLAB_INTERNAL_KEY || 'dev-internal-key-change-me'
 const AUTH_TIMEOUT_MS = 2000
@@ -114,3 +117,46 @@ const server = Server.configure({
 server.listen()
 console.log(`Hocuspocus server running on ws://127.0.0.1:${port}`)
 console.log(`Backend authorize endpoint: ${BACKEND_URL}/api/collab/authorize`)
+
+const virtualPeerServer = http.createServer(async (req, res) => {
+  res.setHeader('Access-Control-Allow-Origin', '*')
+  res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization')
+  res.setHeader('Access-Control-Allow-Methods', 'POST, OPTIONS')
+  if (req.method === 'OPTIONS') {
+    res.writeHead(204)
+    res.end()
+    return
+  }
+  if (req.method !== 'POST' || req.url !== '/virtual-peer') {
+    res.writeHead(404, { 'Content-Type': 'application/json' })
+    res.end(JSON.stringify({ message: 'not found' }))
+    return
+  }
+
+  let raw = ''
+  req.setEncoding('utf8')
+  for await (const chunk of req) raw += chunk
+
+  try {
+    const body = JSON.parse(raw || '{}')
+    const token = String(body.token || req.headers.authorization?.replace(/^Bearer\s+/i, '') || '')
+    const result = await runVirtualPeer({
+      wsUrl: `ws://127.0.0.1:${port}`,
+      backendUrl: BACKEND_URL,
+      internalKey: INTERNAL_KEY,
+      token,
+      docId: body.docId,
+      instruction: body.instruction,
+    })
+    res.writeHead(200, { 'Content-Type': 'application/json' })
+    res.end(JSON.stringify(result))
+  } catch (error) {
+    console.error('[virtual-peer] failed:', error.message)
+    res.writeHead(500, { 'Content-Type': 'application/json' })
+    res.end(JSON.stringify({ message: error.message || 'virtual peer failed' }))
+  }
+})
+
+virtualPeerServer.listen(virtualPeerPort, '127.0.0.1', () => {
+  console.log(`AI virtual peer HTTP endpoint listening on http://127.0.0.1:${virtualPeerPort}`)
+})
