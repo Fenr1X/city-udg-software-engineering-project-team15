@@ -1,6 +1,8 @@
 # Final Report 大纲(IEEE ToSE 格式,约 10000 词)
 
 > 格式:IEEE Transactions on Software Engineering 模板(Word/LaTeX,从 IEEE Template Selector 下载),W10 起写作,W13 提交。各章字数为课程建议,图/表/自反思/参考文献不计入总词数。
+>
+> 模块草稿:安全部分见 [final-report-section-security.md](final-report-section-security.md)(B,第 11 周),汇总时并入第 4 章 Solution 与第 6 章 Evaluation。
 
 - [ ] **Title**:信息量完整的标题(避免"XX 系统的设计与实现"式空题)
 - [ ] **Team & Authors**:团队名在前,成员姓名+学号(`CHAN Tai Man 54321987` 格式)

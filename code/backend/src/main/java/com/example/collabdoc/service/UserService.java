@@ -1,10 +1,12 @@
 package com.example.collabdoc.service;
 
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
+import com.baomidou.mybatisplus.core.conditions.update.LambdaUpdateWrapper;
 import com.example.collabdoc.common.BusinessException;
 import com.example.collabdoc.common.ErrorCode;
 import com.example.collabdoc.domain.User;
 import com.example.collabdoc.dto.RegisterRequest;
+import com.example.collabdoc.dto.UserUpdateRequest;
 import com.example.collabdoc.mapper.UserMapper;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -52,5 +54,41 @@ public class UserService {
       throw new BusinessException(ErrorCode.NOT_FOUND, "用户不存在");
     }
     return user;
+  }
+
+  /** 更新当前用户资料:仅更新请求中非 null 的字段 */
+  public User updateProfile(Long userId, UserUpdateRequest req) {
+    getById(userId);
+
+    // 使用 UpdateWrapper 显式 set,允许把 email / avatar 清空为 null
+    LambdaUpdateWrapper<User> update = new LambdaUpdateWrapper<User>()
+        .eq(User::getId, userId);
+    boolean changed = false;
+
+    if (req.getNickname() != null) {
+      if (req.getNickname().isBlank()) {
+        throw new BusinessException(ErrorCode.BAD_REQUEST, "昵称不能为空");
+      }
+      update.set(User::getNickname, req.getNickname().trim());
+      changed = true;
+    }
+    if (req.getEmail() != null) {
+      update.set(User::getEmail, blankToNull(req.getEmail()));
+      changed = true;
+    }
+    if (req.getAvatar() != null) {
+      update.set(User::getAvatar, blankToNull(req.getAvatar()));
+      changed = true;
+    }
+
+    if (changed) {
+      userMapper.update(null, update);
+    }
+    return getById(userId);
+  }
+
+  private String blankToNull(String value) {
+    String trimmed = value.trim();
+    return trimmed.isEmpty() ? null : trimmed;
   }
 }

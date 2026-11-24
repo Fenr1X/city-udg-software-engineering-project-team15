@@ -1,18 +1,18 @@
 package com.example.collabdoc.dto;
 
+import lombok.AllArgsConstructor;
 import lombok.Data;
 
-import java.time.LocalDateTime;
-
 /**
- * 文档成员项。username 由 sys_user 补全,便于前端直接展示。
+ * 文档成员列表项。
  */
 @Data
-public class DocMemberVO {
+@AllArgsConstructor
+public class MemberDTO {
 
   private Long userId;
   private String username;
+  private String nickname;
   /** owner / editor / viewer */
   private String role;
-  private LocalDateTime createdAt;
 }

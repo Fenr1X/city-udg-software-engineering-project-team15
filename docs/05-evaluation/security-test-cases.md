@@ -29,19 +29,34 @@
 | 11 | 伪造 Role Header 越权 | bob 登录 | 请求头加 `X-Role: owner` 调用 owner-only 接口 | 后端忽略该 Header，以 DB 中实际角色(bob=editor)校验，若接口需 owner 则 403 | NFR-03 |
 | 12 | 协同服务内部密钥伪造 | — | 直接调用 `GET /api/collab/authorize?docId=doc-demo-001`，不带或带错误 `X-Collab-Internal-Key` | HTTP 403，拒绝外部伪造调用 | NFR-03 |
 
+## 执行方式（第 9 周）
+
+用例已脚本化，后端与演示数据就绪后执行：
+
+```powershell
+powershell -ExecutionPolicy Bypass -File scripts/security-tests.ps1 -InternalKey change-this-internal-key
+```
+
+- 脚本自动完成 1、2、4、5、9、10、11、12，输出 PASS/FAIL/SKIP 汇总，FAIL 时退出码为 1；
+- 用例 3（过期 Token，有效期 7 天）通过 `-ExpiredToken` 传入手工构造的过期令牌；
+- 用例 6/7/8 需要“文档内容写接口”。US-201 已提供 `/api/docs` 元数据 CRUD（重命名/删除为 owner-only），文档正文经协同服务（Yjs/CRDT）同步，REST 侧没有正文写接口，因此三者保持 SKIP；若后续新增正文写接口，用 `-DocWriteApi <路径>` 启用；
+- 演示数据由 `V2__demo_seed.sql` 灌入（alice/bob/carol/dave，密码 `Demo@123456`）。
+
 ## 执行记录（第 9 周填写）
+
+> 当前状态：脚本已就绪并通过语法校验，需在装有 Docker 的环境执行 `docker compose up -d` 后跑一遍，把输出回填下表。
 
 | # | 执行结果 | 缺陷编号 | 备注 |
 |---|----------|----------|------|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
-| 4 | | | |
-| 5 | | | |
-| 6 | | | |
-| 7 | | | |
-| 8 | | | |
-| 9 | | | |
-| 10 | | | |
-| 11 | | | |
-| 12 | | | |
+| 1 | 待执行 | | 脚本覆盖 |
+| 2 | 待执行 | | 脚本覆盖 |
+| 3 | 待执行 | | 需 `-ExpiredToken` |
+| 4 | 待执行 | | 脚本覆盖 |
+| 5 | 待执行 | | 脚本覆盖 |
+| 6 | 待执行 | | 需文档正文写接口（当前经 CRDT 同步，REST 无该接口） |
+| 7 | 待执行 | | 需文档正文写接口（当前经 CRDT 同步，REST 无该接口） |
+| 8 | 待执行 | | 需文档正文写接口（当前经 CRDT 同步，REST 无该接口） |
+| 9 | 待执行 | | 脚本覆盖 |
+| 10 | 待执行 | | 脚本覆盖 |
+| 11 | 待执行 | | 脚本覆盖 |
+| 12 | 待执行 | | 脚本覆盖 |

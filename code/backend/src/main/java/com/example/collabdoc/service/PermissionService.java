@@ -1,5 +1,6 @@
 package com.example.collabdoc.service;
 
+import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.example.collabdoc.domain.DocDocument;
 import com.example.collabdoc.mapper.DocDocumentMapper;
 import com.example.collabdoc.mapper.DocMemberMapper;
@@ -33,8 +34,7 @@ public class PermissionService {
   /** 根据 docId(业务唯一键)查文档主键,供协同鉴权回调使用 */
   public DocDocument getByDocId(String docId) {
     return docDocumentMapper.selectOne(
-        new com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper<DocDocument>()
-            .eq(DocDocument::getDocId, docId));
+        new LambdaQueryWrapper<DocDocument>().eq(DocDocument::getDocId, docId));
   }
 
   /** 判断用户是否拥有至少指定层级的角色(owner > editor > viewer) */

@@ -3,6 +3,7 @@ package com.example.collabdoc.aop;
 import com.example.collabdoc.annotation.RequireRole;
 import com.example.collabdoc.common.BusinessException;
 import com.example.collabdoc.common.ErrorCode;
+import com.example.collabdoc.domain.DocDocument;
 import com.example.collabdoc.security.CurrentUser;
 import com.example.collabdoc.service.PermissionService;
 import lombok.RequiredArgsConstructor;
@@ -40,9 +41,9 @@ public class RequireRoleAspect {
 
     Long docId = resolveDocId(pjp, requireRole.docIdParam());
     if (docId == null) {
-      // 找不到 docId 参数,放行(由业务自行校验)
-      log.warn("@RequireRole 方法未找到 docId 参数: {}", pjp.getSignature());
-      return pjp.proceed();
+      // 无法定位文档 ID 时拒绝访问(fail-closed),避免鉴权被静默跳过
+      log.error("@RequireRole 无法解析文档 ID,拒绝访问: {}", pjp.getSignature());
+      throw new BusinessException(ErrorCode.FORBIDDEN, "无法确定目标文档");
     }
 
     String role = permissionService.getRole(docId, currentUser.getUserId());
@@ -66,15 +67,21 @@ public class RequireRoleAspect {
       return null;
     }
     for (int i = 0; i < names.length; i++) {
-      if (paramName.equals(names[i]) || "id".equals(names[i])) {
+      if (paramName.equals(names[i])) {
         Object v = args[i];
         if (v instanceof Long l) {
           return l;
         }
         if (v instanceof String s) {
+          if (s.isBlank()) {
+            return null;
+          }
           try {
             return Long.parseLong(s);
           } catch (NumberFormatException ignored) {
+            // 非数字时按业务键 doc_document.doc_id 解析(如 doc-demo-001)
+            DocDocument doc = permissionService.getByDocId(s);
+            return doc != null ? doc.getId() : null;
           }
         }
       }
