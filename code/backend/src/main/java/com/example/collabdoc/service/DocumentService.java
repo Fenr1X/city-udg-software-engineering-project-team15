@@ -14,13 +14,18 @@ import com.example.collabdoc.dto.DocDTO;
 import com.example.collabdoc.dto.MemberAddRequest;
 import com.example.collabdoc.dto.MemberDTO;
 import com.example.collabdoc.dto.PageResult;
+import com.example.collabdoc.dto.PermissionChangedEvent;
 import com.example.collabdoc.mapper.DocDocumentMapper;
 import com.example.collabdoc.mapper.DocMemberMapper;
 import com.example.collabdoc.mapper.UserMapper;
+import com.example.collabdoc.security.CurrentUser;
 import lombok.RequiredArgsConstructor;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.time.LocalDateTime;
 import java.util.Comparator;
 import java.util.List;
 import java.util.Map;
@@ -44,6 +49,9 @@ public class DocumentService {
   private final DocDocumentMapper docDocumentMapper;
   private final DocMemberMapper docMemberMapper;
   private final UserMapper userMapper;
+  /** 权限变更实时事件(US-403):前端 SSE + 协同服务通知 */
+  private final PermissionEventService permissionEventService;
+  private final CollabNotifyService collabNotifyService;
 
   /** 创建文档:创建者自动成为 owner(US-201) */
   @Transactional
@@ -98,8 +106,17 @@ public class DocumentService {
   @Transactional
   public void delete(String docId) {
     DocDocument doc = resolveDoc(docId);
+    List<Long> memberIds = docMemberMapper.selectList(
+            new LambdaQueryWrapper<DocMember>().eq(DocMember::getDocId, doc.getId()))
+        .stream()
+        .map(DocMember::getUserId)
+        .toList();
     docMemberMapper.delete(new LambdaQueryWrapper<DocMember>().eq(DocMember::getDocId, doc.getId()));
     docDocumentMapper.deleteById(doc.getId());
+    // 文档已删除:通知所有原成员,前端据此关闭编辑器/离开协同房间(US-403)
+    for (Long memberId : memberIds) {
+      publishPermissionChange("DOC_DELETED", doc, memberId, null);
+    }
   }
 
   /** 最近协作文档(用户中心历史入口,按更新时间倒序) */
@@ -154,6 +171,7 @@ public class DocumentService {
     member.setUserId(user.getId());
     member.setRole(role);
     docMemberMapper.insert(member);
+    publishPermissionChange("GRANTED", doc, user.getId(), role);
     return new MemberDTO(user.getId(), user.getUsername(), user.getNickname(), role);
   }
 
@@ -164,9 +182,11 @@ public class DocumentService {
     if (ROLE_OWNER.equals(member.getRole())) {
       throw new BusinessException(ErrorCode.BAD_REQUEST, "不能修改 owner 的角色");
     }
+    String newRole = normalizeMemberRole(role);
     docMemberMapper.update(null, new LambdaUpdateWrapper<DocMember>()
         .eq(DocMember::getId, member.getId())
-        .set(DocMember::getRole, normalizeMemberRole(role)));
+        .set(DocMember::getRole, newRole));
+    publishPermissionChange("UPDATED", doc, userId, newRole);
   }
 
   /** 移除成员(仅 owner;不能移除 owner) */
@@ -177,6 +197,7 @@ public class DocumentService {
       throw new BusinessException(ErrorCode.BAD_REQUEST, "不能移除文档所有者");
     }
     docMemberMapper.deleteById(member.getId());
+    publishPermissionChange("REVOKED", doc, userId, null);
   }
 
   private DocDocument resolveDoc(String docId) {
@@ -218,6 +239,27 @@ public class DocumentService {
       throw new BusinessException(ErrorCode.BAD_REQUEST, "成员角色只能是 editor 或 viewer");
     }
     return value;
+  }
+
+  /**
+   * 发布一次权限变更(US-403):推给被变更用户的前端 SSE,并异步通知协同服务刷新连接权限。
+   *
+   * <p>只在业务成功后调用,且推送失败不影响主流程——权限已经改成功,通知只是"尽力而为"。
+   */
+  private void publishPermissionChange(String type, DocDocument doc, Long userId, String role) {
+    PermissionChangedEvent event = new PermissionChangedEvent(
+        type, doc.getDocId(), role, userId, currentOperatorId(), LocalDateTime.now());
+    permissionEventService.publish(userId, event);
+    collabNotifyService.notifyPermissionChanged(event);
+  }
+
+  /** 当前操作人;内部调用(无 SecurityContext)时为 null */
+  private Long currentOperatorId() {
+    Authentication auth = SecurityContextHolder.getContext().getAuthentication();
+    if (auth != null && auth.getPrincipal() instanceof CurrentUser currentUser) {
+      return currentUser.getUserId();
+    }
+    return null;
   }
 
   private int roleOrder(String role) {

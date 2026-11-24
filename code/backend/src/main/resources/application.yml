@@ -26,6 +26,10 @@ collab:
   ws-url: ws://127.0.0.1:1234
   # 协同服务内部调用密钥,防外部伪造(与 collab-server 环境变量 COLLAB_INTERNAL_KEY 一致)
   internal-key: dev-internal-key-change-me
+  # 协同服务的内部 HTTP 地址(权限变更通知用,注意是 http 不是 ws)
+  internal-url: ${COLLAB_INTERNAL_URL:http://127.0.0.1:1234}
+  # 是否把权限变更异步通知协同服务;协同端未实现该接口时会静默跳过,不影响业务
+  notify-enabled: ${COLLAB_NOTIFY_ENABLED:true}
 
 # 大模型网关(ADR-0003),OpenAI 兼容接口;密钥一律走环境变量,不硬编码、不入库
 llm:
