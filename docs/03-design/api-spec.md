@@ -1,6 +1,7 @@
 # API Spec 最终核对版（后端）
 
 > 负责人：B ｜ 第 11 周接口文档核对产出，第 12 周补齐未实现接口后同步
+> 第 9—12 周追加：D（AI 网关 / 待办提取 / 权限事件 / 内部接口），见 2.17—2.25
 > 核对基准：`feat/member-b` 分支当前代码（Controller / DTO / ErrorCode 逐项比对）
 > 用途：作为 Apifox 的同步源；Apifox 中不得出现本文件之外的“已实现”接口。
 
@@ -38,8 +39,12 @@
 | 1007 | 刷新令牌无效或已撤销 | 400（保留码，当前未使用） |
 | 1101 | 您不是该文档的成员 | 403 |
 | 1102 | 角色权限不足 | 403 |
+| 1201 | 大模型服务未配置（未设置 LLM_API_KEY） | 200（业务码） |
+| 1202 | 调用大模型失败 | 200（业务码） |
+| 1301 | 待办不存在或不属于该文档 | 404 |
+| 1302 | 待办状态非法 | 400 |
 
-## 2. 已实现接口（16 个）
+## 2. 已实现接口（25 个）
 
 ### 2.1 注册
 
@@ -268,17 +273,94 @@
 - 成功：`{ "code": 0, "message": "success" }`
 - 失败：401、403、404（成员不存在）、400（不能移除 owner）
 
+### 2.17 AI 处理（非流式）
+
+- `POST /api/agent/run`
+- 认证：`Authorization: Bearer <JWT>`
+- 请求体：`{ "action": "polish|translate|summarize|continue", "text": "...", "targetLang": "英文" }`
+  （`targetLang` 仅 `translate` 需要，缺省为英文）
+- 成功：`{ "code": 0, "data": { "action": "polish", "result": "润色后的文本" } }`
+- 失败：400（action 非法 / text 为空）、1201（未配置 `LLM_API_KEY`）、1202（上游调用失败）
+
+### 2.18 AI 处理（SSE 流式）
+
+- `POST /api/agent/stream`
+- 认证：`Authorization: Bearer <JWT>`
+- 响应：`text/event-stream`；事件名 `delta`（增量文本），结束事件 `done`，异常事件 `error`
+- 说明：建立流之前先校验配置，未配置 Key 时直接返回 1201，不会出现“已 200 再报错”
+
+### 2.19 从文档正文提取待办
+
+- `POST /api/docs/{docId}/todos/extract`
+- 认证：`Authorization: Bearer <JWT>`
+- 权限：owner / editor（viewer 只读，不可提取）
+- 请求体：`{ "content": "文档正文，≤20000 字" }`
+  （正文存在 CRDT 中，关系库无正文列，由前端把当前内容一起提交）
+- 成功：`{ "code": 0, "data": { "docId": "...", "mode": "llm|rule", "created": [...], "skipped": 0, "total": 3 } }`
+- 说明：配置 `LLM_API_KEY` 时走模型抽取；未配置或模型返回不可解析时自动回退规则匹配（`- [ ]` / `TODO:` / `待办:`），`mode` 标明实际路径
+- 幂等：同一文档内标题唯一，重复提取跳过已存在项并在 `skipped` 计数
+- 失败：400、403、404、1101/1102
+
+### 2.20 待办列表
+
+- `GET /api/docs/{docId}/todos`
+- 认证：`Authorization: Bearer <JWT>`
+- 权限：任意成员（含 viewer）
+- 成功：`{ "code": 0, "data": [ { "id": 1, "title": "...", "assignee": "alice", "dueDate": "2026-11-30", "status": "todo", "source": "llm" } ] }`
+
+### 2.21 更新待办状态
+
+- `PUT /api/docs/{docId}/todos/{taskId}`
+- 认证：`Authorization: Bearer <JWT>`
+- 权限：owner / editor
+- 请求体：`{ "status": "todo|doing|done" }`
+- 成功：`{ "code": 0, "data": { ... } }`
+- 失败：400（状态非法）、404（待办不存在或不属于该文档，码 1301）
+
+### 2.22 删除待办
+
+- `DELETE /api/docs/{docId}/todos/{taskId}`
+- 认证：`Authorization: Bearer <JWT>`
+- 权限：owner / editor
+- 成功：`{ "code": 0, "message": "success" }`
+- 失败：403、404（码 1301）
+
+### 2.23 权限变更事件订阅（SSE）
+
+- `GET /api/events/permissions?token=<JWT>`
+- 认证：浏览器 `EventSource` 不能自定义请求头，故支持 `?token=`；用 fetch 读流时可改用 `Authorization` 头
+- 成功：`text/event-stream`
+  - 首帧：`event: connected`，`data: {"userId":7}`
+  - 变更：`event: permission-changed`，`data: {"type":"GRANTED|UPDATED|REVOKED|DOC_DELETED","docId":"doc-xxx","role":"editor","userId":7,"operatorId":1,"changedAt":"..."}`
+- 说明：连接最长 30 分钟，超时由前端重连；同一用户多标签页各占一条连接
+- 失败：401（无 token / token 无效）、1006（已登出撤销）
+
+### 2.24 文档权限快照（内部接口）
+
+- `GET /api/internal/collab/permissions?docId={docId}`
+- 认证：`X-Collab-Internal-Key: <COLLAB_INTERNAL_KEY>`（**不需要**用户 JWT）
+- 用途：协同服务在成员角色变化后刷新房间内在线连接的读写权限
+- 成功：`{ "code": 0, "data": { "docId": "...", "docPrimaryId": 1, "members": [ { "userId": 7, "role": "editor" } ], "generatedAt": "..." } }`
+- 失败：403（缺密钥 / 密钥错误 / 服务端未配置密钥）、404（文档不存在）
+
+### 2.25 内部健康检查
+
+- `GET /api/internal/collab/health`
+- 认证：`X-Collab-Internal-Key`
+- 成功：`{ "code": 0, "data": { "status": "up", "sseSubscribers": 0, "time": "..." } }`
+- 说明：联调时用来确认密钥配置正确、SSE 订阅数符合预期
+
 ## 3. 未实现接口（不得在 Apifox 标为已实现）
 
 | 接口 | 来源 | 状态 |
 |------|------|------|
 | `POST /api/auth/refresh` | 早期周报的双令牌方案 | 未实现；当前为单令牌 7 天，无刷新接口（设计选择） |
-| `/api/agent/**` AI 网关 SSE | US-401 / US-402，组员 D | 未实现 |
 | 看板列/卡片 REST 读写 | US-301~307 | 不设 REST 接口；看板数据存于 CRDT（Yjs / SQLite），经协同服务同步 |
+| `POST /api/internal/permission-changed`（协同端） | US-403，D 侧已推送、E 侧待实现 | 后端已按约定异步 POST，协同端返回 404 时静默降级；接口契约见第 6 节 |
 
 ## 4. 核对结论
 
-1. **已实现接口 16 个**：认证 3、用户中心 3、协同鉴权回调 1、文档 5、成员管理 4。文档与成员接口的 `{docId}` 均为业务键，`@RequireRole` 切面支持数字主键与业务键两种解析。
+1. **已实现接口 25 个**：认证 3、用户中心 3、协同鉴权回调 1、文档 5、成员管理 4、AI 网关 2、待办 4、权限事件 1、内部接口 2。文档与成员接口的 `{docId}` 均为业务键，`@RequireRole` 切面支持数字主键与业务键两种解析。
 2. **统一响应结构核对通过**：除协同鉴权回调外，所有 Controller 返回 `ApiResponse<T>`；异常统一经 `GlobalExceptionHandler`；401/403 由 `JwtAuthenticationEntryPoint` / `JwtAccessDeniedHandler` 输出同结构 JSON。
 3. **错误码核对通过**：`ErrorCode` 与 `GlobalExceptionHandler.mapStatus` 一一对应；1007 为预留码，无接口使用。
 4. **字段核对通过**：`TokenResponse` 为 `token / expiresIn / tokenType`；`UserInfoDTO` 不含密码字段；`CollabAuthResponse` 为 6 字段；`DocDTO` 含 `role`；`PageResult` 为 `records / total / page / size`。
@@ -314,4 +396,67 @@ curl.exe -s http://localhost:8080/api/docs/doc-demo-001/members -H "Authorizatio
 curl.exe -s "http://localhost:8080/api/collab/authorize?docId=doc-demo-001" `
   -H "Authorization: Bearer <token>" `
   -H "X-Collab-Internal-Key: dev-internal-key-change-me"
+
+# AI 网关（需先设置 LLM_API_KEY，否则返回 1201）
+curl.exe -s -X POST http://localhost:8080/api/agent/run -H "Authorization: Bearer <token>" `
+  -H "Content-Type: application/json" `
+  -d "{\"action\":\"polish\",\"text\":\"这个方案我觉得还行就是有点慢\"}"
+curl.exe -sN -X POST http://localhost:8080/api/agent/stream -H "Authorization: Bearer <token>" `
+  -H "Content-Type: application/json" `
+  -d "{\"action\":\"translate\",\"text\":\"协同编辑\",\"targetLang\":\"英文\"}"
+
+# 待办提取 / 列表 / 改状态
+curl.exe -s -X POST http://localhost:8080/api/docs/doc-demo-001/todos/extract `
+  -H "Authorization: Bearer <token>" -H "Content-Type: application/json" `
+  -d "{\"content\":\"- [ ] 完成登录接口 @alice 2026-11-30\\nTODO: 补充接口文档\"}"
+curl.exe -s http://localhost:8080/api/docs/doc-demo-001/todos -H "Authorization: Bearer <token>"
+curl.exe -s -X PUT http://localhost:8080/api/docs/doc-demo-001/todos/1 `
+  -H "Authorization: Bearer <token>" -H "Content-Type: application/json" -d "{\"status\":\"done\"}"
+
+# 权限变更事件（SSE，浏览器 EventSource 用 ?token=）
+curl.exe -sN "http://localhost:8080/api/events/permissions?token=<token>"
+
+# 内部接口（不需要用户 token，只校验内部密钥）
+curl.exe -s "http://localhost:8080/api/internal/collab/permissions?docId=doc-demo-001" `
+  -H "X-Collab-Internal-Key: dev-internal-key-change-me"
+curl.exe -s http://localhost:8080/api/internal/collab/health `
+  -H "X-Collab-Internal-Key: dev-internal-key-change-me"
 ```
+
+## 6. 权限变更通知契约（后端 → 协同服务）
+
+后端在成员新增/改角色/移除/文档删除后,除给前端推 SSE 外,还会异步 POST 一次:
+
+- `POST {COLLAB_INTERNAL_URL}/internal/permission-changed`（默认 `http://127.0.0.1:1234`）
+- 请求头：`X-Collab-Internal-Key: <COLLAB_INTERNAL_KEY>`、`Content-Type: application/json`
+- 请求体：
+
+```json
+{
+  "type": "GRANTED | UPDATED | REVOKED | DOC_DELETED",
+  "docId": "doc-xxx",
+  "role": "editor",
+  "userId": 7,
+  "operatorId": 1,
+  "changedAt": "2026-11-24 20:30:00"
+}
+```
+
+- 协同端收到后应刷新该文档房间内 `userId` 对应连接的 `connection.readOnly`,或在 `REVOKED`/`DOC_DELETED` 时断开该连接;
+- 后端侧"尽力而为":超时 2 秒,失败/404 只记 debug 日志,不影响改权限这次业务请求;
+- 开关:`collab.notify-enabled`（默认 true）,联调排障时可置 false 关掉。
+
+## 7. 自动化测试覆盖（第 12 周）
+
+`mvn test` 共 43 个用例,全部不依赖数据库与 Spring 上下文:
+
+| 测试类 | 用例数 | 覆盖点 |
+|--------|--------|--------|
+| `RequireRoleAspectTest` | 7 | 越权:viewer 调 owner 接口 403、非成员 403、docId 解析失败 fail-closed、未登录 401 |
+| `PermissionServiceTest` | 6 | 角色偏序:owner > editor > viewer;未知角色/空参数一律无权限 |
+| `JwtTokenProviderTest` | 5 | 篡改签名、非 JWT 串、空串、过期令牌均拒绝 |
+| `TodoExtractServiceTest` | 9 | 规则三种写法、忽略已完成项、模型 JSON 解析、模型失败回退、重复提取幂等 |
+| `PermissionEventServiceTest` | 6 | 订阅登记、多标签页、离线推送静默、空 userId 不写脏数据 |
+| `InternalAuthServiceTest` | 4 | 密钥正确放行、错误/缺失/未配置一律 403 |
+| `TodoControllerTest` | 6 | 统一响应结构、空正文/超长正文/非法状态 400 |
+
