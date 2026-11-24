@@ -211,7 +211,11 @@ try {
   pass('remote edits disable stale replacement without discarding collaborator content')
   await launch(p, '续写', { text: '<img src=x onerror=alert(1)>续写内容' }); await complete(p)
   await panel(p).getByRole('button', { name: '追加到文末', exact: true }).click()
-  assert.equal(await p.locator('.tiptap img').count(), 0)
+  // ProseMirror may render a source-less image as a cursor separator.
+  const contentImages = await p.locator('.tiptap img').evaluateAll(images => images
+    .filter(img => !img.matches('.ProseMirror-separator[alt=""]') || img.attributes.length !== 2)
+    .map(img => img.outerHTML))
+  assert.deepEqual(contentImages, [])
   assert.match(await content(p), /<img src=x onerror=alert\(1\)>/)
   pass('AI output is inserted as plain text instead of executable HTML')
   await launch(p, 'AI 指令', { text: '根据指令生成的验收标准。' })

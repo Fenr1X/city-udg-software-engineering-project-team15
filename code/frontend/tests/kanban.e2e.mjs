@@ -101,7 +101,6 @@ async function drag(page, title, columnIndex, beforeIndex = null, dropInColumnBo
   await page.bringToFront()
   await until(() => page.locator('.cards > li').evaluateAll(items => items.every(item => !item.animated && item.getAnimations().length === 0)), 'drag animation finished')
   const source = page.locator('li[data-card-id]').filter({ has: page.getByRole('heading', { name: title, exact: true }) })
-  const handle = await source.locator('.drag-handle').boundingBox()
   const target = page.locator('.cards').nth(columnIndex)
   const items = target.locator(':scope > li')
   const count = await items.count()
@@ -113,7 +112,11 @@ async function drag(page, title, columnIndex, beforeIndex = null, dropInColumnBo
   } else if (count) {
     dropTarget = items.nth(beforeIndex ?? count - 1)
   }
+  // Pointer coordinates are relative to the viewport, including when a card is below the fold.
+  await dropTarget.scrollIntoViewIfNeeded()
+  const handle = await source.locator('.drag-handle').boundingBox()
   const box = await dropTarget.boundingBox()
+  assert.ok(handle && box, 'drag handle and destination have bounding boxes')
   const x = box.x + box.width / 2
   const y = dropInColumnBody ? box.y + box.height * 0.75 : !count ? box.y + box.height / 2 : box.y + box.height * (beforeIndex === null ? 0.9 : 0.1)
   await page.mouse.move(handle.x + handle.width / 2, handle.y + handle.height / 2)
@@ -469,6 +472,32 @@ try {
   assert.equal(await viewer.getByRole('button', { name: '新增列', exact: true }).isDisabled(), true)
   assert.equal(await viewer.getByRole('button', { name: '重命名列To Do', exact: true }).isDisabled(), true)
   pass('viewer receives synchronized board with editing controls disabled')
+
+  await viewer.bringToFront()
+  const viewerHandle = await cardOn(viewer, '确认看板验收标准').locator('.drag-handle').boundingBox()
+  const viewerTarget = await viewer.locator('.cards').first().boundingBox()
+  assert.ok(viewerHandle && viewerTarget, 'viewer card handle and destination are visible')
+  await viewer.mouse.move(viewerHandle.x + viewerHandle.width / 2, viewerHandle.y + viewerHandle.height / 2)
+  await viewer.mouse.down()
+  await viewer.mouse.move(viewerTarget.x + viewerTarget.width / 2, viewerTarget.y + viewerTarget.height / 2, { steps: 18 })
+  await viewer.mouse.up()
+  assert.deepEqual(await shape(viewer), expected)
+  await viewer.reload()
+  await ready(viewer)
+  await expectShape(viewer, expected)
+  assert.deepEqual(await shape(p), expected)
+  assert.deepEqual(await shape(q), expected)
+  await viewer.screenshot({ path: fileURLToPath(new URL('viewer-board.png', output)), fullPage: true })
+
+  await drag(q, '确认看板验收标准', 0)
+  const movedByEditor = [['确认看板验收标准'], [], expected[2]]
+  await expectShape(p, movedByEditor)
+  await expectShape(viewer, movedByEditor)
+  await drag(q, '确认看板验收标准', 1)
+  await expectShape(p, expected)
+  await expectShape(q, expected)
+  await expectShape(viewer, expected)
+  pass('viewer drag leaves the shared board unchanged and editor drag still synchronizes')
   await viewerContext.close()
   await p.screenshot({ path: fileURLToPath(new URL('desktop.png', output)), fullPage: true })
   await p.setViewportSize({ width: 375, height: 812 })
