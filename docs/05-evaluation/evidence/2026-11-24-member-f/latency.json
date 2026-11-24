@@ -1,0 +1,91 @@
+{
+  "date": "2026-11-24T11:55:30.274Z",
+  "baseCommit": "9a8532f488713ba7b6a6b13d8f1677a71f771a3a",
+  "workingTree": true,
+  "environment": {
+    "os": "Windows_NT 10.0.26200",
+    "cpu": "Intel(R) Core(TM) Ultra 9 185H",
+    "logicalCpus": 22,
+    "memoryGB": 31.419124603271484,
+    "node": "v24.21.0",
+    "transport": "loopback WebSocket, one Node controller, Y.Map application callback; no browser DOM",
+    "authorization": "real isolated Spring/H2 backend, revalidated for each incoming message"
+  },
+  "protocol": {
+    "clients": [
+      2,
+      6
+    ],
+    "rounds": 3,
+    "warmup": 10,
+    "operationsPerRound": 200,
+    "timeoutMs": 5000,
+    "clock": "performance.now() in one process",
+    "percentile": "nearest rank ceil(.95*n)",
+    "operation": "unique Y.Map marker, rotating writer; latency until all other clients observe marker",
+    "limitations": "sequential operations; tiny synthetic document; shared process/event loop and local network; not multi-device or DOM latency"
+  },
+  "scenarios": [
+    {
+      "clients": 2,
+      "rounds": [
+        {
+          "round": 1,
+          "valid": 200,
+          "medianMs": 1.3088999999999942,
+          "p95Ms": 2.086999999999989,
+          "maxMs": 3.3396999999999935
+        },
+        {
+          "round": 2,
+          "valid": 200,
+          "medianMs": 0.9456000000000131,
+          "p95Ms": 1.708699999999908,
+          "maxMs": 2.8278999999999996
+        },
+        {
+          "round": 3,
+          "valid": 200,
+          "medianMs": 0.9782999999999902,
+          "p95Ms": 1.8338000000001102,
+          "maxMs": 3.560999999999922
+        }
+      ],
+      "samples": 600,
+      "timeouts": 0,
+      "converged": true,
+      "pass": true
+    },
+    {
+      "clients": 6,
+      "rounds": [
+        {
+          "round": 1,
+          "valid": 200,
+          "medianMs": 0.9363000000000739,
+          "p95Ms": 1.4760000000001128,
+          "maxMs": 3.240099999999984
+        },
+        {
+          "round": 2,
+          "valid": 200,
+          "medianMs": 0.8740000000000236,
+          "p95Ms": 1.49149999999986,
+          "maxMs": 3.607099999999946
+        },
+        {
+          "round": 3,
+          "valid": 200,
+          "medianMs": 0.928000000000111,
+          "p95Ms": 1.622000000000071,
+          "maxMs": 2.1476000000000113
+        }
+      ],
+      "samples": 600,
+      "timeouts": 0,
+      "converged": true,
+      "pass": true
+    }
+  ],
+  "errors": []
+}

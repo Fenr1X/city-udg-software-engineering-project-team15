@@ -1,0 +1,74 @@
+{
+  "date": "2026-11-23T08:01:09.993Z",
+  "baseCommit": "70bee7971ff9560588bc5f5b0e099648aa1658a8",
+  "workingTree": true,
+  "environment": {
+    "node": "v24.21.0",
+    "platform": "win32",
+    "browser": "158.0.4370.33",
+    "backend": "http://127.0.0.1:8080"
+  },
+  "results": [
+    {
+      "name": "protected REST endpoint rejects anonymous access",
+      "status": "PASS"
+    },
+    {
+      "name": "resource membership, editor update, viewer denial and owner-only deletion",
+      "status": "PASS"
+    },
+    {
+      "name": "browser registration, automatic login, resource creation and list opening",
+      "status": "PASS"
+    },
+    {
+      "name": "browser login unwraps API response and returns to requested resource",
+      "status": "PASS"
+    },
+    {
+      "name": "rich text synchronizes across members and survives refresh",
+      "status": "PASS"
+    },
+    {
+      "name": "viewer document is read-only and non-member resource remains inaccessible",
+      "status": "PASS"
+    },
+    {
+      "name": "new boards start empty; blank titles are blocked and Escape cancels creation",
+      "status": "PASS"
+    },
+    {
+      "name": "column create, rename, persistence, confirmed cascading delete and stale-dialog protection",
+      "status": "PASS"
+    },
+    {
+      "name": "member invitation, live demotion, read-only member list, removal and mobile dialog",
+      "status": "PASS"
+    },
+    {
+      "name": "members create cards in selected columns and see the same board",
+      "status": "PASS"
+    },
+    {
+      "name": "card creation synchronizes title, description, assignee and due date",
+      "status": "PASS"
+    },
+    {
+      "name": "edit cancellation, optional-field clearing, column changes and refresh persistence",
+      "status": "PASS"
+    },
+    {
+      "name": "saving a draft preserves another member’s changes to untouched fields and position",
+      "status": "PASS"
+    },
+    {
+      "name": "confirmed deletion synchronizes and blocks stale edits without recreating the card",
+      "status": "PASS"
+    },
+    {
+      "name": "Timed out: drag preview reaches target",
+      "status": "FAIL"
+    }
+  ],
+  "errors": []
+}

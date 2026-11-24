@@ -1,0 +1,65 @@
+{
+  "startedAt": "2026-11-24T11:55:32.883Z",
+  "finishedAt": "2026-11-24T11:55:43.305Z",
+  "baseCommit": "9a8532f488713ba7b6a6b13d8f1677a71f771a3a",
+  "workingTree": true,
+  "browser": "158.0.4370.33",
+  "llm": "local simulated OpenAI-compatible service; no real key or model call",
+  "checks": [
+    {
+      "name": "both AI endpoints reject anonymous/viewer/outsider, owner-only actions, missing docId and board sources before LLM calls",
+      "status": "PASS"
+    },
+    {
+      "name": "editor four actions and owner command/task actions reach local mock through real backend",
+      "status": "PASS"
+    },
+    {
+      "name": "docId, three-member presence, remote username/color/caret and selection highlight",
+      "status": "PASS"
+    },
+    {
+      "name": "viewer editor/tools are read-only and editor cannot use owner command panel",
+      "status": "PASS"
+    },
+    {
+      "name": "collaborative undo/redo removes only own operation and preserves remote edits",
+      "status": "PASS"
+    },
+    {
+      "name": "formatting keyboard shortcut propagates",
+      "status": "PASS"
+    },
+    {
+      "name": "selected text opens floating AI menu and launches polish",
+      "status": "PASS"
+    },
+    {
+      "name": "UTF-8 streaming preview and cancellation do not modify the document",
+      "status": "PASS"
+    },
+    {
+      "name": "explicit AI replacement syncs to collaborator",
+      "status": "PASS"
+    },
+    {
+      "name": "translation language reaches backend and explicit append preserves original",
+      "status": "PASS"
+    },
+    {
+      "name": "remote edits disable stale replacement without discarding collaborator content",
+      "status": "PASS"
+    },
+    {
+      "name": "integration failure",
+      "status": "FAIL",
+      "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n1 !== 0\n\n    at code/frontend/tests/editor-ai.e2e.mjs:214:10\n    at runNextTicks (node:internal/process/task_queues:65:5)\n    at process.processImmediate (node:internal/timers:541:9)"
+    }
+  ],
+  "errors": [],
+  "limitations": [
+    "Not a second human reviewer",
+    "Physical IME and other browsers not certified",
+    "Real-model quality not tested"
+  ]
+}

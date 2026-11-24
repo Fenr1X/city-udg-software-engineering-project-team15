@@ -40,10 +40,8 @@ powershell -NoProfile -ExecutionPolicy Bypass -File scripts/verify-local.ps1
 ## 交付入口
 
 - [文档总索引](docs/README.md)、[C 完成清单](docs/06-deliverables/member-c-status-2026-11-22.md)、[11 月 22 日报告补充](docs/06-deliverables/member-c-addendum-2026-11-22.md)
-- 以下报告、演示、词数和验证文件为 **11 月 21 日历史快照**；当前提交需同时阅读上面的补充说明和[新证据](docs/05-evaluation/evidence/2026-11-22/README.md)。
-- [英文报告](docs/06-deliverables/final-report.md) / [阅读版 HTML](docs/06-deliverables/final-report.html) / [PDF](docs/06-deliverables/final-report.pdf)
-- [七分钟 HTML 演示](docs/06-deliverables/presentation.html) / [演示 PDF](docs/06-deliverables/presentation.pdf) / [讲稿](docs/06-deliverables/presentation.md) / [录屏脚本](docs/06-deliverables/demo-video-script.md)
-- [词数核算](docs/06-deliverables/word-count.json) / [交付复核](docs/06-deliverables/validation/README.md)：正文 10,058 词、摘要 150 词，报告 PDF 16 页、演示 PDF 7 页
+- [英文报告源稿](docs/06-deliverables/final-report.md) · [各版本验收状态](docs/05-evaluation/acceptance-status-2026-11-25.md) · [第 1–12 周过程记录](docs/04-process/weekly-records/team-weeks-01-12.md)
+- **11 月 21 日历史快照**：[英文报告 HTML](docs/06-deliverables/final-report.html) · [报告 PDF](docs/06-deliverables/final-report.pdf) · [七分钟 HTML 幻灯片](docs/06-deliverables/presentation.html) · [演示 PDF](docs/06-deliverables/presentation.pdf) · [讲稿](docs/06-deliverables/presentation.md) · [录屏脚本](docs/06-deliverables/demo-video-script.md) · [词数核算](docs/06-deliverables/word-count.json) · [交付复核](docs/06-deliverables/validation/README.md)。正式报告排版和最终候选回归待定版。
 - [前端](code/frontend/README.md)、[后端](code/backend/README.md)、[协同服务](code/collab-server/README.md)
 
 `.github/workflows/ci.yml` 已配置构建与隔离联调/权限检查；Gitee 不会自动运行 GitHub Actions。本轮没有远程 CI 通过或实际 PR/owner 接受记录，见[本次评审请求草稿](docs/06-deliverables/member-c-review-request-2026-11-22.md)。每周会议、燃尽实际值和个人反思仍需真实资料，不能由提交数推算。
