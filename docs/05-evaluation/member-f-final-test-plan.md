@@ -35,6 +35,8 @@ powershell -NoProfile -ExecutionPolicy Bypass -File scripts/start-local.ps1 -Ski
 
 在同机独立浏览器会话中分别测文档编辑和看板移动，固定版本、测试内容、操作模式和网络条件。按 [EVAL-02](evaluation-contract.md) 记录每类操作的样本数、P50、P95、最大值、超时及各端最终状态。使用测试控制进程的单调时钟，按发起 UI 操作至另一端可见更新计时，保留原始数据。选定观察端、预热、轮次、样本数及超时条件后再跑。P95 <500 ms 和最终收敛分别报告，超时单列。
 
+五会话同时写入场景使用五个可编辑会话和一个只读观察者。五个会话同批输入不同标记，或在同一看板上拖动不同卡片。每轮预热 2 批、测 40 批，每批 5 个操作，各三轮。文档从发出输入命令开始计时，看板从发出鼠标释放命令开始，到其他五端均可见为止。核对六端最终正文、卡片唯一性与完整顺序，以及刷新后的一致性。[五会话压力测试报告](evidence/2026-11-26-member-f-parallel-load/README.md)
+
 ### F-04 · CI 与提交版本回归
 
 `.github/workflows/ci.yml` 在原集成步骤后执行双端回归，并保留 `member-f-browser-concurrency.json`。这个入口只启动两个浏览器会话，检查同卡唯一、同文档双方输入和刷新后的一致性。六会话测量单独运行。11 月 25 日双端入口在本地隔离服务上通过。Gitee 已核对分支 SHA，远程 CI 等实际运行记录。
@@ -51,6 +53,8 @@ npm.cmd run test:editor
 ~~~
 
 运行 `node tests/member-f-browser.e2e.mjs` 可完整执行六会话测量。每类三轮，每轮预热 10 次，记录 200 次，输出 `test-results/member-f-browser-replay.json`。Y.Map 回调测试可独立运行 `node tests/collab.evaluation.mjs`。两种浏览器模式依次运行，共用端口 5178 和 1238。
+
+运行 `node tests/member-f-parallel-load.e2e.mjs` 测五会话同批操作，生成 `test-results/member-f-parallel-load.json`。`--smoke` 启动小样本自检。脚本另用端口 5179 和 1239，`BACKEND_URL` 指向本机隔离后端。
 
 
 后端可用后，从仓库根目录运行：
