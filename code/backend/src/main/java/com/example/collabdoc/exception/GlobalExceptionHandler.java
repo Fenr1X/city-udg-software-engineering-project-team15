@@ -62,7 +62,7 @@ public class GlobalExceptionHandler {
       case 401, 1002, 1004, 1005, 1006 -> HttpStatus.UNAUTHORIZED;
       // 权限:非成员 / 角色不足
       case 403, 1101, 1102 -> HttpStatus.FORBIDDEN;
-      case 404 -> HttpStatus.NOT_FOUND;
+      case 404, 1301 -> HttpStatus.NOT_FOUND;
       case 409, 1001 -> HttpStatus.CONFLICT;
       case 429 -> HttpStatus.TOO_MANY_REQUESTS;
       case 500 -> HttpStatus.INTERNAL_SERVER_ERROR;

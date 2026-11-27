@@ -47,9 +47,13 @@ function appendPlainText(doc, text, field = DEFAULT_FIELD) {
 
 function waitForState(provider, check, event, timeoutMs, signal) {
   return new Promise((resolve, reject) => {
+    const events = Array.isArray(event) ? event : [event]
+    let finished = false
     const finish = (error) => {
+      if (finished) return
+      finished = true
       clearTimeout(timer)
-      provider.off(event, onState)
+      for (const name of events) provider.off(name, onState)
       provider.off('authenticationFailed', onAuth)
       provider.off('disconnect', onDisconnect)
       signal?.removeEventListener('abort', onAbort)
@@ -61,7 +65,7 @@ function waitForState(provider, check, event, timeoutMs, signal) {
     const onDisconnect = () => finish(new Error('AI virtual peer disconnected before acknowledgement'))
     const onAbort = () => finish(signal.reason || new Error('AI request cancelled'))
     const timer = setTimeout(() => finish(new Error('AI virtual peer sync acknowledgement timed out')), timeoutMs)
-    provider.on(event, onState)
+    for (const name of events) provider.on(name, onState)
     provider.on('authenticationFailed', onAuth)
     provider.on('disconnect', onDisconnect)
     signal?.addEventListener('abort', onAbort, { once: true })
@@ -120,7 +124,7 @@ async function runVirtualPeer({
   })
 
   try {
-    await waitForState(provider, () => provider.synced && !provider.hasUnsyncedChanges, 'unsyncedChanges', timeoutMs, signal)
+    await waitForState(provider, () => provider.synced && !provider.hasUnsyncedChanges, ['synced', 'unsyncedChanges'], timeoutMs, signal)
     const text = fragmentToText(document)
     if (!text.trim() || text.length > 20000) throw Object.assign(new Error('文档正文需要 1–20000 字符'), { status: 400 })
     const generated = await requestGeneratedText({
@@ -140,6 +144,7 @@ async function runVirtualPeer({
     return { generated, length: generated.length }
   } finally {
     provider.destroy()
+    provider.configuration.websocketProvider.destroy()
     document.destroy()
   }
 }

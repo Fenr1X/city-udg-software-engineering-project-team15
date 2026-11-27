@@ -9,6 +9,7 @@ import { mkdir, writeFile } from 'node:fs/promises'
 import { fileURLToPath } from 'node:url'
 import { chromium } from 'playwright'
 import { version } from './collab-harness.mjs'
+import { checkTeamApis, checkPeerHttp } from './team-integration-checks.mjs'
 
 const root = fileURLToPath(new URL('../', import.meta.url))
 const repo = fileURLToPath(new URL('../../../', import.meta.url))
@@ -138,6 +139,7 @@ try {
   }
   assert.equal(requests.length, 0)
   pass('both AI endpoints reject anonymous/viewer/outsider, owner-only actions, missing docId and board sources before LLM calls')
+  await checkTeamApis({ backend, api, ok, owner, editor, viewer, outsider, doc, board, setPlan: value => { plan = value }, pass })
   for (const action of ['polish', 'translate', 'summarize', 'continue']) await ok('/agent/run', editor.token, { ...payload, action })
   for (const action of ['instruction', 'tasks']) await ok('/agent/run', owner.token, { ...payload, action, instruction: '提取要点' })
   pass('editor four actions and owner command/task actions reach local mock through real backend')
@@ -147,6 +149,7 @@ try {
     { BACKEND_URL: backend, VITE_COLLAB_URL: 'ws://127.0.0.1:1237', VIRTUAL_PEER_URL: 'http://127.0.0.1:11237' })
   await until(async () => (await fetch('http://127.0.0.1:1237')).ok, 'collaboration server')
   await until(async () => (await fetch(origin)).ok, 'frontend')
+  await checkPeerHttp({ pass })
   browser = await chromium.launch({ channel: process.env.BROWSER_CHANNEL || (process.platform === 'win32' ? 'msedge' : 'chromium'), headless: true })
   p = await newPage(owner); const q = await newPage(editor), v = await newPage(viewer)
   const docUrl = `${origin}/workspace/${doc}`, boardUrl = `${origin}/workspace/${board}`
@@ -225,6 +228,28 @@ try {
   await p.screenshot({ path: fileURLToPath(new URL('editor-ai-preview.png', output)), fullPage: true })
   await panel(p).getByRole('button', { name: '取消', exact: true }).click()
   pass('owner instruction panel sends instruction and previews result')
+
+  await launch(p, 'AI 指令', { text: '虚拟协作者追加。<script>window.aiExecuted=true</script>' })
+  await panel(p).getByLabel('指令', { exact: true }).fill('直接追加协同验收结果')
+  const peerResponse = p.waitForResponse(response => response.url().includes('/virtual-peer') && response.request().method() === 'POST')
+  await panel(p).getByRole('button', { name: 'AI 直接写入', exact: true }).click()
+  assert.equal((await peerResponse).status(), 200)
+  await until(async () => (await content(q)).includes('虚拟协作者追加。'), 'virtual peer sync to collaborator')
+  await until(() => panel(p).count().then(count => count === 0), 'direct-write panel closes')
+  assert.equal(await p.locator('.tiptap script').count(), 0)
+  assert.equal(await p.evaluate(() => window.aiExecuted), undefined)
+  await p.reload(); await ready(p)
+  assert.match(await content(p), /<script>window.aiExecuted=true<\/script>/)
+  await p.screenshot({ path: fileURLToPath(new URL('team-ai-direct-write.png', output)), fullPage: true })
+  pass('owner virtual peer receives server ACK, writes plain text, syncs to collaborator and survives page refresh')
+  const beforePeerFailure = await content(p)
+  await launch(p, 'AI 指令', { status: 503 })
+  await panel(p).getByLabel('指令', { exact: true }).fill('模拟失败')
+  await panel(p).getByRole('button', { name: 'AI 直接写入', exact: true }).click()
+  await panel(p).getByRole('alert').waitFor()
+  assert.equal(await content(p), beforePeerFailure)
+  await panel(p).getByRole('button', { name: '取消', exact: true }).click()
+  pass('upstream failure in direct-write path shows error and preserves document')
 
   for (const [name, nextPlan, message] of [
     ['truncated upstream', { text: '不完整结果', truncated: true }, '中断'],
@@ -333,8 +358,8 @@ try {
   assert.deepEqual(errors, [])
   pass('no browser page errors')
   if (process.env.EDITOR_FULL_REGRESSION === '1') {
-    for (const script of ['kanban.e2e.mjs', 'security.e2e.mjs']) {
-      const child = start(process.execPath, [`tests/${script}`], root, { BACKEND_URL: backend, SECURITY_TEST_JWT_SECRET: jwt })
+    for (const [script, ...args] of [['kanban.e2e.mjs'], ['security.e2e.mjs'], ['member-f-browser.e2e.mjs', '--concurrency-only']]) {
+      const child = start(process.execPath, [`tests/${script}`, ...args], root, { BACKEND_URL: backend, SECURITY_TEST_JWT_SECRET: jwt })
       child.stdout.on('data', data => process.stdout.write(data))
       child.stderr.on('data', data => process.stderr.write(data))
       const [code] = await once(child, 'exit'); assert.equal(code, 0, `${script} failed`)
