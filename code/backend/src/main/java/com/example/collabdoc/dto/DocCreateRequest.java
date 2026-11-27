@@ -5,15 +5,15 @@ import jakarta.validation.constraints.Size;
 import lombok.Data;
 
 /**
- * 更新文档元数据请求(US-201):重命名 / 调整类型。
+ * 创建文档请求(US-201):类型支持富文本文档 doc 与看板 board。
  */
 @Data
-public class UpdateDocRequest {
+public class DocCreateRequest {
 
   @NotBlank(message = "标题不能为空")
-  @Size(max = 255, message = "标题最长 255 字")
+  @Size(max = 255, message = "标题最长 255 字符")
   private String title;
 
-  /** 可选,不传则保持原类型 */
+  /** doc / board,缺省为 doc */
   private String docType;
 }

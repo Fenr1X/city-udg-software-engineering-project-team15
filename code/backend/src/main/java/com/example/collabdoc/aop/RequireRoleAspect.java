@@ -3,6 +3,7 @@ package com.example.collabdoc.aop;
 import com.example.collabdoc.annotation.RequireRole;
 import com.example.collabdoc.common.BusinessException;
 import com.example.collabdoc.common.ErrorCode;
+import com.example.collabdoc.domain.DocDocument;
 import com.example.collabdoc.security.CurrentUser;
 import com.example.collabdoc.service.PermissionService;
 import lombok.RequiredArgsConstructor;
@@ -72,9 +73,15 @@ public class RequireRoleAspect {
           return l;
         }
         if (v instanceof String s) {
+          if (s.isBlank()) {
+            return null;
+          }
           try {
             return Long.parseLong(s);
           } catch (NumberFormatException ignored) {
+            // 非数字时按业务键 doc_document.doc_id 解析(如 doc-demo-001)
+            DocDocument doc = permissionService.getByDocId(s);
+            return doc != null ? doc.getId() : null;
           }
         }
       }

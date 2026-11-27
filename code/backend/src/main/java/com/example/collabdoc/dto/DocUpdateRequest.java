@@ -5,15 +5,12 @@ import jakarta.validation.constraints.Size;
 import lombok.Data;
 
 /**
- * 创建文档/看板请求(US-201)。
+ * 重命名文档请求(FR-16,仅 owner)。
  */
 @Data
-public class CreateDocRequest {
+public class DocUpdateRequest {
 
   @NotBlank(message = "标题不能为空")
-  @Size(max = 255, message = "标题最长 255 字")
+  @Size(max = 255, message = "标题最长 255 字符")
   private String title;
-
-  /** doc / board,留空默认 doc */
-  private String docType;
 }

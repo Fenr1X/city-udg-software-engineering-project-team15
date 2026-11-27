@@ -18,7 +18,7 @@ import org.springframework.security.web.authentication.UsernamePasswordAuthentic
 /**
  * Spring Security 配置:无状态会话 + JWT 过滤器链 + 白名单路径。
  *
- * <p>白名单:/api/auth/**(注册/登录/刷新)、/ws/**(协同服务直连,鉴权由协同服务回调后端)。
+ * <p>白名单:/api/auth/**(注册/登录/登出)、/ws/**(协同服务直连,鉴权由协同服务回调后端)。
  */
 @Configuration
 @RequiredArgsConstructor
@@ -48,6 +48,12 @@ public class SecurityConfig {
             .requestMatchers("/ws/**").permitAll()
             .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
             .requestMatchers("/error", "/actuator/**").permitAll()
+            // 权限事件 SSE:浏览器 EventSource 无法带 Authorization 头,接口内部用 ?token= 自行校验
+            .requestMatchers("/api/events/**").permitAll()
+            // 服务间接口:调用方是协同服务(没有用户令牌),用 X-Collab-Internal-Key 校验
+            .requestMatchers("/api/internal/**").permitAll()
+            // 接口文档
+            .requestMatchers("/v3/api-docs/**", "/swagger-ui/**", "/swagger-ui.html").permitAll()
             .anyRequest().authenticated()
         )
         .addFilterBefore(jwtAuthFilter, UsernamePasswordAuthenticationFilter.class);

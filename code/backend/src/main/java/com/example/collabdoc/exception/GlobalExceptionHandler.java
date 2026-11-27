@@ -50,8 +50,10 @@ public class GlobalExceptionHandler {
   @ExceptionHandler(Exception.class)
   public ResponseEntity<ApiResponse<Void>> handleOther(Exception e, HttpServletRequest req) {
     log.error("未处理异常: {}", req.getRequestURI(), e);
+    // 对外只返回通用错误信息,避免泄露堆栈或内部实现细节
     return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
-        .body(ApiResponse.fail(ErrorCode.INTERNAL_ERROR.getCode(), e.getMessage(), req.getRequestURI()));
+        .body(ApiResponse.fail(ErrorCode.INTERNAL_ERROR.getCode(),
+            ErrorCode.INTERNAL_ERROR.getMessage(), req.getRequestURI()));
   }
 
   private HttpStatus mapStatus(int code) {

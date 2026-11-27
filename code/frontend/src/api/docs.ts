@@ -45,8 +45,15 @@ export async function createDoc(payload: CreateDocPayload) {
 
 // 列表:包含"我的 + 分享给我的"(后端按 doc_member 汇总)
 export async function listDocs() {
-  const { data } = await api.get('/api/docs')
-  return (data as DocResponse[]).map(normalizeDoc)
+  const all: DocResponse[] = []
+  for (let page = 1; ; page++) {
+    const { data } = await api.get('/api/docs', { params: { page, size: 100 } })
+    // 本地演示适配器仍返回数组；真实 API 返回分页结果。
+    if (Array.isArray(data)) return (data as DocResponse[]).map(normalizeDoc)
+    const result = data as { records: DocResponse[]; total: number }
+    all.push(...result.records)
+    if (!result.records.length || all.length >= result.total) return all.map(normalizeDoc)
+  }
 }
 
 // 单个资源详情(打开文档时使用,协同信息由 US-202 扩展)

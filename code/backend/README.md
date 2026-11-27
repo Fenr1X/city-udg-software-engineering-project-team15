@@ -11,7 +11,7 @@ mvn package
 java -jar target/collab-doc-backend-0.1.0-SNAPSHOT.jar --spring.profiles.active=standalone
 ```
 
-standalone 监听 127.0.0.1:8080，使用 H2 文件库与 `db/standalone` 迁移。手动启动数据在工作目录 `data/collab_doc.mv.db`，根脚本固定为 `.local-run/backend`。没有内置演示账号，需注册。账号 3–32 位、密码 6–64 位。Maven 打包成功，当前无 JUnit 测试；真实 API 由浏览器和权限专项覆盖。
+standalone 监听 127.0.0.1:8080，使用 H2 文件库与 `db/standalone` 迁移。手动启动数据在工作目录 `data/collab_doc.mv.db`，根脚本固定为 `.local-run/backend`。没有内置演示账号，需注册。账号 3–32 位、密码 6–64 位。已合入 D 的 JUnit、待办提取与权限事件实现；2026-11-27 的集成验证见团队统筹记录。原 11/22 基线的“无 JUnit”描述仅适用于该历史版本。
 
 ## 其他部署配置（本轮未运行）
 

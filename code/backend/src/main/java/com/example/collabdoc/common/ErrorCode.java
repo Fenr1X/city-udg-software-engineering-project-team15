@@ -33,7 +33,11 @@ public enum ErrorCode {
 
   // 大模型网关 12xx(ADR-0003)
   LLM_NOT_CONFIGURED(1201, "大模型服务未配置,请设置 LLM_API_KEY"),
-  LLM_CALL_FAILED(1202, "调用大模型失败,请稍后重试");
+  LLM_CALL_FAILED(1202, "调用大模型失败,请稍后重试"),
+
+  // 看板待办 13xx(US-402)
+  TASK_NOT_FOUND(1301, "待办不存在或不属于该文档"),
+  TASK_STATUS_INVALID(1302, "待办状态只能是 todo / doing / done");
 
   private final int code;
   private final String message;
