@@ -14,7 +14,7 @@
 
 ## 实际交付状态
 
-- 分支推送：待本轮收尾核对远程 SHA。
+- 分支推送：已推送 `codex/team-integration-20261127`；代码基线为 `7d291a8`，统筹/证据提交为 `b7a6a6121043c03d08962a5f8011604040bdd9e9`，已用 `git ls-remote` 核对远程一致。此后的交付状态更新仅修改文档。
 - 实际 PR：尚未创建；Browser Use 连接返回 `UNAUTHORIZED`，要求重新认证，无法通过该连接创建 PR。此文件保留完整可审阅正文。
 - owner 通读/接受、其他组员批准：待实际记录。
 - 远程 CI：尚无已核实运行；Gitee 不自动执行 GitHub Actions。
