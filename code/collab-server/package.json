@@ -4,7 +4,8 @@
   "version": "0.1.0",
   "scripts": {
     "dev": "node index.cjs",
-    "start": "node index.cjs"
+    "start": "node index.cjs",
+    "test": "node virtual-peer.test.cjs && node --test virtual-peer-state.test.cjs"
   },
   "dependencies": {
     "@hocuspocus/extension-sqlite": "2.15.3",

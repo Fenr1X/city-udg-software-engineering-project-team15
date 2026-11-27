@@ -8,6 +8,7 @@ function Invoke-Checked($command, $arguments) {
 Push-Location (Join-Path $repo 'code/frontend')
 $previousBackend = $env:BACKEND_URL
 try {
+    Invoke-Checked 'npm.cmd' @('test', '--prefix', '../collab-server')
     Invoke-Checked 'npm.cmd' @('run', 'typecheck')
     Invoke-Checked 'npm.cmd' @('test')
     Invoke-Checked 'npm.cmd' @('run', 'build')

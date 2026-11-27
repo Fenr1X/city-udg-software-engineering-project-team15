@@ -173,7 +173,7 @@ try {
   await okApi(`/docs/${docRoom}`, editorToken, { title: 'Edited document title' }, 'PATCH')
   pass('resource membership, editor update, viewer denial and owner-only deletion')
   url = `${origin}/board/${room}`
-  server = start(serverRoot, ['index.cjs'], { PORT: '1235', SQLITE_DB: database })
+  server = start(serverRoot, ['index.cjs'], { PORT: '1235', VIRTUAL_PEER_PORT: '11235', SQLITE_DB: database })
   frontend = start(root, ['node_modules/vite/bin/vite.js', '--host', '127.0.0.1', '--port', '5175', '--strictPort'], { VITE_COLLAB_URL: 'ws://127.0.0.1:1235' })
   await until(async () => (await fetch('http://127.0.0.1:1235')).ok, 'WebSocket service')
   await until(async () => (await fetch(url)).ok, 'frontend')
@@ -514,7 +514,7 @@ try {
   await until(async () => await p.locator('.drag-handle:disabled').count() === 3, 'disabled editing after disconnect')
   assert.equal(await p.locator('.add-card:disabled').count(), 3)
   assert.equal(await p.getByRole('button', { name: '保存修改', exact: true }).isDisabled(), true)
-  server = start(serverRoot, ['index.cjs'], { PORT: '1235', SQLITE_DB: database })
+  server = start(serverRoot, ['index.cjs'], { PORT: '1235', VIRTUAL_PEER_PORT: '11235', SQLITE_DB: database })
   await Promise.all([ready(p), ready(q)])
   await expectShape(p, expected)
   await expectShape(q, expected)
@@ -526,7 +526,7 @@ try {
   await b.close()
   // Restart once more without any old client that could upload its memory state.
   await stop(server)
-  server = start(serverRoot, ['index.cjs'], { PORT: '1235', SQLITE_DB: database })
+  server = start(serverRoot, ['index.cjs'], { PORT: '1235', VIRTUAL_PEER_PORT: '11235', SQLITE_DB: database })
   await until(async () => (await fetch('http://127.0.0.1:1235')).ok, 'SQLite recovery service')
   const fresh = await contextFor(ownerToken)
   const restored = await fresh.newPage()

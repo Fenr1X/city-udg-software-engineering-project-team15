@@ -44,6 +44,7 @@ jobs:
       - run: mvn -B -ntp -f code/backend/pom.xml package
       - run: npm ci --prefix code/frontend
       - run: npm ci --prefix code/collab-server
+      - run: npm test --prefix code/collab-server
       - run: npx playwright install --with-deps chromium
         working-directory: code/frontend
       - name: Browser and REST/WebSocket regression
