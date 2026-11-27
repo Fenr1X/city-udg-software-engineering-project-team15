@@ -17,6 +17,7 @@ npm run dev -- --host 127.0.0.1
 - `/workspace/:docId`：多标签外壳，按资源类型加载编辑器或看板。
 - `/docs/:docId`、`/board/:docId`：兼容入口，重定向到统一外壳；资源必须已在后端创建且当前用户具有成员权限。
 - 开发代理将 `/api` 转发到 `http://127.0.0.1:8080`，可用 `BACKEND_URL` 覆盖。`VITE_API_BASE` 可指定独立 API 地址。
+- `/collab` 开发代理转发到 peer HTTP 1235（`VIRTUAL_PEER_URL` 可覆盖），浏览器调用 `/collab/virtual-peer`。生产构建需要网关转发该路径，或设置 `VITE_VIRTUAL_PEER_URL` 为完整端点；Vite 开发代理不随静态构建发布。
 - 协同地址优先使用 `VITE_COLLAB_URL`，其次为后端详情中的 `wsUrl`；默认本地 1234 端口。协同令牌来自登录状态 `AUTH_TOKEN`。
 
 ## 已接通的功能
@@ -42,7 +43,7 @@ npm run dev -- --host 127.0.0.1
 
 选中文本可使用浮动菜单或工具栏“润色/翻译/总结/续写”。流式结果先预览，人工选择替换、追加或取消；生成期间文档发生任何变化会禁用原位置替换。失败、不完整响应和停止生成不能写入。owner 可使用自定义 AI 指令及全文生成任务；候选可修改/勾选，选择已有或新建看板后还需确认导入目标列。卡片保留来源文档链接，同一批次重复导入不会重复新增或复活已删除卡片。
 
-前端不持有模型密钥；普通本地启动未配置密钥时显示后端错误。自动测试仅模拟外部模型，真实 Spring/成员权限/Hocuspocus/Yjs 链路参与测试。AI 自主协作者仍未实现，不能用本次所有者面板代替其验收。
+前端不持有模型密钥；普通本地启动未配置密钥时显示后端错误。自动测试仅模拟外部模型，真实 Spring/成员权限/Hocuspocus/Yjs 链路参与测试。11/27 已合入 E 的独立 Provider：owner 可发指令并将结果作为纯文本直接追加到同一文档，使用本地模型桩联调。Provider 复用触发 owner token，独立受限 AI 身份尚缺；server SyncStatus ACK 不代表 SQLite flush，写入后取消不保证回滚。生成中撤权、真实并发 409 和异常恢复待测。D 的 REST 待办与 Yjs 看板分开存储，未自动互通。
 
 ## 验证
 
@@ -57,13 +58,13 @@ npm run test:e2e
 npm run test:editor
 ```
 
-端到端测试要求业务后端已运行、协同服务 npm 依赖已安装，5175 和 1235 端口空闲。`BACKEND_URL` 可指定测试后端。脚本自动启动和停止测试专用前端/协同服务，使用真实注册、登录和成员 API。测试会在指定后端留下 `e2e_` 开头的账号与对应测试资源，请使用本地测试数据库。
+端到端测试要求业务后端已运行、协同服务 npm 依赖已安装，5175（Vite）、1235（WS）和 11235（peer）端口空闲。`BACKEND_URL` 可指定测试后端。脚本自动启动和停止测试专用前端/协同服务，使用真实注册、登录和成员 API。测试会在指定后端留下 `e2e_` 开头的账号与对应测试资源，请使用本地测试数据库。
 
 Windows 默认使用已安装的 Edge；其他系统默认使用 Playwright Chromium，首次运行需 `npx playwright install chromium`。`BROWSER_CHANNEL` 可覆盖浏览器选择。
 
-测试涵盖注册/创建、登录回跳、成员权限、双会话富文本与看板同步、卡片增删改、表单校验与取消、并发编辑保留未改字段、远程删除拦截旧弹窗、拖拽、只读、房间隔离、刷新、375px 布局、断线保留草稿及重连、关闭旧客户端后的 SQLite 重启恢复和登出撤销。报告、截图、独立 SQLite 文件在忽略的 `test-results/` 中；筛选后的公开证据已归档至 [11 月 21 日证据](../../docs/05-evaluation/evidence/2026-11-21/after-fix/README.md)。本轮完整浏览器测试为 34 PASS（包括列和成员管理），权限专项 `node tests/security.e2e.mjs` 为 20 PASS；专项需隔离后端/测试签名密钥，具体见[结果](../../docs/05-evaluation/results.md)。性能脚本为 `node tests/collab.evaluation.mjs`。卡片功能的实际结果见 [验证记录](../../docs/05-evaluation/kanban-card-crud-2026-11-09.md)。
+测试涵盖注册/创建、登录回跳、成员权限、双会话富文本与看板同步、卡片增删改、表单校验与取消、并发编辑保留未改字段、远程删除拦截旧弹窗、拖拽、只读、房间隔离、刷新、375px 布局、断线保留草稿及重连、关闭旧客户端后的 SQLite 重启恢复和登出撤销。报告、截图、独立 SQLite 文件在忽略的 `test-results/` 中；筛选后的公开证据已归档至 [11 月 21 日证据](../../docs/05-evaluation/evidence/2026-11-21/after-fix/README.md)。11/27 整合版完整看板浏览器/REST 为 35 PASS（包括 viewer 拒绝拖拽、列和成员管理），权限专项 `node tests/security.e2e.mjs` 为 20 PASS；专项需隔离后端/测试签名密钥，具体见[结果](../../docs/05-evaluation/results.md)。性能脚本为 `node tests/collab.evaluation.mjs`。卡片功能的实际结果见 [验证记录](../../docs/05-evaluation/kanban-card-crud-2026-11-09.md)。
 
-`test:editor` 需要 18082/1237/5177/18765 端口空闲及已打包的后端 JAR。使用随机测试 JWT、独立 H2/SQLite，结束清理子进程，不调用外部模型。PowerShell 设置 `$env:EDITOR_FULL_REGRESSION='1'` 后运行，可在该独立后端上追加原有 34 项浏览器和 20 项权限回归。新增 25 项覆盖选区浮动菜单、协作撤销、流式确认/取消/错误、权限、任务导入/来源和基础表格图片。物理输入法和多浏览器仍需人工验证，见[本次证据](../../docs/05-evaluation/evidence/2026-11-22/README.md)。
+`test:editor` 需要 18082（后端）/1237（WS）/11237（peer）/5177（Vite）/18765（模型桩）端口空闲及已打包的后端 JAR。使用随机测试 JWT、独立 H2/SQLite，结束清理子进程，不调用外部模型。PowerShell 设置 `$env:EDITOR_FULL_REGRESSION='1'` 后运行，可在该独立后端上追加 35 项看板浏览器/REST、20 项权限及 F 双端回归。11/27 编辑器/API/AI 联调 32 PASS，覆盖选区浮动菜单、协作撤销、流式确认/取消/错误、权限、任务导入/来源和基础表格图片。物理输入法和多浏览器仍需人工验证，见[11/27 整合证据](../../docs/05-evaluation/evidence/2026-11-27-team-integration/README.md)。前端 Node runner 19 PASS；peer 状态 3 PASS（`npm test --prefix ../collab-server`），文本 helper assert 另列通过。
 
 ## Mock 模式
 

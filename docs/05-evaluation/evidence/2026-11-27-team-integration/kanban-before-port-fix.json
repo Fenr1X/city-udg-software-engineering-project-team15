@@ -1,0 +1,25 @@
+{
+  "date": "2026-11-27T08:59:57.125Z",
+  "baseCommit": "c57057bd004ad90af449808ae02329b5532b16d1",
+  "workingTree": true,
+  "environment": {
+    "node": "v24.21.0",
+    "platform": "win32",
+    "backend": "http://127.0.0.1:18082"
+  },
+  "results": [
+    {
+      "name": "protected REST endpoint rejects anonymous access",
+      "status": "PASS"
+    },
+    {
+      "name": "resource membership, editor update, viewer denial and owner-only deletion",
+      "status": "PASS"
+    },
+    {
+      "name": "Timed out: WebSocket service",
+      "status": "FAIL"
+    }
+  ],
+  "errors": []
+}

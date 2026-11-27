@@ -1,8 +1,23 @@
 # 验证与评估结果
 
-团队已验收成果按运行版本汇总在[验收状态](acceptance-status-2026-11-25.md)。下文保留各批次的方法和证据出处。
+各版本自动化结果及成员自述来源见[验收状态](acceptance-status-2026-11-25.md)。历史“已验收”不代表本轮 owner 接受或真实组员批准。下文保留各批次的方法和证据出处。
 
-## 当前增量：组员 C（2026-11-22）
+## 当前整合：2026-11-27
+
+审阅分支 `codex/team-integration-20261127`，被测代码 `7d291a8`；B 已随 D 合入，另合入 E、F。A 暂无新增。以下为本地自动化结果，owner/真人批准、远程 CI 另记。
+
+| 检查 | 本轮结果 | 边界 |
+| --- | --- | --- |
+| Maven package | 43 PASS，0失败/错误/跳过 | Maven运行于c57057b；7d291a8仅调整端口/CI，无Java变化 |
+| 前端 Node runner / peer状态 | 19 PASS / 3 PASS；文本helper assert另列通过 | 不重复计算旧内部断言 |
+| 类型检查 / 构建 | 通过，256 modules，Workspace731.82kB/gzip236.95kB | >500kB提醒仍在 |
+| 编辑器/API/AI | 32 PASS | 真实后端/WS/SQLite，模拟外部模型 |
+| 看板 / 权限专项 | 35 PASS / 20 PASS | 有限场景、观察窗口 |
+| F双端入口 | 同卡唯一、同文档双写及刷新收敛通过 | 0性能样本；不是第二位真人 |
+
+[本轮JSON、截图及SHA-256](evidence/2026-11-27-team-integration/README.md)保留端口冲突失败及修复复测结果。E 独立 Provider 已在本轮模拟联调，仍复用 owner token；SyncStatus ACK不代表SQLite flush，写入后取消不保证回滚。D REST doc_task与Yjs看板分开存储、未自动互通。生成中撤权/真实并发409、异常恢复、独立受限身份、实体IME/真人、真实模型与远程CI待验证。[分工与阻塞](../06-deliverables/team-integration-2026-11-27.md)。
+
+## 历史增量：组员 C（2026-11-22）
 
 代码范围：`codex/member-c-editor-ai-20261122`，基于 `586293cda03c6c2fd2d371a903c8df3e0e6cd013` 的修改工作树。以下结果不能归到未含修改的基线或 main。[原始证据与 SHA-256](evidence/2026-11-22/README.md)、[完成清单](../06-deliverables/member-c-status-2026-11-22.md)和[英文补充报告](../06-deliverables/member-c-addendum-2026-11-22.md)对应本次实现。
 

@@ -1,5 +1,7 @@
 # 组员 C：当前可做工作与记录缺口（2026-11-23）
 
+> 历史快照：以下结论仅对应标题日期。[11/27最新统筹](team-integration-2026-11-27.md)与[C剩余任务](member-c-next-work-2026-11-27.md)已更新；接口统一和peer模拟联调已完成已列场景，完整身份/撤权/落盘AC仍待收尾。
+
 肖人元 / 72610884 / C。核查基线：本地 `codex/member-c-editor-ai-20261122`，HEAD `70bee79`。本次已执行 `git fetch origin` 并读取远程增量，未合并代码。下表是下一步计划，不是已完成工作。
 
 ## 已完成到哪里
@@ -23,7 +25,7 @@
 
 ## 今天远程更新带来的具体变化
 
-- B 的 `origin/feat/member-b` 新增 `ae8e2f2`（11 月 22 日安全材料）和 `72dc74b`（11 月 23 日文档/成员/用户接口与构建调整），尚未进入当前分支。新增 `DocumentController` / `DocMemberController` 与现有 [DocController](../../code/backend/src/main/java/com/example/collabdoc/controller/DocController.java) 的部分 `/api/docs` 路由重复。新列表返回 `PageResult.records`，而当前 [docs.ts](../../code/frontend/src/api/docs.ts) 直接对数组执行 `.map()`。这是静态核对发现的集成风险，尚未运行合并版本；不应直接保留两套接口后宣布集成成功。
+- B 的 `origin/feat/member-b` 新增 `ae8e2f2`（11 月 22 日安全材料）和 `72dc74b`（11 月 23 日文档/成员/用户接口与构建调整），尚未进入当前分支。新增 `DocumentController` / `DocMemberController` 与现有 `DocController`（历史文件，本轮已删除；现为[DocumentController](../../code/backend/src/main/java/com/example/collabdoc/controller/DocumentController.java)） 的部分 `/api/docs` 路由重复。新列表返回 `PageResult.records`，而当前 [docs.ts](../../code/frontend/src/api/docs.ts) 直接对数组执行 `.map()`。这是静态核对发现的集成风险，尚未运行合并版本；不应直接保留两套接口后宣布集成成功。
 - `origin/member_E` 的 `42eed22`（作者 Capybaza，实名映射待确认）已在当前 HEAD 之上新增独立 Yjs 客户端、模型生成入口及“AI 直接写入”按钮。因此，状态应更新为“远程已有实现，待集成验收”。不能继续笼统写成“对方尚未提交”。
 - 新协作者代码复用触发者的 token，写入后固定等待 150 ms 再返回；还需核对受限身份、生成期间撤权、写入完成/持久化确认是否满足约定。新 HTTP 入口默认 1235 且仅监听回环地址，跨设备演示需先明确访问方式。新增文本转换测试不能代替权限、同步与 UI 的全链路验收。本次仅阅读代码，未执行这些测试。
 - 正式 PR 在 11 月 22 日因浏览器连接需重新认证而未创建；当前仍只有[可复制的评审正文](member-c-review-request-2026-11-22.md)。未发现可作为远程 CI 绿灯的运行记录；Gitee 推送本身不执行 GitHub Actions。

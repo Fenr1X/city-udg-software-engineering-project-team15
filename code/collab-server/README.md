@@ -9,6 +9,8 @@
 | 环境变量 | 默认值 | 用途 |
 | --- | --- | --- |
 | `PORT` | 1234 | 协同监听端口 |
+| `VIRTUAL_PEER_PORT` | 1235 | peer HTTP，仅绑定 127.0.0.1，与 WS 端口分开 |
+| `VIRTUAL_PEER_ORIGIN` | 未设置 | 仅显式设置时返回相应 CORS Origin |
 | `SQLITE_DB` | 工作目录下 hocuspocus.sqlite | 快照文件 |
 | `BACKEND_URL` | http://127.0.0.1:8080 | 授权后端 |
 | `COLLAB_INTERNAL_KEY` | 本地开发默认值 | 与后端 `collab.internal-key` 一致；不发给浏览器 |
@@ -21,8 +23,16 @@
 
 本实现用锁定版本源码核对异步 hook 会被等待。轮询及授权/写入间交错仍存在时序窗口，不能声称瞬时撤权、线性化授权或全局延迟上界。每消息回调会增加后端负担；后续优化需保留失效语义。
 
+## 虚拟协作者与权限通知（11/27 整合）
+
+`POST http://127.0.0.1:1235/virtual-peer`，请求头为 `Authorization: Bearer <owner token>`，JSON 为 `{"docId":"...","instruction":"..."}`。服务通过独立 Provider 读取默认富文本 fragment，调用后端 `/api/collab/virtual-peer/generate`，将结果作为段落纯文本追加；当前复用触发 owner token，尚无独立受限 AI 身份。
+
+请求体上限 64 KiB、docId 最长 128、指令 1–2000 字符，正文 1–20000 字符；同文档仅允许一个任务，总并发最多 4，超额 409，总任务限时 30 秒，客户端断开触发取消。任务完成/失败清理 Provider 和 Y.Doc。成功等待 server SyncStatus ACK，ACK 不证明 SQLite flush；写入后取消不保证回滚。生成中撤权和真实并发 409 尚未端到端验证。
+
+后端权限通知 `POST /internal/permission-changed` 位于 **WS 的 HTTP 端口（默认 1234）**，校验内部 key，触发该房间连接重验，角色变化后锁定并关闭，要求重新连接。通知可能早于业务事务提交；逐消息及 1 秒空闲重验仍保留作兜底。
+
 ## 验证与限制
 
-前端 `npm run test:e2e` 使用隔离 1235/5175，权限专项使用隔离 1236/18081。脚本创建测试资源，应指定测试后端；详见[结果与复现](../../docs/05-evaluation/results.md)。本轮浏览器 34 PASS、权限 20 PASS；2/6 Node 客户端顺序标记测量共 1,200 次无超时。
+前端 `npm run test:e2e` 使用隔离 WS 1235/peer 11235/Vite 5175，权限专项使用隔离 1236/18081。脚本创建测试资源，应指定测试后端；详见[结果与复现](../../docs/05-evaluation/results.md)。11/27 整合版编辑器/API/AI 32 PASS、看板 35 PASS、权限 20 PASS，双端同卡/同文档通过；本轮无性能采样。`npm test` 的文本 helper assert 和 3 项状态测试通过。旧 2/6 Node 顺序标记测量为历史版本结果；[本轮证据](../../docs/05-evaluation/evidence/2026-11-27-team-integration/README.md)单列版本。
 
-关闭全部旧客户端再重启服务的 SQLite 恢复已验证。尚未验证突然断电/磁盘故障、备份恢复、多节点、生产 MySQL/Compose。UI 的“已同步”不等于落盘确认。远端光标与 AI 虚拟协作者未实现。原生 SQLite 依赖需与 Node 环境匹配，保留 lockfile；数据库、日志、node_modules 和环境凭据不提交。
+关闭全部旧客户端再重启服务的 SQLite 恢复已验证。尚未验证突然断电/磁盘故障、备份恢复、多节点、生产 MySQL/Compose。UI 的“已同步”不等于落盘确认。远端光标/选区和模拟模型下的虚拟协作者已接入；真实模型、独立 AI 身份及异常恢复仍待验证。原生 SQLite 依赖需与 Node 环境匹配，保留 lockfile；数据库、日志、node_modules 和环境凭据不提交。

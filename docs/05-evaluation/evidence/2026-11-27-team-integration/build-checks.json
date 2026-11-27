@@ -1,0 +1,108 @@
+{
+  "date": "2026-11-27",
+  "timezone": "Asia/Shanghai",
+  "testedCodeCommit": "7d291a85a5866cfeb7fb72697a55cda0d32247d1",
+  "environment": {
+    "os": "Windows",
+    "node": "24.21.0",
+    "jdk": "17",
+    "maven": "3.9.9",
+    "edge": "158.0.4370.33"
+  },
+  "maven": {
+    "command": "mvn package",
+    "result": "BUILD SUCCESS",
+    "tests": 43,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "suites": [
+      {
+        "name": "com.example.collabdoc.aop.RequireRoleAspectTest",
+        "tests": "7",
+        "failures": "0",
+        "errors": "0",
+        "skipped": "0"
+      },
+      {
+        "name": "com.example.collabdoc.controller.TodoControllerTest",
+        "tests": "6",
+        "failures": "0",
+        "errors": "0",
+        "skipped": "0"
+      },
+      {
+        "name": "com.example.collabdoc.security.JwtTokenProviderTest",
+        "tests": "5",
+        "failures": "0",
+        "errors": "0",
+        "skipped": "0"
+      },
+      {
+        "name": "com.example.collabdoc.service.InternalAuthServiceTest",
+        "tests": "4",
+        "failures": "0",
+        "errors": "0",
+        "skipped": "0"
+      },
+      {
+        "name": "com.example.collabdoc.service.PermissionEventServiceTest",
+        "tests": "6",
+        "failures": "0",
+        "errors": "0",
+        "skipped": "0"
+      },
+      {
+        "name": "com.example.collabdoc.service.PermissionServiceTest",
+        "tests": "6",
+        "failures": "0",
+        "errors": "0",
+        "skipped": "0"
+      },
+      {
+        "name": "com.example.collabdoc.service.TodoExtractServiceTest",
+        "tests": "9",
+        "failures": "0",
+        "errors": "0",
+        "skipped": "0"
+      }
+    ],
+    "runCodeCommit": "c57057b",
+    "note": "7d291a8 changes only regression port configuration and CI/verification wiring; Java sources are unchanged."
+  },
+  "frontend": {
+    "commands": [
+      "npm run typecheck",
+      "npm test",
+      "npm run build"
+    ],
+    "nodeRunnerPass": 19,
+    "nodeRunnerFail": 0,
+    "typecheck": "PASS",
+    "build": "PASS",
+    "modules": 256,
+    "workspaceKB": 731.82,
+    "workspaceGzipKB": 236.95,
+    "warning": "Workspace chunk exceeds 500 kB; no optimization claim."
+  },
+  "collabServer": {
+    "command": "npm test",
+    "stateTestsPass": 3,
+    "stateTestsFail": 0,
+    "textHelpers": "assert-based helper script passed; not counted as an additional node:test suite"
+  },
+  "regression": {
+    "command": "EDITOR_FULL_REGRESSION=1 node tests/editor-ai.e2e.mjs (PowerShell environment syntax documented in README)",
+    "editorApiAiPass": 32,
+    "kanbanPass": 35,
+    "securityPass": 20,
+    "twoSessionConcurrency": "PASS",
+    "performanceSamples": 0
+  },
+  "limitations": [
+    "Local simulated LLM only",
+    "No remote CI or human review claim",
+    "No new performance experiment",
+    "WebSocket SyncStatus acknowledgement is not SQLite flush acknowledgement"
+  ]
+}

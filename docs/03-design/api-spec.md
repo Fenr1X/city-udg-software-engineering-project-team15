@@ -2,7 +2,7 @@
 
 > 负责人：B ｜ 第 11 周接口文档核对产出，第 12 周补齐未实现接口后同步
 > 第 9—12 周追加：D（AI 网关 / 待办提取 / 权限事件 / 内部接口），见 2.17—2.25
-> 核对基准：`feat/member-b` 分支当前代码（Controller / DTO / ErrorCode 逐项比对）
+> 历史核对基准：B/D 接口清单；2026-11-27 已按整合代码 `7d291a8` 补 PATCH、兼容成员、peer 及权限通知。各历史测试仅适用于对应版本。
 > 用途：作为 Apifox 的同步源；Apifox 中不得出现本文件之外的“已实现”接口。
 
 ## 1. 通用约定
@@ -44,7 +44,7 @@
 | 1301 | 待办不存在或不属于该文档 | 404 |
 | 1302 | 待办状态非法 | 400 |
 
-## 2. 已实现接口（25 个）
+## 2. 已实现接口（保留原 2.1—2.25 编号，追加集成接口）
 
 ### 2.1 注册
 
@@ -130,7 +130,7 @@
 - 认证：
   - `X-Collab-Internal-Key: <COLLAB_INTERNAL_KEY>`（必须）
   - `Authorization: Bearer <用户 JWT>`（必须）
-- 调用方：仅 `collab-server` 的 `onAuthenticate`；不对浏览器公开
+- 调用方：协同服务握手、逐消息及空闲重验；不向浏览器提供内部 key
 - 成功响应（直接返回，无 `ApiResponse` 外壳）：
 
 ```json
@@ -203,14 +203,14 @@
 - `GET /api/docs/{docId}`
 - 认证：`Authorization: Bearer <JWT>`
 - 权限：文档任意成员（owner / editor / viewer）
-- 成功 `data`：`DocDTO`（含当前用户 `role`）
+- 成功 `data`：`DocDTO`（含当前用户 `role`/兼容 `myRole`，以及 wsUrl/room）
 - 失败：401、403（1101 非成员；文档不存在时按 fail-closed 返回 403）
 
 ### 2.11 重命名文档
 
-- `PUT /api/docs/{docId}`
+- `PUT /api/docs/{docId}`（仅 owner）；兼容 `PATCH /api/docs/{docId}`（owner/editor）
 - 认证：`Authorization: Bearer <JWT>`
-- 权限：仅 owner
+- 权限：PUT 仅 owner；PATCH 为 owner/editor
 - 请求体：`{ "title": "新标题" }`（1–255）
 - 成功 `data`：`DocDTO`
 - 失败：401、403（1102 角色不足）、400（标题为空）
@@ -219,7 +219,7 @@
 
 - `DELETE /api/docs/{docId}`
 - 认证：`Authorization: Bearer <JWT>`
-- 权限：仅 owner；同时删除 `doc_member` 成员关系
+- 权限：仅 owner；同时删除 `doc_member` 和关系库 `doc_task`，不保证 SQLite 跨库原子清理
 - 成功：`{ "code": 0, "message": "success" }`
 - 失败：401、403
 
@@ -250,7 +250,8 @@
 
 | 字段 | 类型 | 必填 | 约束 |
 |------|------|------|------|
-| username | string | 是 | 已存在的用户名 |
+| username | string | 与 userId 二选一 | 已存在用户名；已是成员时报错 |
+| userId | long | 与 username 二选一 | 兼容既有前端，添加或更新普通成员角色；owner 受保护 |
 | role | string | 否 | `editor` / `viewer`，默认 `viewer` |
 
 - 成功 `data`：`{ "userId": 4, "username": "dave", "nickname": "Dave", "role": "viewer" }`
@@ -263,7 +264,7 @@
 - 权限：仅 owner
 - 请求体：`{ "role": "editor" }`（`editor` / `viewer`）
 - 成功：`{ "code": 0, "message": "success" }`
-- 失败：401、403、404（成员不存在）、400（不能修改 owner 角色 / 角色非法）
+- 失败：401、403、404（成员不存在）、403（不能修改 owner 角色）、400（角色非法）
 
 ### 2.16 移除成员
 
@@ -271,13 +272,14 @@
 - 认证：`Authorization: Bearer <JWT>`
 - 权限：仅 owner
 - 成功：`{ "code": 0, "message": "success" }`
-- 失败：401、403、404（成员不存在）、400（不能移除 owner）
+- 失败：401、403、404（成员不存在）、403（不能移除 owner）
 
 ### 2.17 AI 处理（非流式）
 
 - `POST /api/agent/run`
 - 认证：`Authorization: Bearer <JWT>`
-- 请求体：`{ "action": "polish|translate|summarize|continue", "text": "...", "targetLang": "英文" }`
+- 请求体：`{ "docId": "doc-...", "action": "polish|translate|summarize|continue|instruction|tasks", "text": "...", "targetLang": "英文", "instruction": "可选指令" }`
+- 权限：来源 doc 的 owner/editor；instruction/tasks 仅 owner。docId 必填≤64，text 为 1–20000 字符，instruction 动作需 1–2000 字符指令。board、viewer 与非成员拒绝。run/stream 只返回内容，原确认写入由浏览器执行。
   （`targetLang` 仅 `translate` 需要，缺省为英文）
 - 成功：`{ "code": 0, "data": { "action": "polish", "result": "润色后的文本" } }`
 - 失败：400（action 非法 / text 为空）、1201（未配置 `LLM_API_KEY`）、1202（上游调用失败）
@@ -286,6 +288,7 @@
 
 - `POST /api/agent/stream`
 - 认证：`Authorization: Bearer <JWT>`
+- 请求体和角色约束同 2.17。
 - 响应：`text/event-stream`；事件名 `delta`（增量文本），结束事件 `done`，异常事件 `error`
 - 说明：建立流之前先校验配置，未配置 Key 时直接返回 1201，不会出现“已 200 再报错”
 
@@ -350,20 +353,34 @@
 - 成功：`{ "code": 0, "data": { "status": "up", "sseSubscribers": 0, "time": "..." } }`
 - 说明：联调时用来确认密钥配置正确、SSE 订阅数符合预期
 
+### 2.26 AI 虚拟协作者生成（业务后端内部接口）
+
+- `POST /api/collab/virtual-peer/generate`
+- 必须同时携带 `X-Collab-Internal-Key` 与来源 doc 的 owner Bearer token；viewer/editor/非成员及 board 拒绝。
+- JSON：`{"docId":"doc-...","text":"当前正文（最多20000字符）","instruction":"1–2000字符指令"}`。成功为 `ApiResponse<String>`，只生成正文，不修改 Yjs。
+
+### 2.27 peer HTTP 写入（协同进程，独立端口）
+
+- `POST http://127.0.0.1:1235/virtual-peer`；Vite 开发代理路径 `/collab/virtual-peer`。
+- 头：`Authorization: Bearer <owner token>`；JSON：`{"docId":"...","instruction":"..."}`，docId 最长128，指令1–2000，请求体≤64 KiB。
+- 独立 Provider 读取默认富文本 fragment，再调用 2.26 并以纯文本段落追加；当前复用触发 owner token。成功原始 JSON `{"generated":"...","length":123}`，不包 ApiResponse。
+- 同文档互斥/总并发4，超额409；总任务30秒，超时504，客户端断开取消，finally 清理。成功等待 server SyncStatus ACK；ACK≠SQLite flush，写入后取消不保证回滚。
+- 生成中撤权、真实并发409和异常恢复尚未端到端验证；未形成独立受限 AI 身份。
+
 ## 3. 未实现接口（不得在 Apifox 标为已实现）
 
 | 接口 | 来源 | 状态 |
 |------|------|------|
 | `POST /api/auth/refresh` | 早期周报的双令牌方案 | 未实现；当前为单令牌 7 天，无刷新接口（设计选择） |
 | 看板列/卡片 REST 读写 | US-301~307 | 不设 REST 接口；看板数据存于 CRDT（Yjs / SQLite），经协同服务同步 |
-| `POST /api/internal/permission-changed`（协同端） | US-403，D 侧已推送、E 侧待实现 | 后端已按约定异步 POST，协同端返回 404 时静默降级；接口契约见第 6 节 |
+
 
 ## 4. 核对结论
 
-1. **已实现接口 25 个**：认证 3、用户中心 3、协同鉴权回调 1、文档 5、成员管理 4、AI 网关 2、待办 4、权限事件 1、内部接口 2。文档与成员接口的 `{docId}` 均为业务键，`@RequireRole` 切面支持数字主键与业务键两种解析。
-2. **统一响应结构核对通过**：除协同鉴权回调外，所有 Controller 返回 `ApiResponse<T>`；异常统一经 `GlobalExceptionHandler`；401/403 由 `JwtAuthenticationEntryPoint` / `JwtAccessDeniedHandler` 输出同结构 JSON。
+1. **历史编号 2.1—2.25 保留**，整合新增 PATCH、peer 生成/写入接口及协同 HTTP 权限通知；不以章节数推导实际路由数。文档与成员接口的 `{docId}` 均为业务键，`@RequireRole` 切面支持数字主键与业务键两种解析。
+2. **统一响应结构核对通过**：除协同鉴权回调和流式响应外，普通业务 Controller 返回 `ApiResponse<T>`；异常统一经 `GlobalExceptionHandler`；401/403 由 `JwtAuthenticationEntryPoint` / `JwtAccessDeniedHandler` 输出同结构 JSON。
 3. **错误码核对通过**：`ErrorCode` 与 `GlobalExceptionHandler.mapStatus` 一一对应；1007 为预留码，无接口使用。
-4. **字段核对通过**：`TokenResponse` 为 `token / expiresIn / tokenType`；`UserInfoDTO` 不含密码字段；`CollabAuthResponse` 为 6 字段；`DocDTO` 含 `role`；`PageResult` 为 `records / total / page / size`。
+4. **字段核对通过**：`TokenResponse` 为 `token / expiresIn / tokenType`；`UserInfoDTO` 不含密码字段；`CollabAuthResponse` 为 6 字段；`DocDTO` 保留 `role`/兼容 `myRole`；`PageResult` 为 `records / total / page / size`。
 5. **文档差异已关闭**：
    - 早期周报声称“双令牌 + Redis + Bucket4j 限流”，实际代码为单令牌 + 进程内黑名单，无刷新与限流，本文件与最终报告均按实际实现描述。
    - 第 7 周周报声称的 `PUT /api/users/me` 与 `/api/users/me/history` 现已实现；仅 `POST /api/auth/refresh` 保持未实现。
@@ -372,55 +389,61 @@
 ## 5. 复现核对命令
 
 ```powershell
-# 登录获取 Token
-curl.exe -s -X POST http://localhost:8080/api/auth/login `
-  -H "Content-Type: application/json" `
-  -d "{\"username\":\"alice\",\"password\":\"Demo@123456\"}"
+$api = 'http://localhost:8080/api'
+$jsonType = 'application/json; charset=utf-8'
+
+# 使用已注册的测试账号登录；替换示例账号与密码
+$login = Invoke-RestMethod -Method Post -Uri "$api/auth/login" `
+  -ContentType $jsonType -Body '{"username":"alice","password":"Demo@123456"}'
+$token = $login.data.token
+$headers = @{ Authorization = "Bearer $token" }
 
 # 当前用户 / 修改资料 / 最近协作
-curl.exe -s http://localhost:8080/api/users/me -H "Authorization: Bearer <token>"
-curl.exe -s -X PUT http://localhost:8080/api/users/me -H "Authorization: Bearer <token>" `
-  -H "Content-Type: application/json" -d "{\"nickname\":\"Alice\"}"
-curl.exe -s "http://localhost:8080/api/users/me/history?limit=10" -H "Authorization: Bearer <token>"
+Invoke-RestMethod -Uri "$api/users/me" -Headers $headers
+Invoke-RestMethod -Method Put -Uri "$api/users/me" -Headers $headers `
+  -ContentType $jsonType -Body '{"nickname":"Alice"}'
+Invoke-RestMethod -Uri "$api/users/me/history?limit=10" -Headers $headers
 
-# 文档创建 / 列表 / 详情
-curl.exe -s -X POST http://localhost:8080/api/docs -H "Authorization: Bearer <token>" `
-  -H "Content-Type: application/json" -d "{\"title\":\"周会纪要\",\"docType\":\"doc\"}"
-curl.exe -s "http://localhost:8080/api/docs?page=1&size=20" -H "Authorization: Bearer <token>"
-curl.exe -s http://localhost:8080/api/docs/doc-demo-001 -H "Authorization: Bearer <token>"
+# 创建文档并使用返回的真实 docId
+$created = Invoke-RestMethod -Method Post -Uri "$api/docs" -Headers $headers `
+  -ContentType $jsonType -Body '{"title":"周会纪要","docType":"doc"}'
+$docId = $created.data.docId
+Invoke-RestMethod -Uri "$api/docs?page=1&size=20" -Headers $headers
+Invoke-RestMethod -Uri "$api/docs/$docId" -Headers $headers
+Invoke-RestMethod -Uri "$api/docs/$docId/members" -Headers $headers
 
-# 成员管理（owner=alice）
-curl.exe -s http://localhost:8080/api/docs/doc-demo-001/members -H "Authorization: Bearer <token>"
+# 内部接口：替换为本地实际内部 key
+$internalHeaders = @{
+  Authorization = "Bearer $token"
+  'X-Collab-Internal-Key' = '<local-internal-key>'
+}
+Invoke-RestMethod -Uri "$api/collab/authorize?docId=$docId" -Headers $internalHeaders
 
-# 协同鉴权（内部接口）
-curl.exe -s "http://localhost:8080/api/collab/authorize?docId=doc-demo-001" `
-  -H "Authorization: Bearer <token>" `
-  -H "X-Collab-Internal-Key: dev-internal-key-change-me"
-
-# AI 网关（需先设置 LLM_API_KEY，否则返回 1201）
-curl.exe -s -X POST http://localhost:8080/api/agent/run -H "Authorization: Bearer <token>" `
-  -H "Content-Type: application/json" `
-  -d "{\"action\":\"polish\",\"text\":\"这个方案我觉得还行就是有点慢\"}"
-curl.exe -sN -X POST http://localhost:8080/api/agent/stream -H "Authorization: Bearer <token>" `
-  -H "Content-Type: application/json" `
-  -d "{\"action\":\"translate\",\"text\":\"协同编辑\",\"targetLang\":\"英文\"}"
+# AI 网关：先配置本地模型桩；未配置 LLM_API_KEY 时返回 1201
+$body = @{ docId = $docId; action = 'polish'; text = '这个方案我觉得还行就是有点慢' } | ConvertTo-Json
+Invoke-RestMethod -Method Post -Uri "$api/agent/run" -Headers $headers `
+  -ContentType $jsonType -Body $body
+$body = @{ docId = $docId; action = 'translate'; text = '协同编辑'; targetLang = '英文' } | ConvertTo-Json
+# 此命令在响应结束后显示完整 SSE 文本；前端可逐帧显示
+(Invoke-WebRequest -UseBasicParsing -Method Post -Uri "$api/agent/stream" `
+  -Headers $headers -ContentType $jsonType -Body $body).Content
 
 # 待办提取 / 列表 / 改状态
-curl.exe -s -X POST http://localhost:8080/api/docs/doc-demo-001/todos/extract `
-  -H "Authorization: Bearer <token>" -H "Content-Type: application/json" `
-  -d "{\"content\":\"- [ ] 完成登录接口 @alice 2026-11-30\\nTODO: 补充接口文档\"}"
-curl.exe -s http://localhost:8080/api/docs/doc-demo-001/todos -H "Authorization: Bearer <token>"
-curl.exe -s -X PUT http://localhost:8080/api/docs/doc-demo-001/todos/1 `
-  -H "Authorization: Bearer <token>" -H "Content-Type: application/json" -d "{\"status\":\"done\"}"
+$body = @{ content = "- [ ] 完成登录接口 @alice 2026-11-30`nTODO: 补充接口文档" } | ConvertTo-Json
+Invoke-RestMethod -Method Post -Uri "$api/docs/$docId/todos/extract" -Headers $headers `
+  -ContentType $jsonType -Body $body
+$todos = Invoke-RestMethod -Uri "$api/docs/$docId/todos" -Headers $headers
+$todos.data
+if ($todos.data.Count -gt 0) {
+  $taskId = $todos.data[0].id
+  Invoke-RestMethod -Method Put -Uri "$api/docs/$docId/todos/$taskId" -Headers $headers `
+    -ContentType $jsonType -Body '{"status":"done"}'
+}
 
-# 权限变更事件（SSE，浏览器 EventSource 用 ?token=）
-curl.exe -sN "http://localhost:8080/api/events/permissions?token=<token>"
-
-# 内部接口（不需要用户 token，只校验内部密钥）
-curl.exe -s "http://localhost:8080/api/internal/collab/permissions?docId=doc-demo-001" `
-  -H "X-Collab-Internal-Key: dev-internal-key-change-me"
-curl.exe -s http://localhost:8080/api/internal/collab/health `
-  -H "X-Collab-Internal-Key: dev-internal-key-change-me"
+Invoke-RestMethod -Uri "$api/internal/collab/permissions?docId=$docId" -Headers $internalHeaders
+Invoke-RestMethod -Uri "$api/internal/collab/health" -Headers $internalHeaders
+# 持续观察权限 SSE，Ctrl+C 结束；浏览器 EventSource 可使用 ?token=
+curl.exe -sN "$api/events/permissions" -H "Authorization: Bearer $token"
 ```
 
 ## 6. 权限变更通知契约（后端 → 协同服务）
@@ -442,8 +465,9 @@ curl.exe -s http://localhost:8080/api/internal/collab/health `
 }
 ```
 
-- 协同端收到后应刷新该文档房间内 `userId` 对应连接的 `connection.readOnly`,或在 `REVOKED`/`DOC_DELETED` 时断开该连接;
+- 11/27 协同端已实现该路径，位于 WS 的 HTTP 端口（默认1234），不是 peer HTTP1235，也不是 `/api/internal/permission-changed`。校验内部 key 后对该房间连接重验；角色改变/撤销后锁定、发送 access-changed 并关闭，要求重连，不直接提升旧连接权限；
 - 后端侧"尽力而为":超时 2 秒,失败/404 只记 debug 日志,不影响改权限这次业务请求;
+- 通知可能早于后端事务提交，仍有竞态；逐消息与1秒空闲重验兜底，不能宣称瞬时撤权或可靠事务通知。
 - 开关:`collab.notify-enabled`（默认 true）,联调排障时可置 false 关掉。
 
 ## 7. 自动化测试覆盖（第 12 周）

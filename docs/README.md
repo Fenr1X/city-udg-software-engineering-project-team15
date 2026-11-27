@@ -1,31 +1,27 @@
 # DevCollab 文档索引
 
-更新：2026-11-23。当前 C 增量在 `codex/member-c-editor-ai-20261122`，基于 `codex/submission-ready-20261121`；整合此前成员模块及 B 的 11 月 17 日更新，包含 11 月 22 日修复。今天 fetch 得到 B 的 `72dc74b` 及 `member_E` 的 `42eed22`，尚未合入当前分支。远程 main 仍是 Sprint 1，不应作为完整演示入口。
+更新：2026-11-27。当前团队整合分支 `codex/team-integration-20261127`，被测代码 `7d291a8`。D（含 B）、E、F 的新增提交已整合并完成已列本地回归，原作者保留。main 仍为 S1 历史快照。
 
 | 阅读入口 | 用途 |
 | --- | --- |
-| [C 当前可做工作与记录缺口（11 月 23 日）](06-deliverables/member-c-next-work-2026-11-23.md) | 最新远程提交、S3 下一步和记录覆盖情况；今天未合并/重测新代码 |
-| [C 完成清单与剩余项](06-deliverables/member-c-status-2026-11-22.md) | 本轮范围、验收状态及外部依赖 |
-| [11 月 22 日报告补充](06-deliverables/member-c-addendum-2026-11-22.md) / [HTML](06-deliverables/member-c-addendum-2026-11-22.html) / [PDF](06-deliverables/member-c-addendum-2026-11-22.pdf) | 当前功能与测试；与 11 月 21 日报告一起阅读 |
-| [C 个人材料草稿](06-deliverables/member-c-personal-draft.md) / [评审请求](06-deliverables/member-c-review-request-2026-11-22.md) | 事实简介、反思提纲、待本人确认；未批准 PR |
-| [11 月 22 日证据](05-evaluation/evidence/2026-11-22/README.md) | 25 编辑器/AI、34 浏览器、20 权限及源文件哈希 |
-| [11 月 21 日交付快照](06-deliverables/submission-status-2026-11-21.md) | 历史成果与当时缺口；AI UI/光标状态由本次清单更新 |
-| [路线图](roadmap.md) / [产品待办](02-requirements/product-backlog.md) | 三阶段范围、已验证与部分实现 |
-| [NFR](02-requirements/nfr-architecture.md) / [架构](03-design/architecture.md) / [数据模型](03-design/data-model.md) | 真实部署、取舍、授权和存储边界 |
-| [团队台账](04-process/team-work-log.md) / [贡献](04-process/contributions.md) | Git 归属、完整已知名单、待确认身份 |
-| [S1](04-process/sprint-plans/sprint1.md) / [S2](04-process/sprint-plans/sprint2.md) / [S3](04-process/sprint-plans/sprint3.md) | 历史计划及基于证据的回顾；不伪造会议 |
-| [燃尽记录与计划图](04-process/burndown/README.md) / [风险](04-process/risk-register.md) | 更新至 11 月 23 日；S1 图仅理想参考，实际曲线仍缺原始点数；含最新接口/协作者集成风险 |
-| [个人记录与覆盖索引](04-process/weekly-records/README.md) | 共 9 份，整理至 11 月 23 日；七天记录、跨周汇总与单日补充分别标明 |
-| [评估协议](05-evaluation/evaluation-contract.md) / [测试计划](05-evaluation/test-plan.md) / [结果](05-evaluation/results.md) | 方法、运行命令、原始数据与适用范围 |
-| [修复后证据](05-evaluation/evidence/2026-11-21/after-fix/README.md) | 34 项浏览器、20 项权限、1,200 次同步操作及截图 |
-| [报告源稿](06-deliverables/final-report.md) / [PDF](06-deliverables/final-report.pdf) / [HTML](06-deliverables/final-report.html) | 正文 10,058 词、摘要 150 词、16 页 PDF；个人声明和正式排版需审阅 |
-| [七分钟演示](06-deliverables/presentation.html) / [PDF](06-deliverables/presentation.pdf) / [讲稿](06-deliverables/presentation.md) | 可离线打开的七页 HTML 展示与七页 PDF |
-| [词数核算](06-deliverables/word-count.json) / [交付复核](06-deliverables/validation/README.md) | 导出、导航、本地链接与证据哈希等实际检查 |
-| [演示录制脚本](06-deliverables/demo-video-script.md) | 真实功能的录屏步骤；脚本不等于视频 |
-| [文档复核](06-deliverables/document-review.md) / [AI 辅助记录](04-process/agent-assistance.md) | 本轮修改与人工评审待办 |
+| [最新团队统筹](06-deliverables/team-integration-2026-11-27.md) | 各人分支/提交、整合修复、验证、剩余分工与阻塞 |
+| [C 下一步](06-deliverables/member-c-next-work-2026-11-27.md) / [评审正文](06-deliverables/team-integration-review-request-2026-11-27.md) | S3 收尾、本人及组员实际参与事项，真实 PR/批准/CI 状态 |
+| [11/27 原始证据](05-evaluation/evidence/2026-11-27-team-integration/README.md) | 后端43、前端单测19、peer3、编辑器/API/AI32、看板35、权限20与双端并发；源文件哈希 |
+| [路线图](roadmap.md) / [产品待办](02-requirements/product-backlog.md) | 三周期范围、已测功能和仍开放的 AC |
+| [NFR](02-requirements/nfr-architecture.md) / [架构](03-design/architecture.md) / [数据模型](03-design/data-model.md) / [API](03-design/api-spec.md) | 部署、权限、双存储和 REST/Yjs 待办边界 |
+| [团队台账](04-process/team-work-log.md) / [贡献](04-process/contributions.md) | Git 作者与集成归属；待确认身份/签认 |
+| [S1](04-process/sprint-plans/sprint1.md) / [S2](04-process/sprint-plans/sprint2.md) / [S3](04-process/sprint-plans/sprint3.md) | 三阶段计划和证据回顾；不代替真实周期会议 |
+| [燃尽记录](04-process/burndown/README.md) / [风险](04-process/risk-register.md) | 检查点更新至11/27；实际曲线仍缺数据，S1图仅原27点理想参考 |
+| [C 个人记录索引](04-process/weekly-records/README.md) / [11/27记录](04-process/weekly-records/2026-11-27.md) | 共10份：3份七天、4份跨周、3份单日；不等于逐周合规 |
+| [W1–12 全组汇总](04-process/weekly-records/team-weeks-01-12.md) | 保留 F 汇总的来源口径，未随仓库归档的个人原件不当作已独立复核 |
+| [评估协议](05-evaluation/evaluation-contract.md) / [测试计划](05-evaluation/test-plan.md) / [结果](05-evaluation/results.md) / [各版本验收状态](05-evaluation/acceptance-status-2026-11-25.md) | 方法、结果、历史适用版本、人工与自动化的区别 |
+| [报告源稿](06-deliverables/final-report.md) | 源稿新增11/27整合章节；正式IEEE格式与成员个人声明待审 |
+| [AI辅助记录](04-process/agent-assistance.md) / [文档复核](06-deliverables/document-review.md) | 委托、验证及 owner 责任 |
+| [11/22补充报告](06-deliverables/member-c-addendum-2026-11-22.md) / [证据](05-evaluation/evidence/2026-11-22/README.md) / [旧C清单](06-deliverables/member-c-status-2026-11-22.md) | 历史C增量，不能替代11/27合并版证据 |
+| [11/21交付快照](06-deliverables/submission-status-2026-11-21.md) / [证据](05-evaluation/evidence/2026-11-21/after-fix/README.md) | 历史基线与当时缺口 |
+| [报告HTML](06-deliverables/final-report.html) / [PDF](06-deliverables/final-report.pdf) / [词数](06-deliverables/word-count.json) / [导出复核](06-deliverables/validation/README.md) | **11/21旧导出**：10058正文词、150摘要词和16页是当时数据，不覆盖最新源稿 |
+| [七分钟展示HTML](06-deliverables/presentation.html) / [PDF](06-deliverables/presentation.pdf) / [讲稿](06-deliverables/presentation.md) / [录屏脚本](06-deliverables/demo-video-script.md) | **11/21旧展示**；需按最终版本修改、实际彩排和录屏 |
 
-**日期口径：**原 final-report、presentation、word-count 和 validation 目录仍是 11 月 21 日快照，未覆盖本次新增功能。当前交付必须包含 11 月 22 日补充报告、证据与演示步骤，旧词数不包含补充稿。
+已实现、自动化通过、成员验收和正式批准分别记录。真实模型、第二位真人/实体IME、远程CI、实际燃尽和个人签认仍按真实证据补齐。报告HTML/PDF、展示和word-count尚未重新导出。9月阶段报告见 `06-deliverables/archive/`。
 
-已实现、测试通过、人工验收是不同状态。构建成功不代表后端单元测试通过；本地结果不代表远程 CI 或生产环境通过。早期测试和个人回顾保留原日期，不能替代每周真实会议、工时和实际燃尽。9 月阶段报告归档至 `06-deliverables/archive/`。
-
-成员：吴凌云 72610720（A）、韩文健 学号待定（B）、肖人元 72610884（C）、孙瑞延 72610534（D）、朱门第 学号待定（E）、温尔轩 72610048（F）。`Capybaza` 与朱门第的身份映射尚未确认。
+成员：吴凌云72610720（A）、韩文健学号待定（B）、肖人元72610884（C）、孙瑞延72610534（D）、朱门第学号待定（E）、温尔轩72610048（F）。Capybaza与朱门第的实名映射待确认。
