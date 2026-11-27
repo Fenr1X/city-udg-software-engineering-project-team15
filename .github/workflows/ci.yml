@@ -40,7 +40,7 @@ jobs:
           distribution: temurin
           java-version: '17'
           cache: maven
-      # No JUnit tests exist yet; REST/WS checks below exercise the built backend.
+      # Maven executes the backend JUnit suite before REST/WS regression.
       - run: mvn -B -ntp -f code/backend/pom.xml package
       - run: npm ci --prefix code/frontend
       - run: npm ci --prefix code/collab-server
@@ -69,6 +69,7 @@ jobs:
           npm run test:e2e
           node tests/security.e2e.mjs
           npm run test:editor
+          node tests/member-f-browser.e2e.mjs --concurrency-only
       - uses: actions/upload-artifact@v4
         if: always()
         with:

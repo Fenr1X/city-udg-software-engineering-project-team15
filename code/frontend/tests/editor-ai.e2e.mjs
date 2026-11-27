@@ -141,10 +141,10 @@ try {
   for (const action of ['polish', 'translate', 'summarize', 'continue']) await ok('/agent/run', editor.token, { ...payload, action })
   for (const action of ['instruction', 'tasks']) await ok('/agent/run', owner.token, { ...payload, action, instruction: '提取要点' })
   pass('editor four actions and owner command/task actions reach local mock through real backend')
-  start(process.execPath, ['index.cjs'], `${repo}/code/collab-server`, { PORT: '1237', BACKEND_URL: backend,
+  start(process.execPath, ['index.cjs'], `${repo}/code/collab-server`, { PORT: '1237', VIRTUAL_PEER_PORT: '11237', BACKEND_URL: backend,
     SQLITE_DB: fileURLToPath(new URL(`editor-${stamp}.sqlite`, output)) })
   start(process.execPath, ['node_modules/vite/bin/vite.js', '--host', '127.0.0.1', '--port', '5177', '--strictPort'], root,
-    { BACKEND_URL: backend, VITE_COLLAB_URL: 'ws://127.0.0.1:1237' })
+    { BACKEND_URL: backend, VITE_COLLAB_URL: 'ws://127.0.0.1:1237', VIRTUAL_PEER_URL: 'http://127.0.0.1:11237' })
   await until(async () => (await fetch('http://127.0.0.1:1237')).ok, 'collaboration server')
   await until(async () => (await fetch(origin)).ok, 'frontend')
   browser = await chromium.launch({ channel: process.env.BROWSER_CHANNEL || (process.platform === 'win32' ? 'msedge' : 'chromium'), headless: true })
@@ -211,7 +211,11 @@ try {
   pass('remote edits disable stale replacement without discarding collaborator content')
   await launch(p, '续写', { text: '<img src=x onerror=alert(1)>续写内容' }); await complete(p)
   await panel(p).getByRole('button', { name: '追加到文末', exact: true }).click()
-  assert.equal(await p.locator('.tiptap img').count(), 0)
+  // ProseMirror may render a source-less image as a cursor separator.
+  const contentImages = await p.locator('.tiptap img').evaluateAll(images => images
+    .filter(img => !img.matches('.ProseMirror-separator[alt=""]') || img.attributes.length !== 2)
+    .map(img => img.outerHTML))
+  assert.deepEqual(contentImages, [])
   assert.match(await content(p), /<img src=x onerror=alert\(1\)>/)
   pass('AI output is inserted as plain text instead of executable HTML')
   await launch(p, 'AI 指令', { text: '根据指令生成的验收标准。' })

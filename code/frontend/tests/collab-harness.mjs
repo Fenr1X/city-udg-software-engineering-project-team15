@@ -45,7 +45,7 @@ export async function harness(port, authorizeBackend = backend) {
   const serverRoot = fileURLToPath(new URL('../../collab-server/', import.meta.url))
   const server = spawn(process.execPath, ['index.cjs'], {
     cwd: serverRoot, windowsHide: true, stdio: 'ignore',
-    env: { ...process.env, PORT: String(port), BACKEND_URL: authorizeBackend,
+    env: { ...process.env, PORT: String(port), VIRTUAL_PEER_PORT: String(port + 10000), BACKEND_URL: authorizeBackend,
       SQLITE_DB: fileURLToPath(new URL(`collab-${port}-${Date.now()}.sqlite`, output)) },
   })
   const clients = []
