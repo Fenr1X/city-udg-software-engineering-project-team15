@@ -6,8 +6,13 @@
 // viewer 在协议层拒写(connection.readOnly = true)。
 const { Server } = require('@hocuspocus/server')
 const { SQLite } = require('@hocuspocus/extension-sqlite')
+const http = require('http')
+const { runVirtualPeer } = require('./virtual-peer.cjs')
+const { readJson } = require('./http-utils.cjs')
+const { timingSafeEqual } = require('crypto')
 
 const port = Number(process.env.PORT || 1234)
+const virtualPeerPort = Number(process.env.VIRTUAL_PEER_PORT || 1235)
 const BACKEND_URL = process.env.BACKEND_URL || 'http://127.0.0.1:8080'
 const INTERNAL_KEY = process.env.COLLAB_INTERNAL_KEY || 'dev-internal-key-change-me'
 const AUTH_TIMEOUT_MS = 2000
@@ -58,6 +63,32 @@ async function authorizeWithBackend(token, documentName) {
 
 const server = Server.configure({
   port,
+
+  async onRequest({ request, response, instance }) {
+    if (request.url !== '/internal/permission-changed') return
+    let status = 200, result
+    try {
+      const supplied = Buffer.from(String(request.headers['x-collab-internal-key'] || ''))
+      const expected = Buffer.from(INTERNAL_KEY)
+      if (supplied.length !== expected.length || !timingSafeEqual(supplied, expected)) {
+        throw Object.assign(new Error('invalid internal key'), { status: 403 })
+      }
+      if (request.method !== 'POST') throw Object.assign(new Error('method not allowed'), { status: 405 })
+      const event = await readJson(request)
+      if (!event || typeof event.docId !== 'string') throw Object.assign(new Error('missing docId'), { status: 400 })
+      const connections = instance.documents.get(event.docId)?.getConnections() || []
+      // Recheck the backend rather than trusting an event's claimed role. The
+      // periodic check also covers notifications sent before transaction commit.
+      await Promise.allSettled(connections.filter(connection => event.userId == null ||
+        String(connection.context.user.id) === String(event.userId)).map(connection =>
+        reauthorize(connection.context, connection, event.docId)))
+      result = { accepted: true }
+    } catch (error) { status = error.status || 400; result = { message: error.message } }
+    response.writeHead(status, { 'Content-Type': 'application/json' })
+    response.end(JSON.stringify(result))
+    // Hocuspocus uses an empty rejection to suppress its default HTTP response.
+    throw null
+  },
 
   async onAuthenticate({ token, documentName, connection }) {
     if (!token) throw new Error('missing token')
@@ -114,3 +145,58 @@ const server = Server.configure({
 server.listen()
 console.log(`Hocuspocus server running on ws://127.0.0.1:${port}`)
 console.log(`Backend authorize endpoint: ${BACKEND_URL}/api/collab/authorize`)
+
+const activePeers = new Set()
+const virtualPeerServer = http.createServer(async (req, res) => {
+  if (process.env.VIRTUAL_PEER_ORIGIN) res.setHeader('Access-Control-Allow-Origin', process.env.VIRTUAL_PEER_ORIGIN)
+  res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization')
+  res.setHeader('Access-Control-Allow-Methods', 'POST, OPTIONS')
+  if (req.method === 'OPTIONS') {
+    res.writeHead(204)
+    res.end()
+    return
+  }
+  if (req.method !== 'POST' || req.url !== '/virtual-peer') {
+    res.writeHead(404, { 'Content-Type': 'application/json' })
+    res.end(JSON.stringify({ message: 'not found' }))
+    return
+  }
+
+  const controller = new AbortController()
+  res.on('close', () => { if (!res.writableEnded) controller.abort(new Error('client disconnected')) })
+  let activeKey
+  try {
+    const body = await readJson(req)
+    const token = req.headers.authorization?.match(/^Bearer\s+(.+)$/i)?.[1]
+    if (!token) throw Object.assign(new Error('missing bearer token'), { status: 401 })
+    if (!body || typeof body.docId !== 'string' || !body.docId.trim() || body.docId.length > 128 ||
+        typeof body.instruction !== 'string' || !body.instruction.trim() || body.instruction.length > 2000) {
+      throw Object.assign(new Error('docId and instruction (1–2000 characters) are required'), { status: 400 })
+    }
+    if (activePeers.has(body.docId) || activePeers.size >= 4) {
+      throw Object.assign(new Error('AI request already running; try again later'), { status: 409 })
+    }
+    activeKey = body.docId; activePeers.add(activeKey)
+    const result = await runVirtualPeer({
+      wsUrl: `ws://127.0.0.1:${port}`,
+      backendUrl: BACKEND_URL,
+      internalKey: INTERNAL_KEY,
+      token,
+      docId: body.docId,
+      instruction: body.instruction,
+      signal: controller.signal,
+    })
+    res.writeHead(200, { 'Content-Type': 'application/json' })
+    res.end(JSON.stringify(result))
+  } catch (error) {
+    console.error('[virtual-peer] failed:', error.message)
+    if (res.destroyed) return
+    res.writeHead(error.status || (error.name === 'TimeoutError' ? 504 : 502), { 'Content-Type': 'application/json' })
+    res.end(JSON.stringify({ message: error.message || 'virtual peer failed' }))
+  } finally { if (activeKey) activePeers.delete(activeKey) }
+})
+virtualPeerServer.requestTimeout = 35000
+
+virtualPeerServer.listen(virtualPeerPort, '127.0.0.1', () => {
+  console.log(`AI virtual peer HTTP endpoint listening on http://127.0.0.1:${virtualPeerPort}`)
+})
