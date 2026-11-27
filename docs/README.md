@@ -1,9 +1,10 @@
 # DevCollab 文档索引
 
-更新：2026-11-22。当前 C 增量在 `codex/member-c-editor-ai-20261122`，基于 `codex/submission-ready-20261121`；整合 A–F 已提交模块及 B 的 11 月 17 日更新，包含本轮修复。远程 main 仍是 Sprint 1，不应作为完整演示入口。
+更新：2026-11-23。当前 C 增量在 `codex/member-c-editor-ai-20261122`，基于 `codex/submission-ready-20261121`；整合此前成员模块及 B 的 11 月 17 日更新，包含 11 月 22 日修复。今天 fetch 得到 B 的 `72dc74b` 及 `member_E` 的 `42eed22`，尚未合入当前分支。远程 main 仍是 Sprint 1，不应作为完整演示入口。
 
 | 阅读入口 | 用途 |
 | --- | --- |
+| [C 当前可做工作与记录缺口（11 月 23 日）](06-deliverables/member-c-next-work-2026-11-23.md) | 最新远程提交、S3 下一步和记录覆盖情况；今天未合并/重测新代码 |
 | [C 完成清单与剩余项](06-deliverables/member-c-status-2026-11-22.md) | 本轮范围、验收状态及外部依赖 |
 | [11 月 22 日报告补充](06-deliverables/member-c-addendum-2026-11-22.md) / [HTML](06-deliverables/member-c-addendum-2026-11-22.html) / [PDF](06-deliverables/member-c-addendum-2026-11-22.pdf) | 当前功能与测试；与 11 月 21 日报告一起阅读 |
 | [C 个人材料草稿](06-deliverables/member-c-personal-draft.md) / [评审请求](06-deliverables/member-c-review-request-2026-11-22.md) | 事实简介、反思提纲、待本人确认；未批准 PR |
@@ -13,8 +14,8 @@
 | [NFR](02-requirements/nfr-architecture.md) / [架构](03-design/architecture.md) / [数据模型](03-design/data-model.md) | 真实部署、取舍、授权和存储边界 |
 | [团队台账](04-process/team-work-log.md) / [贡献](04-process/contributions.md) | Git 归属、完整已知名单、待确认身份 |
 | [S1](04-process/sprint-plans/sprint1.md) / [S2](04-process/sprint-plans/sprint2.md) / [S3](04-process/sprint-plans/sprint3.md) | 历史计划及基于证据的回顾；不伪造会议 |
-| [燃尽记录](04-process/burndown/README.md) / [风险](04-process/risk-register.md) | 缺失的历史数据和技术债 |
-| [个人记录](04-process/weekly-records/) | 肖人元 9 月三份、国庆后三份及 11 月收尾记录 |
+| [燃尽记录与计划图](04-process/burndown/README.md) / [风险](04-process/risk-register.md) | 更新至 11 月 23 日；S1 图仅理想参考，实际曲线仍缺原始点数；含最新接口/协作者集成风险 |
+| [个人记录与覆盖索引](04-process/weekly-records/README.md) | 共 9 份，整理至 11 月 23 日；七天记录、跨周汇总与单日补充分别标明 |
 | [评估协议](05-evaluation/evaluation-contract.md) / [测试计划](05-evaluation/test-plan.md) / [结果](05-evaluation/results.md) | 方法、运行命令、原始数据与适用范围 |
 | [修复后证据](05-evaluation/evidence/2026-11-21/after-fix/README.md) | 34 项浏览器、20 项权限、1,200 次同步操作及截图 |
 | [报告源稿](06-deliverables/final-report.md) / [PDF](06-deliverables/final-report.pdf) / [HTML](06-deliverables/final-report.html) | 正文 10,058 词、摘要 150 词、16 页 PDF；个人声明和正式排版需审阅 |
