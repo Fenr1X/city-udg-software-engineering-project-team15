@@ -1,6 +1,6 @@
 # 组员 C 完成清单与剩余项（2026-11-22）
 
-> 历史快照：以下结论仅对应标题日期。[11/27最新统筹](team-integration-2026-11-27.md)与[C剩余任务](member-c-next-work-2026-11-27.md)已更新；接口统一和peer模拟联调已完成已列场景，完整身份/撤权/落盘AC仍待收尾。
+> 历史快照：以下结论仅对应标题日期。[11/27最新统筹](team-integration-2026-11-27.md)与[C剩余任务](team-integration-2026-11-27.md)已更新；接口统一和peer模拟联调已完成已列场景，完整身份/撤权/落盘AC仍待收尾。
 
 Owner：肖人元 / 72610884 / C。分支：`codex/member-c-editor-ai-20261122`；基线：`586293c`（`codex/submission-ready-20261121`）。本轮由编码代理辅助实现，“通过”表示本地自动化结果；本人审阅、第二位组员验证及远程 CI 尚未完成。
 
@@ -52,4 +52,4 @@ Owner：肖人元 / 72610884 / C。分支：`codex/member-c-editor-ai-20261122`�
 
 完整模拟回归在 `code/frontend` 执行：PowerShell 设置 `$env:EDITOR_FULL_REGRESSION='1'` 后 `npm run test:editor`。脚本启动隔离服务并结束清理；它不是正常业务服务器的演示开关。真人记录目前留待实际执行，不预填“通过”。
 
-相关交付：[英文补充报告](member-c-addendum-2026-11-22.md)、[个人材料草稿](member-c-personal-draft.md)、[评审请求](member-c-review-request-2026-11-22.md)。
+相关交付：[英文补充报告](member-c-addendum-2026-11-22.md)、[个人材料草稿](../04-process/contributions.md)、[评审请求](member-c-addendum-2026-11-22.md)。

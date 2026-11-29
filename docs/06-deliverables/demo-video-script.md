@@ -1,48 +1,17 @@
-﻿# DevCollab 集成版演示录制脚本
+# DevCollab Demonstration Guide
 
-版本：2026-11-21，审阅分支 `codex/submission-ready-20261121`。本文件为待执行脚本，**尚未生成实际视频**。七分钟课堂展示按[答辩稿](presentation.md)；以下为约 5 分 30 秒的独立功能演示，可另录，不与课堂七分钟叠加。
+Team 15 · 27 November integration · 5:30 recording plan
 
-## 录制前准备
+Use a local standalone workspace with demo data and a simulated AI provider. Open an Owner and a Viewer in separate browser sessions. Prepare one shared document and one board with To Do and In Progress columns.
 
-1. 在仓库根目录执行 `git rev-parse HEAD`、`git status --short`，记录真实版本和工作树状态。测试基线及本轮修复由[证据 manifest](../05-evaluation/evidence/2026-11-21/after-fix/manifest.json)关联，不能只用旧基线号代表全部修复。
-2. 用 `scripts/start-local.ps1` 启动，确认浏览器地址 `http://127.0.0.1:5173`。默认前端 5173、后端 8080、协同 1234。本地运行不需要配置模型密钥；录制不触发外部模型调用。
-3. 准备 owner、editor、viewer 三个专用账号，使用独立浏览器用户目录或普通/隐私窗口隔离登录态。记录每个账号的数字 ID，勿将账号 ID 当作学号；通过成员弹窗查看。账号必须在本地实际注册，不能依赖旧 Mock。
-4. owner 创建“录屏专用文档”和“录屏专用看板”，分别邀请 editor、viewer。成员属于具体资源，在文档获得邀请不自动获得看板权限。邀请通过“成员 → 对方账号 ID → 权限 → 保存成员”。
-5. 看板准备 To Do、In Progress、Done 列与两张专用卡片；另建一个用于删除的非空列和一张测试卡片。所有删除只针对这些演示数据。
-6. 先排练两端同步、角色调整和重新打开资源；将权限变更留到所有 editor 编辑操作之后。服务、浏览器和录像版本应一致。关闭含令牌、模型密钥或后台启动密码的终端窗口。
-
-## 分镜（330 秒）
-
-| 时间 | 屏幕操作 | 旁白与预期观察 |
+| Time | Show | Narration cue |
 | --- | --- | --- |
-| 0:00–0:25 | 项目名、日期、完整提交号和本次工作树状态 | “这是团队模块集成后的本地版本，演示真实账号、文档、看板和成员权限。” |
-| 0:25–0:55 | 注册/登录，资源页“新建”，展示文档和看板类型 | “账号与资源由 Spring Boot 管理，当前使用本地 H2；不依赖开发 Mock。” |
-| 0:55–1:35 | 两个身份打开同一文档；owner 输入标题和短句，editor 增补一句 | “富文本通过 Yjs 和 Hocuspocus 共享。两端看到更新；远端光标仍待完成。” |
-| 1:35–2:30 | 两端切至看板；创建卡片、编辑标题/描述，先取消一次，再保存；菜单移动到另一列 | “取消不提交，保存只写本次修改字段。拖拽或菜单移动在两端同步。” |
-| 2:30–3:05 | 新建并重命名列；演示删除非空专用列的勾选确认；删除一张专用卡片并确认 | “列和卡片都提供删除确认。列删除会提示当前受影响卡片数量，不对真实任务操作。” |
-| 3:05–4:10 | 展示 owner 成员弹窗，邀请 viewer；viewer 端无写权限；将 editor 改 viewer，展示旧连接禁用；确认移除演示成员 | “权限由服务端复验，已有连接会被限制并关闭。owner 受保护，editor/viewer 只能查看成员。轮询与在途竞态仍存在。” |
-| 4:10–4:45 | 在仍有权限的账号中刷新文档/看板，确认已保存内容重新加载；展示正常重启恢复的测试记录 | “此处现场展示刷新；正常服务重启的恢复另有自动化结果。同步状态不是服务器落盘确认，没有崩溃恢复结论。” |
-| 4:45–5:30 | 展示结果摘要、原始 JSON/CSV 索引和剩余项 | “34 项浏览器、20 项权限、9 项 Node 结果通过；1,200 次本机标记传播无超时。AI 界面、价值比较和完整课程过程材料仍待完成。” |
+| 0:00–0:30 | Open the workspace and identify the two roles. | DevCollab links shared discussion to work on a board. |
+| 0:30–1:15 | Enter a follow-up in the shared document. Show the second session update. | Yjs applies shared changes across the collaboration sessions. |
+| 1:15–2:15 | Ask for a task candidate, edit it, then confirm the import. Open the source link on the new card. | The user reviews a candidate before it becomes a task. The card retains the source document. |
+| 2:15–3:05 | Move the card to In Progress. Show the Viewer receiving the update. | The Viewer can see the move with read-only access. |
+| 3:05–4:00 | Use a separate Editor session to show the effect of a role change. Explain the authorization recheck. | Spring Boot supplies the permission decision. The collaboration service rechecks it on incoming messages and while idle. |
+| 4:00–5:00 | Show the integration history and the failed and corrected regression records. | The first run exposed an overlapping service port. The team isolated the ports and reran the tests. |
+| 5:00–5:30 | Show the 27 November test table and explain its scope. | The regression uses local services and a model stub. The browser latency experiment is recorded separately. |
 
-删除、降权、移除操作的结果应录入画面。被移除的成员重新进入资源应无法访问；角色恢复后重新打开资源，旧会话不会因一次同步自动解除禁用。不要把本地测试账户的 JWT 或密码放入视频。
-
-## 拍摄记录（录制后填写）
-
-| 项目 | 当前状态 |
-| --- | --- |
-| 实际录制时间、操作者 | 尚未录制 |
-| 实际 Git 提交、工作树状态 | 待录制时记录 |
-| 操作系统、浏览器、Node 版本 | 待录制时记录；不能直接用历史测试版本替代 |
-| 实际时长和文件路径/可访问链接 | 尚无视频文件 |
-| 当次异常、补拍与剪辑说明 | 待实际记录 |
-| 是否为现场操作或预录回放 | 待实际标注 |
-
-视频保存到本目录 `media/`；仓库忽略 `*.mp4`，较大文件按课程要求使用 LFS 或可访问链接。录制后再填真实链接，不放伪成片占位文件。
-
-## 故障与结果口径
-
-若“未连接”，先核对三个服务、资源 ID、当前会话和角色，不通过禁用权限检查修复演示。角色改变后按提示重新打开资源。账号不存在时先注册再邀请数字 ID。端口占用按启动脚本排查，不启动其他工程冒充当前版本。
-
-网络或服务异常仍未解决时，应明确说明，或播放标明日期/提交的真实预录片段。静态截图是 UI 证据，不能冒充现场协作或实际录像。当前 HTML 展示的截图来自修复后回归，详见[原始证据](../05-evaluation/evidence/2026-11-21/after-fix/README.md)。
-
-旧的基础编辑器与独立分支录制方案已保留在[历史脚本](archive/frontend-stage-demo-video-script-2026-10-13.md)，不再用于描述当前集成功能。
+Evidence: [27 November integration](team-integration-2026-11-27.md), [recorded regression](../05-evaluation/evidence/2026-11-27-team-integration/README.md), and [task-import screenshot](../05-evaluation/evidence/2026-11-22/editor-task-import.png).

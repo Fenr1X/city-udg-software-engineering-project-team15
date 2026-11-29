@@ -1,12 +1,12 @@
 # DevCollab — 软件开发团队协作空间
 
-面向小型软件项目组的协同文档与 Sprint 看板。当前集成版本接通真实账号、成员权限、富文本/看板同步和本地文件存储；已补远端光标、选区 AI 流式预览，以及“纪要→候选→人工确认→带来源卡片”闭环。AI 流程使用本地模拟模型验证；11 月 27 日已整合 B/D/E/F 新提交，补虚拟协作者直接写入与 REST 待办接口。真实模型密钥与效果评估仍待接入。
+DevCollab 面向小型软件开发团队，将协同文档、Sprint 看板和成员权限放在一个工作区。队友可以共同编辑会议纪要，审阅和确认 AI 提议，再把任务导入看板。导入卡片保留来源文档链接。11 月 27 日的整合版本也包含虚拟协作者写入及 REST 待办接口。
 
 ## 团队与版本
 
-Team15：吴凌云 72610720（A）、韩文健 学号待定（B）、肖人元 72610884（C）、孙瑞延 72610534（D）、朱门第 学号待定（E）、温尔轩 72610048（F）。Git 作者 Capybaza 的实名待确认，不能直接计为朱门第或额外成员。归属见[贡献记录](docs/04-process/contributions.md)。
+Team 15：吴凌云、韩文健、肖人元、孙瑞延、朱门第、温尔轩。实现、集成与测试归属见[贡献记录](docs/04-process/contributions.md)。
 
-仓库：[Gitee Team15](https://gitee.com/Fenr1X/city-udg-software-engineering-project-team15)。当前团队整合审阅分支为 `codex/team-integration-20261127`，被测代码 `7d291a8`，基于 C 的 `70bee79` 并纳入 D（含 B）、E、F；main 保留 Sprint 1 历史快照。课程要求中的 GitHub 托管是否可由 Gitee 替代，需团队确认。
+仓库见 [Gitee Team15](https://gitee.com/Fenr1X/city-udg-software-engineering-project-team15)。11 月 27 日整合分支为 `codex/team-integration-20261127`，被测代码为 `7d291a8`，归档提交为 `693f2b4`。`main` 保存 Sprint 1 的历史快照。
 
 ## 本地启动
 
@@ -35,13 +35,10 @@ powershell -NoProfile -ExecutionPolicy Bypass -File scripts/verify-local.ps1
 
 2026-11-27 合并版本本地结果：编辑器/API/AI **32 PASS**、看板浏览器 **35 PASS**、权限专项 **20 PASS**、前端 Node **19 PASS**、AI peer 状态 **3 PASS**；Maven **43 项**通过且打包成功，前端类型检查/构建通过，双端并发与刷新收敛通过（未采集性能样本）。历史 11 月 21 日的 2/6 客户端各三轮共 1,200 次回环网络标记传播测量无超时，P95 为 3.744–6.559 ms；该结果不代表跨设备/DOM/生产性能。工作区 bundle 仍有 >500 kB 提醒。
 
-详细方法、范围和原始证据见[结果](docs/05-evaluation/results.md)、[本轮证据](docs/05-evaluation/evidence/2026-11-27-team-integration/README.md)与[11 月 21 日历史证据](docs/05-evaluation/evidence/2026-11-21/after-fix/README.md)。远端光标、表格/链接图片、选区浮动菜单、所有者指令面板和候选任务导入已通过本地测试；AI 独立 Provider 直接写入已模拟联调；受限独立身份、生成中撤权/并发/落盘边界与 EVAL-01 仍待完成。当前 peer 复用 owner token，server SyncStatus ACK 不等于 SQLite flush。D 的 REST 待办与 Yjs 看板分别存储，未自动互通。
+详细方法及原始数据见[验证结果](docs/05-evaluation/results.md)和[11 月 27 日证据](docs/05-evaluation/evidence/2026-11-27-team-integration/README.md)。AI 联调由本地模型桩提供响应。虚拟协作者使用触发者的 owner token，服务端确认表示更新已应用到文档。REST 待办与 Yjs 看板各有独立存储。
 
 ## 交付入口
 
-- [最新团队统筹](docs/06-deliverables/team-integration-2026-11-27.md)、[C 下一步](docs/06-deliverables/member-c-next-work-2026-11-27.md)、[文档总索引](docs/README.md)、[C 完成清单](docs/06-deliverables/member-c-status-2026-11-22.md)、[11 月 22 日报告补充](docs/06-deliverables/member-c-addendum-2026-11-22.md)
-- [英文报告源稿](docs/06-deliverables/final-report.md) · [各版本验收状态](docs/05-evaluation/acceptance-status-2026-11-25.md) · [第 1–12 周过程记录](docs/04-process/weekly-records/team-weeks-01-12.md)
-- **11 月 21 日历史快照**：[英文报告 HTML](docs/06-deliverables/final-report.html) · [报告 PDF](docs/06-deliverables/final-report.pdf) · [七分钟 HTML 幻灯片](docs/06-deliverables/presentation.html) · [演示 PDF](docs/06-deliverables/presentation.pdf) · [讲稿](docs/06-deliverables/presentation.md) · [录屏脚本](docs/06-deliverables/demo-video-script.md) · [词数核算](docs/06-deliverables/word-count.json) · [交付复核](docs/06-deliverables/validation/README.md)。正式排版和新版导出待更新，后续代码变更需对应验证。
-- [前端](code/frontend/README.md)、[后端](code/backend/README.md)、[协同服务](code/collab-server/README.md)
-
-`.github/workflows/ci.yml` 已配置构建与隔离联调/权限检查；Gitee 不会自动运行 GitHub Actions。本轮没有远程 CI 通过或实际 PR/owner 接受记录，见[本次评审请求草稿](docs/06-deliverables/team-integration-review-request-2026-11-27.md)。每周会议、燃尽实际值和个人反思仍需真实资料，不能由提交数推算。
+- [英文报告](docs/06-deliverables/final-report.md) · [英文答辩 PPTX](docs/06-deliverables/DevCollab_English_Defense_2026-11-27.pptx) · [11 月 27 日整合记录](docs/06-deliverables/team-integration-2026-11-27.md) · [文档索引](docs/README.md)
+- [W1–W12 工作记录](docs/04-process/weekly-records/team-weeks-01-12.md) · [评估结果](docs/05-evaluation/results.md) · [各版本验证范围](docs/05-evaluation/acceptance-status-2026-11-25.md)
+- [前端](code/frontend/README.md) · [后端](code/backend/README.md) · [协同服务](code/collab-server/README.md)

@@ -18,7 +18,7 @@
 | `feat/member-f-sprint1-kanban-testing-plan` | `1eae8ed` | 看板界面、拖拽与测试 |
 | `feat/US-110-board-crdt-data-model` | `c649b0e` | Yjs 看板数据模型 |
 
-合并前已有的 30 份文档改动保存在提交 `e273373`，另有本机备份 `C:/Users/Administrator/Downloads/software-project-docs-合并前-20261109.zip`。D、A、F、E 分支的合并提交依次为 `284d34a`、`f6d3956`、`095e4de`、`9f2aa68`。本次验证记录与历史周记录分开保存；未提交工作的成员没有补造实现。本次集成结果保存在本地，未推送远程。
+合并前已有的 30 份文档改动保存在提交 `e273373`。D、A、F、E 分支的合并提交依次为 `284d34a`、`f6d3956`、`095e4de`、`9f2aa68`。本次验证按 11 月 9 日的集成范围归档。本次集成结果保存在本地，未推送远程。
 
 ## 集成修复
 
