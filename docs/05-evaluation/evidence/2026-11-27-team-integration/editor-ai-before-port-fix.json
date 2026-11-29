@@ -137,7 +137,7 @@
     {
       "name": "integration failure",
       "status": "FAIL",
-      "error": "AssertionError [ERR_ASSERTION]: kanban.e2e.mjs failed\n\n1 !== 0\n\n    at file:///C:/Users/Administrator/Desktop/software%20project/code/frontend/tests/editor-ai.e2e.mjs:365:56\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)"
+      "error": "AssertionError [ERR_ASSERTION]: kanban.e2e.mjs failed\n\n1 !== 0\n\n    at ./code/frontend/tests/editor-ai.e2e.mjs:365:56\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)"
     }
   ],
   "errors": [],
