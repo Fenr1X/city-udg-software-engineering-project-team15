@@ -6,7 +6,7 @@
 
 Team15：吴凌云 72610720（A）、韩文健 72611010（B）、肖人元 72610884（C）、孙瑞延 72610534（D）、朱门第 72610208（E）、温尔轩 72610048（F）。Git 作者 Capybaza 的实名待确认，不能直接计为朱门第或额外成员。归属见[贡献记录](docs/04-process/contributions.md)。
 
-仓库：[Gitee Team15](https://gitee.com/Fenr1X/city-udg-software-engineering-project-team15)。当前团队整合审阅分支为 `codex/team-integration-20261127`，11/27被测代码 `7d291a8`；11/29最新验证为HEAD `693f2b4`加工作区（见当前证据哈希），基于 C 的 `70bee79` 并纳入 D（含 B）、E、F；main 保留 Sprint 1 历史快照。教师最新通知明确要求首页GitHub链接及可访问的源码/每周开发历史；GitHub目的仓库尚未提供，Gitee替代尚无教师许可依据，见[通知核对](docs/06-deliverables/submission-notice-2026-11-29.md)。
+公开仓库：[GitHub Team15](https://github.com/Fenr1X/city-udg-software-engineering-project-team15)；原 [Gitee Team15](https://gitee.com/Fenr1X/city-udg-software-engineering-project-team15) 保留。默认分支为最新集成候选 `codex/team-integration-20261127`，main 保留 Sprint 1 历史快照。11/29本地被测工作树基于 `693f2b4`，随后以 `9851e7b` 发布，基于 C 的 `70bee79` 并纳入 D（含 B）、E、F。13个分支及真实历史已迁移，匿名源码/历史访问通过，见[发布记录](docs/06-deliverables/github-publication-2026-11-29.md)；不保证现有历史覆盖每周。
 
 ## 本地启动
 
@@ -53,7 +53,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File scripts/verify-local.ps1
 
 ## 交付入口
 
-- **当前提交入口**：[材料说明](docs/06-deliverables/SUBMISSION-README.md) · [最新差距](docs/06-deliverables/submission-readiness-2026-11-29.md) · [当前报告PDF](docs/06-deliverables/final-report.pdf) · [HTML](docs/06-deliverables/final-report.html) · [词数](docs/06-deliverables/word-count.json)。12月1日23:59（北京时间UTC+8）前，每组一人向Canvas上传一份PDF；六人学号已齐，队名/GitHub和真实个人材料仍待补。
+- **当前提交入口**：[材料说明](docs/06-deliverables/SUBMISSION-README.md) · [最新差距](docs/06-deliverables/submission-readiness-2026-11-29.md) · [当前报告PDF](docs/06-deliverables/final-report.pdf) · [HTML](docs/06-deliverables/final-report.html) · [词数](docs/06-deliverables/word-count.json)。12月1日23:59（北京时间UTC+8）前，每组一人向Canvas上传一份PDF；六人学号和公开GitHub已齐，正式队名和真实个人材料仍待补。
 
 - **12月1日五分钟展示**：[可编辑PPTX](docs/06-deliverables/presentation-2026-12-01.pptx) · [PDF](docs/06-deliverables/presentation-2026-12-01.pdf) · [现场流程](docs/06-deliverables/demo-runbook-2026-12-01.md) · [中英文讲稿](docs/06-deliverables/presentation-2026-12-01.md)。本机默认栈13项演示检查通过，账号和直达链接仅保存在忽略的 `.local-run/presentation-demo-access.md`；真实AI不作为主流程演示，真人彩排仍待完成。
 - [最新团队统筹](docs/06-deliverables/team-integration-2026-11-27.md)、[C 下一步](docs/06-deliverables/member-c-next-work-2026-11-27.md)、[文档总索引](docs/README.md)、[C 完成清单](docs/06-deliverables/member-c-status-2026-11-22.md)、[11 月 22 日报告补充](docs/06-deliverables/member-c-addendum-2026-11-22.md)
@@ -61,4 +61,4 @@ powershell -NoProfile -ExecutionPolicy Bypass -File scripts/verify-local.ps1
 - **11 月 21 日历史演示**：[七分钟 HTML 幻灯片](docs/06-deliverables/presentation.html) · [演示 PDF](docs/06-deliverables/presentation.pdf) · [讲稿](docs/06-deliverables/presentation.md) · [录屏脚本](docs/06-deliverables/demo-video-script.md) · [交付复核](docs/06-deliverables/validation/README.md)。当前报告已按IEEEtran重新导出；此处七分钟演示保留历史内容。
 - [前端](code/frontend/README.md)、[后端](code/backend/README.md)、[协同服务](code/collab-server/README.md)
 
-`.github/workflows/ci.yml` 已配置构建与隔离联调/权限检查；Gitee 不会自动运行 GitHub Actions。本轮没有远程 CI 通过或实际 PR/owner 接受记录，见[本次评审请求草稿](docs/06-deliverables/team-integration-review-request-2026-11-27.md)。每周会议、燃尽实际值和个人反思仍需真实资料，不能由提交数推算。
+`.github/workflows/ci.yml` 的启动器、前端和集成三项远程检查已在发布提交 `9851e7b` 通过，见[工作流](https://github.com/Fenr1X/city-udg-software-engineering-project-team15/actions/runs/46250658322)。[草稿 PR #1](https://github.com/Fenr1X/city-udg-software-engineering-project-team15/pull/1) 已创建，owner/成员批准仍待实际记录；后续提交须查看其对应检查。每周会议、燃尽实际值和个人反思仍需真实资料，不能由提交数推算。

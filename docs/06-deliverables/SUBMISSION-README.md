@@ -2,17 +2,18 @@
 
 教师正式通知确认：**2026-12-01（周二）23:59，北京时间 UTC+8 截止；每组一名成员向 Canvas 的 Mini-project Report and Source Code 上传一份 PDF**。首页须含组号、团队名称、项目标题、全员姓名/学号及可供教师访问源码和每周开发历史的 GitHub 链接。详见[正式通知逐项核对](submission-notice-2026-11-29.md)。本目录是本地候选材料，尚未向课程平台提交或取得组员批准。
 
-**当前优先缺口：正式团队名称、GitHub 仓库及教师访问/完整历史、六人真实个人材料、原始过程和实际燃尽数据。** PDF首页已明确标出待补队名和GitHub，不能把候选稿当作已满足全部要求。Canvas作业URL和本组展示时段仍未提供。
+**当前优先缺口：正式团队名称、六人真实个人材料、原始过程和实际燃尽数据、人工评审。** [公开GitHub](https://github.com/Fenr1X/city-udg-software-engineering-project-team15)已发布代码及13分支真实历史，匿名访问通过，PDF首页已补实际链接，队名仍待确认。已有历史不保证覆盖每周，不能把候选稿当作已满足全部要求。Canvas作业URL和本组展示时段仍未提供。
 
 ## 当前材料
 
 | 材料 | 当前文件 | 说明 |
 | --- | --- | --- |
-| 最终报告 | [PDF](final-report.pdf)、[Markdown 源稿](final-report.md)、[HTML](final-report.html) | IEEEtran Computer Society journal 双栏；摘要 150 词，正文 11,075 词，计数口径见 [JSON](word-count.json)；约一万词要求的最终接受情况由教师判断 |
+| 最终报告 | [PDF](final-report.pdf)、[Markdown 源稿](final-report.md)、[HTML](final-report.html) | IEEEtran Computer Society journal 双栏；摘要 150 词，正文 11,122 词，计数口径见 [JSON](word-count.json)；约一万词要求的最终接受情况由教师判断 |
 | 报告排版源 | [TeX 与许可说明](ieee/README.md) | 保留官方 IEEEtran 类和许可，不表示 IEEE 或教师已批准 |
 | 展示材料 | [PPTX](presentation-2026-12-01.pptx)、[PDF](presentation-2026-12-01.pdf)、[口播备注](presentation-2026-12-01.md) | 10 页，前 5 页主展示、后 5 页备用，主流程 300 秒；截图来自 11/27，验证数更新至 11/29 |
 | 演示流程 | [本地启动、操作与故障备用](demo-runbook-2026-12-01.md) | 两个独立会话展示文档、看板与权限；AI 为可选段落 |
 | 源码与启动 | [项目 README](../../README.md)、[启动脚本](../../scripts/start-local.ps1) | Windows 本地路径；新机器需安装 Node、JDK 17、Maven，使用 Codex 配置时另需 Python 3.11+；包中不带依赖或凭据 |
+| GitHub、PR与远程CI | [发布记录](github-publication-2026-11-29.md)、[草稿PR #1](https://github.com/Fenr1X/city-udg-software-engineering-project-team15/pull/1) | 默认集成分支，保留原始作者/日期；9851e7b的启动器、前端和集成三项远程检查通过，真人批准待完成 |
 | 最新验证 | [11/29 功能证据](../05-evaluation/evidence/2026-11-29-submission/README.md)、[材料检查结果](validation/submission-2026-11-29.json) | 自动化本地检查；与真人验收、远程 CI 分开 |
 | 真实 API 批次 | [原始记录](../05-evaluation/evidence/2026-11-29-codex-api/README.md) | 较早 4 次成功项目请求完成 5 项检查；随后流式限时修复用桩回归，没有对最终源码重复付费验证 |
 | 差距和评审 | [当前差距](submission-readiness-2026-11-29.md)、[评审正文](submission-review-request-2026-11-29.md) | 可直接分派的人工收尾，不代填批准 |
@@ -23,9 +24,9 @@
 
 1. 六名成员提供并核对本人简介、真实反思、贡献及理由；C/F 现有个人草稿不等于本人批准。`Capybaza` 的实名对应仍待确认。
 2. 补交已有的三 Sprint 会议、验收、估点/剩余量与个人原件；目前用户确认暂无，不能补造每日燃尽或会议签到。已保存的事件检查点不等于实际燃尽曲线。
-3. Owner 通读本次 diff，实际创建 PR、成员评审并取得对应版本的远程检查；本地通过不代替这些步骤。当前 HEAD 为 `693f2b4` 加未提交工作树，不能把它称为已发布版本。
+3. Owner 通读本次 diff，在已创建的草稿PR #1中完成真实成员评审；查看选定提交的实际远程检查。首批发布为 `9851e7b`，后续文档更新继续在同一分支；已通过的检查不代替真人批准。
 4. 按用户选定的展示功能做五分钟计时和彩排；实体中文输入法/协同验收属于产品验证。双人投影不是本次邮件规定的上传项，用户不选的功能不加入现场展示。如其他课程通知要求视频，再录制实际成品；目前没有视频文件或本轮真人验收结果。
-5. 补齐正式队名和GitHub目的仓库，保留实际作者/日期/分支历史并发布最终源码，核对教师能访问及PDF首页链接。若用Gitee替代，须有教师明确允许；当前没有该依据。
+5. 补齐正式队名；公开GitHub和匿名源码/历史访问已完成，重新导出的PDF首页链接需最终人工打开核对。选定提交后再次核对远端及对应检查；现有历史的周覆盖缺口如实保留。
 6. 登录Canvas核实作业URL及额外文件限制，在截止前由一人上传最终PDF并保存回执。尚无真实模型质量/节时评估，报告对此保留限制。
 
 ## 六人身份

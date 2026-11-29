@@ -19,7 +19,7 @@
 吴凌云 (Wu Lingyun), 72610720; 韩文健 (Han Wenjian), 72611010\\
 肖人元 (Xiao Renyuan), 72610884; 孙瑞延 (Sun Ruiyan), 72610534\\
 朱门第 (Zhu Mendi), 72610208; 温尔轩 (Wen Erxuan), 72610048\\[0.4em]
-\small GitHub repository: Pending GitHub repository URL\\
+\small GitHub repository: \url{https://github.com/Fenr1X/city-udg-software-engineering-project-team15}\\
 \small CS5351 course manuscript. Member statements and owner review pending.}
 \markboth{CS5351 Course Project -- Team 15 -- 29 November 2026}{DevCollab: Integrated Course Manuscript}
 \IEEEtitleabstractindextext{\begin{abstract}
@@ -39,10 +39,10 @@ DevCollab combines collaborative rich text, a shared Kanban board, and resource 
 \textbf{Team name:} Pending team confirmation
 
 
-\textbf{GitHub repository:} Pending GitHub repository URL
+\textbf{GitHub repository:} https://github.com/Fenr1X/city-udg-software-engineering-project-team15
 
 
-\textbf{Current development repository:} \href{https://gitee.com/Fenr1X/city-udg-software-engineering-project-team15}{Gitee Team 15}. The final notice explicitly requests GitHub; no approved exception or GitHub destination has been supplied. These pending fields must be resolved before submission. \href{submission-notice-2026-11-29.md}{Final-notice checklist}
+\textbf{Repository publication:} The public GitHub repository contains the existing source and branch history. Its default branch is \texttt{codex/team-integration-20261127}; main retains the Sprint 1 snapshot. The original \href{https://gitee.com/Fenr1X/city-udg-software-engineering-project-team15}{Gitee Team 15} remains available. Anonymous repository, source and commit-history access passed on 29 November. The formal team name still requires confirmation. \href{github-publication-2026-11-29.md}{Publication evidence} · \href{submission-notice-2026-11-29.md}{Final-notice checklist}
 
 
 The 21 November baseline is the archived repair working tree based on \texttt{b44112c} and packaged in \texttt{586293c} on \texttt{codex/submission-ready-20261121}. \href{../05-evaluation/evidence/2026-11-21/after-fix/manifest.json}{Baseline evidence manifest}
@@ -425,7 +425,7 @@ The main integration challenge was making independently plausible assumptions co
 The integrated startup and real-service browser tests provide a common execution path for those assumptions. Registering actual accounts and creating actual resources ensures the test uses values produced by the backend. Joining through the returned UUID exercises the callback and room naming together. Member invitation through the displayed account identifier exercises the identity distinction. Refreshing and restarting with fresh readers checks that content is not merely retained by the currently open page. Each scenario crosses a boundary that a single-component demonstration could avoid.
 
 
-Future integration should occur earlier and more frequently. A small vertical slice containing registration, one resource, one edit, one permission denial, and one reload would reveal more contract risk than a large collection of isolated mock screens. That recommendation follows from the observed integration boundaries; it is not a retrospective claim that the team already followed continuous integration throughout the project. The current GitHub Actions configuration adds useful automation, but it has not been executed remotely and will not automatically run merely because the code is hosted on Gitee.
+Future integration should occur earlier and more frequently. A small vertical slice containing registration, one resource, one edit, one permission denial, and one reload would reveal more contract risk than a large collection of isolated mock screens. That recommendation follows from the observed integration boundaries; it is not a retrospective claim that the team already followed continuous integration throughout the project. The GitHub Actions workflow started after publication on 29 November. Its actual revision, jobs and results are recorded separately from the earlier local runs. \href{github-publication-2026-11-29.md}{Publication and CI status}
 
 
 \subsection{Records, burndown, and attribution}
@@ -444,7 +444,7 @@ Attribution follows traceable outputs. Wu Lingyun is confirmed as \texttt{wly}. 
 The repository's coding-agent contract calls for bounded tasks, repository context, tests, rationale, and a reviewable pull request. It also reserves ownership for the team: an owner must read the diff, challenge the output, and accept, revise, or reject it. The current assistance was authorized to advance the documented gaps, integrate updates, repair behavior, and prepare evidence and delivery materials. It did not authorize bypassing the contract's human review requirement by declaring automatic test success to be acceptance.
 
 
-The current work is prepared on \texttt{codex/team-integration-20261127}, building on \texttt{codex/submission-ready-20261121}, with a review-request draft and explicit limitations. A branch and a draft description are not an already-created or approved pull request. No review comment, owner acceptance, or remote CI result is fabricated. The proposed owner should inspect authorization timing, board deletion rules, credential handling, and evidence correspondence, and record real objections or changes. The agent-assistance log captures what was delegated and produced, while the final decision to merge and submit remains with the team.
+The current work is published on \texttt{codex/team-integration-20261127}, building on \texttt{codex/submission-ready-20261121}, with \href{https://github.com/Fenr1X/city-udg-software-engineering-project-team15/pull/1}{draft pull request 1} against main and explicit limitations. The PR is open for review; no human approval or merge is recorded. The proposed owner should inspect authorization timing, board deletion rules, credential handling, and evidence correspondence, and record real objections or changes. The agent-assistance log captures what was delegated and produced, while the final decision to merge and submit remains with the team.
 
 
 \section{Evaluation Methodology}
@@ -622,7 +622,7 @@ Both runs met the local target of P95 below 500 ms. The figures include browser 
 The original editor run stopped after 11 passes and one failure because the assertion for content images also matched ProseMirror's source-less cursor separator. The corrected assertion skips only the inert separator. It still checks for content images and verifies that the simulated response stays literal text. The editor suite then passed all 25 checks, including legitimate image insertion and synchronization. Editor application code was outside this test change. \href{../05-evaluation/evidence/2026-11-24-member-f/editor-ai-after-assertion-fix.json}{Editor rerun evidence}
 
 
-On 25 November, F added the two-session browser check to the existing GitHub Actions workflow. The local \texttt{--concurrency-only} run passed the same-card and same-document checks after refresh, using two contexts and collecting zero timed samples. The default command retains the six-context measurement entry point. The code-only commit \texttt{26a875fffc59bd6a5230aad60ae01fb0c6a8bb4b} was published on the F review branch. The team still needs to confirm a remote run, review and merge the changes, and run the affected checks against the final submission SHA. \href{../05-evaluation/evidence/2026-11-25-member-f/member-f-browser-concurrency.json}{Local regression result} · \href{https://gitee.com/Fenr1X/city-udg-software-engineering-project-team15/tree/codex/member-f-ci-20261125}{F review branch}
+On 25 November, F added the two-session browser check to the existing GitHub Actions workflow. The local \texttt{--concurrency-only} run passed the same-card and same-document checks after refresh, using two contexts and collecting zero timed samples. The default command retains the six-context measurement entry point. The code-only commit \texttt{26a875fffc59bd6a5230aad60ae01fb0c6a8bb4b} was published on the F review branch and its history is now retained on GitHub. The integrated version triggered a remote workflow on 29 November; its results belong to that revision, while human review and a main-branch merge remain pending. \href{../05-evaluation/evidence/2026-11-25-member-f/member-f-browser-concurrency.json}{Local regression result} · \href{github-publication-2026-11-29.md}{Publication status}
 
 
 \subsection{Team integration and regression on 27 November}
@@ -674,7 +674,7 @@ The independent Provider appends plain text using the triggering owner's token, 
 
 \subsection{Current regression and provider integration on 29 November}
 
-The current candidate is the working tree on HEAD \texttt{693f2b40ebd2f69ff633ae55d75a746fda4a3c9c}, not an already committed release. The new regression ran the packaged backend with disposable H2 data, a randomly generated test JWT secret, separate collaboration stores, and no real-provider variables. It used Edge 158 and the existing local Node and Java tools. The reproducible entry point is \texttt{python scripts/verify-submission.py} after packaging the backend and installing frontend dependencies. The raw JSON and source manifest distinguish these results from prior evidence. \href{../05-evaluation/evidence/2026-11-29-submission/README.md}{Current evidence}
+The local regression used the working tree based on \texttt{693f2b40ebd2f69ff633ae55d75a746fda4a3c9c}; that implementation and its delivery materials were subsequently committed as \texttt{9851e7b94869131aae0747e707847bdbd102203c} and published to GitHub. Publication does not constitute a new local test run. The regression ran the packaged backend with disposable H2 data, a randomly generated test JWT secret, separate collaboration stores, and no real-provider variables. It used Edge 158 and the existing local Node and Java tools. The reproducible entry point is \texttt{python scripts/verify-submission.py} after packaging the backend and installing frontend dependencies. The raw JSON and source manifest distinguish these results from prior evidence. \href{../05-evaluation/evidence/2026-11-29-submission/README.md}{Current evidence}
 
 
 \begin{table*}[!t]
@@ -793,13 +793,13 @@ The assisted workflow is now available for EVAL-01, but the experiment has not b
 The delivery candidate contains the updated report source, IEEEtran journal-format PDF and build instructions, an editable presentation and offline PDF, bilingual notes, a timed demonstration guide, regression artifacts, and a clean source archive. The latest presentation allocates 300 seconds, followed by the announced two minutes of questions and one minute for changeover. The presentation is on 1 December, 09:30–12:20 in AC5-515; the group's exact slot remains in the email attachment. Human rehearsal and recording have not occurred.
 
 
-The representative confirmed the final deadline as 1 December 2026, with Canvas or email as the submission channel. No exact cutoff time or destination address has been supplied. Gitee is the team's actual repository; whether it satisfies the brief's GitHub requirement remains for the instructor to confirm. All six student numbers are now recorded. The Git identity Capybaza still lacks a confirmed real-name mapping. No external upload, email, main-branch merge, or team acceptance is implied by building the package.
+The final teacher notice sets the deadline at 23:59 Beijing time (UTC+8) on 1 December 2026. One member per group must upload one PDF to the Canvas assignment Mini-project Report and Source Code. The public GitHub repository now provides the integrated source and preserved branch history; anonymous access passed, although existing history does not establish complete weekly coverage. All six student numbers are recorded, while the formal team name and the real-name mapping of Capybaza remain unconfirmed. GitHub publication does not imply a Canvas upload, main-branch merge or team acceptance.
 
 
 The current word-count artifact measures approximately ten thousand body words, excluding tables, references, front matter, and individual statements, with a 150-word abstract. The PDF is generated with the unmodified IEEEtran class and the Computer Society journal option. The template build and visual inspection are distinct from instructor acceptance. Original meeting records and measured burndown values are unavailable. Individual reflections and relative contributions still require members' own input and agreement. If those materials cannot be recovered, the limitations must remain visible in the submission.
 
 
-The review branch is intended to make the final decision concrete. An owner should read the implementation and evidence, request changes where necessary, and record a real acceptance decision through the repository's review process. The remote workflow must run in a compatible host before remote CI success is reported. Only after those steps should the team decide what to merge and submit. Keeping review separate from preparation protects both technical quality and the members' ability to explain the work as their own responsibility.
+The published review branch and draft PR make the final decision concrete. An owner should read the implementation and evidence, request changes where necessary, and record a real acceptance decision through the repository's review process. Remote workflow results are linked in the publication record and must be checked for the selected submission revision. Only after those steps should the team decide what to merge and submit. Keeping review separate from preparation protects both technical quality and the members' ability to explain the work as their own responsibility.
 
 
 \section{Conclusion}
@@ -810,7 +810,7 @@ DevCollab now has a runnable integrated local foundation combining real accounts
 The latest working-tree checks passed 63 backend tests, 19 frontend Node entries, 3 peer-state tests, 35 board checks, 32 editor/API/AI checks, and 20 independent authorization probes. The two-session concurrency entry also passed without collecting performance samples. Four earlier real-provider requests validated the human-confirmed assistance route. Historical performance experiments remain attached to their own revisions and loopback workloads. These results establish selected local integration behavior, not production capacity, universal security, crash durability, extraction accuracy, or productivity gains.
 
 
-The course delivery candidate includes matching report exports, presentation materials, reproducible scripts, and a source package. Original process data, individual statements, human rehearsal, team approval, and remote CI are still unresolved. Their status is retained explicitly so a reviewer can distinguish delivered implementation from unperformed evaluation and decisions that belong to the team.
+The course delivery candidate includes matching report exports, presentation materials, reproducible scripts, a source package and a public repository with preserved history. Remote checks are recorded with their actual revision and outcome. Original process data, individual statements, human rehearsal and team approval remain unresolved. Their status is retained explicitly so a reviewer can distinguish delivered implementation from unperformed evaluation and decisions that belong to the team.
 
 
 \section*{References}

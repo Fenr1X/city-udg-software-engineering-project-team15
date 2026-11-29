@@ -176,7 +176,9 @@ def main():
     (out/'先读我.txt').write_text(
         'Team 15 本地提交候选 / 2026-11-29\n'
         '截止：2026-12-01 23:59（北京时间UTC+8）；每组一人向Canvas上传一份PDF。本文件夹尚未代为提交。\n'
-        '报告首页队名/GitHub待补，教师需能访问源码及每周开发历史；ZIP不含.git，不能代替远程历史。\n'
+        '公开GitHub：https://github.com/Fenr1X/city-udg-software-engineering-project-team15\n'
+        '最新集成版本在默认分支codex/team-integration-20261127；原有分支历史已保留，未合并main。\n'
+        '报告首页正式队名仍待确认；现有历史不保证覆盖每周，ZIP不含.git，不能代替远程历史。\n'
         '请先打开报告和PPT核对。ZIP解压后的DevCollab-Team15为项目根目录，\n'
         '完整材料入口：docs/06-deliverables/SUBMISSION-README.md。\n'
         '需要的人工工作：六人真实反思/贡献确认、原始过程和实际燃尽、owner评审/远程检查、按所选功能计时彩排；其他通知要求时再录屏。\n'

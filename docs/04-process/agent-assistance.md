@@ -1,5 +1,7 @@
 # 编码代理协助记录
 
+最新发布更新（2026-11-29）：用户要求上传GitHub，并明确选择公开且允许公开现有项目文档。已保留13分支/50个已有提交的真实作者和日期，发布`9851e7b`并设集成分支为默认；匿名仓库页面/源码/历史检查通过。[草稿PR #1](https://github.com/Fenr1X/city-udg-software-engineering-project-team15/pull/1)已创建，该提交的启动器/前端/集成三项远程CI通过；[证据与后续材料更新](../06-deliverables/github-publication-2026-11-29.md)。Owner通读/真人批准、正式队名、本人材料和原始燃尽仍待完成；未合main或向Canvas提交。下文旧状态保留各次委托当时范围，不作为当前发布状态。
+
 > 最新委托：2026-11-27，用户要求“看看有没有提交，有的话统筹一下”。已在 `codex/team-integration-20261127` 合并D（含B）、E、F，修接口/ACK/限时/端口并更新材料。[统筹](../06-deliverables/team-integration-2026-11-27.md) / [证据](../05-evaluation/evidence/2026-11-27-team-integration/README.md) / [PR正文及实际状态](../06-deliverables/team-integration-review-request-2026-11-27.md)。本地43/19/3/32/35/20和双端检查通过，模型仅本地桩；owner通读、真实组员批准和远程CI待实际记录。下表和旧分支说明保留各自历史日期，F“人工验收”是其提交记录的自述，非本轮代理亲见。
 
 更新：2026-11-29。最新增量为用户要求接入本机Codex API，见[本轮评审草稿](../06-deliverables/codex-api-review-request-2026-11-29.md)和[证据](../05-evaluation/evidence/2026-11-29-codex-api/README.md)。保留 C 的本地记录和 F 提交的验收材料；各批次结果只对应各自版本，人工评审按原状态保留。

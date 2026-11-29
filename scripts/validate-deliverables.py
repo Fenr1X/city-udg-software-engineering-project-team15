@@ -121,16 +121,34 @@ def main():
         first_page_uris = [link.get('uri', '') for link in report_pdf[0].get_links()]
     first_page_fields['githubRepositoryLink'] = (
         github_repository.startswith('https://github.com/') and github_repository in first_page_uris)
+    publication_path = VALID/'github-publication-2026-11-29.json'
+    publication = json.loads(publication_path.read_text(encoding='utf-8')) if publication_path.exists() else {}
+    published_history = publication.get('branchHistory', {})
+    anonymous_checks = publication.get('anonymousChecks', [])
+    public_access = (publication.get('status') == 'PASS'
+                     and publication.get('repository') == github_repository
+                     and publication.get('visibility') == 'public'
+                     and len(anonymous_checks) == 4
+                     and all(c.get('httpStatus') == 200 and c.get('authenticated') is False for c in anonymous_checks))
     course_submission = {
         'status': 'INCOMPLETE' if not all(first_page_fields.values()) else 'PENDING_MANUAL_ACCESS_AND_CONTENT_CHECKS',
         'deadlineBeijing': '2026-12-01T23:59:00+08:00',
         'destination': 'Canvas / Mini-project Report and Source Code; one member uploads one PDF per group',
         'firstPageFields': first_page_fields,
         'missingFirstPageFields': [name for name, present in first_page_fields.items() if not present],
-        'teachingTeamRepositoryAccess': 'Not verified',
-        'sourceAndWeeklyDevelopmentHistoryPublished': 'Not verified; local changes are unpublished',
+        'teachingTeamRepositoryAccess': (
+            'Anonymous public page, source and history access passed at the recorded time; instructor acceptance is unverified'
+            if public_access else 'Not verified'),
+        'sourceAndWeeklyDevelopmentHistoryPublished': (
+            f"{len(published_history.get('refs', {}))} branches and {published_history.get('sourceCommits', 0)} existing commits published; complete weekly coverage is unverified"
+            if public_access and published_history.get('allPushedRefsMatch') else 'Not verified'),
+        'repositoryPublicationEvidence': {
+            'file': publication_path.relative_to(ROOT).as_posix(),
+            'checkedAt': publication.get('checkedAt'), 'publishedRevision': publication.get('publishedRevision'),
+            'anonymousAccessPassed': public_access,
+        },
         'personalStatementsAndActualBurndown': 'Incomplete; see submission-notice-2026-11-29.md',
-        'scope': 'Local first-page text/link checks, not instructor acceptance or a Canvas submission.',
+        'scope': 'Local first-page checks and previously recorded public-access evidence; this validator does not query GitHub or imply instructor acceptance or Canvas submission.',
     }
     slides_pdf, slide_texts = render(OUT/'presentation-2026-12-01.pdf', 'presentation-2026-12-01', 2, 620, True)
     prs = Presentation(OUT/'presentation-2026-12-01.pptx')

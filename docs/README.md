@@ -1,10 +1,11 @@
 # DevCollab 文档索引
 
-更新：2026-11-29。当前团队整合分支 `codex/team-integration-20261127`，11/27被测代码 `7d291a8`，11/29API增量位于HEAD `693f2b4`的未提交工作区，见独立证据。D（含 B）、E、F 的新增提交已整合并完成已列本地回归，原作者保留。main 仍为 S1 历史快照。
+更新：2026-11-29。当前团队整合分支 `codex/team-integration-20261127` 已成为公开GitHub的默认分支，首批发布为 `9851e7b`；本地11/29测试基于 `693f2b4` 加当时工作树，原始证据保留。D（含 B）、E、F 的新增提交已整合，作者和真实历史保留。main 仍为 S1 历史快照。
 
 | 阅读入口 | 用途 |
 | --- | --- |
-| [当前提交入口](06-deliverables/SUBMISSION-README.md) / [正式通知核对](06-deliverables/submission-notice-2026-11-29.md) / [最新差距](06-deliverables/submission-readiness-2026-11-29.md) / [当前回归](05-evaluation/evidence/2026-11-29-submission/README.md) | 12/1 23:59（UTC+8）前，一人向Canvas上传一份PDF；首页队名/GitHub待补；后端63/前端19/peer3/启动器5/看板35/联调32/权限20及并发通过 |
+| [当前提交入口](06-deliverables/SUBMISSION-README.md) / [正式通知核对](06-deliverables/submission-notice-2026-11-29.md) / [最新差距](06-deliverables/submission-readiness-2026-11-29.md) / [当前回归](05-evaluation/evidence/2026-11-29-submission/README.md) | 12/1 23:59（UTC+8）前，一人向Canvas上传一份PDF；首页已补公开GitHub、正式队名待确认；后端63/前端19/peer3/启动器5/看板35/联调32/权限20及并发通过 |
+| [GitHub公开发布与PR/CI](06-deliverables/github-publication-2026-11-29.md) | 13分支和已有历史保留，匿名访问通过，草稿PR #1；9851e7b的三项远程检查通过 |
 | [11/29 Codex API接入证据](05-evaluation/evidence/2026-11-29-codex-api/README.md) / [评审草稿](06-deliverables/codex-api-review-request-2026-11-29.md) | 灵算/gpt-6.1-sol/Responses；60后端、5启动器、32模拟回归通过；4次真实项目调用完成5项检查，保留修复前失败 |
 | [12月1日PPTX](06-deliverables/presentation-2026-12-01.pptx) / [PDF](06-deliverables/presentation-2026-12-01.pdf) / [现场流程](06-deliverables/demo-runbook-2026-12-01.md) / [讲稿](06-deliverables/presentation-2026-12-01.md) | 最新通知为5分钟主展示；5页主内容、5页备用，中文备注与中英文口播；真人彩排待完成 |
 | [演示默认栈证据](05-evaluation/evidence/2026-11-27-presentation/README.md) | 本轮13项演示流程检查通过、0个未捕获页面异常；后端43项重跑通过，真实模型未调用 |
@@ -27,6 +28,6 @@
 | [报告HTML](06-deliverables/final-report.html) / [PDF](06-deliverables/final-report.pdf) / [词数](06-deliverables/word-count.json) / [导出复核](06-deliverables/validation/README.md) | **11/29导出**：正文/摘要词数见JSON，PDF使用IEEEtran双栏，待owner复核 |
 | [七分钟展示HTML](06-deliverables/presentation.html) / [PDF](06-deliverables/presentation.pdf) / [讲稿](06-deliverables/presentation.md) / [录屏脚本](06-deliverables/demo-video-script.md) | **11/21旧展示**；需按最终版本修改、实际彩排和录屏 |
 
-已实现、自动化通过、成员验收和正式批准分别记录。真实模型链路11/29已通过；EVAL-01效果评估、第二位真人/实体IME、远程CI、实际燃尽和个人签认仍待完成。新版PPTX/PDF测试数已更新11/29（截图11/27）；报告HTML/PDF/word-count已同步。9月阶段报告见 `06-deliverables/archive/`。
+已实现、自动化通过、成员验收和正式批准分别记录。真实模型链路11/29已通过；远程CI结果见发布记录。EVAL-01效果评估、第二位真人/实体IME、实际燃尽和个人签认仍待完成。新版PPTX/PDF测试数已更新11/29（截图11/27）；报告HTML/PDF/word-count已同步。9月阶段报告见 `06-deliverables/archive/`。
 
 成员：吴凌云72610720（A）、韩文健72611010（B）、肖人元72610884（C）、孙瑞延72610534（D）、朱门第72610208（E）、温尔轩72610048（F）。Capybaza与朱门第的实名映射待确认。

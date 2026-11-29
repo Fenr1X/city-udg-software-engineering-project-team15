@@ -1,6 +1,6 @@
 > 最新导出复核见[11/29结果](submission-2026-11-29.json)与[提交入口](../SUBMISSION-README.md)。下文保留11/21历史结论；10058词/16页不可用于当前稿。当前词数见[新JSON](../word-count.json)。
 
-11/29当前稿：报告17页、正文11,075词、摘要150词；PPTX/PDF为10页，10页均含中英文备注，主流程300秒。文件链接、JSON、PowerShell语法、PDF文字和幻灯片边界由脚本检查。代理已目视两份总览，无明显裁切；真人逐页通读与计时彩排待完成。[材料校验脚本](../../../scripts/validate-deliverables.py)和[打包脚本](../../../scripts/package-submission.py)在有Git及本地编译/语法检查产物的维护者工作区执行；解压包可按根README运行产品及功能回归，演示和回归脚本的版本号会改读包内清单。
+11/29当前稿：报告17页、正文11,122词、摘要150词；首页已补实际GitHub链接，正式队名待确认。[公开访问/分支证据](github-publication-2026-11-29.json)与[9851e7b远程CI](github-actions-2026-11-29.json)单独记录。PPTX/PDF为10页，10页均含中英文备注，主流程300秒。文件链接、JSON、PowerShell语法、PDF文字和幻灯片边界由脚本检查。代理已目视两份总览，无明显裁切；真人逐页通读与计时彩排待完成。[材料校验脚本](../../../scripts/validate-deliverables.py)和[打包脚本](../../../scripts/package-submission.py)在有Git及本地编译/语法检查产物的维护者工作区执行；解压包可按根README运行产品及功能回归，演示和回归脚本的版本号会改读包内清单。
 
 # 本地交付复核（2026-11-21）
 

@@ -1,13 +1,13 @@
 {
-  "checkedAt": "2026-11-29T08:00:00.394061+00:00",
+  "checkedAt": "2026-11-29T10:14:03.712252+00:00",
   "status": "PASS",
-  "baseCommit": "693f2b40ebd2f69ff633ae55d75a746fda4a3c9c",
+  "baseCommit": "9851e7b94869131aae0747e707847bdbd102203c",
   "workingTree": true,
   "report": {
     "pages": 17,
     "nonemptyTextPages": 17,
     "replacementGlyphs": 0,
-    "bodyWords": 11075,
+    "bodyWords": 11122,
     "abstractWords": 150
   },
   "courseSubmission": {
@@ -19,16 +19,21 @@
       "projectTitle": true,
       "allMemberNamesAndStudentIds": true,
       "confirmedTeamName": false,
-      "githubRepositoryLink": false
+      "githubRepositoryLink": true
     },
     "missingFirstPageFields": [
-      "confirmedTeamName",
-      "githubRepositoryLink"
+      "confirmedTeamName"
     ],
-    "teachingTeamRepositoryAccess": "Not verified",
-    "sourceAndWeeklyDevelopmentHistoryPublished": "Not verified; local changes are unpublished",
+    "teachingTeamRepositoryAccess": "Anonymous public page, source and history access passed at the recorded time; instructor acceptance is unverified",
+    "sourceAndWeeklyDevelopmentHistoryPublished": "13 branches and 50 existing commits published; complete weekly coverage is unverified",
+    "repositoryPublicationEvidence": {
+      "file": "docs/06-deliverables/validation/github-publication-2026-11-29.json",
+      "checkedAt": "2026-11-29T10:08:03.657387+00:00",
+      "publishedRevision": "9851e7b94869131aae0747e707847bdbd102203c",
+      "anonymousAccessPassed": true
+    },
     "personalStatementsAndActualBurndown": "Incomplete; see submission-notice-2026-11-29.md",
-    "scope": "Local first-page text/link checks, not instructor acceptance or a Canvas submission."
+    "scope": "Local first-page checks and previously recorded public-access evidence; this validator does not query GitHub or imply instructor acceptance or Canvas submission."
   },
   "presentation": {
     "slides": 10,
@@ -38,8 +43,8 @@
     "outOfBoundsShapes": []
   },
   "markdown": {
-    "filesChecked": 99,
-    "localLinksChecked": 593,
+    "filesChecked": 100,
+    "localLinksChecked": 608,
     "missingLinks": [],
     "scope": "Package inventory: local file/directory must exist and be included; fenced code, anchors and remote URLs omitted"
   },
@@ -70,11 +75,11 @@
   "texWarnings": "Underfull boxes and font shape substitutions; no overfull/missing character errors when texIssues is empty.",
   "gitDiffCheck": {
     "exitCode": 0,
-    "output": "warning: in the working copy of 'code/backend/src/main/java/com/example/collabdoc/service/LlmService.java', LF will be replaced by CRLF the next time Git touches it\nwarning: in the working copy of 'scripts/start-local.ps1', LF will be replaced by CRLF the next time Git touches it\n"
+    "output": "warning: in the working copy of 'docs/06-deliverables/SUBMISSION-README.md', LF will be replaced by CRLF the next time Git touches it\nwarning: in the working copy of 'docs/06-deliverables/submission-notice-2026-11-29.md', LF will be replaced by CRLF the next time Git touches it\nwarning: in the working copy of 'docs/06-deliverables/submission-readiness-2026-11-29.md', LF will be replaced by CRLF the next time Git touches it\nwarning: in the working copy of 'docs/06-deliverables/submission-review-request-2026-11-29.md', LF will be replaced by CRLF the next time Git touches it\nwarning: in the working copy of 'scripts/package-submission.py', LF will be replaced by CRLF the next time Git touches it\nwarning: in the working copy of 'scripts/validate-deliverables.py', LF will be replaced by CRLF the next time Git touches it\n"
   },
   "secretScan": {
     "status": "PASS",
-    "filesChecked": 401,
+    "filesChecked": 404,
     "activeSavedTokenCompared": true,
     "officeXmlAndPdfTextInspected": true,
     "rules": [
@@ -89,32 +94,32 @@
   "artifacts": [
     {
       "file": "docs/06-deliverables/final-report.md",
-      "bytes": 96622,
-      "sha256": "6ad13fbc8ec291526e52857d7d4192597abf3a2085174e81639f916bc7e8ea5e",
-      "sha256Utf8LF": "1fba74e1924d3a64adb5e1eaee1187c67d0c2eeef0ff8cecfbd1be276b041609"
+      "bytes": 97303,
+      "sha256": "e59bf4a66491289fccddeb62faa299a2d5576e21c6d0bfe92ca77a5166e2b362",
+      "sha256Utf8LF": "77089f39442e7001fdb085b422776a4e3036ec0e0f53bdaabce0d253ea68a890"
     },
     {
       "file": "docs/06-deliverables/final-report.html",
-      "bytes": 103357,
-      "sha256": "6dd770e4e520d3c3c5efd5791ff2ca8bd17c60213e815b1694bb7c290bf34923",
-      "sha256Utf8LF": "96c6f1890544dfc187d92d9ac3a43546dd694313a428a02aa8398dcd1a9a92e9"
+      "bytes": 104093,
+      "sha256": "bf032bb154a656585cffd89c5bed7f8e6d7d85a0a33f66f9d02b17d01fea5f3c",
+      "sha256Utf8LF": "29a46c078eed36528b6db81dab4696bbcb32b93999d211aab70eb8e8fe3a6765"
     },
     {
       "file": "docs/06-deliverables/final-report.pdf",
-      "bytes": 261331,
-      "sha256": "999cd09c68b3175a821a534ed5cac20a4e439edc643aab00bf0394bc435157f2"
+      "bytes": 262638,
+      "sha256": "28e06b8761368963642b171c902c1183670827fb5a3268b915a27081e76508a4"
     },
     {
       "file": "docs/06-deliverables/word-count.json",
       "bytes": 564,
-      "sha256": "3830fa1e2ff3a4378398b1a6ef5b13e4cd25cab177853f7fc8bcdae4ea513ba2",
-      "sha256Utf8LF": "cff6f7fd4d4ce7ef15fa1b4552413100eb52d44d684700744601c35418a4624a"
+      "sha256": "7a85eaa865475944ce78a9112747222db3ac02af031461809cb219598a371884",
+      "sha256Utf8LF": "287994a0a8711f83168b9e523266bf9cdbf3836273b9905be2cbcdc3ec1bf7c5"
     },
     {
       "file": "docs/06-deliverables/ieee/final-report.tex",
-      "bytes": 100785,
-      "sha256": "a139afee2be3b844f258c6959aae50f546d572eca2aa779474b6a4b62285dcea",
-      "sha256Utf8LF": "134ec2fa89ba0a9c994013658bbab9c518f8fb140f7c1d78c9e8d68988339a91"
+      "bytes": 101542,
+      "sha256": "9a534f832715dd726c2d64082517da355e1c53c0412033307774d038e21aee62",
+      "sha256Utf8LF": "e315eb903d57bf49a103bd6d85861f3b2df4d2095a24b72cff26f031a87eb849"
     },
     {
       "file": "docs/06-deliverables/presentation-2026-12-01.pptx",
@@ -140,9 +145,9 @@
     },
     {
       "file": "docs/06-deliverables/submission-notice-2026-11-29.md",
-      "bytes": 4767,
-      "sha256": "4f99fd216079aa8f1cf1f2617685d4b8af148747d82fbda2e2235b7976ecbe12",
-      "sha256Utf8LF": "4f99fd216079aa8f1cf1f2617685d4b8af148747d82fbda2e2235b7976ecbe12"
+      "bytes": 4859,
+      "sha256": "5de92289783e6abe79de0ba1d13bf57a2fdb9b7413bd738714965c9071d69c0c",
+      "sha256Utf8LF": "5de92289783e6abe79de0ba1d13bf57a2fdb9b7413bd738714965c9071d69c0c"
     }
   ],
   "visualReview": "Agent inspected report and slide contact sheets; no obvious clipping found. Human layout review remains pending.",
