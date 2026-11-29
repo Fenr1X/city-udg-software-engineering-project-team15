@@ -1,8 +1,0 @@
-{
-  "source": "final-report.md",
-  "base": "693f2b40ebd2f69ff633ae55d75a746fda4a3c9c",
-  "sha256": "2ddae5f63ab57666645a3fd17b54ca56b3d051ae0bf149d7a46426403b36aae1",
-  "bodyWords": 9685,
-  "abstractWords": 153,
-  "method": "ASCII alphanumeric runs with internal apostrophes or hyphens; link labels counted; headings and table rows excluded. Body runs from Introduction to Conclusion."
-}

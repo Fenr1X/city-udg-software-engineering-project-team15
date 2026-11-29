@@ -1,122 +1,74 @@
-# DevCollab · Seven-Minute Defense Script
+﻿# DevCollab 集成版本答辩稿（计划 7 分钟）
 
-CS5351 Software Engineering · Team 15 · 27 November integration
+版本：2026-11-21，`codex/submission-ready-20261121`。对应[离线 HTML](presentation.html)和[打印 PDF](presentation.pdf)。箭头、空格翻页，Home/End 跳到首尾；HTML 内嵌实际回归截图，可以断网打开。以下为计划讲稿，尚未完成真人计时彩排或实际答辩。
 
-**Target duration:** 7:00, including 1:30 for the demo. Only quoted paragraphs are spoken. Use either the live or screenshot track on slide 3.
+## 时间安排
 
-| Slide | Time | Seconds |
-| --- | --- | ---: |
-| 1. DevCollab: From Discussion to Action | 0:00–0:40 | 40 |
-| 2. One Workspace, Two Service Boundaries | 0:40–1:35 | 55 |
-| 3. Live Demo: From Document to Board | 1:35–3:05 | 90 |
-| 4. Keeping Permissions Current | 3:05–4:15 | 70 |
-| 5. What the Local Tests Show | 4:15–5:30 | 75 |
-| 6. Three Sprints of Engineering Work | 5:30–6:20 | 50 |
-| 7. What We Can Claim Today | 6:20–7:00 | 40 |
+| 页 | 时间 | 秒数 | 内容 |
+| --- | --- | --- | --- |
+| 1 | 0:00–0:40 | 40 | 问题、目标与当前范围 |
+| 2 | 0:40–1:35 | 55 | 架构与两项非功能要求的取舍 |
+| 3 | 1:35–3:05 | 90 | 文档、卡片、列和成员工作流演示 |
+| 4 | 3:05–4:15 | 70 | 旧连接撤权缺陷与修复 |
+| 5 | 4:15–5:30 | 75 | 测试与同步测量的方法、结果和范围 |
+| 6 | 5:30–6:20 | 50 | 三阶段证据与团队所有权 |
+| 7 | 6:20–7:00 | 40 | 剩余交付、价值评估和结语 |
 
-## 1. DevCollab: From Discussion to Action
+合计 420 秒，不含问答。第 3 页的 90 秒包含实际操作，其他页不额外插入长演示。主讲与出席由团队实际确定。
 
-**0:00–0:40 · 40 seconds**
+## 第 1 页：共享讨论与执行（40 秒）
 
-> Good morning. We are Team Fifteen, and this is DevCollab, a collaboration tool for small software teams. Imagine your team is preparing a release. Someone writes “verify the release notes” in a shared checklist, and the team needs a place to track that work. In DevCollab, a teammate can review the suggestion, put it on a shared board, and follow the card back to the checklist. We'll follow that task and show how we built and tested the workflow.
+我们希望把小组的共享讨论与任务执行放到一个工作空间，减少文档和看板之间重复录入。当前集成版本已支持真实账号、资源权限、富文本协作与共享看板。成员能邀请同伴，维护卡片和列，并调整访问角色。今天展示的是经过本地验证的基础工作流。AI 纪要提取和人工确认任务仍是后续范围，我们没有把它们当成已经完成的功能。
 
+## 第 2 页：设计与取舍（55 秒）
 
-## 2. One Workspace, Two Service Boundaries
+浏览器用 Vue、Tiptap 和 Yjs 表示文档与看板状态。Spring Boot 管账号、资源和成员，Hocuspocus 处理 WebSocket 协作并回调业务后端授权。本地元数据用 H2，协作内容用 SQLite。这是本次实际运行配置，MySQL 和 Docker 尚未验证。
 
-**0:40–1:35 · 55 seconds**
+我们关注两项非功能要求。访问控制采用统一服务端判断，并对已有连接逐消息和空闲复验，代价是更多回调和对后端可用性的依赖。交互响应采用共享文档和稳定 ID，只提交修改字段；本地测量能检查特定传播路径，但不能据此承诺生产环境性能。
 
-> The browser gives users one workspace. Vue runs the interface, and Tiptap provides the rich-text editor. Spring Boot handles accounts, resources, and member roles through REST. Hocuspocus handles WebSocket connections, and Yjs synchronizes document and board state across clients.
+## 第 3 页：操作闭环（90 秒，含操作）
 
-> We considered putting a second permission store in the collaboration service. That would save a network request, but it could disagree with Spring Boot after a role change. We kept one policy source, so collaboration asks Spring Boot for the current decision and denies access when it cannot get one. That choice adds a network dependency. For local synchronization, we set a P95 target below five hundred milliseconds. Here's how those two choices show up in the workflow.
+排练前准备两个独立浏览器身份，先注册账号并记录数字账号 ID；这些数字是应用账号 ID，与学号无关。准备 owner 的文档和看板，并将另一账号邀请为 editor。现场仅使用专门的演示资源。
 
+| 时间预算 | 操作 | 讲解重点 |
+| --- | --- | --- |
+| 15 秒 | 两个身份打开同一文档，owner 输入一句短文本 | 对方显示同样内容；不声称已实现远端光标 |
+| 30 秒 | 切到看板，新增卡片、修改标题并移动到另一列 | 对方跟随变化；弹窗取消不提交 |
+| 20 秒 | 新建 Review 列，改名；删除预设的非空演示列并确认 | 非空删除提示受影响卡片，勿操作真实任务 |
+| 25 秒 | owner 打开“成员”，展示邀请和角色菜单 | owner 管成员，editor/viewer 只能查看；下一页说明降权 |
 
-## 3. Live Demo: From Document to Board
+旁白：同一资源的两端能看到文本和任务更新。卡片和列都可增改删，移动支持拖拽和菜单。编辑弹窗只提交本次改动字段，避免覆盖同伴未修改的字段；远端已经删除的卡片也不能被旧弹窗重新创建。页面上的成员管理使用真实账号和后端接口。
 
-**1:35–3:05 · 90 seconds**
+到 3:05 结束操作。若使用事先真实录制的同版本片段，应明确标注回放。实际视频尚未录制，不能把当前脚本或截图说成视频。
 
-**Before presenting.** Have one Owner and one Viewer session open on the same demo document and board. Use the simulated provider. Keep this slide ready as a fallback.
+## 第 4 页：持续授权（70 秒）
 
-### Live demonstration
+集成时发现，仅在连接建立时检查权限并不够。原有连接可能在成员降权或登出后继续发送更新。修复在处理入站消息前等待业务授权，在文档加载后复验，并对空闲连接约每秒检查。回调限时两秒，身份失效或权限改变时将连接设为只读、通知并关闭，前端锁存禁用编辑。
 
-**1:35–1:53** · *Add a short release follow-up in the Owner session. Point to it in the Viewer session.*
+这里把 editor 改为 viewer，展示另一端的权限变化提示和禁用操作。恢复角色后需重新打开资源，不能用一次同步事件解锁旧会话。权限专项包含正常 editor 正对照、viewer、非成员、无效令牌、降权、登出、移除、过期和后端故障。轮询延迟和已经在途的更新仍有边界，我们不承诺瞬时撤权。
 
-> Here are two sessions on the same workspace. I'll add a release follow-up in the first session. You can see the update appear in the second.
+## 第 5 页：验证与限制（75 秒）
 
-**1:53–2:17** · *Select the text and open task generation. Review a candidate and edit its title.*
+修复后浏览器与 REST 回归 34 项通过，原始 WebSocket 与 REST 权限专项 20 项通过，Node 测试报告 9 项通过。类型检查、前端构建和 Maven 打包成功；后端没有 JUnit 用例，所以不能把打包说成单元测试通过。测试覆盖多身份协作、成员和列管理、375 像素布局及正常重启后的新客户端恢复。
 
-> I select the follow-up and request a task candidate. This demo uses a simulated provider. I can edit the suggestion before I decide to import it.
+同步实验使用两客户端和六客户端各三轮，每轮测量 200 次，共 1,200 次成功、零超时，各轮 P95 在 3.744 到 6.559 毫秒之间。计时在同一个 Node 进程，网络为本机回环，载荷为很小的 Y.Map 标记，没有测 DOM 绘制。这只能说明该受控条件下的传播结果，不能证明容量、多设备体验或数据落盘。原始 JSON、CSV、截图和源码哈希已归档，修复前失败也保留。远程 CI 尚未运行。
 
-**2:17–2:39** · *Select To Do and import. Show the source link, then return to the board if you open it.*
+## 第 6 页：过程与归属（50 秒）
 
-> I'll put the confirmed task in To Do. The card includes a link back to the shared document, so the team can recover the context.
+六人团队按提交来源保留代码归属，当前资料把证据整理为三个增量：骨架与前端、服务与共享、集成与验证。这是对已有代码和材料的整理，不能倒推出实际周会、燃尽数据或当时的验收仪式。肖人元的学号已补为 72610884，韩文健、朱门第的学号和 Capybaza 实名映射仍待确认。
 
-**2:39–3:05** · *Drag the new card to In Progress and show the new column in Viewer. Return to the deck.*
+代理辅助的修复和材料需要团队 owner 通读并挑战。目前提供审阅分支、验证证据和评审请求草稿，尚没有实际 PR 接受或远程 CI 结果。个人反思、贡献比例与真实过程资料由成员核对补充。
 
-> Now I'll move the card to In Progress. The second session sees the new column with Viewer access. That brings us to what happens when someone's role changes during an open connection.
+## 第 7 页：下一步（40 秒）
 
-### Screenshot fallback
+基础协同工作流已经可以演示。产品方面还需要远端光标、AI 预览与取消、纪要候选经人工确认后创建卡片并保留来源；价值方面需要与手工基线比较的 EVAL-01。现在没有已测的 AI 准确率或节时率。提交方面已有约一万词英文报告和离线展示，还需正式 IEEE 模板复核、成员签认、真实过程证据、七分钟彩排和录屏。我们将用这些具体证据完成最终验收。
 
-Stay on slide 3 if either browser session or the provider is unavailable. Follow the four steps on the left, then point to the second card and its highlighted source link. Use the same timing windows. If switching mid-demo, continue from the next step.
+## 问答依据
 
-**1:35–1:53**
+- “现在能保存吗？”本地正常重启后的新客户端恢复已验证；没有崩溃恢复、备份或数据中心故障结论，已同步也不等于落盘确认。
+- “AI 做好了吗？”后端网关与工具代码已整合，AI 前端和确认闭环未完成，本轮没有外部模型调用或价值评估。
+- “撤权是否立即生效？”存在轮询与在途竞态，使用每消息检查、加载后检查和空闲轮询降低风险，不能承诺零延迟。
+- “延迟是否代表真实用户体验？”不是跨设备测量，也没有包含 DOM；仅支持报告中定义的本地标记实验。
+- “为什么不直接合并 main？”仓库契约要求真实 owner 评审和 CI；当前已准备可评审成果，合并仍待团队验收。
 
-> This screenshot is from the local editor and AI acceptance run. The release-checklist example follows the same path. Two people can open the same note, and an edit becomes visible in the other session.
-
-**1:53–2:17**
-
-> The AI interaction used a simulated provider. The presenter selects the relevant text, reviews a task candidate, edits it if needed, and confirms the import. That confirmation is the action that creates the card.
-
-**2:17–2:39**
-
-> Look at the second card in To Do. The highlighted link takes the reader back to the source document, where they can see the discussion that led to the task.
-
-**2:39–3:05**
-
-> An editor can then move the card to In Progress and the other session can see the new position. The access question is what happens if the editor's role changes while that connection is still open.
-
-
-## 4. Keeping Permissions Current
-
-**3:05–4:15 · 70 seconds**
-
-> Suppose an owner changes an editor to a viewer while that editor still has the workspace open. The first implementation checked access when the connection opened. That left the old connection with write access after the role changed.
-
-> We moved enforcement into the collaboration server's connection lifecycle. Before processing an incoming message, it asks Spring Boot for the current permission. It also checks idle connections periodically, so someone who has stopped typing can still be disconnected when their access changes. When the server detects a change, it closes the old connection. On reopening, the current role controls what the user can do.
-
-> We exercised the repaired behavior in local authorization checks. There is still a timing window when a permission changes just after a check and a message is already in flight. That boundary matters when we interpret the results.
-
-
-## 5. What the Local Tests Show
-
-**4:15–5:30 · 75 seconds**
-
-> On November twenty-seventh, the integrated workspace passed thirty-two editor, API, and simulated AI checks, thirty-five Kanban checks, and twenty authorization checks. The Java build passed forty-three unit tests. In a two-session run, both browsers agreed on the moved card and the shared document after refresh.
-
-> We measured latency in a separate run on November twenty-sixth. Five of six local browser sessions edited in parallel, and we waited for the other five sessions to see each action. The ninety-fifth percentile was 97.12 milliseconds for document input and 44.44 for board moves, starting at mouse release. There were twelve hundred samples and no timeouts.
-
-> The functional regression and the latency run used different revisions. Together they show which paths work locally and what the measured workload can tell us. Real model quality and performance on a networked deployment are separate questions.
-
-
-## 6. Three Sprints of Engineering Work
-
-**5:30–6:20 · 50 seconds**
-
-> In Sprint One, we defined user stories, made architecture decisions, and built the foundations for editing and the board. In Sprint Two, we delivered modules, checked code quality, and ran our first local integration. Real interfaces exposed mismatches in identifiers and response formats, which helped us see the value of testing a small workflow early.
-
-> In Sprint Three, we repaired permission changes on open connections and automated the regression. In Week Twelve, C integrated the member branches. A port conflict stopped the first check. After we isolated the service ports, the same workflow passed. That rerun gave us a repeatable check for changes to the collaboration path.
-
-
-## 7. What We Can Claim Today
-
-**6:20–7:00 · 40 seconds**
-
-> Let's return to the release checklist. A team member can confirm a task, move it on a shared board, and follow the card back to the discussion. We demonstrated that workflow locally, including a Viewer who can see the move.
-
-> The next questions concern everyday use. How does the workflow behave when collaborators join from different devices? How much editing does a suggested task need on real project notes? Those are the next things we would measure. Thank you.
-
-## Evidence references
-
-- [27 November integration and test scope](../05-evaluation/evidence/2026-11-27-team-integration/README.md)
-- [26 November parallel-browser measurements](../05-evaluation/evidence/2026-11-26-member-f-parallel-load/README.md)
-- [22 November task-import screenshot and verification](../05-evaluation/evidence/2026-11-22/README.md)
-- [Team 15 engineering work and role attribution](../04-process/weekly-records/team-weeks-01-12.md)
+实际录制按[录屏脚本](demo-video-script.md)，数据口径按[结果](../05-evaluation/results.md)。历史前端阶段讲稿保留在 [archive](archive/frontend-stage-presentation-2026-10-13.md)。

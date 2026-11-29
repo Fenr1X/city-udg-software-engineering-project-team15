@@ -76,11 +76,11 @@ For a human demonstration, use two independently signed-in accounts and invite a
 
 ## 5. Remaining acceptance and submission work
 
-- C must read the diff and complete the personal reflection using actual experience. The [personal draft](../04-process/contributions.md) supplies factual material and prompts without inventing hours, meetings or feelings.
+- C must read the diff and complete the personal reflection using actual experience. The [personal draft](member-c-personal-draft.md) supplies factual material and prompts without inventing hours, meetings or feelings.
 - Another team member must perform and record collaboration acceptance. Physical IME behavior and other target browsers remain to be checked; multiple browser contexts are not a second human reviewer.
 - D/C must later connect the intended real model. EVAL-01 still needs real samples, three participants, blind scoring, failures and complete timing. No precision or time-saving percentage is claimed.
 - D/E must deliver the independent restricted AI collaborator if that remains required. If acceptance requires a frozen source passage, C must additionally implement passage/version evidence.
-- The team must complete an actual PR, owner review, at least one human approval, appropriate CI checks and the external API workspace update. The [review request](member-c-addendum-2026-11-22.md) is ready for that process; it is not an approval record.
+- The team must complete an actual PR, owner review, at least one human approval, appropriate CI checks and the external API workspace update. The [review request](member-c-review-request-2026-11-22.md) is ready for that process; it is not an approval record.
 - The final video, formal template review and member statements remain team deliverables. The pending B/E student IDs and the Capybaza identity mapping have not been invented.
 
 The current implementation is ready for owner review and a local demonstration within these boundaries. It has not been merged into main or represented as fully accepted coursework.

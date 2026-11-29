@@ -4,7 +4,7 @@
   "testedCodeCommit": "7d291a85a5866cfeb7fb72697a55cda0d32247d1",
   "branch": "codex/team-integration-20261127",
   "hashAlgorithm": "SHA-256",
-  "artifactHashBasis": "Exact archived file bytes; .gitattributes marks evidence/** -text to preserve bytes across checkout. The original failure log was preserved and one machine-local path was replaced in the review copy.",
+  "artifactHashBasis": "Exact archived file bytes; .gitattributes marks evidence/** -text to preserve bytes across checkout.",
   "sourceHashBasis": "Git blob bytes at testedCodeCommit. Working files verified against those blobs using git hash-object --path (respects clean filters and CRLF).",
   "sourceSelection": "All Git-tracked non-Markdown files under code/, scripts/, and .github/.",
   "mavenRunCodeCommit": "c57057bd004ad90af449808ae02329b5532b16d1",
@@ -23,11 +23,8 @@
     },
     {
       "path": "docs/05-evaluation/evidence/2026-11-27-team-integration/editor-ai-before-port-fix.json",
-      "bytes": 4700,
-      "sha256": "ca5e93aee688d92a6ab46a7adcac57310f1bba2b16f12ced86a9e53a0aa1f40e",
-      "originalSha256": "b1c04f8f227d0f637f7fd5127d29365d4c2aadec5dec73b637177711aa5c5ec7",
-      "originalBytes": 4756,
-      "redaction": "One absolute checkout prefix in a stack trace replaced by ./; all test results are unchanged."
+      "bytes": 4756,
+      "sha256": "b1c04f8f227d0f637f7fd5127d29365d4c2aadec5dec73b637177711aa5c5ec7"
     },
     {
       "path": "docs/05-evaluation/evidence/2026-11-27-team-integration/editor-ai.json",

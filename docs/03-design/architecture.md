@@ -1,6 +1,6 @@
 # 当前系统架构
 
-11 月 27 日团队整合版本，代码 `7d291a8`。AI 联调使用本地模型桩。参见[整合记录](../06-deliverables/team-integration-2026-11-27.md)。
+更新：2026-11-27；团队审阅分支 `codex/team-integration-20261127`，被测代码 `7d291a8`。已合入 B/D、E、F 更新，AI 使用本地模型桩；[整合与剩余分工](../06-deliverables/team-integration-2026-11-27.md)。
 
 ```mermaid
 flowchart LR

@@ -24,4 +24,4 @@
 | US-404 | 纪要→候选→人工确认→卡片→来源 | D/C/F | 全文→可编辑/勾选候选→确认→已有/新建看板卡片与来源文档链接，已模拟模型验证；无不可变来源片段定位；D另有REST doc_task提取/去重/状态/删除已测，与Yjs看板分别存储、未自动互通；EVAL-01未执行 |
 | US-501/502 | 测试证据、受支持启动与部署 | F/B | Windows 三服务启动和本地脚本通过；GitHub Actions 已配置未远程运行；Docker/MySQL 未验证 |
 
-最低可演示范围：真实注册登录→创建文档/看板→成员协作→列/卡片维护→权限变化→刷新/正常重启恢复。完整课程提交仍需过程、报告和录屏等，详见[当前下一步清单](../06-deliverables/team-integration-2026-11-27.md)、[11 月 22 日 C 验证清单](../06-deliverables/member-c-status-2026-11-22.md)及[历史团队交付快照](../05-evaluation/evidence/2026-11-21/after-fix/README.md)。[燃尽检查点](../04-process/burndown/README.md)已更新至今天，实际点数曲线仍缺原始记录。
+最低可演示范围：真实注册登录→创建文档/看板→成员协作→列/卡片维护→权限变化→刷新/正常重启恢复。完整课程提交仍需过程、报告和录屏等，详见[当前下一步清单](../06-deliverables/member-c-next-work-2026-11-27.md)、[11 月 22 日 C 验证清单](../06-deliverables/member-c-status-2026-11-22.md)及[历史团队交付快照](../06-deliverables/submission-status-2026-11-21.md)。[燃尽检查点](../04-process/burndown/README.md)已更新至今天，实际点数曲线仍缺原始记录。

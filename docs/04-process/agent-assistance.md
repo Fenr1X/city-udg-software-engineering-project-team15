@@ -1,6 +1,6 @@
 # 编码代理协助记录
 
-> 11 月 27 日委托范围为整合 D（含 B）、E 和 F 的增量，修复接口、写入确认及测试端口，并整理验证材料。工作在 `codex/team-integration-20261127` 进行。参见[整合记录](../06-deliverables/team-integration-2026-11-27.md)和[归档证据](../05-evaluation/evidence/2026-11-27-team-integration/README.md)。
+> 最新委托：2026-11-27，用户要求“看看有没有提交，有的话统筹一下”。已在 `codex/team-integration-20261127` 合并D（含B）、E、F，修接口/ACK/限时/端口并更新材料。[统筹](../06-deliverables/team-integration-2026-11-27.md) / [证据](../05-evaluation/evidence/2026-11-27-team-integration/README.md) / [PR正文及实际状态](../06-deliverables/team-integration-review-request-2026-11-27.md)。本地43/19/3/32/35/20和双端检查通过，模型仅本地桩；owner通读、真实组员批准和远程CI待实际记录。下表和旧分支说明保留各自历史日期，F“人工验收”是其提交记录的自述，非本轮代理亲见。
 
 更新：2026-11-27。保留 C 的本地记录和 F 提交的验收材料；各批次结果只对应各自版本，人工评审按原状态保留。
 
@@ -14,9 +14,9 @@
 | 11-23 | 温尔轩：复验集成版 Viewer 和准备 F 个人材料 | 只读拖拽／可编辑对照用例、拖拽脚本视口修正、验收清单与证据 | 35 项看板浏览器检查、19 项 Node 测试、类型检查、前端构建、后端打包。详见 [F 验收记录](../05-evaluation/evidence/2026-11-23-member-f/README.md)。 | 本地分支 `codex/member-f-acceptance-20261123`；F 人工验收和 PR 待完成 |
 | 11-24 至 11-25 | 温尔轩：看板、协同测试与 CI | 拖拽与顺序回归、双端协同、六会话测量、编辑器断言复核、CI 双端入口 | 看板 35 项、编辑器复测 25 项、本地双端入口通过。六会话和 Y.Map 的方法及结果分开记录。 [F 测试报告](../05-evaluation/evidence/2026-11-24-member-f/README.md) | F 三会话人工验收已记录。测试和 CI 位于 Gitee F 独立分支 `26a875f`，团队最终候选和远程 CI 待核对。 |
 
-本次增量审阅分支 `codex/member-c-editor-ai-20261122`，目标为上一轮集成分支；[本次 PR 正文](../06-deliverables/member-c-addendum-2026-11-22.md)。保留 D 网关、原数据层作者及 F 看板归属，无伪造 issue 号/评审通过。
+本次增量审阅分支 `codex/member-c-editor-ai-20261122`，目标为上一轮集成分支；[本次 PR 正文](../06-deliverables/member-c-review-request-2026-11-22.md)。保留 D 网关、原数据层作者及 F 看板归属，无伪造 issue 号/评审通过。
 
-历史审阅分支为 `codex/submission-ready-20261121`。委托任务的审查责任见[仓库约定](../../CODING-AGENT-CONTRACT.md)，本地回归按各自分支与运行范围记录。
+历史审阅分支：`codex/submission-ready-20261121`。仓库的 `CODING-AGENT-CONTRACT.md` 要求可评审 PR 与 owner 通读；本轮不直接合并 main。不虚构 PR 链接、评审意见或 CI 结果。PR 待稿见 `docs/06-deliverables/review-request.md`，可由仓库有权限者创建并链接。没有证据支持此前每次委托的精确时间、issue 和接受结论，保留缺失状态。
 
 审阅重点：权限回调失败是否拒绝、角色变化锁存、在途竞态边界、列删除时并发归属、卡片草稿合并、测试观测窗口、报告数据和引用。成员可以拒绝任何生成内容；反思/简介/贡献比例必须由成员确认。本轮没有真实模型调用，没有将凭据写入证据。
 
