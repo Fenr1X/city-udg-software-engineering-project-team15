@@ -1,0 +1,72 @@
+{
+  "runDate": "2026-11-29",
+  "tests": 63,
+  "suites": [
+    {
+      "name": "com.example.collabdoc.aop.RequireRoleAspectTest",
+      "tests": "7",
+      "errors": "0",
+      "skipped": "0",
+      "failures": "0",
+      "time": "1.985"
+    },
+    {
+      "name": "com.example.collabdoc.controller.TodoControllerTest",
+      "tests": "6",
+      "errors": "0",
+      "skipped": "0",
+      "failures": "0",
+      "time": "1.349"
+    },
+    {
+      "name": "com.example.collabdoc.security.JwtTokenProviderTest",
+      "tests": "5",
+      "errors": "0",
+      "skipped": "0",
+      "failures": "0",
+      "time": "0.233"
+    },
+    {
+      "name": "com.example.collabdoc.service.InternalAuthServiceTest",
+      "tests": "4",
+      "errors": "0",
+      "skipped": "0",
+      "failures": "0",
+      "time": "0.006"
+    },
+    {
+      "name": "com.example.collabdoc.service.LlmServiceTest",
+      "tests": "20",
+      "errors": "0",
+      "skipped": "0",
+      "failures": "0",
+      "time": "2.461"
+    },
+    {
+      "name": "com.example.collabdoc.service.PermissionEventServiceTest",
+      "tests": "6",
+      "errors": "0",
+      "skipped": "0",
+      "failures": "0",
+      "time": "0.007"
+    },
+    {
+      "name": "com.example.collabdoc.service.PermissionServiceTest",
+      "tests": "6",
+      "errors": "0",
+      "skipped": "0",
+      "failures": "0",
+      "time": "0.133"
+    },
+    {
+      "name": "com.example.collabdoc.service.TodoExtractServiceTest",
+      "tests": "9",
+      "errors": "0",
+      "skipped": "0",
+      "failures": "0",
+      "time": "0.132"
+    }
+  ],
+  "package": "PASS",
+  "source": "Local Maven package; no environment properties or credentials exported."
+}

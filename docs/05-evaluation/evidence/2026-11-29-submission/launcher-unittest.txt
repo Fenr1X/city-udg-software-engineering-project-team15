@@ -1,0 +1,10 @@
+test_authenticated_proxy_is_rejected (test_codex_api_launcher.LauncherTests.test_authenticated_proxy_is_rejected) ... ok
+test_invalid_config_does_not_echo_source_secrets (test_codex_api_launcher.LauncherTests.test_invalid_config_does_not_echo_source_secrets) ... ok
+test_launch_uses_ephemeral_environment_not_arguments_or_output (test_codex_api_launcher.LauncherTests.test_launch_uses_ephemeral_environment_not_arguments_or_output) ... ok
+test_proxy_selection_and_bypass (test_codex_api_launcher.LauncherTests.test_proxy_selection_and_bypass) ... ok
+test_selected_provider_and_sanitized_summary (test_codex_api_launcher.LauncherTests.test_selected_provider_and_sanitized_summary) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.018s
+
+OK

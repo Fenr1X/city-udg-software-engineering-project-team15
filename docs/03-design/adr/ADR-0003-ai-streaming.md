@@ -1,6 +1,6 @@
 # ADR-0003：AI 经后端网关流式预览，确认后写入
 
-- 状态：六类动作、前端预览/人工确认与任务导入已实现，并经本地模型桩联调；独立 AI 协作者和真实模型评估未完成。
+- 状态：六类动作、前端预览/人工确认与任务导入已实现；11/29增补真实供应商链路验证。独立受限 AI 身份和真实模型效果评估未完成。
 - 原草案：2026-09-10；实现核对：2026-11-22。
 - 关联：US-401、US-402、US-403（仅指令界面）、US-404（来源文档链接）。
 
@@ -23,3 +23,13 @@ tasks 返回 1–20 项标题/描述候选；格式无效则不能创建卡片�
 [11 月 22 日证据](../../05-evaluation/evidence/2026-11-22/README.md)记录 25 项编辑器/AI 检查、34 项既有浏览器/REST 回归、20 项权限检查和 19 项 Node 测试。真实后端与协作服务连接本地模拟模型；未设置真实模型密钥、未向外部模型发送正文。
 
 Owner 指令面板仍以人的身份生成并确认文本。独立受限 AI 身份、房间接入、授权生命周期和自主协作由 D/E 后续实现，不能把面板等同于完整 US-403。EVAL-01 还需真实样本、至少三位参与者、盲评及完整等待/审阅/纠错成本；目前不报告准确率或节时率。见[评估约定](../../05-evaluation/evaluation-contract.md)。
+
+## 2026-11-29：适配本机 Codex 的 Responses API
+
+用户要求接入当前 Codex API。供应商使用 `/responses`，与旧 `/chat/completions` 的请求体和完成事件不同，因此新增显式 `LLM_WIRE_API`，默认仍保留旧协议。Responses 请求使用 instructions/input、stream=true、store=false 和可选 reasoning.effort，不发送 temperature；非流式业务接口在后端聚合 SSE，前端接口不变。只消费 output_text.delta，必须以状态 completed 的 response.completed 结束；failed/incomplete/error、非法 JSON 与提前 EOF 失败，不把推理文本写入文档。
+
+启动器读取活动 Codex 配置，凭据经一次性环境传入并仅注入后端；不改 Codex 设置，不写入项目配置或浏览器。附加请求头不可覆盖鉴权/传输头，网关错误不返回上游原文或凭据。最初 Java 直连两次失败；通过本机 HTTP 代理的无鉴权探测可达供应商（401），随后配置 LLM 专用代理并跑通完整链路。启动器按目标读取环境/Windows 系统代理与绕过列表，也支持显式 LLM_PROXY_URL；只支持不含凭据的 HTTP 代理，其他类型需自行提供兼容代理。
+
+[11/29证据](../../05-evaluation/evidence/2026-11-29-codex-api/README.md)：60项后端、5项启动器与32项模拟回归通过，4次真实项目请求完成5项检查（摘要、预览取消、确认追加双端同步/刷新、3张任务卡片导入与来源、页面无异常）。只发送专用资源中的合成文本；不是EVAL-01准确率、收益、独立AI身份或崩溃恢复验收。前文11/22测试和11/27模型桩结果仍按原日期理解。HTTP响应超时与取消依旧不保证立即中止阻塞的SSE正文读取。
+
+协议参考：[Responses create](https://developers.openai.com/api/reference/resources/responses/methods/create)、[Streaming responses](https://developers.openai.com/api/docs/guides/streaming-responses)。

@@ -1,0 +1,10 @@
+{
+  "checkedAt": "2026-11-29T06:18:58.060Z",
+  "status": "PASS",
+  "checks": [
+    "Git working tree",
+    "extracted package manifest",
+    "unversioned source fallback"
+  ],
+  "scope": "Version metadata only; no product or model requests"
+}

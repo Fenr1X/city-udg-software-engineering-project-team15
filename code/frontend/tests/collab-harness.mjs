@@ -1,4 +1,5 @@
-import { spawn, execFileSync } from 'node:child_process'
+import { spawn } from 'node:child_process'
+import { sourceVersion } from '../../../scripts/source-version.mjs'
 import { once } from 'node:events'
 import { mkdir, writeFile } from 'node:fs/promises'
 import { fileURLToPath } from 'node:url'
@@ -34,7 +35,7 @@ export async function account(label) {
   return { token: response.token, ...await ok('/users/me', response.token) }
 }
 export function version() {
-  return execFileSync('git', ['rev-parse', 'HEAD'], { encoding: 'utf8', windowsHide: true }).trim()
+  return sourceVersion()
 }
 export async function report(name, data) {
   await mkdir(output, { recursive: true })

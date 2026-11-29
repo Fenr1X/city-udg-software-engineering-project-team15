@@ -1,0 +1,79 @@
+{
+  "status": "PASS",
+  "baseCommit": "693f2b40ebd2f69ff633ae55d75a746fda4a3c9c",
+  "workingTree": true,
+  "finishedAt": "2026-11-29T13:42:57+08:00",
+  "totals": {
+    "tests": 60,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "suites": [
+    {
+      "name": "com.example.collabdoc.aop.RequireRoleAspectTest",
+      "tests": "7",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "2.156"
+    },
+    {
+      "name": "com.example.collabdoc.controller.TodoControllerTest",
+      "tests": "6",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "1.595"
+    },
+    {
+      "name": "com.example.collabdoc.security.JwtTokenProviderTest",
+      "tests": "5",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.248"
+    },
+    {
+      "name": "com.example.collabdoc.service.InternalAuthServiceTest",
+      "tests": "4",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.007"
+    },
+    {
+      "name": "com.example.collabdoc.service.LlmServiceTest",
+      "tests": "17",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.483"
+    },
+    {
+      "name": "com.example.collabdoc.service.PermissionEventServiceTest",
+      "tests": "6",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.012"
+    },
+    {
+      "name": "com.example.collabdoc.service.PermissionServiceTest",
+      "tests": "6",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.176"
+    },
+    {
+      "name": "com.example.collabdoc.service.TodoExtractServiceTest",
+      "tests": "9",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.173"
+    }
+  ],
+  "provenance": "Parsed current Surefire XML counters; build completion confirmed in local Maven log. XML properties/environment intentionally excluded."
+}

@@ -57,7 +57,7 @@ public class AgentService {
         llmService.chatStream(system, user, delta -> {
           if (!active.get()) throw new IllegalStateException("客户端已关闭预览");
           safeSend(emitter, "delta", delta);
-        });
+        }, () -> !active.get());
         safeSend(emitter, "done", "");
         emitter.complete();
       } catch (Exception e) {

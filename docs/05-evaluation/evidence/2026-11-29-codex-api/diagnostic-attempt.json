@@ -1,0 +1,11 @@
+{
+  "status": "FAIL",
+  "observedAt": "2026-11-29T13:41:14+08:00",
+  "endpoint": "POST /api/agent/run",
+  "httpStatus": 400,
+  "businessCode": 1202,
+  "projectRealModelRequestsAttempted": 1,
+  "provenance": "Retrospective session note for one manually issued diagnostic request before proxy fix; no separate raw request trace archived.",
+  "messageSummary": "Backend returned a sanitized network/service-configuration failure.",
+  "providerReceiptOrBillingVerified": false
+}

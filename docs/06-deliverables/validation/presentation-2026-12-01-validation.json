@@ -1,0 +1,53 @@
+{
+  "checkedAt": "2026-11-29T08:00:00.394061+00:00",
+  "result": "PASS",
+  "slides": 10,
+  "notesWithChineseAndEnglish": 10,
+  "mainSeconds": 300,
+  "pdfPages": 10,
+  "nonemptyPdfTextPages": 10,
+  "outOfBoundsShapes": [],
+  "backendTests": {
+    "tests": 63,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "defaultPortDemoEvidence": {
+    "date": "2026-11-27",
+    "checksPassed": 13,
+    "uncaughtPageErrors": 0
+  },
+  "realProviderEvidence": {
+    "date": "2026-11-29, earlier batch",
+    "successfulProjectRequests": 4,
+    "checks": 5,
+    "finalGatewayChangesRetestedWithRealProvider": false
+  },
+  "humanRehearsal": "Not performed",
+  "visualReview": "Agent inspected both contact sheets; no obvious clipping found. Human layout review remains pending.",
+  "artifacts": [
+    {
+      "file": "docs/06-deliverables/presentation-2026-12-01.pptx",
+      "bytes": 177473,
+      "sha256": "bf60d0fdaf2a3d7a2f07165b76ef8783522ecc1f92bad0047b602f26623e9825"
+    },
+    {
+      "file": "docs/06-deliverables/presentation-2026-12-01.pdf",
+      "bytes": 212152,
+      "sha256": "fe31bd83995aa568f1bda0e08b068ad3ee2505615abab212fb18385cefc1731e"
+    },
+    {
+      "file": "docs/06-deliverables/presentation-2026-12-01.md",
+      "bytes": 11443,
+      "sha256": "0b0188aaec946b625d1afe2b8cae9d1164b4a29e8af3fab4923d61ffecc1dab2",
+      "sha256Utf8LF": "5e3406b43e37a4a009cb40a8944546ce04eae5cd6d62f16b3ad2c3d50a7dc8bc"
+    },
+    {
+      "file": "docs/06-deliverables/demo-runbook-2026-12-01.md",
+      "bytes": 12278,
+      "sha256": "b39129134f6fb492f23c700509807772b54f9e27308474109377ed3b7c1bb58d",
+      "sha256Utf8LF": "368c4e8c93e964bdb3c5185e749a4cadc137cbd770e28fdd15a3370434972431"
+    }
+  ]
+}

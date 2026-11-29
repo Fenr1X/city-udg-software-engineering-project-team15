@@ -1,12 +1,12 @@
 # DevCollab — 软件开发团队协作空间
 
-面向小型软件项目组的协同文档与 Sprint 看板。当前集成版本接通真实账号、成员权限、富文本/看板同步和本地文件存储；已补远端光标、选区 AI 流式预览，以及“纪要→候选→人工确认→带来源卡片”闭环。AI 流程使用本地模拟模型验证；11 月 27 日已整合 B/D/E/F 新提交，补虚拟协作者直接写入与 REST 待办接口。真实模型密钥与效果评估仍待接入。
+面向小型软件项目组的协同文档与 Sprint 看板。当前集成版本接通真实账号、成员权限、富文本/看板同步和本地文件存储；已补远端光标、选区 AI 流式预览，以及“纪要→候选→人工确认→带来源卡片”闭环。11 月 27 日已整合 B/D/E/F 新提交，补虚拟协作者直接写入与 REST 待办接口。11 月 29 日已接入本机 Codex 当前供应商（灵算 / gpt-6.1-sol / Responses），真实生成、预览取消、确认写入与任务导入通过；真实模型质量和节时评估仍待完成。
 
 ## 团队与版本
 
-Team15：吴凌云 72610720（A）、韩文健 学号待定（B）、肖人元 72610884（C）、孙瑞延 72610534（D）、朱门第 学号待定（E）、温尔轩 72610048（F）。Git 作者 Capybaza 的实名待确认，不能直接计为朱门第或额外成员。归属见[贡献记录](docs/04-process/contributions.md)。
+Team15：吴凌云 72610720（A）、韩文健 72611010（B）、肖人元 72610884（C）、孙瑞延 72610534（D）、朱门第 72610208（E）、温尔轩 72610048（F）。Git 作者 Capybaza 的实名待确认，不能直接计为朱门第或额外成员。归属见[贡献记录](docs/04-process/contributions.md)。
 
-仓库：[Gitee Team15](https://gitee.com/Fenr1X/city-udg-software-engineering-project-team15)。当前团队整合审阅分支为 `codex/team-integration-20261127`，被测代码 `7d291a8`，基于 C 的 `70bee79` 并纳入 D（含 B）、E、F；main 保留 Sprint 1 历史快照。课程要求中的 GitHub 托管是否可由 Gitee 替代，需团队确认。
+仓库：[Gitee Team15](https://gitee.com/Fenr1X/city-udg-software-engineering-project-team15)。当前团队整合审阅分支为 `codex/team-integration-20261127`，11/27被测代码 `7d291a8`；11/29最新验证为HEAD `693f2b4`加工作区（见当前证据哈希），基于 C 的 `70bee79` 并纳入 D（含 B）、E、F；main 保留 Sprint 1 历史快照。教师最新通知明确要求首页GitHub链接及可访问的源码/每周开发历史；GitHub目的仓库尚未提供，Gitee替代尚无教师许可依据，见[通知核对](docs/06-deliverables/submission-notice-2026-11-29.md)。
 
 ## 本地启动
 
@@ -19,6 +19,16 @@ powershell -NoProfile -ExecutionPolicy Bypass -File scripts/start-local.ps1
 打开 **http://127.0.0.1:5173**，注册新账号后创建文档或看板。后端 8080、协同 WS 1234、AI peer HTTP 1235、前端 5173；数据/日志在忽略的 `.local-run/`。关闭启动终端后服务仍运行。
 
 需要 Node.js（本次 24.21.0）、JDK 17、Maven 3.9。脚本优先使用 `.local-tools/` 中本机便携工具，也支持 `JAVA_HOME`/`PATH`；便携工具不提交，其他机器需自行准备。首次自动安装缺失的 npm 依赖并打包；`-Install` 强制重装依赖，后端代码未变可用 `-SkipBuild`。脚本设置保守 JVM 内存默认值；可用 `MAVEN_OPTS` / `DEVCOLLAB_JAVA_OPTS` 覆盖。
+
+使用本机 Codex 的 API（另需 Python 3.11+），先停止已运行服务，再执行：
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File scripts/start-local.ps1 -UseCodexApi
+# 仅检查脱敏配置，不调用模型
+python scripts/start-with-codex-api.py --check
+```
+
+每次使用真实 API 启动都加 `-UseCodexApi`；后端代码未变时可同时加 `-SkipBuild`。脚本读取本机 `.codex/config.toml` 的活动供应商、模型、协议、推理强度和附加请求头，凭据只经临时环境传给后端，不复制到仓库或浏览器。按目标地址读取环境/Windows 系统 HTTP 代理并尊重绕过列表；可用 `LLM_PROXY_URL` 显式覆盖。没有此开关的默认启动仍按手动 LLM 环境配置运行。真实调用会向所配置供应商发送选定正文，按该供应商账户计费。
 
 ```powershell
 # 仅停止该脚本记录且身份匹配的进程，保留数据
@@ -37,11 +47,18 @@ powershell -NoProfile -ExecutionPolicy Bypass -File scripts/verify-local.ps1
 
 详细方法、范围和原始证据见[结果](docs/05-evaluation/results.md)、[本轮证据](docs/05-evaluation/evidence/2026-11-27-team-integration/README.md)与[11 月 21 日历史证据](docs/05-evaluation/evidence/2026-11-21/after-fix/README.md)。远端光标、表格/链接图片、选区浮动菜单、所有者指令面板和候选任务导入已通过本地测试；AI 独立 Provider 直接写入已模拟联调；受限独立身份、生成中撤权/并发/落盘边界与 EVAL-01 仍待完成。当前 peer 复用 owner token，server SyncStatus ACK 不等于 SQLite flush。D 的 REST 待办与 Yjs 看板分别存储，未自动互通。
 
+2026-11-29 API 接入增量：Maven **60 项**、Python 启动器 **5 项**、模拟模型编辑器回归 **32 项**通过；真实供应商 **4 次项目调用、5 项检查**通过，任务导入生成 3 张带来源卡片，页面无未捕获异常。新增协议/代理适配保留 Chat Completions 兼容；结果及修复前失败记录见[API 接入证据](docs/05-evaluation/evidence/2026-11-29-codex-api/README.md)。这不是 EVAL-01 效果评估。
+
+2026-11-29最终收尾：修流式总时限与后台取消；后端 **63 PASS**（网关20）、前端 **19**、peer **3**、启动器 **5**、看板 **35**、模拟联调 **32**、权限 **20**及并发通过，类型/构建通过。该回归0真实模型调用；此前真实API结果独立归档。[当前证据](docs/05-evaluation/evidence/2026-11-29-submission/README.md)。
+
 ## 交付入口
 
+- **当前提交入口**：[材料说明](docs/06-deliverables/SUBMISSION-README.md) · [最新差距](docs/06-deliverables/submission-readiness-2026-11-29.md) · [当前报告PDF](docs/06-deliverables/final-report.pdf) · [HTML](docs/06-deliverables/final-report.html) · [词数](docs/06-deliverables/word-count.json)。12月1日23:59（北京时间UTC+8）前，每组一人向Canvas上传一份PDF；六人学号已齐，队名/GitHub和真实个人材料仍待补。
+
+- **12月1日五分钟展示**：[可编辑PPTX](docs/06-deliverables/presentation-2026-12-01.pptx) · [PDF](docs/06-deliverables/presentation-2026-12-01.pdf) · [现场流程](docs/06-deliverables/demo-runbook-2026-12-01.md) · [中英文讲稿](docs/06-deliverables/presentation-2026-12-01.md)。本机默认栈13项演示检查通过，账号和直达链接仅保存在忽略的 `.local-run/presentation-demo-access.md`；真实AI不作为主流程演示，真人彩排仍待完成。
 - [最新团队统筹](docs/06-deliverables/team-integration-2026-11-27.md)、[C 下一步](docs/06-deliverables/member-c-next-work-2026-11-27.md)、[文档总索引](docs/README.md)、[C 完成清单](docs/06-deliverables/member-c-status-2026-11-22.md)、[11 月 22 日报告补充](docs/06-deliverables/member-c-addendum-2026-11-22.md)
 - [英文报告源稿](docs/06-deliverables/final-report.md) · [各版本验收状态](docs/05-evaluation/acceptance-status-2026-11-25.md) · [第 1–12 周过程记录](docs/04-process/weekly-records/team-weeks-01-12.md)
-- **11 月 21 日历史快照**：[英文报告 HTML](docs/06-deliverables/final-report.html) · [报告 PDF](docs/06-deliverables/final-report.pdf) · [七分钟 HTML 幻灯片](docs/06-deliverables/presentation.html) · [演示 PDF](docs/06-deliverables/presentation.pdf) · [讲稿](docs/06-deliverables/presentation.md) · [录屏脚本](docs/06-deliverables/demo-video-script.md) · [词数核算](docs/06-deliverables/word-count.json) · [交付复核](docs/06-deliverables/validation/README.md)。正式排版和新版导出待更新，后续代码变更需对应验证。
+- **11 月 21 日历史演示**：[七分钟 HTML 幻灯片](docs/06-deliverables/presentation.html) · [演示 PDF](docs/06-deliverables/presentation.pdf) · [讲稿](docs/06-deliverables/presentation.md) · [录屏脚本](docs/06-deliverables/demo-video-script.md) · [交付复核](docs/06-deliverables/validation/README.md)。当前报告已按IEEEtran重新导出；此处七分钟演示保留历史内容。
 - [前端](code/frontend/README.md)、[后端](code/backend/README.md)、[协同服务](code/collab-server/README.md)
 
 `.github/workflows/ci.yml` 已配置构建与隔离联调/权限检查；Gitee 不会自动运行 GitHub Actions。本轮没有远程 CI 通过或实际 PR/owner 接受记录，见[本次评审请求草稿](docs/06-deliverables/team-integration-review-request-2026-11-27.md)。每周会议、燃尽实际值和个人反思仍需真实资料，不能由提交数推算。

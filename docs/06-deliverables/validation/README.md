@@ -1,8 +1,12 @@
+> 最新导出复核见[11/29结果](submission-2026-11-29.json)与[提交入口](../SUBMISSION-README.md)。下文保留11/21历史结论；10058词/16页不可用于当前稿。当前词数见[新JSON](../word-count.json)。
+
+11/29当前稿：报告17页、正文11,075词、摘要150词；PPTX/PDF为10页，10页均含中英文备注，主流程300秒。文件链接、JSON、PowerShell语法、PDF文字和幻灯片边界由脚本检查。代理已目视两份总览，无明显裁切；真人逐页通读与计时彩排待完成。[材料校验脚本](../../../scripts/validate-deliverables.py)和[打包脚本](../../../scripts/package-submission.py)在有Git及本地编译/语法检查产物的维护者工作区执行；解压包可按根README运行产品及功能回归，演示和回归脚本的版本号会改读包内清单。
+
 # 本地交付复核（2026-11-21）
 
 本轮面向 `codex/submission-ready-20261121`。完整机器结果见 [release-check.json](release-check.json)，幻灯片导航与打印几何结果见 [browser-export-check.json](browser-export-check.json)，四个 PowerShell 脚本的解析结果见 [powershell-syntax.json](powershell-syntax.json)。此处记录本地自动检查，不代表已经获得 owner、教师或远程 CI 的批准。
 
-- 报告正文 10,058 词、摘要 150 词；计算口径见[词数文件](../word-count.json)，报告 PDF 16 页且各页有可提取文字。
+- 报告正文 10,058 词、摘要 150 词；历史口径与哈希见[当时复核](release-check.json)，报告 PDF 16 页且各页有可提取文字。
 - 演示 PDF 7 页；HTML 在 1280×720 下七页均无横向溢出或导航遮挡，键盘翻页检查通过，打印内容无裁切。视觉抽查包括报告第一页/中间页及演示架构/成员页；尚未真人计时彩排。
 - Markdown 本地文件链接、文档 JSON、CI YAML、PowerShell 语法及 `git diff --check` 检查；历史归档只修正迁移后相对链接，不更新其历史结论。
 - 修复后原始证据为 34 PASS、20 PASS、1,200 条成功测量/零超时；CSV 每个客户端数和轮次组合 200 条，共六组。此项复核已有结果与文件一致性，没有重复运行功能测试。

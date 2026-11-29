@@ -1,0 +1,17 @@
+{
+  "slides": 10,
+  "mainSlides": 5,
+  "backupSlides": 5,
+  "mainDurationsSeconds": [
+    30,
+    45,
+    135,
+    60,
+    30
+  ],
+  "totalMainSeconds": 300,
+  "notesSlides": 10,
+  "screenshots": "Actual default local stack, 2026-11-27",
+  "editable": "Text, diagrams and cards use native PowerPoint shapes; app screenshots are raster.",
+  "humanRehearsal": "not performed"
+}

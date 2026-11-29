@@ -1,5 +1,27 @@
-param([switch]$SkipBuild, [switch]$Install)
+param([switch]$SkipBuild, [switch]$Install, [switch]$UseCodexApi)
 $ErrorActionPreference = 'Stop'
+if ($UseCodexApi) {
+    $python = (Get-Command python.exe -ErrorAction Stop).Source
+    $launcherArgs = @((Join-Path $PSScriptRoot 'start-with-codex-api.py'))
+    if ($SkipBuild) { $launcherArgs += '--skip-build' }
+    if ($Install) { $launcherArgs += '--install' }
+    & $python @launcherArgs
+    if ($LASTEXITCODE -ne 0) { throw 'Local startup with Codex API failed.' }
+    return
+}
+# Consume the one-time bridge before any build tools or other services start.
+$backendEnvironment = @{}
+if ($env:DEVCOLLAB_CODEX_LLM_CONFIG) {
+    try {
+        $llmConfig = $env:DEVCOLLAB_CODEX_LLM_CONFIG | ConvertFrom-Json
+        foreach ($property in $llmConfig.PSObject.Properties) {
+            if ($property.Name -notin @('LLM_BASE_URL', 'LLM_API_KEY', 'LLM_MODEL', 'LLM_WIRE_API', 'LLM_REASONING_EFFORT', 'LLM_HTTP_HEADERS_JSON', 'LLM_TIMEOUT_SECONDS', 'LLM_PROXY_URL')) {
+                throw 'Unsupported local LLM setting.'
+            }
+            $backendEnvironment[$property.Name] = [string]$property.Value
+        }
+    } finally { Remove-Item Env:DEVCOLLAB_CODEX_LLM_CONFIG -ErrorAction SilentlyContinue }
+}
 $repo = Split-Path $PSScriptRoot -Parent
 $run = Join-Path $repo '.local-run'
 $stateFile = Join-Path $run 'processes.json'
@@ -94,7 +116,7 @@ try {
     if (!$localJavaOptions) {
         $localJavaOptions = '-Xms32m -Xmx192m -Xss256k -XX:MaxMetaspaceSize=128m -XX:+UseSerialGC -XX:ActiveProcessorCount=2 -XX:ReservedCodeCacheSize=32m'
     }
-    $backend = Start-ServiceProcess 'backend' $java "$localJavaOptions -jar `"$jar`" --spring.profiles.active=standalone --server.port=8080" "$run/backend"
+    $backend = Start-ServiceProcess 'backend' $java "$localJavaOptions -jar `"$jar`" --spring.profiles.active=standalone --server.port=8080" "$run/backend" $backendEnvironment
     Wait-Service $backend 'http://127.0.0.1:8080/api/users/me' 401
     $collab = Start-ServiceProcess 'collab' $node "`"$repo/code/collab-server/index.cjs`"" "$run/collab" @{ PORT = '1234'; BACKEND_URL = 'http://127.0.0.1:8080'; SQLITE_DB = "$run/collab/hocuspocus.sqlite" }
     Wait-Service $collab 'http://127.0.0.1:1234'

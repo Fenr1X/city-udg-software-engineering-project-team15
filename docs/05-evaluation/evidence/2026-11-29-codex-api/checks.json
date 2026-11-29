@@ -1,0 +1,39 @@
+{
+  "checkedAt": "2026-11-29T05:43:18.681Z",
+  "origin": "http://127.0.0.1:5173",
+  "provider": "Codex active provider",
+  "results": [
+    {
+      "name": "real provider through authenticated /api/agent/run returns text",
+      "status": "PASS",
+      "elapsedMs": 2584
+    },
+    {
+      "name": "real streamed preview completes; preview and cancellation leave both documents unchanged",
+      "status": "PASS",
+      "elapsedMs": 3637
+    },
+    {
+      "name": "confirmed real AI text reaches peer and survives reload",
+      "status": "PASS",
+      "elapsedMs": 3843
+    },
+    {
+      "name": "real task JSON parses; cards require confirmation, sync with source links and survive reload",
+      "status": "PASS",
+      "elapsedMs": 7116
+    },
+    {
+      "name": "no uncaught browser errors",
+      "status": "PASS"
+    }
+  ],
+  "pageErrors": [],
+  "scope": "Synthetic-text real-provider smoke check; not EVAL-01 or an AI quality/benefit evaluation.",
+  "nonStreamingResult": "- 肖人元：12月1日前整理验收清单。\n- 温尔轩：复核看板同步。\n- 发布前检查成员只读权限。",
+  "browser": "158.0.4370.45",
+  "taskCandidateCount": 3,
+  "status": "PASS",
+  "projectRealModelRequestsAttempted": 4,
+  "finishedAt": "2026-11-29T05:43:39.878Z"
+}

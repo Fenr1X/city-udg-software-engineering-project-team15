@@ -1,25 +1,33 @@
 # DevCollab: Engineering an Authorized Collaborative Workspace for Small Software Teams
 
-**Team 15 · Integrated project report draft · 27 November 2026**
+**Team 15 · Submission review manuscript · 29 November 2026**
+
+**Group number:** 15
+
+**Team name:** Pending team confirmation
+
+**GitHub repository:** Pending GitHub repository URL
+
+**Current development repository:** [Gitee Team 15](https://gitee.com/Fenr1X/city-udg-software-engineering-project-team15). The final notice explicitly requests GitHub; no approved exception or GitHub destination has been supplied. These pending fields must be resolved before submission. [Final-notice checklist](submission-notice-2026-11-29.md)
 
 The 21 November baseline is the archived repair working tree based on `b44112c` and packaged in `586293c` on `codex/submission-ready-20261121`. [Baseline evidence manifest](../05-evaluation/evidence/2026-11-21/after-fix/manifest.json)
 
-Sections 2–8 describe that baseline, with later changes identified by date and commit. The editor and AI increment on `70bee79` covers remote carets and selections, an AI preview and confirmation interface, and document-to-board task import with a source-document link. Its AI checks used a simulated provider. Section 9.5 records F's subsequent browser, synchronization, and test-automation evidence separately. Section 9.6 records local integration regression on code `7d291a8` and the remaining review and acceptance boundaries. [22 November editor and AI addendum](member-c-addendum-2026-11-22.md) · [Acceptance status by revision](../05-evaluation/acceptance-status-2026-11-25.md) · [W1–12 process record](../04-process/weekly-records/team-weeks-01-12.md)
+Sections 2–8 explain the architecture using the historical baseline, with current feature status corrected where necessary. All numerical results in Section 8 and Sections 9.1–9.6 retain their original dates and revisions. Section 9.7 is the current 29 November regression and real-provider status. The editor and AI increment on `70bee79` covers remote carets and selections, an AI preview and confirmation interface, and document-to-board task import with a source-document link. Its AI checks used a simulated provider. Section 9.5 records F's subsequent browser, synchronization, and test-automation evidence separately. Section 9.6 records local integration regression on code `7d291a8` and the remaining review and acceptance boundaries. [22 November editor and AI addendum](member-c-addendum-2026-11-22.md) · [Acceptance status by revision](../05-evaluation/acceptance-status-2026-11-25.md) · [W1–12 process record](../04-process/weekly-records/team-weeks-01-12.md)
 
 | Member | Student number | Role / attribution status |
 | --- | --- | --- |
 | 吴凌云 (Wu Lingyun) | 72610720 | A; Git author `wly` confirmed |
-| 韩文健 (Han Wenjian) | Pending | B |
+| 韩文健 (Han Wenjian) | 72611010 | B |
 | 肖人元 (Xiao Renyuan) | 72610884 | C; integration and editor |
 | 孙瑞延 (Sun Ruiyan) | 72610534 | D |
-| 朱门第 (Zhu Mendi) | Pending | E; Git identity not yet confirmed |
+| 朱门第 (Zhu Mendi) | 72610208 | E; Git identity not yet confirmed |
 | 温尔轩 (Wen Erxuan) | 72610048 | F |
 
-Romanizations accompany the supplied Chinese names and require member confirmation for formal authorship. `Capybaza` is a separately recorded Git author awaiting a real-name mapping, not an additional member. Personal biographies, reflections, and relative contribution statements await the six members' approval. This file is the updated manuscript source. The report HTML and PDF dated 21 November record the original baseline. The submission manuscript requires the IEEE Transactions on Software Engineering format.
+Romanizations accompany the supplied Chinese names and require member confirmation for formal authorship. `Capybaza` is a separately recorded Git author awaiting a real-name mapping, not an additional member. Personal biographies, reflections, and relative contribution statements await the six members' approval. This file is the updated manuscript source. The matching HTML, IEEEtran source, PDF, and word-count record are regenerated from this manuscript. The PDF uses the IEEEtran Computer Society journal class; this is a course manuscript, not a journal submission or an assertion of editorial approval. The teacher's final notice confirms a deadline of 1 December 2026 at 23:59 Beijing time (UTC+8): one member uploads one PDF per group to the Canvas assignment “Mini-project Report and Source Code”. The first page must identify the group, team, project and all members with student IDs, and link to an accessible GitHub repository showing source code and weekly development history. The screenshot does not provide the Canvas URL.
 
 ## Abstract
 
-DevCollab combines collaborative rich text, a shared Kanban board, and centralized resource permissions for small software teams. The integrated workspace uses Vue, Tiptap, Yjs, Hocuspocus, and Spring Boot. Local validation of the initial integration produced 34 passing browser checks and 20 passing authorization probes after a repair for stale permission on established connections. A later editor increment added collaboration awareness and a confirmed task-import flow exercised with a simulated provider. F's follow-up recorded 35 passing Kanban checks, including read-only behavior and drag ordering, and verified same-card and same-document changes across two sessions. Two six-session browser runs on loopback each collected 1,200 valid operations with zero timeouts and P95 below the 500 ms local target. Independent Y.Map callback measurements report protocol propagation separately. The evidence covers local services and selected workflows. The 27 November integration regression passed the functional suites in Section 9.6, including 43 backend unit tests and 32 editor/API/AI checks. Model quality, productivity, deployment behavior, real-member approval and remote CI execution still require verification.
+DevCollab combines collaborative rich text, a shared Kanban board, and resource permissions for small software teams. Vue, Tiptap, Yjs, Hocuspocus, and Spring Boot separate interaction, synchronization, and authorization. Local integration repairs stale permissions on established connections and preserves explicit confirmation for assisted edits. The latest regression passed 63 backend tests, 35 board checks, 32 editor and API checks, and 20 authorization probes. Two independent browser sessions converged after concurrent document edits and card moves. Four real provider calls validated summary generation, preview cancellation, confirmed synchronization, and task import, without establishing model accuracy or productivity gains. Earlier controlled browser experiments each collected 1,200 operations with no timeouts; their loopback measurements remain distinct from current functional evidence. The report documents design alternatives, three sprint increments, reproducible checks, and limitations. Human approval, original process measurements, individual reflections, and deployment evaluation remain outstanding and are explicitly distinguished from completed implementation and automated validation.
 
 ## 1. Introduction
 
@@ -43,7 +51,7 @@ The evaluation distinguishes synchronization from durable acknowledgement, CRDT 
 
 The implementation baseline preserves the earlier frontend submission on `main` and combines subsequent member work on a review branch. The current local startup path targets Windows, Node, Java, and Maven, with H2 for business metadata and SQLite for collaborative state. Existing MySQL and container configurations are retained but were not executed during this validation. The security model and measurements are evaluated on local services, not a public deployment with production credentials or hostile network conditions.
 
-The remaining sections compare relevant tool capabilities, define the system's concepts, trace requirements into architecture, explain integration, and report evidence. Process discussion uses repository artifacts without inventing meetings or acceptance decisions. Evaluation treats controlled observations as bounded results. The final discussion prioritizes work needed for a defensible course submission and future product development. Member declarations and formal template verification remain pending so that the team can review and complete them itself.
+The remaining sections compare relevant tool capabilities, define the system's concepts, trace requirements into architecture, explain integration, and report evidence. Process discussion uses repository artifacts without inventing meetings or acceptance decisions. Evaluation treats controlled observations as bounded results. The final discussion prioritizes work needed for a defensible course submission and future product development. Member declarations and owner/instructor review of the IEEEtran layout remain pending.
 
 ## 2. Related Work and Comparison Baselines
 
@@ -57,12 +65,12 @@ Hocuspocus exposes server lifecycle hooks that can integrate application-specifi
 
 Notion's sharing documentation supplies an example of permission settings presented as part of a collaborative workspace. It motivates examining who can open a resource and what each participant can do, rather than treating authentication as the entire access model. DevCollab uses a smaller owner/editor/viewer model and a numeric-account invitation interface. This report does not infer that its model is more capable, easier to use, or equivalent to Notion's permission system. No participant study or controlled task comparison against Notion was conducted. [Notion sharing and permissions](https://www.notion.com/help/sharing-and-permissions)
 
-Trello's automation documentation describes rules, buttons, scheduled actions, and due-date actions for board workflows. This establishes an existing tool baseline for connecting board events with actions. DevCollab's proposed contribution would center on traceable human confirmation of candidates derived from shared notes. That distinction remains a hypothesis because the extraction interface and confirmation-to-card path are missing. A comparison table therefore records available categories and verification status, rather than assigning unsupported usability scores or declaring a competitive advantage. [Trello automation overview](https://support.atlassian.com/trello/docs/automation-overview/)
+Trello's automation documentation describes rules, buttons, scheduled actions, and due-date actions for board workflows. This establishes an existing tool baseline for connecting board events with actions. DevCollab's proposed contribution would center on traceable human confirmation of candidates derived from shared notes. That value proposition remains a hypothesis: the extraction interface and confirmation-to-card path now work, but no comparative participant experiment has measured their benefit. A comparison table therefore records available categories and verification status, rather than assigning unsupported usability scores or declaring a competitive advantage. [Trello automation overview](https://support.atlassian.com/trello/docs/automation-overview/)
 
 | Comparison dimension | Existing capability reference | Current DevCollab evidence | Required comparison work |
 | --- | --- | --- | --- |
 | Workspace permissions | Notion sharing settings | Three resource roles; browser and raw-protocol checks | Same-task usability and permission comprehension |
-| Board workflow automation | Trello automation | Manual card/column operations; AI path incomplete | Implement candidate confirmation before timing it |
+| Board workflow automation | Trello automation | Manual operations and confirmed candidate import | Freeze tasks and run a controlled comparison |
 | Concurrent shared state | Yjs shared types | Text/board synchronization and selected concurrency checks | Broader workloads and invariant testing |
 | Collaboration lifecycle | Hocuspocus hooks | Central callback; locked-version inspection | Deployed fault and load experiments |
 
@@ -70,7 +78,7 @@ Trello's automation documentation describes rules, buttons, scheduled actions, a
 
 An informative comparison should hold the source material and desired tasks constant. Participants would receive the same meeting notes, produce a board with the same required fields, and resolve deliberately ambiguous statements. Completion time alone would be inadequate: a tool could appear faster by creating incomplete tasks. The planned protocol therefore includes correctness and source traceability, plus time spent correcting candidates. A manual baseline should be documented well enough that another group could repeat the procedure without guessing what counted as completion.
 
-The available work does not satisfy those conditions. There is no completed candidate workflow, no frozen meeting-note dataset, and no completed blinded scoring exercise. Consequently, this report makes no numerical claim about productivity, task-extraction accuracy, or superiority over existing products. The comparison informs design choices and future evaluation. The present evaluation instead asks whether the implemented workspace behaves correctly in specified scenarios and how quickly tiny shared updates propagate in a controlled local setup. Those are useful prerequisites, but they answer a different question from whether the product improves a team's work.
+The available work does not satisfy those conditions. The candidate workflow has since been implemented and exercised with a real provider, but there is no frozen meeting-note dataset or completed blinded scoring exercise. Consequently, this report makes no numerical claim about productivity, task-extraction accuracy, or superiority over existing products. The comparison informs design choices and future evaluation. The present evaluation instead asks whether the implemented workspace behaves correctly in specified scenarios and how quickly tiny shared updates propagate in a controlled local setup. Those are useful prerequisites, but they answer a different question from whether the product improves a team's work.
 
 ## 3. Preliminaries and System Concepts
 
@@ -110,11 +118,11 @@ Evidence is version-specific. A passing result on a repaired working tree cannot
 
 The functional core starts with registration, login, and logout. A logged-in participant can list accessible resources and create a document or board. The owner can invite an existing account by numeric identifier, choose editor or viewer access, change that role, and remove a member. The owner cannot be demoted or removed through membership operations. These restrictions preserve an administrator; ownership transfer is outside the interface and should not be implied by the role selector.
 
-Inside a document, participants use headings, lists, quotations, inline formatting, and collaborative editing. The editor relies on Tiptap rather than a custom text engine. Markdown-style input rules are convenience interactions, not complete Markdown import/export fidelity. Selected synchronization and refresh checks pass, but all formatting combinations, input methods, and browser accessibility paths were not exhaustively evaluated. Remote cursors remain absent, so the broader collaboration story is only partially satisfied.
+Inside a document, participants use headings, lists, quotations, inline formatting, and collaborative editing. The editor relies on Tiptap rather than a custom text engine. Markdown-style input rules are convenience interactions, not complete Markdown import/export fidelity. Selected synchronization and refresh checks pass, but all formatting combinations, input methods, and browser accessibility paths were not exhaustively evaluated. Remote carets and selections were added on 22 November and pass selected multi-session checks. Physical input methods and the complete collaboration acceptance scope remain unverified.
 
 Inside a board, participants create, edit, move, and delete cards, and create, rename, and delete columns. Card editing supports title, description, assignee text, and due date. The assignee field does not create an account assignment or send notifications. Movement is available by drag interaction and a menu alternative. Empty boards and zero-column boards remain empty after reload rather than being reseeded with demonstration content. Deleting a nonempty column requires confirmation because its currently assigned cards are removed as well.
 
-The original AI requirements go further: stream a preview, allow cancellation, insert only after confirmation, model an authorized virtual collaborator, and derive task candidates with source links. Backend actions and streaming infrastructure exist, but the frontend and end-to-end task pipeline do not. The backlog marks those stories partial or unimplemented. Deferring provider credentials at the user's request does not convert missing interaction logic into a completed feature, nor does it justify making real model calls during this phase.
+The original AI requirements go further: stream a preview, allow cancellation, insert only after confirmation, model an authorized virtual collaborator, and derive task candidates with source links. The frontend now supports streaming preview, cancellation, explicit confirmation, candidate review, and import into the Yjs board with a document link. The real-provider chain was verified on 29 November. A separate restricted AI identity, immutable source-passage references, and a user-value study remain open; a document link alone is not a frozen citation.
 
 ### 4.2 Nonfunctional requirements and alternatives
 
@@ -129,16 +137,16 @@ Maintainability and reproducibility are additional concerns. The repository sepa
 | Area | Current acceptance evidence | Remaining boundary |
 | --- | --- | --- |
 | Accounts and resources | Real registration, login, listing, creation, logout | Full input audit; production account policy |
-| Text collaboration | Two-client content and refresh scenarios | Remote cursors; broad IME and browser matrix |
+| Text collaboration | Content, remote carets, selections and refresh | Physical IME and broad browser matrix |
 | Cards and columns | CRUD, movement, empty states, selected concurrency | Arbitrary concurrent business invariants |
 | Membership | Owner controls, viewer/nonmember probes, live changes | Ownership transfer; search; all timing races |
 | Storage | Fresh-reader recovery after normal restart | Crash, disk failure, coordinated backup |
 | Performance | 1,200 local measured propagations | Multi-device, DOM, long-document workloads |
-| AI assistance | Backend source only | UI, candidates, confirmation, sources, value study |
+| AI assistance | Preview, confirmation and source-document task import | Restricted identity, frozen source passage, value study |
 
-Acceptance is scenario-based. There is no defensible overall completion percentage derived from story counts, commit counts, or passing assertions. Stories differ in size, and some contain multiple unfulfilled conditions. The relevant question is whether a claim has an implementation and an observation that matches it. A broad “real-time collaboration complete” label would conceal the missing cursor feature and performance limits; a qualified content-collaboration claim is more informative.
+Acceptance is scenario-based. There is no defensible overall completion percentage derived from story counts, commit counts, or passing assertions. Stories differ in size, and some contain multiple unfulfilled conditions. The relevant question is whether a claim has an implementation and an observation that matches it. A broad “real-time collaboration complete” label would conceal the remaining input-method, deployment, and performance limits; a qualified content-collaboration claim is more informative.
 
-Course acceptance includes process and communication requirements. Three sprint structures, weekly records, alternatives and rationale, testing, a seven-minute presentation, and a substantial report are not interchangeable with code. Original attendance, actual burndown values, member reflections, and contribution explanations must come from participants or contemporaneous records. This draft organizes available material and identifies gaps. It cannot retrospectively manufacture the social process that the course expects teams to demonstrate.
+Course acceptance includes process and communication requirements. Three sprint structures, weekly records, alternatives and rationale, testing, the updated five-minute presentation, and a substantial report are not interchangeable with code. Original attendance, actual burndown values, member reflections, and contribution explanations must come from participants or contemporaneous records. This draft organizes available material and identifies gaps. It cannot retrospectively manufacture the social process that the course expects teams to demonstrate.
 
 ## 5. Architecture and Design Rationale
 
@@ -146,7 +154,7 @@ Course acceptance includes process and communication requirements. Three sprint 
 
 The browser application is built with Vue and TypeScript. It provides authentication pages, a resource list, a workspace with resource tabs, the rich-text editor, and the board. REST requests go to Spring Boot for accounts, resource metadata, and membership. Collaborative document updates go to Hocuspocus over WebSocket. Before granting access, the collaboration service asks the business backend to evaluate the user token against the requested resource. The backend remains the policy authority instead of duplicating member tables and token interpretation in the Node service.
 
-This division follows the delivered team modules while making their contracts explicit. The business backend owns password and session decisions as well as resource membership. The collaboration service owns update exchange and document snapshots. The browser owns interaction state and renders the current role, but cannot authorize itself. An external model gateway is present in the backend source yet outside the demonstrated route. Keeping that dependency inactive allows the implemented workspace to run without obtaining or testing a provider key.
+This division follows the delivered team modules while making their contracts explicit. The business backend owns password and session decisions as well as resource membership. The collaboration service owns update exchange and document snapshots. The browser owns interaction state and renders the current role, but cannot authorize itself. The backend model gateway supports Chat Completions and Responses, including streaming previews. Ordinary collaboration starts without provider credentials. Real assistance requires a configured backend provider; browser clients receive neither its key nor local Codex configuration.
 
 The separation introduces failure boundaries. A frontend may load while the business service is unavailable, and a valid account may fail to join if collaboration cannot reach authorization. Metadata and content can be unavailable independently. Error presentation should therefore identify the affected action rather than collapse every failure into “login failed.” Existing API error mapping and connection messages improve that distinction. A future operational deployment would additionally need health checks and service monitoring; a successful local startup is not a substitute for those controls.
 
@@ -252,13 +260,13 @@ The documentation includes earlier personal weekly records, a team work log, ris
 
 The burndown directory contains an ideal plan and a checkpoint structure, but actual remaining-work measurements are incomplete. Blank values mean unknown, not zero remaining work. No actual Sprint 2, Sprint 3, or overall completion curve is invented to make the figures look finished. A valid burn chart would need a stated unit, an initial scope, dated observations, and a rule for scope changes. Members should supply original records if they exist; otherwise the submission should explain the missing evidence rather than draw a smooth fictional curve.
 
-Attribution follows traceable outputs. Wu Lingyun is confirmed as `wly`; Xiao Renyuan's student number is confirmed as 72610884; four student numbers are known. Han Wenjian's and Zhu Mendi's numbers remain pending. The mapping from `Capybaza` to Zhu Mendi remains unconfirmed and is not filled by assumption. Relative contributions require a shared explanation across implementation, testing, documentation, review, and coordination. The report therefore leaves percentages and personal reflections to the members instead of presenting generated statements as their own views.
+Attribution follows traceable outputs. Wu Lingyun is confirmed as `wly`. All six student numbers are now supplied, including Han Wenjian (72611010) and Zhu Mendi (72610208), confirmed on 29 November. The mapping from `Capybaza` to Zhu Mendi remains unconfirmed and is not filled by assumption. Relative contributions require a shared explanation across implementation, testing, documentation, review, and coordination. The report therefore leaves percentages and personal reflections to the members instead of presenting generated statements as their own views.
 
 ### 7.4 Coding-agent use and review status
 
 The repository's coding-agent contract calls for bounded tasks, repository context, tests, rationale, and a reviewable pull request. It also reserves ownership for the team: an owner must read the diff, challenge the output, and accept, revise, or reject it. The current assistance was authorized to advance the documented gaps, integrate updates, repair behavior, and prepare evidence and delivery materials. It did not authorize bypassing the contract's human review requirement by declaring automatic test success to be acceptance.
 
-The work is therefore packaged on `codex/submission-ready-20261121`, with a review-request draft and explicit limitations. A branch and a draft description are not an already-created or approved pull request. No review comment, owner acceptance, or remote CI result is fabricated. The proposed owner should inspect authorization timing, board deletion rules, credential handling, and evidence correspondence, and record real objections or changes. The agent-assistance log captures what was delegated and produced, while the final decision to merge and submit remains with the team.
+The current work is prepared on `codex/team-integration-20261127`, building on `codex/submission-ready-20261121`, with a review-request draft and explicit limitations. A branch and a draft description are not an already-created or approved pull request. No review comment, owner acceptance, or remote CI result is fabricated. The proposed owner should inspect authorization timing, board deletion rules, credential handling, and evidence correspondence, and record real objections or changes. The agent-assistance log captures what was delegated and produced, while the final decision to merge and submit remains with the team.
 
 ## 8. Evaluation Methodology
 
@@ -268,7 +276,7 @@ Evaluation asks whether the implemented local increment supports specified workf
 
 The recorded machine runs Windows 11, version 10.0.26100, with an Intel i7-11800H, sixteen logical processors, and approximately 15.79 GB of memory. The JavaScript runtime is Node 24.21.0; Java and Maven are JDK 17 and Maven 3.9.9. Browser checks use Edge 157.0.4341.60 through Chromium automation. The business service for audit runs separately on port 18080 with H2 data. Test collaboration services use isolated SQLite files and separate ports. The tests do not use the user's ordinary application database.
 
-No external model was invoked. Docker, MySQL deployment, public networking, and multi-device scenarios were not executed. The environment is sufficient to observe the implemented local behavior, but it is a favorable setting for network delay and operational reliability. Another machine may produce different latency values or installation issues. The scripts and evidence preserve enough detail to repeat the method, while the interpretation remains bounded by these conditions and by the workloads selected.
+No external model was invoked in the historical 21 November evaluation described in this section. The separate 29 November real-provider checks appear in Section 9.7. Docker, MySQL deployment, public networking, and multi-device scenarios were not executed. The environment is sufficient to observe the implemented local behavior, but it is a favorable setting for network delay and operational reliability. Another machine may produce different latency values or installation issues. The scripts and evidence preserve enough detail to repeat the method, while the interpretation remains bounded by these conditions and by the workloads selected.
 
 ### 8.2 Build and data-layer checks
 
@@ -276,7 +284,7 @@ Frontend type checking and the production build pass. The build transforms 233 m
 
 The Node test runner reports nine passing entries and no failures. Eight are explicit tests; one is an older discovered test module. Internal assertions inside that module are not counted again as independent runner tests. Data-level checks are useful for board projections and selected concurrent transformations because they can construct stale references without relying on difficult browser timing. Their scope remains selected transformations, not exhaustive model checking. The report uses the runner's actual accounting rather than adding nested assertion counts to enlarge the result.
 
-Maven packaging succeeds and compiles fifty-three source files. Its output states that there are no tests to run: no JUnit suite is present. Runtime REST and WebSocket probes exercise the packaged backend in integration, but they do not change that fact. Describing the build as a passing backend unit-test suite would be misleading. Adding service-level unit tests for membership and token lifecycle remains a useful next step, especially where integration probes currently cover only a few representative inputs.
+At the 21 November baseline, Maven packaging succeeded and compiled fifty-three source files. That historical output stated there were no tests to run; it must not be presented as a passing unit-test suite. Subsequent member work and gateway changes supply the 63-test suite reported in Section 9.7, including permission, JWT lifecycle, todo extraction, and provider contract tests. Runtime REST and WebSocket probes complement these unit checks. Broader membership race and deployment coverage remain useful future work.
 
 ### 8.3 Browser integration method
 
@@ -383,6 +391,28 @@ Maven ran at c57057b; 7d291a8 changes regression ports and verification wiring w
 
 The independent Provider appends plain text using the triggering owner's token, rather than a separate constrained AI identity. Server SyncStatus acknowledges application and does not establish SQLite flush. Cancellation after application cannot promise rollback. Revocation during generation, actual concurrent 409 behavior, crash recovery, physical IME, a second human participant, real-model quality, and remote CI are not verified in this batch. D's relational doc_task endpoints and the Yjs board remain separate stores without automatic transfer. Member approval and final owner acceptance remain pending.
 
+### 9.7 Current regression and provider integration on 29 November
+
+The current candidate is the working tree on HEAD `693f2b40ebd2f69ff633ae55d75a746fda4a3c9c`, not an already committed release. The new regression ran the packaged backend with disposable H2 data, a randomly generated test JWT secret, separate collaboration stores, and no real-provider variables. It used Edge 158 and the existing local Node and Java tools. The reproducible entry point is `python scripts/verify-submission.py` after packaging the backend and installing frontend dependencies. The raw JSON and source manifest distinguish these results from prior evidence. [Current evidence](../05-evaluation/evidence/2026-11-29-submission/README.md)
+
+| Check on the 29 November working tree | Result |
+| --- | --- |
+| Backend package and JUnit | 63 passed; no failures, errors or skips |
+| Gateway subset within JUnit | 20 passed, including stalled bodies, partial stalled streams and cancellation |
+| Python API launcher | 5 passed without real model calls |
+| Frontend Node / peer state | 19 / 3 passed; separate text helpers also passed |
+| Frontend types and production build | Passed; large-chunk warning retained |
+| Board browser and REST | 35 passed |
+| Editor, API and simulated AI | 32 passed |
+| Independent authorization probes | 20 passed |
+| Two-session concurrency | Card uniqueness and document merge persisted after refresh; zero latency samples |
+
+These categories overlap and are not summed into independent samples. No new performance result is inferred from the concurrency-only run. The gateway adds a total streaming deadline and a cancellation signal checked by a watchdog. Once the server detects cancellation, it closes the upstream body rather than waiting indefinitely for a newline. Browser disconnection detection can lag; the total deadline remains the fallback. Partial output is a preview and a stalled stream is reported as an error, not as a complete successful answer.
+
+A separate earlier run on 29 November used the active local provider, lingsuan.top with gpt-6.1-sol through Responses. Four successful project requests supported five checks: a summary response, cancellation without either document changing, explicit append confirmation synchronizing to the peer and surviving refresh, creation of three source-linked board cards, and no uncaught page errors. A preliminary connectivity probe and unsuccessful integration attempts are retained separately. This was a functional demonstration, not a model-quality experiment. The latest timeout change was checked with local deterministic servers rather than repeating paid requests. [Real-provider evidence](../05-evaluation/evidence/2026-11-29-codex-api/README.md)
+
+Provider credentials are read locally and passed only to the backend child process. They are absent from frontend storage, launch arguments, public reports, and source packages. The launcher tests examine selection, proxy handling, temporary environment injection, and safe errors. This design reuses an existing local configuration without distributing it to teammates. Another machine must configure its own provider or use the credential-free collaboration workflow. The archive includes source and reproducible commands, not private accounts or runtime databases.
+
 ## 10. Discussion and Threats to Validity
 
 ### 10.1 Correctness beyond library guarantees
@@ -417,9 +447,9 @@ Generated prose creates a related ownership issue. An assistant can organize fac
 
 ### 11.1 Product priorities
 
-The B/D/E/F integration is locally verified on 7d291a8; the immediate priority is member review and the remaining human acceptance work. The 22 November editor increment includes remote carets and selections. Final-candidate checks should cover room isolation and connection teardown, plus keyboard and physical input-method behavior. The automated composition checks are limited to synthetic events.
+The B/D/E/F integration was locally verified on 7d291a8 and the current working tree was regressed on 29 November; the immediate priority is member review and the remaining human acceptance work. The 22 November editor increment includes remote carets and selections. Final-candidate checks should cover room isolation and connection teardown, plus keyboard and physical input-method behavior. The automated composition checks are limited to synthetic events.
 
-The editor and AI increment exercises preview, cancellation, user-confirmed edits, and task import with a document link using a simulated provider. Frozen source-passage or version references remain an open requirement if the team selects that acceptance scope. The independent Provider is integrated and tested with a model stub. It still needs a constrained identity or an agreed scope decision, generation-time revocation and real concurrency checks, persistence evidence, and validation with the intended model when credentials are requested.
+The editor and AI increment exercises preview, cancellation, user-confirmed edits, and task import with a document link using a simulated provider. Frozen source-passage or version references remain an open requirement if the team selects that acceptance scope. The independent Provider is integrated and tested with a model stub. The real model has separately validated the human-confirmed preview and task-import route. The direct-write peer still needs a constrained identity or an agreed scope decision, generation-time revocation and concurrency checks, and persistence evidence.
 
 At the historical F test revision, the other member branches contained changes outside that tree. B's `72dc74b` updates backend APIs and repairs build and contract issues, and `ae8e2f2` records the security report and defense material. D's `8e05679` and `88409fc` add task-extraction and permission-event paths. D's records for `759c02b` report 43 passing tests and successful Maven packaging. E's branch contains a virtual-peer write path at `42eed22`. These B/D/E changes are now included with F a52e4ca in the locally tested 27 November integration; the earlier individual results retain their original scope. Remaining acceptance requires member review and the boundaries listed in Section 9.6, including a decision on relational tasks versus the Yjs board. [B commit](https://gitee.com/Fenr1X/city-udg-software-engineering-project-team15/commit/72dc74b) · [D commit](https://gitee.com/Fenr1X/city-udg-software-engineering-project-team15/commit/759c02b) · [E commit](https://gitee.com/Fenr1X/city-udg-software-engineering-project-team15/commit/42eed22)
 
@@ -429,13 +459,15 @@ Storage and operational work should define what “saved” means, coordinate ba
 
 A broader synchronization experiment should vary data size, simultaneous writers, network delay, and service load, and should measure browser-rendered completion separately from protocol receipt. Reporting warm-up, timeouts, sample counts, and distributions should remain mandatory. A multi-device run would remove the shared-event-loop assumption, though it would require careful clock or round-trip measurement design. Fault experiments should include authorization delay, service restart, and interrupted storage, each with a clear expected outcome rather than a vague resilience label.
 
-EVAL-01 should follow only after the assisted workflow exists. The group should freeze representative notes, establish a reference task set with independent human judgement, and pilot the scoring rubric. Participants should perform both baseline and assisted tasks with ordering effects considered. Time should include reading, reviewing, correcting, and resolving missing fields. Accuracy, omissions, duplicates, and source correctness should be reported alongside completion time. Until then, the report can justify the experiment but cannot honestly predict its result or declare the original value proposition validated.
+The assisted workflow is now available for EVAL-01, but the experiment has not been performed. The group should freeze representative notes, establish a reference task set with independent human judgement, and pilot the scoring rubric. Participants should perform both baseline and assisted tasks with ordering effects considered. Time should include reading, reviewing, correcting, and resolving missing fields. Accuracy, omissions, duplicates, and source correctness should be reported alongside completion time. Until then, the report can justify the experiment but cannot honestly predict its result or declare the original value proposition validated.
 
 ### 11.3 Course materials and human review
 
-The local package contains report and presentation drafts, a recording script, and test artifacts. The presentation allocates 420 seconds. Rehearsal and recording remain to be confirmed. The team confirmed Gitee as its assignment repository. The course brief specifies GitHub and a later instructor announcement permitting Gitee has yet to be verified. Xiao Renyuan will manage the final integration and coursework submission.
+The delivery candidate contains the updated report source, IEEEtran journal-format PDF and build instructions, an editable presentation and offline PDF, bilingual notes, a timed demonstration guide, regression artifacts, and a clean source archive. The latest presentation allocates 300 seconds, followed by the announced two minutes of questions and one minute for changeover. The presentation is on 1 December, 09:30–12:20 in AC5-515; the group's exact slot remains in the email attachment. Human rehearsal and recording have not occurred.
 
-For the 21 November report export, approximately ten thousand body words were counted with a documented method that excludes tables, references, and personal reflection sections. This check is distinct from compliance with the official journal template. The HTML/PDF and word-count artifacts remain 21 November historical exports and need regeneration against this updated manuscript. The final submission should be checked in the required IEEE template. The members should supply missing student numbers, biographies, reflections, actual process evidence, and contribution explanations. Missing original data should remain acknowledged if it cannot be recovered; it should not be backfilled as if observed.
+The representative confirmed the final deadline as 1 December 2026, with Canvas or email as the submission channel. No exact cutoff time or destination address has been supplied. Gitee is the team's actual repository; whether it satisfies the brief's GitHub requirement remains for the instructor to confirm. All six student numbers are now recorded. The Git identity Capybaza still lacks a confirmed real-name mapping. No external upload, email, main-branch merge, or team acceptance is implied by building the package.
+
+The current word-count artifact measures approximately ten thousand body words, excluding tables, references, front matter, and individual statements, with a 150-word abstract. The PDF is generated with the unmodified IEEEtran class and the Computer Society journal option. The template build and visual inspection are distinct from instructor acceptance. Original meeting records and measured burndown values are unavailable. Individual reflections and relative contributions still require members' own input and agreement. If those materials cannot be recovered, the limitations must remain visible in the submission.
 
 The review branch is intended to make the final decision concrete. An owner should read the implementation and evidence, request changes where necessary, and record a real acceptance decision through the repository's review process. The remote workflow must run in a compatible host before remote CI success is reported. Only after those steps should the team decide what to merge and submit. Keeping review separate from preparation protects both technical quality and the members' ability to explain the work as their own responsibility.
 
@@ -443,9 +475,10 @@ The review branch is intended to make the final decision concrete. An owner shou
 
 DevCollab now has a runnable integrated local foundation combining real accounts, resources, collaborative text, a shared board, and resource membership. The most significant repair addresses stale authorization on established collaboration connections through awaited message checks, idle rechecks, and a latched frontend response. Card and column operations include concrete safeguards for stale drafts and references, while the supported startup and verification paths make the result easier to inspect and reproduce.
 
-The available evidence is substantial within its scope: successful builds, nine Node runner entries, thirty-four browser checks, twenty permission assertions, and twelve hundred controlled marker propagations with no timeouts. These observations support the selected local workflows and a narrow synchronization target. They do not establish universal security, production performance, crash durability, or an improvement in team productivity. The report preserves those boundaries and retains the earlier failure evidence so that the repaired result can be assessed honestly.
+The latest working-tree checks passed 63 backend tests, 19 frontend Node entries, 3 peer-state tests, 35 board checks, 32 editor/API/AI checks, and 20 independent authorization probes. The two-session concurrency entry also passed without collecting performance samples. Four earlier real-provider requests validated the human-confirmed assistance route. Historical performance experiments remain attached to their own revisions and loopback workloads. These results establish selected local integration behavior, not production capacity, universal security, crash durability, extraction accuracy, or productivity gains.
 
-The later editor and board evidence extends the local demonstration to collaboration awareness, assisted candidate review with a simulated provider, and the cases in Sections 9.5–9.6. The integrated functional checks passed locally; model quality, user value, human acceptance, and remote CI remain open. The course submission also requires member confirmation of their statements, original process evidence where available, a team review decision, and verification of the presentation and formal report format.
+The course delivery candidate includes matching report exports, presentation materials, reproducible scripts, and a source package. Original process data, individual statements, human rehearsal, team approval, and remote CI are still unresolved. Their status is retained explicitly so a reviewer can distinguish delivered implementation from unperformed evaluation and decisions that belong to the team.
+
 
 ## References
 
@@ -458,13 +491,16 @@ The later editor and board evidence extends the local demonstration to collabora
 7. Team 15. [Contribution record](../04-process/contributions.md), [team chronology](../04-process/team-work-log.md), and [agent assistance](../04-process/agent-assistance.md).
 8. Team 15. [22 November editor and AI addendum](member-c-addendum-2026-11-22.md) and [24 November F test report](../05-evaluation/evidence/2026-11-24-member-f/README.md).
 
+9. Team 15. [29 November submission regression](../05-evaluation/evidence/2026-11-29-submission/README.md) and [real-provider integration](../05-evaluation/evidence/2026-11-29-codex-api/README.md).
+10. Michael Shell. [IEEEtran class and journal templates](https://www.michaelshell.org/tex/ieeetran/), version 1.8b; [CTAN distribution](https://ctan.org/pkg/ieeetran).
+
 ## Appendix A. Member Statements Awaiting Confirmation
 
 | Member | Biography | Personal reflection | Relative contribution and rationale |
 | --- | --- | --- | --- |
 | 吴凌云 | Pending member input | Pending member input | Pending group confirmation |
 | 韩文健 | Pending member input | Pending member input | Pending group confirmation |
-| 肖人元 | Pending member input | Pending member input | Pending group confirmation |
+| 肖人元 | Draft A.2 below | Personal response pending | Draft evidence; group confirmation pending |
 | 孙瑞延 | Pending member input | Pending member input | Pending group confirmation |
 | 朱门第 | Pending member input | Pending member input | Pending group confirmation |
 | 温尔轩 | Draft below | Draft below, pending personal approval | See individual contribution below |
@@ -481,6 +517,10 @@ Each statement should identify an actual responsibility, a linked output, a deci
 
 I wrote the initial team test plan, the interim test records, and the final test report. I also compiled my weekly records and wrote the section of the team evaluation covering Kanban and collaboration tests. The test documentation includes manual acceptance steps, commands to reproduce the runs, screenshots, and raw results. The board implementation and earlier tests are recorded in `00cb80d`, `2be8f18`, `1979050`, and `1eae8ed`. The later acceptance and CI changes are in `9a8532f` and `26a875f`. [F verification evidence](../05-evaluation/evidence/2026-11-24-member-f/README.md)
 
+### A.2 Xiao Renyuan's contribution draft
+
+Xiao Renyuan (72610884, member C) works on rich-text editing, AI interaction, frontend integration, and delivery preparation. Repository evidence includes the editor and AI increment, integration repairs, local startup scripts, and the current verification and reporting materials. These changes build on the account, business-service, CRDT, gateway, and board work supplied by other members; they are not claimed as an independently authored whole system. Coding-agent assistance is disclosed in the contract and assistance log. A linked personal-material draft lists decisions the member must explain and review. The authentic first-person reflection, time records, owner approval, and any relative contribution percentage remain for the member and team to supply. [C personal-material draft](member-c-personal-draft.md)
+
 ## Appendix B. Process Evidence Still Required
 
-Actual sprint and overall burndown observations, original weekly meeting records and attendance, authentic review outcomes, and final owner acceptance have not been supplied. Existing plans and retrospective summaries must not be relabelled as those observations. See the [burndown notes](../04-process/burndown/README.md) and [submission status](submission-status-2026-11-21.md) for the current gaps. Earlier frontend-stage materials are preserved in the archive and are historical, not the current integration report.
+Actual sprint and overall burndown observations, original weekly meeting records and attendance, authentic review outcomes, and final owner acceptance have not been supplied. Existing plans and retrospective summaries must not be relabelled as those observations. See the [burndown notes](../04-process/burndown/README.md) and [current submission status](submission-readiness-2026-11-29.md) for the gaps. Earlier frontend-stage materials are preserved in the archive and are historical, not the current integration report.

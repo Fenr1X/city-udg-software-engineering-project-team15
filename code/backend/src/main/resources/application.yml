@@ -37,3 +37,7 @@ llm:
   api-key: ${LLM_API_KEY:}
   model: ${LLM_MODEL:gpt-4o-mini}
   timeout-seconds: ${LLM_TIMEOUT_SECONDS:60}
+  wire-api: ${LLM_WIRE_API:chat_completions}
+  reasoning-effort: ${LLM_REASONING_EFFORT:}
+  http-headers-json: "${LLM_HTTP_HEADERS_JSON:{}}"
+  proxy-url: ${LLM_PROXY_URL:}
