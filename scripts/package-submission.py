@@ -171,7 +171,8 @@ def main():
     (out/(archive_path.name+'.sha256')).write_text(sha(archive_path.read_bytes())+'  '+archive_path.name+'\n', encoding='ascii')
     deliverables = ROOT/'docs/06-deliverables'
     for name in ['final-report.pdf', 'presentation-2026-12-01.pptx',
-                 'presentation-2026-12-01.pdf', 'demo-runbook-2026-12-01.md']:
+                 'presentation-2026-12-01.pdf', 'presentation-2026-12-01.md',
+                 'presenter-cues-2026-12-01.html', 'demo-runbook-2026-12-01.md']:
         shutil.copy2(deliverables/name, out/name)
     (out/'先读我.txt').write_text(
         'Team 15 本地提交候选 / 2026-11-29\n'
@@ -180,6 +181,9 @@ def main():
         '最新集成版本在默认分支codex/team-integration-20261127；原有分支历史已保留，未合并main。\n'
         '报告首页正式队名仍待确认；现有历史不保证覆盖每周，ZIP不含.git，不能代替远程历史。\n'
         '请先打开报告和PPT核对。ZIP解压后的DevCollab-Team15为项目根目录，\n'
+        'PPT十页含中英演讲者备注；前五页主展示、后五页隐藏备用，PDF保留十页。\n'
+        'presentation-2026-12-01.md为双语讲稿；presenter-cues-2026-12-01.html为离线大字提词页。\n'
+        '中英选一种讲；大字提词页只供讲者看，计时不会控制PPT。完整相对链接请在解压目录中使用。\n'
         '完整材料入口：docs/06-deliverables/SUBMISSION-README.md。\n'
         '需要的人工工作：六人真实反思/贡献确认、原始过程和实际燃尽、owner评审/远程检查、按所选功能计时彩排；其他通知要求时再录屏。\n'
         '源码不包含API密钥、演示账号、数据库、依赖或本机工具。接收者应按README准备环境。\n'

@@ -11,8 +11,13 @@ $presentation = $null
 try {
     $application = New-Object -ComObject PowerPoint.Application
     $presentation = $application.Presentations.Open($inputPath, -1, 0, 0)
-    # ppSaveAsPDF = 32; SaveAs avoids optional-argument COM binding differences.
+    # Unhide only the read-only in-memory copy so PDF always includes backups.
+    # The PPTX on disk retains its hidden-slide flags. ppSaveAsPDF = 32.
+    foreach ($slide in $presentation.Slides) {
+        $slide.SlideShowTransition.Hidden = 0
+    }
     $presentation.SaveAs($outputPath, 32)
+    $presentation.Saved = -1
     Write-Output "Exported: $outputPath"
 } finally {
     if ($null -ne $presentation) {

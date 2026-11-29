@@ -152,9 +152,15 @@ def main():
     }
     slides_pdf, slide_texts = render(OUT/'presentation-2026-12-01.pdf', 'presentation-2026-12-01', 2, 620, True)
     prs = Presentation(OUT/'presentation-2026-12-01.pptx')
-    bounds, notes_count = [], 0
+    bounds, notes_count, hidden_slides, cue_errors = [], 0, [], []
+    cue_source = json.loads((OUT/'presentation-cues-2026-12-01.json').read_text(encoding='utf-8'))
     for n, slide in enumerate(prs.slides, 1):
         notes = slide.notes_slide.notes_text_frame.text
+        if slide._element.get('show') in ('0', 'false'):
+            hidden_slides.append(n)
+        for beat in cue_source['slides'][n-1]['beats']:
+            if any(beat[field] not in notes for field in ('english', 'chinese', 'action')):
+                cue_errors.append({'slide': n, 'clock': beat['clock']})
         if re.search(r'[\u3400-\u9fff]', notes) and re.search(r'[A-Za-z]{3,}', notes):
             notes_count += 1
         for shape in slide.shapes:
@@ -179,21 +185,24 @@ def main():
           and report['pages'] == report['nonemptyTextPages'] and report['replacementGlyphs'] == 0
           and all(first_page_fields[name] for name in ('groupNumber', 'projectTitle', 'allMemberNamesAndStudentIds'))
           and slides_pdf['pages'] == slides_pdf['nonemptyTextPages'] == len(prs.slides) == 10
-          and notes_count == 10 and all(p['errors'] == 0 for p in powershell))
+          and notes_count == 10 and hidden_slides == [6, 7, 8, 9, 10] and not cue_errors
+          and all(p['errors'] == 0 for p in powershell))
     stamp = datetime.now(timezone.utc).isoformat()
     artifacts = [record(OUT/name) for name in ['final-report.md','final-report.html','final-report.pdf',
                  'word-count.json','ieee/final-report.tex','presentation-2026-12-01.pptx',
                  'presentation-2026-12-01.pdf','presentation-2026-12-01.md','demo-runbook-2026-12-01.md',
+                 'presentation-cues-2026-12-01.json','presenter-cues-2026-12-01.html',
                  'submission-notice-2026-11-29.md']]
-    presentation = {'checkedAt': stamp, 'result': 'PASS' if not bounds and notes_count == 10 and slides_pdf['pages'] == 10 else 'FAIL',
+    presentation = {'checkedAt': stamp, 'result': 'PASS' if not bounds and notes_count == 10 and slides_pdf['pages'] == 10 and hidden_slides == [6,7,8,9,10] and not cue_errors else 'FAIL',
                     'slides': len(prs.slides), 'notesWithChineseAndEnglish': notes_count, 'mainSeconds': 300,
+                    'hiddenBackupSlides': hidden_slides, 'cueSourceMismatches': cue_errors,
                     'pdfPages': slides_pdf['pages'], 'nonemptyPdfTextPages': slides_pdf['nonemptyTextPages'],
                     'outOfBoundsShapes': bounds, 'backendTests': {'tests': 63,'failures':0,'errors':0,'skipped':0},
                     'defaultPortDemoEvidence': {'date':'2026-11-27','checksPassed':13,'uncaughtPageErrors':0},
                     'realProviderEvidence': {'date':'2026-11-29, earlier batch','successfulProjectRequests':4,'checks':5,
                                              'finalGatewayChangesRetestedWithRealProvider':False},
                     'humanRehearsal':'Not performed', 'visualReview':'Agent inspected both contact sheets; no obvious clipping found. Human layout review remains pending.',
-                    'artifacts':[a for a in artifacts if Path(a['file']).name.startswith(('presentation-', 'demo-runbook-'))]}
+                    'artifacts':[a for a in artifacts if Path(a['file']).name.startswith(('presentation-', 'presenter-cues-', 'demo-runbook-'))]}
     (VALID/'presentation-2026-12-01-validation.json').write_text(json.dumps(presentation,indent=2,ensure_ascii=False)+'\n',encoding='utf-8')
     result = {'checkedAt':stamp,'status':'PASS' if ok else 'FAIL','baseCommit':subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip(),
               'workingTree':True,'report':dict(report,bodyWords=counts['bodyWords'],abstractWords=counts['abstractWords']),

@@ -1,7 +1,7 @@
 {
-  "checkedAt": "2026-11-29T10:14:03.712252+00:00",
+  "checkedAt": "2026-11-29T11:25:47.220974+00:00",
   "status": "PASS",
-  "baseCommit": "9851e7b94869131aae0747e707847bdbd102203c",
+  "baseCommit": "73910f7f1083edfdefd43f46ee2f31c8abda2579",
   "workingTree": true,
   "report": {
     "pages": 17,
@@ -44,7 +44,7 @@
   },
   "markdown": {
     "filesChecked": 100,
-    "localLinksChecked": 608,
+    "localLinksChecked": 619,
     "missingLinks": [],
     "scope": "Package inventory: local file/directory must exist and be included; fenced code, anchors and remote URLs omitted"
   },
@@ -75,11 +75,11 @@
   "texWarnings": "Underfull boxes and font shape substitutions; no overfull/missing character errors when texIssues is empty.",
   "gitDiffCheck": {
     "exitCode": 0,
-    "output": "warning: in the working copy of 'docs/06-deliverables/SUBMISSION-README.md', LF will be replaced by CRLF the next time Git touches it\nwarning: in the working copy of 'docs/06-deliverables/submission-notice-2026-11-29.md', LF will be replaced by CRLF the next time Git touches it\nwarning: in the working copy of 'docs/06-deliverables/submission-readiness-2026-11-29.md', LF will be replaced by CRLF the next time Git touches it\nwarning: in the working copy of 'docs/06-deliverables/submission-review-request-2026-11-29.md', LF will be replaced by CRLF the next time Git touches it\nwarning: in the working copy of 'scripts/package-submission.py', LF will be replaced by CRLF the next time Git touches it\nwarning: in the working copy of 'scripts/validate-deliverables.py', LF will be replaced by CRLF the next time Git touches it\n"
+    "output": "warning: in the working copy of 'docs/06-deliverables/SUBMISSION-README.md', LF will be replaced by CRLF the next time Git touches it\nwarning: in the working copy of 'docs/06-deliverables/submission-review-request-2026-11-29.md', LF will be replaced by CRLF the next time Git touches it\nwarning: in the working copy of 'scripts/build-presentation.py', LF will be replaced by CRLF the next time Git touches it\nwarning: in the working copy of 'scripts/export-presentation.ps1', LF will be replaced by CRLF the next time Git touches it\nwarning: in the working copy of 'scripts/package-submission.py', LF will be replaced by CRLF the next time Git touches it\nwarning: in the working copy of 'scripts/validate-deliverables.py', LF will be replaced by CRLF the next time Git touches it\n"
   },
   "secretScan": {
     "status": "PASS",
-    "filesChecked": 404,
+    "filesChecked": 409,
     "activeSavedTokenCompared": true,
     "officeXmlAndPdfTextInspected": true,
     "rules": [
@@ -123,25 +123,37 @@
     },
     {
       "file": "docs/06-deliverables/presentation-2026-12-01.pptx",
-      "bytes": 177473,
-      "sha256": "bf60d0fdaf2a3d7a2f07165b76ef8783522ecc1f92bad0047b602f26623e9825"
+      "bytes": 186011,
+      "sha256": "ca7c655366fd092191b3459e09e5be6a9624b49297ec7e8eddb9af48e9f57961"
     },
     {
       "file": "docs/06-deliverables/presentation-2026-12-01.pdf",
-      "bytes": 212152,
-      "sha256": "fe31bd83995aa568f1bda0e08b068ad3ee2505615abab212fb18385cefc1731e"
+      "bytes": 227787,
+      "sha256": "1e0abd10f5abd59a5cc4c9ab439a534c925025440f973af5c749f2b852d2c269"
     },
     {
       "file": "docs/06-deliverables/presentation-2026-12-01.md",
-      "bytes": 11443,
-      "sha256": "0b0188aaec946b625d1afe2b8cae9d1164b4a29e8af3fab4923d61ffecc1dab2",
-      "sha256Utf8LF": "5e3406b43e37a4a009cb40a8944546ce04eae5cd6d62f16b3ad2c3d50a7dc8bc"
+      "bytes": 22791,
+      "sha256": "49f775f4c7762803f86bab87f60f5ae83f3b47f207b2b93d8c9a514add29297f",
+      "sha256Utf8LF": "467e9aff50e6d59f8b92fedd52df290a17a7c7719e12e508e755c1630350ebf3"
     },
     {
       "file": "docs/06-deliverables/demo-runbook-2026-12-01.md",
-      "bytes": 12278,
-      "sha256": "b39129134f6fb492f23c700509807772b54f9e27308474109377ed3b7c1bb58d",
-      "sha256Utf8LF": "368c4e8c93e964bdb3c5185e749a4cadc137cbd770e28fdd15a3370434972431"
+      "bytes": 13260,
+      "sha256": "bd06158f434f09ebcba0eb33ce9e618df3521412cafdc2f1facdb2bdaa20f0cb",
+      "sha256Utf8LF": "a899508d5f9bfc0869c965a1ca555538761ef12396634c5d41635087d1e905ca"
+    },
+    {
+      "file": "docs/06-deliverables/presentation-cues-2026-12-01.json",
+      "bytes": 19163,
+      "sha256": "3201e69ae1eccbf006ebf950d9b9c561c7d720bfada6c57bf8c5aa0b87d87254",
+      "sha256Utf8LF": "3201e69ae1eccbf006ebf950d9b9c561c7d720bfada6c57bf8c5aa0b87d87254"
+    },
+    {
+      "file": "docs/06-deliverables/presenter-cues-2026-12-01.html",
+      "bytes": 28394,
+      "sha256": "8cab86aecd8ef68ff01fdfc87ef832a15d453a1861e1c29df01ed5b5df8f9575",
+      "sha256Utf8LF": "a406b2b077c2c59fe1a6933d95e73f1197f38090ce07d1e7e42be8fbfb6f1f5e"
     },
     {
       "file": "docs/06-deliverables/submission-notice-2026-11-29.md",

@@ -10,7 +10,7 @@
 | --- | --- | --- |
 | 最终报告 | [PDF](final-report.pdf)、[Markdown 源稿](final-report.md)、[HTML](final-report.html) | IEEEtran Computer Society journal 双栏；摘要 150 词，正文 11,122 词，计数口径见 [JSON](word-count.json)；约一万词要求的最终接受情况由教师判断 |
 | 报告排版源 | [TeX 与许可说明](ieee/README.md) | 保留官方 IEEEtran 类和许可，不表示 IEEE 或教师已批准 |
-| 展示材料 | [PPTX](presentation-2026-12-01.pptx)、[PDF](presentation-2026-12-01.pdf)、[口播备注](presentation-2026-12-01.md) | 10 页，前 5 页主展示、后 5 页备用，主流程 300 秒；截图来自 11/27，验证数更新至 11/29 |
+| 展示材料 | [PPTX](presentation-2026-12-01.pptx)、[PDF](presentation-2026-12-01.pdf)、[双语演讲者提词](presentation-2026-12-01.md)、[离线大字提词页](presenter-cues-2026-12-01.html) | 10 页均内嵌中英备注；前 5 页主展示共 300 秒、后 5 页在PPT中隐藏备用，PDF保留全部；提词附时间、操作和转场，截图来自 11/27 |
 | 演示流程 | [本地启动、操作与故障备用](demo-runbook-2026-12-01.md) | 两个独立会话展示文档、看板与权限；AI 为可选段落 |
 | 源码与启动 | [项目 README](../../README.md)、[启动脚本](../../scripts/start-local.ps1) | Windows 本地路径；新机器需安装 Node、JDK 17、Maven，使用 Codex 配置时另需 Python 3.11+；包中不带依赖或凭据 |
 | GitHub、PR与远程CI | [发布记录](github-publication-2026-11-29.md)、[草稿PR #1](https://github.com/Fenr1X/city-udg-software-engineering-project-team15/pull/1) | 默认集成分支，保留原始作者/日期；9851e7b的启动器、前端和集成三项远程检查通过，真人批准待完成 |

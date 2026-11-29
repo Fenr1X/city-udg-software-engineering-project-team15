@@ -1,6 +1,6 @@
 {
-  "createdAt": "2026-11-29T10:14:03.712252+00:00",
-  "baseCommit": "9851e7b94869131aae0747e707847bdbd102203c",
+  "createdAt": "2026-11-29T11:25:47.220974+00:00",
+  "baseCommit": "73910f7f1083edfdefd43f46ee2f31c8abda2579",
   "workingTree": true,
   "hashMethod": "Raw SHA-256; sha256Utf8LF also supplied for UTF-8 text with CRLF normalized to LF.",
   "note": "Snapshot assembled after tests. Product/runtime files correspond to the tested working tree. Later test-harness changes only read archive version metadata; their Git/manifest/unversioned paths were checked separately. Delivery scripts were checked separately. Earlier API evidence has its own manifest.",
@@ -1059,9 +1059,9 @@
   "deliveryScriptsSnapshot": [
     {
       "file": "scripts/build-presentation.py",
-      "bytes": 23475,
-      "sha256": "004bceece8b9d699472686eee9f4d996a8304d18c244fd9fb55ada4d07149043",
-      "sha256Utf8LF": "004bceece8b9d699472686eee9f4d996a8304d18c244fd9fb55ada4d07149043"
+      "bytes": 26670,
+      "sha256": "8be3de957679b411d843ab1f484c6985d84ba9f155bbca46a4885f0678358e82",
+      "sha256Utf8LF": "8be3de957679b411d843ab1f484c6985d84ba9f155bbca46a4885f0678358e82"
     },
     {
       "file": "scripts/build-report.py",
@@ -1071,15 +1071,15 @@
     },
     {
       "file": "scripts/export-presentation.ps1",
-      "bytes": 1067,
-      "sha256": "6ad4af9aa30f7cc2b66beb7f3ae009df7a5514b16013a29b98aba8cc455ebb65",
-      "sha256Utf8LF": "6ad4af9aa30f7cc2b66beb7f3ae009df7a5514b16013a29b98aba8cc455ebb65"
+      "bytes": 1266,
+      "sha256": "ce1e7e4039c3bdb3a05763b9d495013e6b6ef838dbe39e49ea152498f2bab3d1",
+      "sha256Utf8LF": "ce1e7e4039c3bdb3a05763b9d495013e6b6ef838dbe39e49ea152498f2bab3d1"
     },
     {
       "file": "scripts/package-submission.py",
-      "bytes": 10134,
-      "sha256": "cf48b9babd6ae67d7736e676adb9ef4a8911114289d2c48ff7bec503477bba07",
-      "sha256Utf8LF": "cf48b9babd6ae67d7736e676adb9ef4a8911114289d2c48ff7bec503477bba07"
+      "bytes": 10580,
+      "sha256": "27b42cff1180721f5bc2917c34734d8cb822dafd9f0d996ad217291d9061f1bb",
+      "sha256Utf8LF": "27b42cff1180721f5bc2917c34734d8cb822dafd9f0d996ad217291d9061f1bb"
     },
     {
       "file": "scripts/security-tests.ps1",
@@ -1095,9 +1095,9 @@
     },
     {
       "file": "scripts/validate-deliverables.py",
-      "bytes": 14884,
-      "sha256": "1828864a84c4a6a9c112b6fb767bc74e97374841d5f714e39b512df510a5db6c",
-      "sha256Utf8LF": "1828864a84c4a6a9c112b6fb767bc74e97374841d5f714e39b512df510a5db6c"
+      "bytes": 15649,
+      "sha256": "99bad097c4e0526f699559d163ecffc59029b41ab68046a53eebf1c4711c2321",
+      "sha256Utf8LF": "99bad097c4e0526f699559d163ecffc59029b41ab68046a53eebf1c4711c2321"
     },
     {
       "file": "scripts/verify-local.ps1",

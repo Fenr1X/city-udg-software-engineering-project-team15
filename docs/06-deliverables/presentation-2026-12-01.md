@@ -1,180 +1,371 @@
-# 12月1日展示讲稿与幻灯片说明
+# 12月1日展示：中英双语演讲者提词
 
-准备日期：2026-11-27；内容更新：2026-11-29。英文幻灯片，内置中文讲稿、英文口播和操作备注。两种口播任选一种，不重复翻译。
+更新：2026-11-29。前5页主展示共300秒，后5页隐藏备用。中英口播任选一种，不逐句重复翻译；方括号时间和操作说明不朗读。
 
-**最新通知：2026-12-01（周二）09:30–12:20，AC5-515；每组5分钟展示与演示、2分钟问答、1分钟换场。** 本组具体时段仍须查邮件附件；本材料不推断发言语言或全员发言要求。
+**展示安排：2026-12-01（周二）09:30–12:20，AC5-515；5分钟展示与演示＋2分钟问答＋1分钟换场。** 本组时段仍需查邮件附件，语言及全员发言要求未明确。
 
-默认只展示第1–5页，共300秒；第6–10页为问答/故障时的离线备份，不自动播放。
+[可编辑PPTX（已内嵌全部提词）](presentation-2026-12-01.pptx) · [主屏PDF](presentation-2026-12-01.pdf) · [离线大字提词页](presenter-cues-2026-12-01.html) · [详细演示流程](demo-runbook-2026-12-01.md)
 
-[可编辑PPTX](presentation-2026-12-01.pptx) · [离线PDF](presentation-2026-12-01.pdf) · [详细演示流程](demo-runbook-2026-12-01.md)
+## 怎样打开演讲者模式
 
-## 第1页：Problem and objective
+1. 用桌面版PowerPoint打开PPTX，在“幻灯片放映”勾选“使用演讲者视图”。投影使用扩展桌面；投影显示幻灯片，电脑显示备注和下一页。上台前核对屏幕方向。
+2. 按F5从头开始，或Shift+F5从当前页开始。放映中可右键选择“显示演讲者视图”；单屏可在放映中尝试Alt+F5，具体取决于PowerPoint版本。
+3. 如备注被折叠，在编辑视图点底部“备注”；演讲者视图中可调备注字号和滚动。PDF只导出主屏，不含演讲者提词。
+4. 演示应用时可把大字提词页留在讲者屏幕或第二台设备，选择中文/English/双语；它不会控制PPT，也不会访问项目账号或API。只在大字提词页有焦点时，方向键切页；空格暂停/继续计时。
+5. PPT第6–10页隐藏，正常放映只走1–5页；需要备用时，在PPT放映中输入6/7/8/9/10再回车。解释后输入4或5回车，继续主流程或问答。PDF仍保留全部10页。
 
-时间：00:00–00:30（30秒）
+## 五分钟速记
 
-**英文口播**
+| 页 | 累计时间 | 关键词 |
+| --- | --- | --- |
+| 1 | 00:00–00:30 | 问题：分散 → 一个工作区 |
+| 2 | 00:30–01:15 | 两条路径：协作状态 / 业务权限 |
+| 3 | 01:15–03:30 | 文档35秒 → 看板75秒 → 看板降权25秒 |
+| 4 | 03:30–04:30 | 63 / 35 / 32 / 20；证据范围与下一步评估 |
+| 5 | 04:30–05:00 | 共享讨论 → 跟踪行动 → 控制修改；Questions |
 
-Small software teams often discuss work in one place, keep notes in another, and track tasks somewhere else. DevCollab brings shared editing, a collaborative task board, and resource permissions into one workspace. Today we will show the integrated local prototype, then explain what our evaluation supports and what remains open.
+应用演示超过10秒仍未恢复，使用第6–8页离线截图并说明日期；备用解释替代原演示时间，不延长五分钟。AI只作问答备用。
 
-**中文口播**
+## 第1页：问题与目标 / Problem and objective
 
-小型软件团队常把讨论、会议纪要和任务放在不同工具里，信息容易脱节。DevCollab 把共享文档、团队看板和资源权限放进同一个工作区。今天展示可运行的本地原型，并说明评估结果及尚未完成的边界。
+**时间：00:00–00:30 · 30秒 / 30 seconds**
 
-**操作备注**
+速记：Scattered work → one workspace / 信息分散 → 同一工作区
 
-打开第1页；不要现场注册或介绍全部需求。30秒切到第2页。英文与中文二选一讲，不要重复翻译。
+### English cues
 
-## 第2页：Design and team contribution
+**[00:00]** Good morning. We are Team 15, and our project is DevCollab, a shared workspace for small software teams.
 
-时间：00:30–01:15（45秒）
+**[00:10]** The problem is fragmentation: decisions stay in notes, tasks live elsewhere, and access changes as people join or leave.
 
-**英文口播**
+**[00:22]** We bring shared editing, task tracking and access control together. Here is how we built that workflow.
 
-The frontend uses Vue, Tiptap and Yjs. Shared edits travel through Hocuspocus and are stored in SQLite. Spring Boot handles accounts, resources and membership; the local profile stores this metadata in H2. The work was divided across workspace, security, editor integration, backend APIs, CRDT and AI-peer support, and board evaluation. We retained original author attribution when integrating the modules. The demo uses this integrated branch.
+### 中文提词
 
-**中文口播**
+**[00:00]** 大家上午好，我们是第15组。我们的项目是 DevCollab，一个面向小型软件团队的共享工作区。
 
-前端使用 Vue、Tiptap 和 Yjs；文档与看板的共享修改经过 Hocuspocus，并存入 SQLite。Spring Boot 负责账号、资源和成员权限，本机业务数据使用 H2。团队分别完成工作区、安全、编辑器集成、业务接口、CRDT 与 AI peer、看板测试等模块；整合时保留了原作者记录。
+**[00:10]** 我们想解决的是信息分散：决定留在纪要里，任务放在别处，成员变化时还要重新管理权限。
 
-**操作备注**
+**[00:22]** 所以我们把共享编辑、任务跟踪和权限控制放在一起。接下来介绍它的实现。
 
-沿上方协作数据通道、下方业务权限通道各指一次。贡献按现有证据说明；Capybaza 与 E 的实名映射仍待确认，不临场编造。当前使用 H2/SQLite，本次没有验证 MySQL/Compose。
+### 操作提示（不朗读）
 
-## 第3页：Live demonstration
+- **00:00** 停一拍，看向听众；介绍产品名，不把产品名当作已确认的正式队名。
+- **00:10** 依次指向三张问题卡；不逐字念卡片。
+- **00:22** 00:30切第2页；转场句与下一页连起来讲。
 
-时间：01:15–03:30（135秒）
+提醒：
 
-**英文口播**
+- 英文或中文任选一种讲；时间表不包含逐句翻译。
+- 已预登录，不在五分钟内注册或输入密码。
 
-We are using two independent signed-in sessions. First, I add a decision to the document. The peer receives it and adds a follow-up; we can also see the remote caret. Now I create a task with an owner and due date. The peer edits it, and I move it to Done. A refresh retains the board state. Finally, the owner changes the peer to viewer. The existing session stops accepting writes, and a refresh confirms read-only access.
+## 第2页：架构与团队整合 / Architecture and integration
 
-**中文口播**
+**时间：00:30–01:15 · 45秒 / 45 seconds**
 
-这里是两个独立登录的会话。我先在文档中补一条决定，对方收到后再补一句，远端光标也能看到。随后创建一张有负责人和日期的卡片，由对方编辑，再移入 Done。刷新后内容和位置保留。最后把协作者降为只读，已有连接停止编辑，刷新后仍是只读。
+速记：Shared state + business permissions / 协作状态 + 业务权限
 
-**操作备注**
+### English cues
 
-1:15–1:50 文档35秒；1:50–3:05 看板75秒；3:05–3:30 降权25秒。已预登录，不展示密码。两个普通标签页共享 localStorage，必须使用独立会话。新增临时卡→改标题→拖到Done→刷新→确认删除临时卡；已有三张种子卡保留。降权最后做，不要求现场恢复。拖动卡住则“编辑→所属列”完成同一任务；单步故障超过10秒切备份截图并说明。
+**[00:30]** There are two paths. On top, Vue and Tiptap use Yjs for shared state. Hocuspocus synchronizes changes over WebSocket, with SQLite for storage.
 
-## 第4页：Evaluation and limits
+**[00:47]** Below, Spring Boot handles accounts, resources and membership. This local profile stores that business data in H2.
 
-时间：03:30–04:30（60秒）
+**[01:00]** The six workstreams cover workspace, security, editor integration, APIs, CRDT and AI-peer support, and board evaluation. We integrated them while retaining author history. Now, the workflow in action.
 
-**英文口播**
+### 中文提词
 
-On 29 November, 63 backend tests, 35 board checks, 32 editor, API and AI checks, and 20 permission checks passed. These categories overlap. Two-session concurrent editing also converged after reload. The 13 default-stack demo checks are from 27 November. Separately, four real-provider project requests passed five integration checks on 29 November. The 32-check suite uses a model stub. These results support the integration paths; they do not establish model quality, time savings, cross-device latency, production load or crash durability.
+**[00:30]** 架构可以分成两条路径。上方是协作状态：Vue 和 Tiptap 使用 Yjs，经 Hocuspocus 同步，存储使用 SQLite。
 
-**中文口播**
+**[00:47]** 下方是业务与权限：Spring Boot 负责账号、资源和成员关系，本地配置使用 H2 存储这些数据。
 
-11月29日本地回归通过后端63项、看板35项、编辑器/API/AI32项和权限20项，双端并发刷新后也收敛，类别交叉不能相加。13项默认栈演示检查来自11月27日。同日另有4次真实供应商请求完成5项链路检查；32项套件使用模型桩。它们证明接入链路，尚未证明模型质量、节时、跨设备性能或崩溃恢复。
+**[01:00]** 六条工作线覆盖工作区、安全、编辑器集成、业务接口、CRDT 与 AI peer、看板评估。整合保留了原作者历史。下面看实际操作。
 
-**操作备注**
+### 操作提示（不朗读）
 
-当前63/35/32/20与双端并发是11/29未提交工作区实测；19项前端和3项peer另有记录。13项默认端口证据及界面截图保留11/27日期。4次真实项目调用属于11/29稍早API批次，随后增加3项流式限时/取消测试达到63；没有对最终代码再次付费调用。不要相加当独立样本，不引用历史毫秒数作为当前跨设备性能。
+- **00:30** 从左到右指上方三块；无需解释所有库。
+- **00:47** 指下方业务路径。文档/看板协作状态与账号元数据是两条路径。
+- **01:00** 01:15切第3页并进入应用。C负责编辑器与集成；Capybaza实名映射未确认，不能直接归给E。
 
-## 第5页：Takeaway and next steps
+提醒：
 
-时间：04:30–05:00（30秒）
+- 本次证据使用Windows本机H2/SQLite；不声称已验证MySQL、Compose或跨设备部署。
+- 团队身份详见贡献台账；不按提交次数编造贡献比例。
 
-**英文口播**
+## 第3页：现场演示 / Live demonstration
 
-The result is a working local loop from shared discussion to visible tasks, with enforced access roles. The core demo is ready on this machine. The report and presentation have been updated for the first of December. Human rehearsal, member review and missing process records remain open. We also need a real evaluation before claiming AI benefits. Thank you. We are ready for questions.
+**时间：01:15–03:30 · 135秒 / 135 seconds**
 
-**中文口播**
+速记：Edit 35s → cards 75s → board access 25s / 文档 → 看板 → 看板权限
 
-目前已经形成共享讨论、任务跟踪和资源权限的本地闭环，这台电脑可以演示核心流程。报告和展示材料已按12月1日提交更新；仍需真人彩排、成员评审及缺少的过程记录。如果宣称AI收益，还需要真实评估。谢谢，下面欢迎提问。
+### English cues
 
-**操作备注**
+**[01:15–01:50]** These are two independent signed-in sessions. I add a decision; the peer receives it and adds a follow-up. Both views show the shared text and remote caret.
 
-05:00结束主展示。Q&A仅在被问到时进入第6–10页。剩余2分钟问答、1分钟换场属于通知安排，不计入5分钟。
+**[01:50–02:10]** Next, I create a task with an owner and a due date. It appears in the peer's board.
 
-## 第6页：Shared document · captured local UI
+**[02:10–02:25]** The peer can update the same card, and the owner sees the new title.
 
-时间：备用，不进入5分钟默认流程
+**[02:25–02:40]** I move the card to Done. The status changes in both sessions.
 
-**英文口播**
+**[02:40–02:50]** After a refresh, this card and its column are retained.
 
-This is a captured local verification screen from 27 November, not a live view. It records the state used to prepare the presentation.
+**[02:50–03:05]** Finally, I delete the temporary card. It disappears from the peer's board too.
 
-**中文口播**
+**[03:05–03:30]** The owner now changes this board member to viewer. The existing session becomes read-only, including after a refresh. Let us look at the evidence behind these results.
 
-这是11月27日的本地验证截图，用来说明已验证的界面和状态；当前展示的是离线备份。
+### 中文提词
 
-**操作备注**
+**[01:15–01:50]** 这里是两个独立登录的会话。我先补一条决定，对方收到后再补一句。两边都能看到共享内容和远端光标。
 
-现场失败超过10秒时使用；明确告诉老师这是11/27的实测截图，不能称为当前实时连接或录像。可打开原始PNG放大。
+**[01:50–02:10]** 接着创建一张带负责人和截止日期的任务卡，协作者的看板也会出现它。
 
-## 第7页：Task board · captured local UI
+**[02:10–02:25]** 协作者修改同一张卡片，所有者也能看到更新后的标题。
 
-时间：备用，不进入5分钟默认流程
+**[02:25–02:40]** 我把卡片移动到 Done，两边的任务状态都会更新。
 
-**英文口播**
+**[02:40–02:50]** 刷新后，这张卡片及其所在列仍然保留。
 
-This is a captured local verification screen from 27 November, not a live view. It records the state used to prepare the presentation.
+**[02:50–03:05]** 最后删除临时卡片，协作者一侧也会同步消失。
 
-**中文口播**
+**[03:05–03:30]** 现在把这张看板的协作者改为只读。已有会话停止编辑，刷新后仍是只读。接下来介绍验证结果。
 
-这是11月27日的本地验证截图，用来说明已验证的界面和状态；当前展示的是离线备份。
+### 操作提示（不朗读）
 
-**操作备注**
+- **01:15–01:50** 切应用。所有者输入“决定：发布前完成验收。”；协作者输入“补充：由C整理验收结果。”；回所有者指远端光标。
+- **01:50–02:10** To Do→新增卡片：标题“现场演示任务”，说明“这是一张演示卡片”，负责人“肖人元”，日期2026-12-01；创建。
+- **02:10–02:25** 协作者点编辑→标题改“现场演示任务（已编辑）”、说明改“由协作者更新”→保存；回所有者。
+- **02:25–02:40** 拖右上角手柄到Done；拖动不顺则编辑→所属列→Done，继续。
+- **02:40–02:50** Ctrl+R，等“已同步”，确认卡片仍在Done；只说明观察到的刷新保留。
+- **02:50–03:05** 删除→确认删除；保留三张原有种子卡，不删除列。
+- **03:05–03:30** 所有者回顶部→成员→协作者改只读；切协作者确认写操作禁用并刷新。03:30回PPT直接进第4页。
 
-现场失败超过10秒时使用；明确告诉老师这是11/27的实测截图，不能称为当前实时连接或录像。可打开原始PNG放大。
+提醒：
 
-## 第8页：Permission change · captured local UI
+- 操作时停顿，让听众看结果；不要持续念所有按钮。两个普通标签页共享登录，需InPrivate或独立浏览器配置文件。
+- 本页讲解和操作合计135秒；不额外叠加AI展示。看板降权不等于文档降权。
+- 单步异常处理超过10秒：说“我切换到准备时的验证截图 / I will switch to our recorded verification screenshots.”，文档跳6、看板跳7、权限跳8；解释后回4。
+- 故障备用占用当前演示时段，不额外延长五分钟；不要现场排查密钥或清空数据。
 
-时间：备用，不进入5分钟默认流程
+## 第4页：验证与边界 / Evaluation and limits
 
-**英文口播**
+**时间：03:30–04:30 · 60秒 / 60 seconds**
 
-This is a captured local verification screen from 27 November, not a live view. It records the state used to prepare the presentation.
+速记：Observed behavior → traceable checks → remaining evaluation / 行为 → 证据 → 边界
 
-**中文口播**
+### English cues
 
-这是11月27日的本地验证截图，用来说明已验证的界面和状态；当前展示的是离线备份。
+**[03:30]** Our local regression on 29 November passed 63 backend tests, 35 board checks, 32 editor, API and AI checks, and 20 permission checks. These categories overlap; they are not one combined sample.
 
-**操作备注**
+**[03:50]** The checks cover shared editing, card changes, refresh retention and role changes. Earlier real-provider testing used four project requests for five integration checks. The published candidate also passed all three CI jobs at commit 73910f7.
 
-现场失败超过10秒时使用；明确告诉老师这是11/27的实测截图，不能称为当前实时连接或录像。可打开原始PNG放大。
+**[04:12]** This supports the tested integration paths. AI quality and time savings still need evaluation, as do cross-device performance and crash recovery. Those are our next validation steps.
 
-## 第9页：AI scope
+### 中文提词
 
-时间：仅问答使用
+**[03:30]** 11月29日的本地回归通过了63项后端、35项看板、32项编辑器/API/AI和20项权限检查。类别有交叉，不能相加当成独立样本。
 
-**英文口播**
+**[03:50]** 检查覆盖共享编辑、卡片操作、刷新保留和权限变化。较早的真实API批次用4次请求完成5项链路检查；已发布候选73910f7的三项CI也全部通过。
 
-Four real-provider project requests passed five checks on 29 November: summary, preview cancellation, confirmed append with peer reload, and source-linked task import. Virtual peer direct-write remains supported by stub evidence. We have not measured real provider quality or benefits. The peer reuses the owner token; REST tasks and the shared board remain separate.
+**[04:12]** 这些结果支持已测试的集成链路。AI质量与节时效果、跨设备性能和崩溃恢复仍需进一步评估，也是下一步验证重点。
 
-**中文口播**
+### 操作提示（不朗读）
 
-11月29日4次真实项目请求完成摘要、取消、确认后双端同步刷新和带来源任务导入等5项检查；虚拟peer直接写入仍为模拟证据。真实质量、提效和独立受限身份尚未验收，REST待办与Yjs看板没有自动互通。
+- **03:30** 指四组数字，不把所有检查数量相加。32项使用模型桩。
+- **03:50** 指覆盖范围及GitHub/CI条。CI为记录中73910f7版本的通过结果，不声称PPT本轮改动已经再次运行CI。
+- **04:12** 04:30切第5页；剩余边界用一句话讲清，不再展开技术问答。
 
-**操作备注**
+提醒：
 
-本机已接入现有供应商，不投影凭据。可选AI展示用30秒替换看板时间，不额外叠加；网络超过10秒转11/29真实截图。若问提效、准确率或独立机器人身份，按本页边界回答。
+- 11/29产品回归基于693f2b4之后的工作树；已随9851e7b发布。不是本轮PPT编辑后重跑产品全套。
+- 13项默认栈演示及备用截图保留11/27日期。4次真实请求属11/29较早API批次；最终流式限时/取消修复用桩回归，未再次付费验证。
+- 不把历史同机毫秒数说成跨设备表现；刷新成功不等于断电/崩溃耐久性。
 
-## 第10页：Questions and evidence
+## 第5页：成果与下一步 / Takeaway and next steps
 
-时间：仅问答使用
+**时间：04:30–05:00 · 30秒 / 30 seconds**
 
-**英文口播**
+速记：Discuss → track → control / 共享讨论 → 跟踪行动 → 控制修改
 
-Yjs supports convergence of shared client state. Authorization is enforced by backend membership checks and collaboration rechecks. Role change has detection latency and in-flight timing boundaries. A successful refresh does not establish crash durability, and a synchronization acknowledgement is not a database flush.
+### English cues
 
-**中文口播**
+**[04:30]** DevCollab connects three practical needs: discuss together, track the next action, and control who can change it. The integrated local prototype supports that workflow.
 
-Yjs负责客户端共享状态的收敛，权限由业务接口和协同服务重新校验。撤权存在检测与在途时序边界，刷新成功不等于崩溃恢复，也不能把同步确认当作数据库落盘。
+**[04:46]** Our next step is broader validation of usability, AI benefits and durability. Source code, history and evidence are available on GitHub. Thank you. We welcome your questions.
 
-**操作备注**
+### 中文提词
 
-证据目录和原始JSON均随仓库交付。历史性能实验如被问起，只能说11/21同机回环标记实验，不能说当前跨设备/DOM延迟。
+**[04:30]** DevCollab 把三个实际需求串在一起：共同讨论、跟踪下一步行动，以及控制谁能修改。目前本地集成原型已支持这条工作流。
+
+**[04:46]** 下一步重点验证可用性、AI收益和持久化边界。源码、历史和证据已经放在 GitHub。谢谢，欢迎提问。
+
+### 操作提示（不朗读）
+
+- **04:30** 指三行总结；不要在结尾再启动演示。
+- **04:46** 05:00停讲，留在本页。链接可点击，但不在正式五分钟内等待网页加载。
+
+提醒：
+
+- 后5页已设置为隐藏备用，正常翻页会在第5页后结束主展示。问答需要时输入页码并回车跳转：6文档、7看板、8权限、9 AI、10技术。
+- 本组有2分钟问答、1分钟换场；不计入主展示300秒。真人计时结果仍待实际记录。
+
+## 第6页：文档离线备用 / Offline document evidence
+
+**时间：备用 / Backup · 替代文档演示，不追加用时**
+
+速记：Shared text + remote caret / 共享内容 + 远端光标
+
+### English cues
+
+**[说明来源 / Disclose]** This is a local verification screenshot captured on 27 November. I am using it as an offline fallback.
+
+**[指出结果 / Point]** The shared document contains the follow-up from the peer, and the remote caret identifies the other editing session. Our recorded checks verified edits in both directions.
+
+### 中文提词
+
+**[说明来源 / Disclose]** 这是11月27日本地验证时保存的截图，现在作为离线备用说明。
+
+**[指出结果 / Point]** 文档里包含协作者补充的内容，远端光标标出另一个编辑会话。归档检查验证了双向修改。
+
+### 操作提示（不朗读）
+
+- **说明来源 / Disclose** 先说明日期和离线性质，不把截图说成现场连接或视频。
+- **指出结果 / Point** 指协作者补充和有名字的远端光标；这是验证截图，不是并排双窗口录像。文档备用结束后进入看板，或按剩余时间回4。
+
+提醒：
+
+- 截图路径：docs/05-evaluation/evidence/2026-11-27-presentation/document.png。
+- 如被问离线编辑能力：这里只是离线展示材料，不据此宣称应用已完成离线编辑验收。
+
+## 第7页：看板离线备用 / Offline board evidence
+
+**时间：备用 / Backup · 替代看板演示，不追加用时**
+
+速记：Card fields + three columns / 卡片字段 + 三列状态
+
+### English cues
+
+**[说明来源 / Disclose]** This board screen was captured during local verification on 27 November. It is a saved image.
+
+**[指出结果 / Point]** Cards show an owner and a due date, with edit, delete and move controls. The three seed cards remain here because the temporary demonstration card was removed after the recorded checks.
+
+### 中文提词
+
+**[说明来源 / Disclose]** 这是11月27日本地验证时保存的看板界面，当前展示的是截图。
+
+**[指出结果 / Point]** 卡片包含负责人、截止日期，以及编辑、删除和移动入口。这里保留了三张种子卡；临时演示卡在归档检查后已删除。
+
+### 操作提示（不朗读）
+
+- **说明来源 / Disclose** 说明来源；不把静态图中的列位置说成正在拖动。
+- **指出结果 / Point** 指字段、操作按钮和三列；增改删、拖动和刷新保留的过程证据见demo-check.json，不声称这张图本身证明完整过程。
+
+提醒：
+
+- 原图：docs/05-evaluation/evidence/2026-11-27-presentation/board.png。
+- 如问REST任务：它与Yjs看板是独立存储，不能把两类任务说成自动互通。按时间跳8或回4。
+
+## 第8页：权限离线备用 / Offline permission evidence
+
+**时间：备用 / Backup · 替代看板降权演示，不追加用时**
+
+速记：Owner changes role → peer read-only / 所有者改角色 → 协作者只读
+
+### English cues
+
+**[说明来源 / Disclose]** These are saved verification screens from 27 November. On the left, the owner changes the board member to viewer.
+
+**[指出结果 / Point]** On the right, the existing peer session is read-only. The recorded checks also cover refresh and denied write attempts. Authorization is checked by the services as well as reflected in the interface.
+
+### 中文提词
+
+**[说明来源 / Disclose]** 这两张图来自11月27日的验证。左边是所有者将看板协作者改为只读。
+
+**[指出结果 / Point]** 右边是已有协作者会话进入只读。归档检查还覆盖了刷新和写入被拒绝；权限由服务端检查，也会反映在界面上。
+
+### 操作提示（不朗读）
+
+- **说明来源 / Disclose** 指左图协作者角色，明确是看板这一资源的成员设置。
+- **指出结果 / Point** 指右图只读提示。问答可补充约1秒空闲复查及在途边界，不承诺零延迟撤权。解释后回第4页。
+
+提醒：
+
+- 原图：docs/05-evaluation/evidence/2026-11-27-presentation/members.png和readonly.png。
+- 该操作不等于文档同时降权，也不代表独立AI身份已完成验收。
+
+## 第9页：AI问答边界 / AI scope
+
+**时间：仅问答 / Q&A only**
+
+速记：Integration checked; usefulness unmeasured / 链路已检查，收益未评估
+
+### English cues
+
+**[是否真实接入 / Real API?]** Yes. On 29 November, four real-provider project requests completed five integration checks covering summary, preview cancellation, confirmed append with peer reload, and source-linked task import.
+
+**[效果与权限 / Benefits and access?]** We have not measured accuracy or time savings. The AI peer currently reuses the owner token, and its direct-write checks used a model stub. A separate restricted AI identity still needs validation.
+
+### 中文提词
+
+**[是否真实接入 / Real API?]** 已经真实接入。11月29日用4次项目请求完成5项检查，覆盖摘要、预览取消、确认追加后的双端刷新，以及带来源的任务导入。
+
+**[效果与权限 / Benefits and access?]** 目前没有准确率或节时结论。AI peer 仍复用所有者令牌，直接写入测试使用模型桩；独立受限的AI身份仍待验证。
+
+### 操作提示（不朗读）
+
+- **是否真实接入 / Real API?** 仅按提问回答；不在问答临时调用供应商或展示配置、凭据。
+- **效果与权限 / Benefits and access?** 真实API是较早批次，后续流式限时修复未再次付费调用。REST任务与Yjs看板仍为独立存储。
+
+提醒：
+
+- AI不加入本次默认五分钟演示；本页只供被问到时使用。
+- 证据：docs/05-evaluation/evidence/2026-11-29-codex-api/README.md。回答后输入5并回车回结束页。
+
+## 第10页：技术问答速查 / Technical questions
+
+**时间：仅问答 / Q&A only · 每问约15–20秒**
+
+速记：Yjs · server authorization · revoke timing · durability / 收敛 · 鉴权 · 撤权 · 持久化
+
+### English cues
+
+**[Why Yjs? / 为什么用Yjs？]** Yjs merges concurrent changes to shared state. We use it for document content and board state; the tested sessions converged after reload. This does not prove every possible conflict scenario.
+
+**[Where is access enforced? / 权限在哪里执行？]** Spring checks resource membership. The collaboration service also authorizes connections and rechecks permissions. Hiding an edit button alone is not the access boundary.
+
+**[How fast is revocation? / 撤权多久生效？]** There are per-message checks and roughly one-second idle rechecks. Detection and in-flight operations have timing boundaries, so we do not claim instant revocation.
+
+**[Does refresh prove durability? / 刷新是否证明耐久性？]** It proves the observed reload case. A synchronization acknowledgement is not a SQLite flush, and refresh retention does not establish crash recovery.
+
+### 中文提词
+
+**[Why Yjs? / 为什么用Yjs？]** Yjs 用来合并共享状态的并发修改。文档和看板都使用它，已测会话刷新后能够收敛；这不代表穷尽了所有冲突场景。
+
+**[Where is access enforced? / 权限在哪里执行？]** Spring 检查资源成员关系，协同服务还会对连接鉴权并复查权限。界面按钮只是权限状态的一种呈现。
+
+**[How fast is revocation? / 撤权多久生效？]** 目前有逐消息检查和约一秒的空闲复查。检测及在途操作存在时间边界，所以不承诺即时撤权。
+
+**[Does refresh prove durability? / 刷新是否证明耐久性？]** 它只证明观察到的刷新保留。同步确认不等于 SQLite 已落盘，刷新成功也不能证明崩溃恢复。
+
+### 操作提示（不朗读）
+
+- **Why Yjs? / 为什么用Yjs？** 只回答当前问题，不连续念四问。
+- **Where is access enforced? / 权限在哪里执行？** 可指第8页；按服务边界回答，不承诺所有竞态均消除。
+- **How fast is revocation? / 撤权多久生效？** 不要把约1秒说成跨设备实测延迟或严格上限。
+- **Does refresh prove durability? / 刷新是否证明耐久性？** 证据随仓库交付；回答结束输入5并回车，保持结束页。
+
+提醒：
+
+- 历史性能如被问起：仅能说11/21同机回环标记实验，不能说当前跨设备DOM延迟。
+- 公开仓库与现有历史已经发布；真人批准、个人反思和原始过程材料仍待实际完成，不以CI代替人工接受。
 
 ## 证据与版本
 
-- 11/29回归：[原始检查与哈希](../05-evaluation/evidence/2026-11-29-submission/README.md)。HEAD 693f2b4 + 工作区；后端63、前端19、peer3、启动器5、看板35、编辑器/API/模拟AI32、权限20，以及双端并发通过；本轮无新增付费调用或性能样本。
-- 真实AI：[11/29 API证据](../05-evaluation/evidence/2026-11-29-codex-api/README.md)，4次真实项目调用完成5项检查；随后新增流式限时/取消测试，没有重复付费验证。质量/节时仍未评估。
-- 默认端口演示：[11/27的13项检查](../05-evaluation/evidence/2026-11-27-presentation/demo-check.json)。截图均保留11/27实际日期。
-- [成员贡献与身份](../04-process/contributions.md)：B韩文健72611010，E朱门第72610208；Capybaza实名映射待确认，不直接归为朱门第。
-- 教师最终通知：12月1日23:59（北京时间UTC+8）前，每组一人向Canvas的Mini-project Report and Source Code上传一份PDF；首页须有GitHub链接及完整身份信息。见[通知核对](submission-notice-2026-11-29.md)。本组展示场次仍待查附件。
-- 没有录像、真人彩排或组员批准；本地脚本和导出成功不能替代这些记录。
+- [11/29本地回归与源文件哈希](../05-evaluation/evidence/2026-11-29-submission/README.md)：基于693f2b4之后的工作树，产品改动已随9851e7b发布。后端63、前端19、peer3、启动器5、看板35、编辑器/API/模型桩32、权限20及并发检查通过；类别交叉，不合计为独立样本。
+- [11/29较早真实API证据](../05-evaluation/evidence/2026-11-29-codex-api/README.md)：4次真实请求完成5项集成检查，后续流式限时/取消修复仅用桩回归。质量和节时未评估。
+- [11/27默认栈13项检查](../05-evaluation/evidence/2026-11-27-presentation/demo-check.json)：备用截图保留11/27实际日期。
+- [公开GitHub](https://github.com/Fenr1X/city-udg-software-engineering-project-team15)与[已记录的CI](https://github.com/Fenr1X/city-udg-software-engineering-project-team15/actions/runs/46251519065)：73910f7的launcher、frontend、integration三项通过；不是对后续PPT变更的CI结果。
+- [成员贡献台账](../04-process/contributions.md)：Capybaza实名映射未确认，不直接归给E。
+- 本轮只优化展示材料；未新增真实模型调用、人工评审批准或真人计时彩排。
 
-重建PPTX：`python scripts/build-presentation.py`（需要 python-pptx、Pillow）。PDF由本机PowerPoint另行导出。
+重建：编辑[presentation-cues-2026-12-01.json](presentation-cues-2026-12-01.json)和生成脚本，运行 `python scripts/build-presentation.py`；再运行 `powershell -NoProfile -ExecutionPolicy Bypass -File scripts/export-presentation.ps1` 导出PDF。手工直接修改PPT备注后再重建会被覆盖，请把要保留的提词同步回JSON源。
