@@ -39,6 +39,8 @@ powershell -NoProfile -ExecutionPolicy Bypass -File scripts/verify-local.ps1
 
 ## 交付入口
 
+本分支的英文答辩 PPTX 和七分钟讲稿是组员 F 准备的备选材料。课堂展示采用团队最终确定的版本。
+
 - [英文报告](docs/06-deliverables/final-report.md) · [英文答辩 PPTX](docs/06-deliverables/DevCollab_English_Defense_2026-11-27.pptx) · [11 月 27 日整合记录](docs/06-deliverables/team-integration-2026-11-27.md) · [文档索引](docs/README.md)
 - [W1–W12 工作记录](docs/04-process/weekly-records/team-weeks-01-12.md) · [评估结果](docs/05-evaluation/results.md) · [各版本验证范围](docs/05-evaluation/acceptance-status-2026-11-25.md)
 - [前端](code/frontend/README.md) · [后端](code/backend/README.md) · [协同服务](code/collab-server/README.md)
