@@ -12,20 +12,29 @@ Team15：吴凌云 72610720（A）、韩文健 72611010（B）、肖人元 72610
 
 ## 本地启动
 
-Windows 在仓库根目录执行：
+先准备 Node.js、JDK 17 和 Maven 3.9，并确保相应命令可用。本机验证使用 Node.js 24.21.0。脚本也可使用本机 `.local-tools/` 中的便携 JDK/Maven；这些工具不包含在仓库中，新电脑需自行安装或准备。
+
+在仓库根目录打开 PowerShell，执行：
 
 ```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -File scripts/start-local.ps1
+powershell -NoProfile -ExecutionPolicy Bypass `
+  -File .\scripts\start-local.ps1
 ```
 
-打开 **http://127.0.0.1:5173**，注册新账号后创建文档或看板。后端 8080、协同 WS 1234、AI peer HTTP 1235、前端 5173；数据/日志在忽略的 `.local-run/`。关闭启动终端后服务仍运行。
+等终端出现 `DevCollab is ready` 后，在浏览器打开 [DevCollab 本地页面](http://127.0.0.1:5173/)。地址为 `http://127.0.0.1:5173/`，注册并登录后即可创建文档或看板。
 
-需要 Node.js（本次 24.21.0）、JDK 17、Maven 3.9。脚本优先使用 `.local-tools/` 中本机便携工具，也支持 `JAVA_HOME`/`PATH`；便携工具不提交，其他机器需自行准备。首次自动安装缺失的 npm 依赖并打包；`-Install` 强制重装依赖，后端代码未变可用 `-SkipBuild`。脚本设置保守 JVM 内存默认值；可用 `MAVEN_OPTS` / `DEVCOLLAB_JAVA_OPTS` 覆盖。
+- 默认端口：前端 `5173`、后端 `8080`、协同 WebSocket `1234`、AI peer HTTP `1235`。
+- 数据与日志：保存在本机 `.local-run/`，该目录不提交到 Git。关闭启动终端后服务仍在后台运行；停止方式见下方命令。
+- 首次启动：自动安装缺失的 npm 依赖并打包后端，请等待启动完成。
+- 可选参数：`-Install` 强制重装 npm 依赖；后端代码未变时可加 `-SkipBuild` 跳过已有后端包的构建。
+
+JDK 支持通过 `JAVA_HOME` 或 `PATH` 查找，Maven 支持通过 `PATH` 查找。脚本设置了 JVM 内存默认值，可用 `MAVEN_OPTS` 和 `DEVCOLLAB_JAVA_OPTS` 覆盖。
 
 使用本机 Codex 的 API（另需 Python 3.11+），先停止已运行服务，再执行：
 
 ```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -File scripts/start-local.ps1 -UseCodexApi
+powershell -NoProfile -ExecutionPolicy Bypass `
+  -File .\scripts\start-local.ps1 -UseCodexApi
 # 仅检查脱敏配置，不调用模型
 python scripts/start-with-codex-api.py --check
 ```
@@ -38,9 +47,11 @@ python scripts/start-with-codex-api.py --check
 
 ```powershell
 # 仅停止该脚本记录且身份匹配的进程，保留数据
-powershell -NoProfile -ExecutionPolicy Bypass -File scripts/stop-local.ps1
+powershell -NoProfile -ExecutionPolicy Bypass `
+  -File .\scripts\stop-local.ps1
 # 基础类型、Node 测试及构建检查
-powershell -NoProfile -ExecutionPolicy Bypass -File scripts/verify-local.ps1
+powershell -NoProfile -ExecutionPolicy Bypass `
+  -File .\scripts\verify-local.ps1
 ```
 
 本地 `standalone` 采用 H2 文件库（账号/资源/成员）和 SQLite（Yjs 内容），不需要 MySQL。失效进程记录会归档，端口冲突会报错。MySQL/Compose 配置保留，本轮未运行验证。
