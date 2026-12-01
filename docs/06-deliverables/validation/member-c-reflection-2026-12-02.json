@@ -1,0 +1,40 @@
+{
+  "checkedAt": "2026-12-02T04:37:58.254079+08:00",
+  "status": "PASS",
+  "scope": "Independent Member C reflection supplement; existing report and PPT not regenerated.",
+  "member": {
+    "name": "Xiao Renyuan",
+    "studentId": "72610884",
+    "role": "C"
+  },
+  "source": "member-c-reflection-2026-12-02.md",
+  "proseWords": 663,
+  "pdfPages": 2,
+  "checks": {
+    "allProseParagraphsPresent": true,
+    "identityAndAssistanceDisclosurePresent": true,
+    "allTextWithinPageBounds": true,
+    "bothRenderedPagesVisuallyInspected": true,
+    "localMarkdownLinksChecked": 94,
+    "missingLocalMarkdownLinks": 0,
+    "existingReportPDFCopiesUnchanged": 3
+  },
+  "files": {
+    "member-c-reflection-2026-12-02.md": {
+      "sha256": "b322e807b1de275abcf86613875c90e4237d407158c9005abcb022c3ec4ae615",
+      "bytes": 4994
+    },
+    "member-c-reflection-2026-12-02.html": {
+      "sha256": "424b4a586145b7c95e337a1f49c6399f943bae76d2a5e9c73b789c66d4dae07c",
+      "bytes": 5628
+    },
+    "member-c-reflection-2026-12-02.pdf": {
+      "sha256": "f15cb0b60e6af225f1d6ab545b38c3c99bb243c49253f144e65e844b524a170b",
+      "bytes": 138908
+    }
+  },
+  "personalReview": "Prepared at the student's request with AI drafting assistance; no personal approval, signature or team contribution agreement is asserted.",
+  "publication": "Not checked by this local export; verify the actual GitHub commit separately.",
+  "canvas": "User reports the main report PDF has been submitted. This reflection has not been submitted to Canvas by the agent.",
+  "hashMethod": "SHA-256 of file bytes; new Markdown and HTML use UTF-8/LF."
+}

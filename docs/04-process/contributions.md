@@ -49,4 +49,4 @@ B的70b84d5作者日期10/29、提交者日期10/30，均保留。F的b975d04、
 
 ## 个人材料与确认
 
-报告附录A已按上述提交写全六人的工作简介和贡献说明。真实第一人称反思、本人学习体会、工时和最终认可仍由各人补充；当前没有会议出席/签认原件。[C个人草稿](../06-deliverables/member-c-personal-draft.md)、[C工作记录索引](weekly-records/README.md)保留，不重复计算重叠记录。[代理辅助披露](agent-assistance.md)与[团队台账](team-work-log.md)可追溯集成范围。
+报告附录A已按上述提交写全六人的工作简介和贡献说明。12/2按肖人元本人请求新增[C英文个人反思](../06-deliverables/member-c-reflection-2026-12-02.md)及[独立PDF](../06-deliverables/member-c-reflection-2026-12-02.pdf)，使用AI辅助起草，待本人通读确认；不替代个人批准或团队贡献协商。其他成员反思、未记录的工时和最终认可仍由各人补充；当前没有会议出席/签认原件。[11/22 C个人草稿](../06-deliverables/member-c-personal-draft.md)、[C工作记录索引](weekly-records/README.md)保留，不重复计算重叠记录。[代理辅助披露](agent-assistance.md)与[团队台账](team-work-log.md)可追溯集成范围。
