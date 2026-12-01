@@ -1,12 +1,14 @@
 # DevCollab — 软件开发团队协作空间
 
+> **2026-12-02待办：** [未完成事项、所需材料、建议分工与完成条件](docs/06-deliverables/remaining-work-2026-12-02.md) · [六人个人材料/确认模板](docs/06-deliverables/member-final-confirmation-template.md)。原12/1截止已过，实际Canvas提交状态需核对回执；GitHub发布不代表课程平台已提交。
+
 > **2026-12-01交付：** [最新报告、Group_15带声PPT、回归与打包入口](docs/06-deliverables/SUBMISSION-README.md)。开发提交主要记录在[Gitee](https://gitee.com/Fenr1X/city-udg-software-engineering-project-team15)，[GitHub](https://github.com/Fenr1X/city-udg-software-engineering-project-team15)镜像历史并发布最新交付。正式采用原21条/66点及原负责人，见[说明与计划参考](docs/04-process/burndown/README.md)。
 
 面向小型软件项目组的协同文档与 Sprint 看板。当前集成版本接通真实账号、成员权限、富文本/看板同步和本地文件存储；已补远端光标、选区 AI 流式预览，以及“纪要→候选→人工确认→带来源卡片”闭环。11 月 27 日已整合 B/D/E/F 新提交，补虚拟协作者直接写入与 REST 待办接口。11 月 29 日已接入本机 Codex 当前供应商（灵算 / gpt-6.1-sol / Responses），真实生成、预览取消、确认写入与任务导入通过；真实模型质量和节时评估仍待完成。
 
 ## 团队与版本
 
-Team15：吴凌云 72610720（A）、韩文健 72611010（B）、肖人元 72610884（C）、孙瑞延 72610534（D）、朱门第 72610208（E）、温尔轩 72610048（F）。Git 作者 Capybaza 的实名待确认，不能直接计为朱门第或额外成员。归属见[贡献记录](docs/04-process/contributions.md)。
+Team15：吴凌云 72610720（A）、韩文健 72611010（B）、肖人元 72610884（C）、孙瑞延 72610534（D）、朱门第 72610208（E）、温尔轩 72610048（F）。Git 作者 Capybaza 依据仓库自我署名对应 E 朱门第，依据与归属见[贡献记录](docs/04-process/contributions.md)。
 
 公开仓库：[GitHub Team15](https://github.com/Fenr1X/city-udg-software-engineering-project-team15)；原 [Gitee Team15](https://gitee.com/Fenr1X/city-udg-software-engineering-project-team15) 保留。默认分支为最新集成候选 `codex/team-integration-20261127`，main 保留 Sprint 1 历史快照。11/29本地被测工作树基于 `693f2b4`，随后以 `9851e7b` 发布，基于 C 的 `70bee79` 并纳入 D（含 B）、E、F。13个分支及真实历史已迁移，匿名源码/历史访问通过，见[发布记录](docs/06-deliverables/github-publication-2026-11-29.md)；不保证现有历史覆盖每周。
 
@@ -65,7 +67,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File scripts/verify-local.ps1
 
 ## 交付入口
 
-- **当前提交入口**：[材料说明](docs/06-deliverables/SUBMISSION-README.md) · [最新差距](docs/06-deliverables/submission-readiness-2026-11-29.md) · [当前报告PDF](docs/06-deliverables/final-report.pdf) · [HTML](docs/06-deliverables/final-report.html) · [词数](docs/06-deliverables/word-count.json)。12月1日23:59（北京时间UTC+8）前，每组一人向Canvas上传一份PDF；六人学号和公开GitHub已齐，正式队名和真实个人材料仍待补。
+- **当前提交入口**：[材料说明](docs/06-deliverables/SUBMISSION-README.md) · [12/2未完成清单](docs/06-deliverables/remaining-work-2026-12-02.md) · [当前报告PDF](docs/06-deliverables/final-report.pdf) · [HTML](docs/06-deliverables/final-report.html) · [词数](docs/06-deliverables/word-count.json)。原通知要求在12月1日23:59（北京时间UTC+8）前由一人向Canvas上传一份PDF；实际提交状态待回执核实。正式队名team15、六人学号及双仓库地址已齐，报告篇幅、六人真实个人材料和认可仍待补齐。
 
 - **12月1日五分钟展示**：[可编辑PPTX](docs/06-deliverables/presentation-2026-12-01.pptx) · [PDF](docs/06-deliverables/presentation-2026-12-01.pdf) · [现场流程](docs/06-deliverables/demo-runbook-2026-12-01.md) · [中英文讲稿](docs/06-deliverables/presentation-2026-12-01.md) · [英文演示脚本（含操作）](docs/06-deliverables/demo-script-en-2026-12-01.md)。本机默认栈13项演示检查通过，账号和直达链接仅保存在忽略的 `.local-run/presentation-demo-access.md`；真实AI不作为主流程演示，真人彩排仍待完成。
 - [最新团队统筹](docs/06-deliverables/team-integration-2026-11-27.md)、[C 下一步](docs/06-deliverables/member-c-next-work-2026-11-27.md)、[文档总索引](docs/README.md)、[C 完成清单](docs/06-deliverables/member-c-status-2026-11-22.md)、[11 月 22 日报告补充](docs/06-deliverables/member-c-addendum-2026-11-22.md)
