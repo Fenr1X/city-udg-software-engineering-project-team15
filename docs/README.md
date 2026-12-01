@@ -1,7 +1,5 @@
 # DevCollab 文档索引
 
-> **12/2当前待办：** [未完成事项、分工建议与完成条件](06-deliverables/remaining-work-2026-12-02.md) · [本人简介/反思/贡献确认模板](06-deliverables/member-final-confirmation-template.md)。原12/1截止已过，实际提交状态待回执核实；下方按日期保留历史，不作为当前完成证明。
-
 > **12/1最新入口：** [最终报告/带声PPT与提交材料](06-deliverables/SUBMISSION-README.md) · [66点原基线](04-process/burndown/README.md) · [六人贡献](04-process/contributions.md) · [本轮67/21/3/7/35/40/20/9及并发](05-evaluation/evidence/2026-12-01-submission/README.md) · [实际发布结果](06-deliverables/delivery-2026-12-01.md)。以下11/30表格保留历史；最新以此处链接为准。
 
 更新：2026-11-30。当前团队整合分支 `codex/team-integration-20261127` 已成为公开GitHub的默认分支，首批发布为 `9851e7b`；本地HEAD `28ebe4b`加今天工作树，尚未推送本轮增量。既有11/29测试和历史CI按原版本保留。D（含 B）、E、F 已整合，作者/真实历史保留，main仍为S1历史快照。本轮只整理材料、归档今天既有结果与更新报告，未重新核查远端或运行产品测试。
@@ -36,4 +34,4 @@
 
 已实现、自动化通过、成员验收和正式批准分别记录。真实模型链路11/29已通过；远程CI结果见发布记录。EVAL-01效果评估、第二位真人/实体IME、实际燃尽和个人签认仍待完成。新版PPTX/PDF测试数已更新11/29（截图11/27）；报告HTML/PDF/word-count已同步。9月阶段报告见 `06-deliverables/archive/`。
 
-成员：吴凌云72610720（A）、韩文健72611010（B）、肖人元72610884（C）、孙瑞延72610534（D）、朱门第72610208（E）、温尔轩72610048（F）。Capybaza依据仓库自我署名对应E朱门第，见[贡献证据](04-process/contributions.md)。
+成员：吴凌云72610720（A）、韩文健72611010（B）、肖人元72610884（C）、孙瑞延72610534（D）、朱门第72610208（E）、温尔轩72610048（F）。Capybaza与朱门第的实名映射待确认。
