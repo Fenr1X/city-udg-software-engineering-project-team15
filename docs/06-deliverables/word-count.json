@@ -1,9 +1,9 @@
 {
   "source": "final-report.md",
-  "sha256": "7141556438e9aa53e9c8a675275ab3d845e4807c9c4a1456a02780cb290e2dc5",
-  "bodyWords": 12386,
+  "sha256": "7e7121ad7fdfe089b43447a59b77c461e9d4d147e920f2dedc4562df699ab0bf",
+  "bodyWords": 15183,
   "abstractWords": 150,
   "method": "ASCII alphanumeric words with internal apostrophes/hyphens. Markdown link labels retained, URLs omitted. Sections 1–12 prose only; excludes headings, tables, abstract, references, front matter and appendices.",
   "hashMethod": "SHA-256 of UTF-8 source with CRLF normalized to LF.",
-  "status": "Course review manuscript; individual statements and instructor acceptance pending."
+  "status": "Course review manuscript; contribution profiles included; member review and instructor acceptance pending."
 }
