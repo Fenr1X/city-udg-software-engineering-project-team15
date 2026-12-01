@@ -1,7 +1,5 @@
 # DevCollab — 软件开发团队协作空间
 
-> **2026-12-02文档更新：** [最新报告、Group_15带声PPT与提交入口](docs/06-deliverables/SUBMISSION-README.md) · [本轮修改与核查](docs/06-deliverables/delivery-2026-12-02.md)。六人工作简介、每Sprint两页过程介绍、协调记录及原66点分配已补齐。开发提交主要记录在[Gitee](https://gitee.com/Fenr1X/city-udg-software-engineering-project-team15)，[GitHub](https://github.com/Fenr1X/city-udg-software-engineering-project-team15)镜像历史并发布最新交付。正式采用原21条/66点及原负责人，见[说明与计划参考](docs/04-process/burndown/README.md)。
-
 面向小型软件项目组的协同文档与 Sprint 看板。当前集成版本接通真实账号、成员权限、富文本/看板同步和本地文件存储；已补远端光标、选区 AI 流式预览，以及“纪要→候选→人工确认→带来源卡片”闭环。11 月 27 日已整合 B/D/E/F 新提交，补虚拟协作者直接写入与 REST 待办接口。11 月 29 日已接入本机 Codex 当前供应商（灵算 / gpt-6.1-sol / Responses），真实生成、预览取消、确认写入与任务导入通过；真实模型质量和节时评估仍待完成。
 
 ## 团队与版本
@@ -74,14 +72,10 @@ powershell -NoProfile -ExecutionPolicy Bypass `
 
 2026-11-29最终收尾：修流式总时限与后台取消；后端 **63 PASS**（网关20）、前端 **19**、peer **3**、启动器 **5**、看板 **35**、模拟联调 **32**、权限 **20**及并发通过，类型/构建通过。该回归0真实模型调用；此前真实API结果独立归档。[当前证据](docs/05-evaluation/evidence/2026-11-29-submission/README.md)。
 
-## 交付入口
+## 最终交付
 
-- **当前提交入口**：[材料说明](docs/06-deliverables/SUBMISSION-README.md) · [最新核查](docs/06-deliverables/submission-final-audit-2026-12-02.md) · [Group_15报告PDF](docs/06-deliverables/Group_15.pdf) · [HTML](docs/06-deliverables/final-report.html) · [词数](docs/06-deliverables/word-count.json)。正式队名team15、六人姓名学号及工作简介、两仓库链接已齐。课程通知的12/1 23:59（北京时间UTC+8）截止时间已过；仓库发布不能证明Canvas提交，尚无提交回执。
-
-- **12月1日五分钟展示**：[可编辑PPTX](docs/06-deliverables/presentation-2026-12-01.pptx) · [PDF](docs/06-deliverables/presentation-2026-12-01.pdf) · [现场流程](docs/06-deliverables/demo-runbook-2026-12-01.md) · [中英文讲稿](docs/06-deliverables/presentation-2026-12-01.md) · [英文演示脚本（含操作）](docs/06-deliverables/demo-script-en-2026-12-01.md)。本机默认栈13项演示检查通过，账号和直达链接仅保存在忽略的 `.local-run/presentation-demo-access.md`；真实AI不作为主流程演示，真人彩排仍待完成。
-- [最新团队统筹](docs/06-deliverables/team-integration-2026-11-27.md)、[C 下一步](docs/06-deliverables/member-c-next-work-2026-11-27.md)、[文档总索引](docs/README.md)、[C 完成清单](docs/06-deliverables/member-c-status-2026-11-22.md)、[11 月 22 日报告补充](docs/06-deliverables/member-c-addendum-2026-11-22.md)
-- [英文报告源稿](docs/06-deliverables/final-report.md) · [各版本验收状态](docs/05-evaluation/acceptance-status-2026-11-25.md) · [第 1–12 周过程记录](docs/04-process/weekly-records/team-weeks-01-12.md)
-- **11 月 21 日历史演示**：[七分钟 HTML 幻灯片](docs/06-deliverables/presentation.html) · [演示 PDF](docs/06-deliverables/presentation.pdf) · [讲稿](docs/06-deliverables/presentation.md) · [录屏脚本](docs/06-deliverables/demo-video-script.md) · [交付复核](docs/06-deliverables/validation/README.md)。当前报告已按IEEEtran重新导出；此处七分钟演示保留历史内容。
-- [前端](code/frontend/README.md)、[后端](code/backend/README.md)、[协同服务](code/collab-server/README.md)
-
-`.github/workflows/ci.yml` 的启动器、前端和集成三项远程检查已在发布提交 `9851e7b` 通过，见[工作流](https://github.com/Fenr1X/city-udg-software-engineering-project-team15/actions/runs/46250658322)。[草稿 PR #1](https://github.com/Fenr1X/city-udg-software-engineering-project-team15/pull/1) 已创建，owner/成员批准仍待实际记录；后续提交须查看其对应检查。每周会议、燃尽实际值和个人反思仍需真实资料，不能由提交数推算。
+| 材料 | 文件 |
+| --- | --- |
+| 最终报告 | [Group_15.pdf](docs/06-deliverables/Group_15.pdf) |
+| 演示 PPT（含有声视频） | [Group_15.pptx](docs/06-deliverables/Group_15.pptx) |
+| C 个人反思（肖人元 72610884） | [个人反思 PDF](docs/06-deliverables/member-c-reflection-2026-12-02.pdf) |
