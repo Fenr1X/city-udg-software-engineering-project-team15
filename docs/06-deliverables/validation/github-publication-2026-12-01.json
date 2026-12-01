@@ -1,0 +1,53 @@
+{
+  "checkedAt": "2026-12-01T09:46:02.068246+00:00",
+  "status": "PASS",
+  "repository": "https://github.com/Fenr1X/city-udg-software-engineering-project-team15",
+  "revision": "281919f1369bcde70fa6df52f52681e0d556a316",
+  "anonymous": true,
+  "remoteMatchesLocal": true,
+  "refs": {
+    "HEAD": "281919f1369bcde70fa6df52f52681e0d556a316",
+    "refs/heads/codex/member-f-doc-delivery-20261129": "7aea2bd190fc5cb1c7b9878da1a2750aba0f3908",
+    "refs/heads/codex/team-integration-20261127": "281919f1369bcde70fa6df52f52681e0d556a316"
+  },
+  "files": [
+    {
+      "file": "README.md",
+      "url": "https://raw.githubusercontent.com/Fenr1X/city-udg-software-engineering-project-team15/281919f1369bcde70fa6df52f52681e0d556a316/README.md",
+      "httpStatus": 200,
+      "authenticated": false,
+      "sha256": "6aaddefaad84fa984b2bf1c991366c7f311b109499d4640840ccdc3db14d11ea",
+      "bytes": 11693,
+      "matchesLocal": true
+    },
+    {
+      "file": "docs/06-deliverables/final-report.pdf",
+      "url": "https://raw.githubusercontent.com/Fenr1X/city-udg-software-engineering-project-team15/281919f1369bcde70fa6df52f52681e0d556a316/docs/06-deliverables/final-report.pdf",
+      "httpStatus": 200,
+      "authenticated": false,
+      "sha256": "c2d4458e006648dfd3518508677d29d0004f6cd74033850a284704a4eaa14f72",
+      "bytes": 763519,
+      "matchesLocal": true
+    },
+    {
+      "file": "docs/04-process/burndown/selected-66-point-backlog.csv",
+      "url": "https://raw.githubusercontent.com/Fenr1X/city-udg-software-engineering-project-team15/281919f1369bcde70fa6df52f52681e0d556a316/docs/04-process/burndown/selected-66-point-backlog.csv",
+      "httpStatus": 200,
+      "authenticated": false,
+      "sha256": "f7dd8511fdd7fb359b08832c9d3d6d306bfbb0cc4cce2e059f4407551dd0b278",
+      "bytes": 2647,
+      "matchesLocal": true
+    },
+    {
+      "file": "docs/06-deliverables/Group_15.pptx",
+      "url": "https://raw.githubusercontent.com/Fenr1X/city-udg-software-engineering-project-team15/281919f1369bcde70fa6df52f52681e0d556a316/docs/06-deliverables/Group_15.pptx",
+      "httpStatus": 200,
+      "authenticated": false,
+      "sha256": "7ffccaa8e3b9b1cc0fd6d2a9987e96c3d00a25b1f643d1eea57bac92019f4d9a",
+      "bytes": 22378756,
+      "matchesLocal": true
+    }
+  ],
+  "method": "Anonymous Git refs with credential helpers/extra headers disabled; unauthenticated raw file downloads.",
+  "apiLimitation": "A later anonymous GitHub REST request returned HTTP 403 rate limit exceeded; this check uses public Git/raw endpoints instead."
+}
