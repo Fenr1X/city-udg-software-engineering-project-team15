@@ -1,0 +1,70 @@
+{
+  "preparedOn": "2026-12-01",
+  "kind": "retrospective_estimate",
+  "measuredActual": false,
+  "baselinePoints": 66,
+  "stories": 21,
+  "originalOwnersUnchanged": true,
+  "estimateDefinition": "Remaining implementation, integration and delivery work, including partial-story estimates; no formal acceptance claimed.",
+  "numericalBasis": "Editorial point allocation informed by work records. Exact values were not found in the records.",
+  "calendarBasis": "Team recollection: S1 near National Day (10/05 used), S2 early November (11/02 used), S3 11/24, closeout through 12/01; not an official teaching-week mapping.",
+  "checkpoints": [
+    "2026-09-08",
+    "2026-09-14",
+    "2026-09-21",
+    "2026-09-28",
+    "2026-10-05",
+    "2026-10-12",
+    "2026-10-19",
+    "2026-10-26",
+    "2026-11-02",
+    "2026-11-09",
+    "2026-11-16",
+    "2026-11-23",
+    "2026-11-24",
+    "2026-12-01"
+  ],
+  "estimatedRemaining": [
+    66,
+    65,
+    63,
+    56,
+    54,
+    50,
+    46,
+    42,
+    38,
+    28,
+    23,
+    18,
+    17,
+    1
+  ],
+  "finalOpenWork": {
+    "story": "US-503",
+    "estimatedPoints": 1,
+    "reason": "Human owner review and member contribution confirmation pending; not platform upload."
+  },
+  "actualObservationRows": 0,
+  "scopeAdditions": 0,
+  "scopeRemovals": 0,
+  "archivedSources": {
+    "archives": 9,
+    "entries": 69,
+    "uniqueFiles": 63
+  },
+  "membersIncluded": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F"
+  ],
+  "limitations": [
+    "Self-reported work is distinct from integrated validation.",
+    "Weekly estimates are not exact historical observations or personal contribution percentages.",
+    "B calendar ambiguity, its unexecuted plans and unidentified 22-point scope are excluded from numerical observations.",
+    "No invented meetings, attendance, hours or acceptance decisions."
+  ]
+}

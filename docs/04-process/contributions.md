@@ -1,5 +1,7 @@
 # 六人成员贡献说明（截至2026-12-01）
 
+> 本次新增[A/B/D/E群内原件与SHA](archive/member-weekly-2026-12-01/README.md)，与[C此前14份周记](weekly-records/README.md)、[F归档汇总](archive/member-f-2026-11-30/team-weeks-01-12.md)共同整理[全组周燃尽估计](burndown/weekly-burndown-notes.md)。这些来源补充过程描述，不改变下列Git归属，不把未执行计划或重复版本计为新成果，也不从估计点数推导个人贡献率。
+
 按真实Git作者、文件和集成记录整理；不以提交数推导工时或贡献百分比。开发提交主要保存在[Gitee](https://gitee.com/Fenr1X/city-udg-software-engineering-project-team15)，[GitHub](https://github.com/Fenr1X/city-udg-software-engineering-project-team15)保留历史并发布最新交付。合并保留原作者，集成修复单列。以下为第三人称证据说明，不冒充成员本人反思或签字。
 
 | 角色/姓名 | 学号 | 原始故事职责（66点版本） | 可追溯贡献与主要提交 |

@@ -61,27 +61,27 @@ Sections 2–8 explain the architecture using the historical baseline, with curr
 
 \centering\footnotesize
 
-\caption{Team identity and manuscript status}
+\caption{Team members}
 
-\begin{tabularx}{\textwidth}{YYY}
+\begin{tabularx}{\textwidth}{YY}
 
 \toprule
 
-Member & Student number & Role / attribution status \\
+Member & Student number \\
 
 \midrule
 
-吴凌云 (Wu Lingyun) & 72610720 & A; Git author \texttt{wly} confirmed \\
+吴凌云 (Wu Lingyun) & 72610720 \\
 
-韩文健 (Han Wenjian) & 72611010 & B \\
+韩文健 (Han Wenjian) & 72611010 \\
 
-肖人元 (Xiao Renyuan) & 72610884 & C; integration and editor \\
+肖人元 (Xiao Renyuan) & 72610884 \\
 
-孙瑞延 (Sun Ruiyan) & 72610534 & D \\
+孙瑞延 (Sun Ruiyan) & 72610534 \\
 
-朱门第 (Zhu Mendi) & 72610208 & E; Capybaza by repository self-identification \\
+朱门第 (Zhu Mendi) & 72610208 \\
 
-温尔轩 (Wen Erxuan) & 72610048 & F \\
+温尔轩 (Wen Erxuan) & 72610048 \\
 
 \bottomrule
 
@@ -287,7 +287,7 @@ AI assistance & Preview, confirmation and source-document task import & Restrict
 Acceptance is scenario-based. There is no defensible overall completion percentage derived from story counts, commit counts, or passing assertions. Stories differ in size, and some contain multiple unfulfilled conditions. The relevant question is whether a claim has an implementation and an observation that matches it. A broad “real-time collaboration complete” label would conceal the remaining input-method, deployment, and performance limits; a qualified content-collaboration claim is more informative.
 
 
-Course acceptance includes process and communication requirements. Three sprint structures, weekly records, alternatives and rationale, testing, the updated five-minute presentation, and a substantial report are not interchangeable with code. Original attendance, actual burndown values, member reflections, and contribution explanations must come from participants or contemporaneous records. This draft organizes available material and identifies gaps. It cannot retrospectively manufacture the social process that the course expects teams to demonstrate.
+Course acceptance includes process and communication requirements. Three sprint structures, weekly records, alternatives and rationale, testing, the updated five-minute presentation, and a substantial report are not interchangeable with code. All six members' available work records are now included in the process dossier. The weekly remaining-work curve is a retrospective estimate, not recovered measurement or formal acceptance. Original attendance, member reflections and approval require participants' own evidence; organizing records does not establish that a meeting occurred.
 
 
 \section{Architecture and Design Rationale}
@@ -411,7 +411,7 @@ The script records process identity using more than a numeric PID. A later invoc
 
 \subsection{Three increments and the available chronology}
 
-The course identifies three sprint ranges, W2–5, W6–9, and W10–13. The repository now contains a plan or retrospective document for each. A verified mapping between these teaching weeks and calendar dates is not available, so this report does not infer deadlines from the current date. It organizes delivered increments by their observable content and uses Git dates only for source events. A commit date is evidence that a snapshot was recorded, not that every associated task was performed on that exact day or discussed in a meeting.
+The course identifies three sprint ranges, W2–5, W6–9, and W10–13. The repository contains a plan or retrospective document for each. For the weekly reconstruction, the team recalled Sprint 1 ending around National Day, Sprint 2 in early November, and Sprint 3 on 24 November. The chart uses approximate boundaries of 5 October, 2 November and 24 November; 25 November–1 December is a separate closeout. These are not a verified official teaching-week calendar. A Git date records a source snapshot, not every task's performance date or a meeting.
 
 
 The first increment established the engineering and documentation skeleton, the initial editor, authentication-related frontend work, and a board demonstration. Xiao Renyuan's initial skeleton is recorded at \texttt{74bbb17}; the frontend submission at \texttt{018a5f7} preserves the requested migration scope. Wu Lingyun's \texttt{cbc4f81} adds account and resource frontend work, and Wen Erxuan's September commits add the board interface and test materials. Zhu Mendi's CRDT data work recorded under \texttt{Capybaza} is retained with its original author. These components were not yet one verified full-stack product at that stage.
@@ -420,7 +420,7 @@ The first increment established the engineering and documentation skeleton, the 
 The second increment added the services needed to move beyond mocks and static demonstration data. Han Wenjian's authentication and permission work appears at \texttt{70b84d5}. Sun Ruiyan's resource/member and AI-gateway work appears at \texttt{18e731f} and \texttt{6daf57f}. Further board movement and testing work is recorded by Wen Erxuan. This created substantial modules, but a module's presence on a member branch did not prove end-to-end compatibility. Resource identifiers, response wrappers, service configuration, and collaboration authorization still needed integration.
 
 
-The third increment includes the November integration, card interface, later backend security changes, and the current repair and delivery work. Integration commits such as \texttt{ee42fa5} and \texttt{3c572d2} connect the earlier modules rather than replacing their authorship. The current branch also contains Han Wenjian's \texttt{89ffafa} and \texttt{15807a4} updates. The final local audit found an established-connection authorization defect, which prompted the repair and new regression probes. The sequence is a retrospective reconstruction from source evidence, not a claim that all three sprint reviews or retrospectives were held as specified.
+The third increment includes the early-November integration, card interface, backend security changes, authorization repair, editor improvements and branch-level AI work through 24 November. Integration commits such as \texttt{ee42fa5} and \texttt{3c572d2} connect earlier modules without replacing their authorship. The later B/D/E/F merges on 27 November, real-provider checks on 29 November, deletion and session repairs, and final report and presentation preparation belong to closeout. They are not backdated into Sprint 3. This chronology reconstructs source evidence without claiming that all sprint meetings occurred or stories were formally accepted at those boundaries.
 
 
 \subsection{Integration practice and contract mismatches}
@@ -436,7 +436,7 @@ Future integration should occur earlier and more frequently. A small vertical sl
 
 \subsection{Records, burndown, and attribution}
 
-The documentation includes personal weekly records, a team work log, risk tracking, and sprint materials. Some were organized retrospectively at the user's request. They are not contemporaneous attendance records. The additional three coordination summaries prepared on 1 December identify source milestones, dependencies and suggested improvements without inventing meeting dates, speakers or approval. A commit date records a source snapshot; it cannot establish hours or attendance.
+The documentation includes personal weekly records, a team work log, risk tracking, and sprint materials. On 1 December, nine supplied ZIPs from A/B/D/E were archived byte for byte: 69 entries contain 63 distinct files and six exact duplicates. These supplement C's 14 earlier records and F's archived W1–12 summary. C's overlapping weekly, cross-week and single-day accounts are included without counting the same output twice. Different versions of a member's week remain separate source files, not separate work. B's expressly unexecuted plans do not count as completed work. Some records were organized retrospectively and are not attendance evidence. \href{../04-process/archive/member-weekly-2026-12-01/README.md}{Supplied originals and hashes} · \href{../04-process/weekly-records/README.md}{C's records} · \href{../04-process/archive/member-f-2026-11-30/team-weeks-01-12.md}{F's source summary}
 
 
 The original requirements file has now been recovered byte for byte. Its 21 stories sum to 66 points, with the original owners and individual estimates retained. On 1 December the user explicitly confirmed that this was the team's allocation and instructed the report to reuse it. This is the selected project baseline. A separate later four-sprint draft totals 105 points and includes re-estimation, additional stories, technical items, testing and buffer; it is preserved as history and is not added to or substituted for the selected 66 points. The previous 27-point Sprint 1 ideal line belongs to that later draft.
@@ -445,7 +445,10 @@ The original requirements file has now been recovered byte for byte. Its 21 stor
 For the three course increments, the original scope is grouped retrospectively as 15 points for accounts, resources and collaboration foundations, 27 for board interaction and assisted writing, and 24 for AI instructions, tasks, testing and delivery. The mapping retains every original story exactly once. It was prepared on 1 December rather than recovered as a dated three-sprint planning decision. Cross-cutting testing and integration occurred throughout the project. The planning reference shows 66, 51, 24 and zero remaining at the relative sprint boundaries; those are planned values, not observed completion.
 
 
-The missing evidence is now more specific: the baseline is available, while daily remaining scope, dated scope changes and formal story-acceptance deductions are not. Blank actual values mean unknown, not zero. No measured burndown or completion percentage is inferred from commits or test totals. Appendix B and the reproducible CSV files expose this distinction. \href{../04-process/burndown/README.md}{Selected point baseline and sources}
+The weekly reconstruction estimates remaining implementation, integration and delivery work at 14 checkpoints from 8 September to 1 December. The sequence is 66, 65, 63, 56, 54, 50, 46, 42, 38, 28, 23, 18, 17 and 1 points. Exact deductions were not present in the logs: they are editorial estimates informed by the work and chronology, including partial-story progress. The final point belongs to US-503 for human owner review and member contribution confirmation. No extra scope is introduced and carryover is counted only within its original story. Zero estimated implementation work is not formal story acceptance.
+
+
+Contemporaneous remaining-point observations, scope-change measurements and formal acceptance deductions remain unavailable. Their fields stay blank, meaning unknown rather than zero. The course material requires standups at least weekly, use of burndown charts and a whole-project chart; it does not explicitly require daily sampling. This report therefore uses weekly estimates while identifying their uncertainty. Commit counts and test totals are not numerical progress observations. Appendix B, the weekly source-path CSV and per-story ledger make the distinction inspectable. \href{../04-process/burndown/weekly-burndown-notes.md}{Method and weekly figures}
 
 
 Attribution follows traceable outputs. Wu Lingyun is confirmed as wly. Capybaza identifies as zhumendi in ead6aa4 and 163f321, supporting attribution to member E, Zhu Mendi, through repository self-identification. All six student numbers are recorded. Appendix A now provides each member's contribution and its rationale from actual changes. Percentages, hours and authentic first-person reflections are not invented from this evidence. \href{../04-process/contributions.md}{Six-member contribution record}
@@ -464,10 +467,10 @@ The current work is published on \texttt{codex/team-integration-20261127}, build
 The 30 November consolidation preserves 24 dated delivery milestones and a Git export with full hashes, author dates, committer dates, names and subjects. It remains a historical offline snapshot. For example, authentication commit 70b84d5 has an author date of 29 October and a committer date of 30 October; process records through 23 November were committed on 27 November as 369b72b. These differences are retained rather than rewritten as contemporaneous daily reporting.
 
 
-On 1 December both remotes were fetched, the initial point tables were recovered, and F's later documentation branch was inspected. Its source materials are archived without wholesale replacement of newer delivery files. E's week-12 statements about new checks remain self-reported because corresponding implementation and raw results were not located. The three retrospective coordination summaries describe observable outputs, unresolved integration dependencies and future improvements; no meeting attendance or decisions are asserted.
+On 1 December both remotes were fetched, the initial point tables were recovered, and F's later documentation branch was inspected. Its source materials and the supplied A/B/D/E ZIPs are archived without wholesale replacement of newer delivery files. E's week-12 statements in the earlier summary remain self-reported because corresponding implementation and raw results were not located; the newly supplied E records extend through W11. B's undated week labels and inconsistent versions are not mapped directly onto calendar dates; identifiable Git events supply the chronology for its submitted changes. The three coordination summaries describe outputs, dependencies and improvements without asserting meeting attendance or decisions.
 
 
-The selected planning figure in Appendix B uses the user-confirmed 66-point backlog and the explicitly retrospective 15/27/24 grouping. Actual series are absent. This recovers a defensible unit and initial scope but does not recover the missing daily measurements. A future protocol should preserve fixed-time observations of scope, additions, removals, accepted stories, remaining points and source records. Unrecorded days remain missing. \href{../04-process/burndown/README.md}{Process dossier} · \href{../04-process/meeting-minutes/retrospective-index-2026-12-01.md}{Coordination summaries}
+Appendix B now plots the reconstructed weekly estimate against a retrospective planning reference for the confirmed 66-point scope and 15/27/24 grouping. A measured actual series remains unavailable. The curve supports a qualified discussion of early module work, later integration and closeout, rather than a claim about historical velocity or acceptance. A future protocol should preserve observations at a fixed weekly time: scope, additions, removals, accepted stories, remaining points and supporting records. Missing checkpoints remain missing. \href{../04-process/burndown/README.md}{Process dossier} · \href{../04-process/meeting-minutes/retrospective-index-2026-12-01.md}{Coordination summaries}
 
 
 \section{Evaluation Methodology}
@@ -840,7 +843,7 @@ External validity is limited by one machine, loopback networking, one automated 
 
 \subsection{Process validity and responsible authorship}
 
-Process claims face their own validity problem. Commit histories show authored snapshots, not attendance, time on task, or the quality of discussion. Retrospective weekly records can help members remember work, but cannot establish that a planning or review event occurred. Smooth burndown lines would be especially misleading without actual measurements. The report therefore exposes gaps in meeting, review, and contribution evidence rather than repairing their appearance with fabricated values. This may make the submission less complete, but makes its claims more reviewable.
+Process claims face their own validity problem. Commit histories show authored snapshots, not attendance, time on task or discussion quality. The archived member records provide additional accounts, but cannot establish that a planning or review event occurred. The weekly curve is explicitly an estimate prepared on 1 December: the logs support work descriptions and chronology, not its exact point deductions. Partial-story estimates, approximate boundaries, conflicting week labels and later integration can affect its shape. It must not be presented as measured historical velocity, formal acceptance, individual effort or contribution percentages. Source files, hashes and the numerical ledger are retained for review.
 
 
 Generated prose creates a related ownership issue. An assistant can organize facts and draft explanations, but cannot supply a member's authentic learning experience or approval. Each member needs to confirm their identity, describe a real difficulty and decision, and justify contribution relative to the group. The owner must also understand the generated implementation well enough to explain and challenge it. Documenting these pending actions is not a replacement for them; it is a way to keep the remaining responsibility visible and prevent accidental misrepresentation.
@@ -878,7 +881,7 @@ The delivery candidate contains the updated report source, IEEEtran journal-form
 The final teacher notice sets the deadline at 23:59 Beijing time (UTC+8) on 1 December 2026. One member per group must upload one PDF to the Canvas assignment Mini-project Report and Source Code. The public GitHub repository now provides the integrated source and preserved branch history; anonymous access passed, although existing history does not establish complete weekly coverage. All six student numbers are recorded, and the user confirmed the formal team name as team15 on 30 November. Capybaza is attributed to Zhu Mendi by repository self-identification; the basis is linked in Section 7.3. GitHub publication does not imply a Canvas upload, main-branch merge or team acceptance.
 
 
-The current word-count artifact measures approximately ten thousand body words, excluding tables, references, front matter, and individual statements, with a 150-word abstract. The PDF is generated with the unmodified IEEEtran class and the Computer Society journal option. The template build and visual inspection are distinct from instructor acceptance. Original meeting records and measured burndown values are unavailable. Individual reflections and relative contributions still require members' own input and agreement. If those materials cannot be recovered, the limitations must remain visible in the submission.
+The current word-count artifact measures approximately twelve thousand body words, excluding tables, references, front matter, and individual statements, with a 150-word abstract. The PDF uses the unmodified IEEEtran class and Computer Society journal option; successful typesetting and inspection are distinct from instructor acceptance. All six members' available weekly materials and the reconstructed weekly burndown are now linked. Original meeting records and contemporaneous point observations remain unavailable, and the weekly estimates do not replace them. Individual reflections and relative contribution agreement still require the members' own input.
 
 
 The published review branch and draft PR make the final decision concrete. An owner should read the implementation and evidence, request changes where necessary, and record a real acceptance decision through the repository's review process. Remote workflow results are linked in the publication record and must be checked for the selected submission revision. Only after those steps should the team decide what to merge and submit. Keeping review separate from preparation protects both technical quality and the members' ability to explain the work as their own responsibility.
@@ -892,7 +895,7 @@ DevCollab now has a runnable integrated local foundation combining real accounts
 The latest working-tree checks passed 67 backend tests, 21 frontend Node entries, 3 peer-state tests, 7 launcher tests, 35 board checks, 40 editor/API/AI checks, 20 independent authorization probes, and 9 resource/session scenarios. The two-session concurrency entry also passed without collecting performance samples. Four earlier real-provider requests validated the human-confirmed assistance route. Historical performance experiments remain attached to their own revisions and loopback workloads. These results establish selected local integration behavior, not production capacity, universal security, crash durability, extraction accuracy, or productivity gains.
 
 
-The course delivery candidate includes matching report exports, presentation materials, reproducible scripts, a source package and a public repository with preserved history. Remote checks are recorded with their actual revision and outcome. The original 66-point scope and owners are recovered and confirmed; daily actual burndown, original meeting records, authentic personal reflections, human rehearsal and team approval remain unresolved. Their status is retained explicitly so a reviewer can distinguish delivered implementation from unperformed evaluation and decisions that belong to the team.
+The course delivery candidate includes matching report exports, presentation materials, reproducible scripts, a source package and a public repository with preserved history. Remote checks retain their actual revision and outcome. The original 66-point scope and owners are confirmed, all six members' available records are organized, and a labelled weekly estimate traces the three increments and subsequent closeout. Original meeting records, contemporaneous point measurements, authentic personal reflections, human rehearsal and team approval remain unresolved. Their status distinguishes delivered implementation and reconstructed process evidence from unperformed evaluation and decisions that belong to the team.
 
 
 \section*{References}
@@ -1005,11 +1008,24 @@ Total & 21 original stories; owners and estimates unchanged & 66 \\
 
 \centering
 
-\includegraphics[width=\textwidth,height=0.72\textheight,keepaspectratio]{\detokenize{../../04-process/burndown/selected-66-point-plan.png}}
+\includegraphics[width=\textwidth,height=0.72\textheight,keepaspectratio]{\detokenize{../../04-process/burndown/weekly-burndown.png}}
 
-\caption{Selected 66-point scope and ideal planning references. The 15/27/24 split is retrospective grouping. No actual remaining-work observations are plotted. Relative week and sprint boundaries are not calendar dates or evidence of accepted completion.}
+\caption{Whole-project weekly burndown reconstruction, prepared 1 December 2026 from six members' records and source milestones. Solid line: estimated remaining work; dashed line: retrospective planning reference. These are not measured actuals or accepted-story totals. Approximate team-recalled sprint boundaries are 5 October, 2 November and 24 November; closeout follows through 1 December. One US-503 process point remains for human review and contribution confirmation.}
 
 \end{figure*}
+
+\begin{figure*}[!t]
+
+\centering
+
+\includegraphics[width=\textwidth,height=0.72\textheight,keepaspectratio]{\detokenize{../../04-process/burndown/weekly-sprint-burndown.png}}
+
+\caption{Original sprint scopes and closeout detail, prepared 1 December 2026. The 15/27/24 groups retain their original stories and owners. Work can start before its main sprint and unfinished scope carries over without adding points. Curves are estimates; they are not formal acceptance.}
+
+\end{figure*}
+
+The nine original ZIPs, 63 distinct supplied files and their hashes are archived with a source index. C's 14 earlier records and F's summary are included alongside these files. Duplicate accounts and overlapping summaries do not increase completed scope, and expressly unexecuted plans are excluded. The weekly CSV lists the exact source paths; the per-story ledger preserves all 21 original estimates and owners at every checkpoint. \href{../04-process/archive/member-weekly-2026-12-01/README.md}{Original member files} · \href{../04-process/burndown/weekly-burndown-estimates.csv}{Weekly CSV} · \href{../04-process/burndown/weekly-story-estimates.csv}{Story ledger} · \href{../04-process/burndown/weekly-burndown-notes.md}{Method and limitations} · \href{../04-process/burndown/selected-66-point-plan.png}{Preserved original planning reference}
+
 
 The delivery timeline below was reconstructed on 30 November from locally available Git history and dated evidence. Equal row spacing indicates event order, not elapsed time, effort or story acceptance. It is retained as a historical snapshot; the 1 December regression and recovery are documented separately.
 
@@ -1024,7 +1040,7 @@ The delivery timeline below was reconstructed on 30 November from locally availa
 
 \end{figure*}
 
-The three retrospective coordination summaries identify source outputs, problems, dependencies and suggested actions. They are not original minutes: no attendance, meeting dates, speeches, votes or signatures have been invented. Actual daily burndown, scope-change observations, formal acceptance deductions and original meeting records remain unavailable. The recovered baseline and planned lines cannot substitute for those observations. \href{../04-process/burndown/README.md}{Point tables, sources and scripts} · \href{../04-process/meeting-minutes/retrospective-index-2026-12-01.md}{Three-stage summaries} · \href{delivery-2026-12-01.md}{1 December delivery status}
+The three retrospective coordination summaries identify outputs, problems, dependencies and suggested actions. They are not original minutes: no attendance, meeting dates, speeches, votes or signatures have been invented. Contemporaneous remaining-point and scope-change observations, formal acceptance deductions and original meeting records remain unavailable. The course does not explicitly require daily sampling; this weekly reconstruction is labelled separately from the missing measurements. The 27 November merges, 29 November real-provider validation and subsequent delivery work remain in closeout. \href{../04-process/burndown/README.md}{Point tables, sources and scripts} · \href{../04-process/meeting-minutes/retrospective-index-2026-12-01.md}{Three-stage summaries} · \href{delivery-2026-12-01.md}{1 December delivery status}
 
 
 \end{document}

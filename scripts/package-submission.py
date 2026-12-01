@@ -72,13 +72,19 @@ def saved_secrets() -> list[bytes]:
             if active.get(k) and len(str(active[k])) >= 16]
 
 
-def scan_payloads(name: str, data: bytes):
+def scan_payloads(name: str, data: bytes, depth: int = 0):
     yield data
-    if Path(name).suffix.lower() in {'.pptx', '.docx', '.xlsx'}:
+    if Path(name).suffix.lower() in {'.pptx', '.docx', '.xlsx', '.zip'}:
+        if depth >= 4:
+            raise ValueError('Nested archive scan depth exceeded: ' + name)
         with zipfile.ZipFile(io.BytesIO(data)) as archive:
+            if sum(member.file_size for member in archive.infolist()) > 512_000_000:
+                raise ValueError('Archive scan size limit exceeded: ' + name)
             for member in archive.infolist():
                 if not member.is_dir():
-                    yield archive.read(member)
+                    if member.flag_bits & 1 or member.file_size > 256_000_000:
+                        raise ValueError('Encrypted or oversized archive entry: ' + name)
+                    yield from scan_payloads(member.filename, archive.read(member), depth + 1)
     if name.lower().endswith('.pdf'):
         try:
             import pymupdf
@@ -107,6 +113,7 @@ def scan(files: list[str]) -> dict:
     return {'status': 'PASS' if not findings else 'FAIL',
             'filesChecked': len(files), 'activeSavedTokenCompared': bool(secrets),
             'officeXmlAndPdfTextInspected': True,
+            'suppliedZipEntriesInspected': True,
             'rules': list(patterns) + ['exact-active-saved-provider-token'],
             'findings': [{'file': f, 'rule': r} for f, r in sorted(findings)],
             'limitation': 'Limited patterns and exact saved-token comparison; not a complete security audit.'}
@@ -179,6 +186,9 @@ def main():
                  'presenter-cues-2026-12-01.html', 'demo-runbook-2026-12-01.md',
                  'demo-script-en-2026-12-01.md', 'delivery-2026-12-01.md']:
         shutil.copy2(deliverables/name, out/name)
+    for name in ['weekly-burndown.png', 'weekly-burndown.pdf', 'weekly-sprint-burndown.png',
+                 'weekly-burndown-estimates.csv', 'weekly-story-estimates.csv']:
+        shutil.copy2(ROOT/'docs/04-process/burndown'/name, out/name)
     (out/'先读我.txt').write_text(
         'Team 15 本地提交候选 / ' + args.date + '\n'
         '截止：2026-12-01 23:59（北京时间UTC+8）；每组一人向Canvas上传一份PDF。本文件夹尚未代为提交。\n'
@@ -193,10 +203,13 @@ def main():
         'presentation-2026-12-01.md为双语讲稿；presenter-cues-2026-12-01.html为离线大字提词页。\n'
         '中英选一种讲；大字提词页只供讲者看，计时不会控制PPT。完整相对链接请在解压目录中使用。\n'
         '完整材料入口：docs/06-deliverables/SUBMISSION-README.md。\n'
-        '原始21故事/66点与负责人已确认；15/27/24是回溯归组，燃尽图只画计划，不是实际观测。\n'
+        '原始21故事/66点与负责人已确认；15/27/24为回溯归组，已汇入六人记录并按周估计剩余。\n'
+        'weekly-burndown.png/PDF为整项目图；分期图和CSV同时附上。估计值不是同期实测或正式验收。\n'
+        'S1约10/5、S2约11/2、S3 11/24结束，11/25—12/1收尾；剩余1流程点待真人审阅与贡献确认。\n'
         '六人贡献按Git提交写齐；会议摘要为事后回顾，未冒充原件。\n'
         '实际推送SHA、匿名访问及CI检查见delivery-2026-12-01.md及项目内validation。\n'
-        '需要的人工工作：真实个人反思/贡献确认、原始过程和实际燃尽、owner评审、实际播放与计时、Canvas上传并保存回执。\n'
+        '需要的人工工作：真实个人反思/贡献确认、原始会议资料、owner评审、实际播放与计时、Canvas上传并保存回执。\n'
+        '课程要求周站会与燃尽图，未明确要求逐日采样；当前周曲线为事后估计，缺失的同期测量不补造。\n'
         '源码不包含API密钥、演示账号、数据库、依赖或本机工具。接收者应按README准备环境。\n'
         'package-manifest.json提供逐文件SHA-256，ZIP的.sha256文件用于传输核验。\n'
         '任何修改之后重新运行打包脚本；不要把旧哈希用于新文件。\n', encoding='utf-8-sig')

@@ -4,12 +4,12 @@
 
 | 材料 | 文件与说明 |
 | --- | --- |
-| 最终报告 | [PDF](final-report.pdf)、[源稿](final-report.md)、[HTML](final-report.html)、[词数](word-count.json)；IEEEtran双栏，摘要150词，正文约一万词；六人贡献和原66点基线已更新 |
+| 最终报告 | [PDF](final-report.pdf)、[源稿](final-report.md)、[HTML](final-report.html)、[词数](word-count.json)；IEEEtran双栏，摘要150词，正文约1.22万词；六人贡献和原66点基线已更新 |
 | 最终带声演示PPT | **[Group_15.pptx](Group_15.pptx)**；第3页89.514秒H.264/AAC录屏、声音启用、点击播放；第5页介绍三Sprint。保留用户当前打开版本，教室电脑与人耳听音仍需实际检查 |
 | 讲稿/备用版 | [英文操作脚本](demo-script-en-2026-12-01.md)、[双语讲稿](presentation-2026-12-01.md)、[大字提词](presenter-cues-2026-12-01.html)、[演示流程](demo-runbook-2026-12-01.md)；presentation-2026-12-01.pptx/PDF为无视频备用版，不能替代最终带声PPT |
 | 本地运行与源码 | [README](../../README.md)、[启动脚本](../../scripts/start-local.ps1)；新机需Node/JDK17/Maven，读取本机Codex配置另需Python3.11+；依赖/账号/数据/密钥不随包分发 |
 | 最新产品验证 | [12/1真实日志和JSON](../05-evaluation/evidence/2026-12-01-submission/README.md)：后端67、前端21、peer3及辅助、启动器7、看板35、编辑器/API/模拟AI40、权限20、资源/标签会话9及双端并发通过；0真实模型调用，无性能复测 |
-| 故事点与过程 | [66点说明与图](../04-process/burndown/README.md)、[原始文件](../02-requirements/archive/README.md)、[三阶段回溯摘要](../04-process/meeting-minutes/retrospective-index-2026-12-01.md)；用户确认21条/66点及负责人，15/27/24是本次回溯归组。计划线没有冒充实际线，会议摘要没有冒充原件 |
+| 故事点与过程 | [六人周燃尽图与说明](../04-process/burndown/weekly-burndown-notes.md)、[周图PDF](../04-process/burndown/weekly-burndown.pdf)、[群内9包/63份原文](../04-process/archive/member-weekly-2026-12-01/README.md)、[C的14份记录](../04-process/weekly-records/README.md)、[F归档](../04-process/archive/member-f-2026-11-30/README.md)、[三阶段摘要](../04-process/meeting-minutes/retrospective-index-2026-12-01.md)；原21条/66点与负责人不变，15/27/24为回溯归组。周曲线为估计，非同期实测或正式验收 |
 | 六人贡献 | [证据说明](../04-process/contributions.md)、报告附录A；保留模块原作者，C集成与代理辅助单列；本人反思/认可与未经确认的百分比不代填 |
 | 发布与检查 | [12/1记录](delivery-2026-12-01.md)、[草稿PR #1](https://github.com/Fenr1X/city-udg-software-engineering-project-team15/pull/1)；实际SHA/远端/CI按执行结果登记，不把历史CI当本轮结果 |
 
@@ -18,7 +18,7 @@ GitHub：[公开代码与最新交付](https://github.com/Fenr1X/city-udg-softwa
 ## 人工收尾
 
 1. 六人核对贡献、补真实个人反思；owner读diff并在现有PR记录实际评审，不代签。
-2. 原始会议、每日剩余点数/范围变化/正式故事验收没有原件；保留本次缺失说明，不能称实际燃尽齐全。
+2. 六人周记已按周回溯整理，S1约10/5、S2约11/2、S3至11/24，11/25—12/1另列收尾；相同工作不重复计点。课程未明确要求每日采样。原始会议、同期点数观测/范围变化/正式故事验收仍缺，保留来源限制；最终1流程点为真人审阅/贡献确认待做。
 3. 在接收电脑打开Group_15.pptx，实际播放第三页并听声音；按所选功能做五分钟彩排。
 4. 截止前一名成员上传final-report.pdf至Canvas并保存回执；未向邮箱或课程平台发送。
 

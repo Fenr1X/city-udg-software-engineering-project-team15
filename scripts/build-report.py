@@ -104,7 +104,7 @@ def main():
 \IEEEdisplaynontitleabstractindextext
 ''']
     skip = False
-    heading = 'Team identity and manuscript status'
+    heading = 'Team members'
     table_index = 0
     for node in blocks:
         if node.tag == 'h1':

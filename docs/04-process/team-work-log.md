@@ -1,5 +1,7 @@
 # 团队工作台账（核查至 2026-11-30）
 
+> **12/1周记归档补充：** A/B/D/E的[9个群内ZIP、63份不同原文](archive/member-weekly-2026-12-01/README.md)已按SHA归档。结合[C的14份记录](weekly-records/README.md)、[F归档汇总](archive/member-f-2026-11-30/team-weeks-01-12.md)和既有Git/回归，形成[66点周燃尽回溯估计](burndown/weekly-burndown-notes.md)。重复工作只扣一次、未执行计划排除；11/25—12/1单列收尾。贡献仍按原作者和实际产出说明，估计点数不作个人比例。
+
 > **12/1最新核查：** 两远端已拉取；F新材料按原字节归档，未整分支覆盖；Capybaza依据ead6aa4/163f321自我署名对应E朱门第。用户确认原21条/66点与分工；本次三期回溯归组15/27/24。全回归67/21/3/7/35/40/20/9及并发通过，见[证据](../05-evaluation/evidence/2026-12-01-submission/README.md)。六人贡献和三阶段回顾已整理，发布以[12/1记录](../06-deliverables/delivery-2026-12-01.md)为准。以下保留历史行的当时状态。
 
 当前 `codex/team-integration-20261127` 已整合 D（含 B）、E、F，HEAD为 `28ebe4b`；11/30整资源删除、标签独立会话及本轮过程材料仍在工作树。11/29已公开发布、建立草稿PR #1，`9851e7b`三项历史CI通过，见[发布来源](../06-deliverables/github-publication-2026-11-29.md)。本轮未推送或重新核验远端，真人批准待完成。main 的 Sprint 1 快照仍保留。以下历史行按当时时点登记；不能由提交日期反推出逐日工作、会议出席和工时。作者 wly=吴凌云已确认，Capybaza 实名待确认。[24项里程碑及完整过程整理](burndown/recovery-2026-11-30.md)提供结构化来源。
