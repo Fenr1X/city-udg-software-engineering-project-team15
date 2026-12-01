@@ -1,0 +1,90 @@
+{
+  "checkedAt": "2026-12-01T20:25:26.248575+00:00",
+  "status": "PASS",
+  "repository": "https://github.com/Fenr1X/city-udg-software-engineering-project-team15",
+  "revision": "d5b23e675a46842998ab2355578aff6f046ce7ad",
+  "branch": "codex/team-integration-20261127",
+  "defaultBranch": "refs/heads/codex/team-integration-20261127",
+  "anonymous": true,
+  "remoteMatchesLocal": true,
+  "refs": {
+    "HEAD": "d5b23e675a46842998ab2355578aff6f046ce7ad",
+    "refs/heads/codex/team-integration-20261127": "d5b23e675a46842998ab2355578aff6f046ce7ad"
+  },
+  "files": [
+    {
+      "file": "README.md",
+      "url": "https://raw.githubusercontent.com/Fenr1X/city-udg-software-engineering-project-team15/d5b23e675a46842998ab2355578aff6f046ce7ad/README.md",
+      "httpStatus": 200,
+      "authenticated": false,
+      "sha256": "b6bad7b998a2e2e40d6399d354d373c53910fac6b3e1a08e19e9870a28a970c2",
+      "bytes": 11931,
+      "matchesCommittedBlob": true
+    },
+    {
+      "file": "docs/06-deliverables/Group_15.pdf",
+      "url": "https://raw.githubusercontent.com/Fenr1X/city-udg-software-engineering-project-team15/d5b23e675a46842998ab2355578aff6f046ce7ad/docs/06-deliverables/Group_15.pdf",
+      "httpStatus": 200,
+      "authenticated": false,
+      "sha256": "6cd536de4499837d112703e04eba9a4fa2cc3f61c4df38f27a20b97af02f63cc",
+      "bytes": 1050148,
+      "matchesCommittedBlob": true
+    },
+    {
+      "file": "docs/06-deliverables/final-report.pdf",
+      "url": "https://raw.githubusercontent.com/Fenr1X/city-udg-software-engineering-project-team15/d5b23e675a46842998ab2355578aff6f046ce7ad/docs/06-deliverables/final-report.pdf",
+      "httpStatus": 200,
+      "authenticated": false,
+      "sha256": "6cd536de4499837d112703e04eba9a4fa2cc3f61c4df38f27a20b97af02f63cc",
+      "bytes": 1050148,
+      "matchesCommittedBlob": true
+    },
+    {
+      "file": "docs/04-process/contributions.md",
+      "url": "https://raw.githubusercontent.com/Fenr1X/city-udg-software-engineering-project-team15/d5b23e675a46842998ab2355578aff6f046ce7ad/docs/04-process/contributions.md",
+      "httpStatus": 200,
+      "authenticated": false,
+      "sha256": "27718347ca99a234d9ec2ef710cc1eeb43152c7a882ae27839a5374796329055",
+      "bytes": 6850,
+      "matchesCommittedBlob": true
+    },
+    {
+      "file": "docs/04-process/meeting-minutes/retrospective-index-2026-12-01.md",
+      "url": "https://raw.githubusercontent.com/Fenr1X/city-udg-software-engineering-project-team15/d5b23e675a46842998ab2355578aff6f046ce7ad/docs/04-process/meeting-minutes/retrospective-index-2026-12-01.md",
+      "httpStatus": 200,
+      "authenticated": false,
+      "sha256": "d63151ff72906041943d817c629d5500bfdaa9ce4660b78908d491bfdd782a66",
+      "bytes": 1777,
+      "matchesCommittedBlob": true
+    },
+    {
+      "file": "docs/04-process/meeting-minutes/sprint1-retrospective-2026-12-01.md",
+      "url": "https://raw.githubusercontent.com/Fenr1X/city-udg-software-engineering-project-team15/d5b23e675a46842998ab2355578aff6f046ce7ad/docs/04-process/meeting-minutes/sprint1-retrospective-2026-12-01.md",
+      "httpStatus": 200,
+      "authenticated": false,
+      "sha256": "dedcdd3f187b046c4a0d2872c3bfb7309cc0f2f306353f9642f105828a1502e8",
+      "bytes": 3652,
+      "matchesCommittedBlob": true
+    },
+    {
+      "file": "docs/04-process/meeting-minutes/sprint2-retrospective-2026-12-01.md",
+      "url": "https://raw.githubusercontent.com/Fenr1X/city-udg-software-engineering-project-team15/d5b23e675a46842998ab2355578aff6f046ce7ad/docs/04-process/meeting-minutes/sprint2-retrospective-2026-12-01.md",
+      "httpStatus": 200,
+      "authenticated": false,
+      "sha256": "c94bbb9a2775b52abd8cadc9a9a6ee526edf533b13c44171e79d680ef139c830",
+      "bytes": 3464,
+      "matchesCommittedBlob": true
+    },
+    {
+      "file": "docs/04-process/meeting-minutes/sprint3-retrospective-2026-12-01.md",
+      "url": "https://raw.githubusercontent.com/Fenr1X/city-udg-software-engineering-project-team15/d5b23e675a46842998ab2355578aff6f046ce7ad/docs/04-process/meeting-minutes/sprint3-retrospective-2026-12-01.md",
+      "httpStatus": 200,
+      "authenticated": false,
+      "sha256": "628fa1fd074cc869e5e0c5d9c171cf1645d1d0d98c144d52e38fb3862c1342cb",
+      "bytes": 4187,
+      "matchesCommittedBlob": true
+    }
+  ],
+  "method": "Anonymous Git refs with credential helpers/extra headers disabled; unauthenticated raw file downloads compared byte-for-byte with committed Git blobs.",
+  "ciStatus": "Not checked for this revision; historical CI is not attributed to this publication."
+}
