@@ -24,7 +24,7 @@
 | US-404 | 纪要→候选→人工确认→卡片→来源 | D/C/F | 全文→可编辑/勾选候选→确认→已有/新建看板卡片与来源文档链接，已模拟模型验证；无不可变来源片段定位；D另有REST doc_task提取/去重/状态/删除已测，与Yjs看板分别存储、未自动互通；EVAL-01未执行 |
 | US-501/502 | 测试证据、受支持启动与部署 | F/B | Windows 三服务启动和本地脚本通过；GitHub Actions历史三项通过；本次结果按发布记录核对；Docker/MySQL 未验证 |
 
-最低可演示范围：真实注册登录→创建文档/看板→成员协作→列/卡片维护→权限变化→刷新/正常重启恢复。完整课程提交仍需过程、报告和录屏等，详见[当前下一步清单](../06-deliverables/member-c-next-work-2026-11-27.md)、[11 月 22 日 C 验证清单](../06-deliverables/member-c-status-2026-11-22.md)及[历史团队交付快照](../06-deliverables/submission-status-2026-11-21.md)。[燃尽检查点](../04-process/burndown/README.md)已更新至今天，实际点数曲线仍缺原始记录。
+最低可演示范围：真实注册登录→创建文档/看板→成员协作→列/卡片维护→权限变化→刷新/正常重启恢复。报告、带声录屏PPT、六人周记与[原66点周燃尽估计](../04-process/burndown/weekly-burndown-notes.md)均已整理；曲线为事后估计，同期原始观测和正式故事验收记录仍缺。最新交付、人工收尾与课程要求差距以[提交入口](../06-deliverables/SUBMISSION-README.md)及[最终需求与材料核查](../06-deliverables/submission-final-audit-2026-12-01.md)为准，11/27及更早清单仅作历史。
 
 
 12/1增补：owner可从资源列表/工作区确认删除整份文档或看板；普通标签通过sessionStorage隔离账号，退出/401仅清本标签。AI支持空文档指令、Markdown预览/确认/直接写入及旧纯文本显式转换。资源/会话9项、编辑器40项、看板35项等已回归。[当前交付入口](../06-deliverables/SUBMISSION-README.md)。

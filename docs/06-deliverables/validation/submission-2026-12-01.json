@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-01T10:21:45.764837+00:00",
+  "checkedAt": "2026-12-01T15:42:34.445412+00:00",
   "status": "PASS",
   "scope": "Local delivery-artifact checks; no new product tests, model calls, remote CI or approval.",
   "checks": [
@@ -112,8 +112,8 @@
       "status": "PASS",
       "details": {
         "source": "final-report.md",
-        "sha256": "c7f9d7458652f80e3f18ee73ecef36720a76eb406c84629dfc2e30754940e6b9",
-        "bodyWords": 12218,
+        "sha256": "7141556438e9aa53e9c8a675275ab3d845e4807c9c4a1456a02780cb290e2dc5",
+        "bodyWords": 12386,
         "abstractWords": 150,
         "method": "ASCII alphanumeric words with internal apostrophes/hyphens. Markdown link labels retained, URLs omitted. Sections 1–12 prose only; excludes headings, tables, abstract, references, front matter and appendices.",
         "hashMethod": "SHA-256 of UTF-8 source with CRLF normalized to LF.",
@@ -150,7 +150,7 @@
       "name": "pdf_matches_ieee_copy",
       "status": "PASS",
       "details": {
-        "sha256": "df3984b27950a0df6f4b23a79c51473019efca9c4c3b0ea15e3b4be4814dd3fa"
+        "sha256": "031c9e3d71ddad2fe8a9d7b7a171d646256cd7058aaa65e220d105dcf3f28fc1"
       }
     },
     {
@@ -185,73 +185,9 @@
       "name": "edited_markdown_local_links",
       "status": "PASS",
       "details": {
-        "localLinks": 406,
+        "localLinks": 254,
         "broken": [],
-        "bytePreservedArchivesExcluded": [
-          "docs/04-process/archive/member-weekly-2026-12-01/records/A-w01-aa91b0203b.md",
-          "docs/04-process/archive/member-weekly-2026-12-01/records/A-w02-e7e375b848.md",
-          "docs/04-process/archive/member-weekly-2026-12-01/records/A-w03-cb40e6f066.md",
-          "docs/04-process/archive/member-weekly-2026-12-01/records/A-w04-a1d98feaaf.md",
-          "docs/04-process/archive/member-weekly-2026-12-01/records/A-w05-8fbcb3d367.md",
-          "docs/04-process/archive/member-weekly-2026-12-01/records/A-w06-a616dcaeb0.md",
-          "docs/04-process/archive/member-weekly-2026-12-01/records/A-w07-97ce712b15.md",
-          "docs/04-process/archive/member-weekly-2026-12-01/records/A-w08-b0be6cf273.md",
-          "docs/04-process/archive/member-weekly-2026-12-01/records/A-w09-1efdd7e396.md",
-          "docs/04-process/archive/member-weekly-2026-12-01/records/A-w10-d30a8e6f3c.md",
-          "docs/04-process/archive/member-weekly-2026-12-01/records/A-w11-1bd784acb8.md",
-          "docs/04-process/archive/member-weekly-2026-12-01/records/A-w12-ba3f55c208.md",
-          "docs/04-process/archive/member-weekly-2026-12-01/records/B-w02-332d561943.md",
-          "docs/04-process/archive/member-weekly-2026-12-01/records/B-w02-71e2a680f9.md",
-          "docs/04-process/archive/member-weekly-2026-12-01/records/B-w03-6b4a809c09.md",
-          "docs/04-process/archive/member-weekly-2026-12-01/records/B-w03-9fde8ea29e.md",
-          "docs/04-process/archive/member-weekly-2026-12-01/records/B-w04-0c5a044b39.md",
-          "docs/04-process/archive/member-weekly-2026-12-01/records/B-w04-edd899be3d.md",
-          "docs/04-process/archive/member-weekly-2026-12-01/records/B-w05-ad442c7f1b.md",
-          "docs/04-process/archive/member-weekly-2026-12-01/records/B-w05-f2d69a7667.md",
-          "docs/04-process/archive/member-weekly-2026-12-01/records/B-w06-11eb935177.md",
-          "docs/04-process/archive/member-weekly-2026-12-01/records/B-w06-2b108e77a1.md",
-          "docs/04-process/archive/member-weekly-2026-12-01/records/B-w06-842165fcdb.md",
-          "docs/04-process/archive/member-weekly-2026-12-01/records/B-w07-64d31ea7be.md",
-          "docs/04-process/archive/member-weekly-2026-12-01/records/B-w07-f69ae0bb05.md",
-          "docs/04-process/archive/member-weekly-2026-12-01/records/B-w08-06ffabb52b.md",
-          "docs/04-process/archive/member-weekly-2026-12-01/records/B-w08-30f987b816.md",
-          "docs/04-process/archive/member-weekly-2026-12-01/records/B-w09-2deccbdd23.md",
-          "docs/04-process/archive/member-weekly-2026-12-01/records/B-w09-4400d65245.md",
-          "docs/04-process/archive/member-weekly-2026-12-01/records/B-w10-1a0625f1e8.md",
-          "docs/04-process/archive/member-weekly-2026-12-01/records/B-w10-663fa35b76.md",
-          "docs/04-process/archive/member-weekly-2026-12-01/records/B-w11-6329b81aa7.md",
-          "docs/04-process/archive/member-weekly-2026-12-01/records/B-w11-7a31b34332.md",
-          "docs/04-process/archive/member-weekly-2026-12-01/records/B-w12-802db41740.md",
-          "docs/04-process/archive/member-weekly-2026-12-01/records/D-w01-338fda143c.md",
-          "docs/04-process/archive/member-weekly-2026-12-01/records/D-w01-e8f57992bb.md",
-          "docs/04-process/archive/member-weekly-2026-12-01/records/D-w02-24166f3b2d.md",
-          "docs/04-process/archive/member-weekly-2026-12-01/records/D-w02-54dfef0caa.md",
-          "docs/04-process/archive/member-weekly-2026-12-01/records/D-w03-4ddc99be56.md",
-          "docs/04-process/archive/member-weekly-2026-12-01/records/D-w03-d201dffa37.md",
-          "docs/04-process/archive/member-weekly-2026-12-01/records/D-w04-79c4faacaf.md",
-          "docs/04-process/archive/member-weekly-2026-12-01/records/D-w04-943f3e6f5e.md",
-          "docs/04-process/archive/member-weekly-2026-12-01/records/D-w05-460d53d618.md",
-          "docs/04-process/archive/member-weekly-2026-12-01/records/D-w05-8144939533.md",
-          "docs/04-process/archive/member-weekly-2026-12-01/records/D-w06-3aec68dff6.md",
-          "docs/04-process/archive/member-weekly-2026-12-01/records/D-w06-c57ab04496.md",
-          "docs/04-process/archive/member-weekly-2026-12-01/records/D-w07-027e3f76bc.md",
-          "docs/04-process/archive/member-weekly-2026-12-01/records/D-w08-0324822089.md",
-          "docs/04-process/archive/member-weekly-2026-12-01/records/D-w09-540e7762af.md",
-          "docs/04-process/archive/member-weekly-2026-12-01/records/D-w10-f726bce1ae.md",
-          "docs/04-process/archive/member-weekly-2026-12-01/records/D-w11-6f382b8370.md",
-          "docs/04-process/archive/member-weekly-2026-12-01/records/D-w12-302bb82b2b.md",
-          "docs/04-process/archive/member-weekly-2026-12-01/records/E-w01-fc59a34cbb.md",
-          "docs/04-process/archive/member-weekly-2026-12-01/records/E-w02-be79cf83ad.md",
-          "docs/04-process/archive/member-weekly-2026-12-01/records/E-w03-2d0eb411d5.md",
-          "docs/04-process/archive/member-weekly-2026-12-01/records/E-w04-321944fd8e.md",
-          "docs/04-process/archive/member-weekly-2026-12-01/records/E-w05-042d92cdb4.md",
-          "docs/04-process/archive/member-weekly-2026-12-01/records/E-w06-f8ffa1944f.md",
-          "docs/04-process/archive/member-weekly-2026-12-01/records/E-w07-1d58e5f0ee.md",
-          "docs/04-process/archive/member-weekly-2026-12-01/records/E-w08-797c808ce3.md",
-          "docs/04-process/archive/member-weekly-2026-12-01/records/E-w09-232aaa8b26.md",
-          "docs/04-process/archive/member-weekly-2026-12-01/records/E-w10-94f58f89c9.md",
-          "docs/04-process/archive/member-weekly-2026-12-01/records/E-w11-2a38a696ca.md"
-        ]
+        "bytePreservedArchivesExcluded": []
       }
     }
   ]

@@ -4,7 +4,7 @@
 
 | 材料 | 文件与说明 |
 | --- | --- |
-| 最终报告 | [PDF](final-report.pdf)、[源稿](final-report.md)、[HTML](final-report.html)、[词数](word-count.json)；IEEEtran双栏，摘要150词，正文约1.22万词；六人贡献和原66点基线已更新 |
+| 最终报告 | [PDF](final-report.pdf)、[源稿](final-report.md)、[HTML](final-report.html)、[词数](word-count.json)；IEEEtran双栏，摘要150词，正文约1.24万词；六人贡献和原66点基线已更新 |
 | 最终带声演示PPT | **[Group_15.pptx](Group_15.pptx)**；第3页89.514秒H.264/AAC录屏、声音启用、点击播放；第5页介绍三Sprint。保留用户当前打开版本，教室电脑与人耳听音仍需实际检查 |
 | 讲稿/备用版 | [英文操作脚本](demo-script-en-2026-12-01.md)、[双语讲稿](presentation-2026-12-01.md)、[大字提词](presenter-cues-2026-12-01.html)、[演示流程](demo-runbook-2026-12-01.md)；presentation-2026-12-01.pptx/PDF为无视频备用版，不能替代最终带声PPT |
 | 本地运行与源码 | [README](../../README.md)、[启动脚本](../../scripts/start-local.ps1)；新机需Node/JDK17/Maven，读取本机Codex配置另需Python3.11+；依赖/账号/数据/密钥不随包分发 |
@@ -16,6 +16,8 @@
 GitHub：[公开代码与最新交付](https://github.com/Fenr1X/city-udg-software-engineering-project-team15)。Gitee：[原始开发历史](https://gitee.com/Fenr1X/city-udg-software-engineering-project-team15)。默认集成分支codex/team-integration-20261127，main为S1历史快照；两个远端tip可以不同，不能把“记录在Gitee”理解为新文件已双向同步。
 
 ## 人工收尾
+
+**最终需求与课程逐项核查：** [12/1快速检查](submission-final-audit-2026-12-01.md)。两项核心NFR已写明并与PPT一致；仍需注意每Sprint约2页的过程篇幅、个人简介/本人反思及以下实际确认工作。
 
 1. 六人核对贡献、补真实个人反思；owner读diff并在现有PR记录实际评审，不代签。
 2. 六人周记已按周回溯整理，S1约10/5、S2约11/2、S3至11/24，11/25—12/1另列收尾；相同工作不重复计点。课程未明确要求每日采样。原始会议、同期点数观测/范围变化/正式故事验收仍缺，保留来源限制；最终1流程点为真人审阅/贡献确认待做。
