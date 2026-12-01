@@ -1,0 +1,137 @@
+{
+  "checkedAt": "2026-12-01T09:42:23.579304+00:00",
+  "status": "PASS",
+  "scope": "Local delivery-artifact checks; no new product tests, model calls, remote CI or approval.",
+  "checks": [
+    {
+      "name": "original_66_scope_and_owners",
+      "status": "PASS",
+      "details": {
+        "stories": 21,
+        "points": 66,
+        "retrospectiveGrouping": [
+          15,
+          27,
+          24
+        ],
+        "formalAcceptanceData": "unavailable; blank, not zero"
+      }
+    },
+    {
+      "name": "original_archives_unchanged",
+      "status": "PASS",
+      "details": [
+        {
+          "archive": "docs/02-requirements/archive/original-requirements-scrum-plan.md",
+          "sha256": "16ab9fee32b7cab8a04c4b102e55eae3e983e3c804c3160d99590e336a102b86",
+          "originalPath": "C:/Users/Administrator/Desktop/Software Engineering  Project/Document/需求分析与Scrum计划.md"
+        },
+        {
+          "archive": "docs/02-requirements/archive/original-four-sprint-backlog.md",
+          "sha256": "80bfdb4d5006efcaca15e81ea59006e46cec195d54dcaaa74ba577695ba8615a",
+          "originalPath": "C:/Users/Administrator/Desktop/Software Engineering  Project/Document/Sprint1-Backlog.md"
+        }
+      ]
+    },
+    {
+      "name": "plan_only_no_invented_actuals",
+      "status": "PASS",
+      "details": {
+        "plannedPoints": [
+          66,
+          51,
+          24,
+          0
+        ],
+        "actualObservationRows": 0
+      }
+    },
+    {
+      "name": "report_words_and_source",
+      "status": "PASS",
+      "details": {
+        "source": "final-report.md",
+        "sha256": "39fa5c9c32b566fca1ca901fda93df37697f1e70aa7b3a592b85b5ca3f4a96dd",
+        "bodyWords": 11959,
+        "abstractWords": 150,
+        "method": "ASCII alphanumeric words with internal apostrophes/hyphens. Markdown link labels retained, URLs omitted. Sections 1–12 prose only; excludes headings, tables, abstract, references, front matter and appendices.",
+        "hashMethod": "SHA-256 of UTF-8 source with CRLF normalized to LF.",
+        "status": "Course review manuscript; individual statements and instructor acceptance pending."
+      }
+    },
+    {
+      "name": "six_member_contributions",
+      "status": "PASS",
+      "details": {
+        "section": "Appendix A; third-person evidence, not invented personal reflections"
+      }
+    },
+    {
+      "name": "pdf_identity_and_two_clickable_repositories",
+      "status": "PASS",
+      "details": {
+        "pages": 21,
+        "firstPageRepositories": [
+          "https://github.com/Fenr1X/city-udg-software-engineering-project-team15",
+          "https://gitee.com/Fenr1X/city-udg-software-engineering-project-team15"
+        ],
+        "studentIds": [
+          "72610720",
+          "72611010",
+          "72610884",
+          "72610534",
+          "72610208",
+          "72610048"
+        ]
+      }
+    },
+    {
+      "name": "pdf_matches_ieee_copy",
+      "status": "PASS",
+      "details": {
+        "sha256": "c2d4458e006648dfd3518508677d29d0004f6cd74033850a284704a4eaa14f72"
+      }
+    },
+    {
+      "name": "regression_archive_and_product_sources_preserved",
+      "status": "PASS",
+      "details": {
+        "sourceFiles": 180,
+        "evidenceFiles": 14,
+        "changedSources": [],
+        "changedEvidence": [],
+        "limitation": "Source hashes observed during post-run archival, not an execution-time snapshot. Raw run JSON retains its original revision fields. No database or backend runtime log is published."
+      }
+    },
+    {
+      "name": "final_ppt_embedded_audio_video",
+      "status": "PASS",
+      "details": {
+        "file": "Group_15.pptx",
+        "sha256": "7ffccaa8e3b9b1cc0fd6d2a9987e96c3d00a25b1f643d1eea57bac92019f4d9a",
+        "mediaSha256": "9545807335d2c057a360cf17e879205faf253bc02ad3eac37e5010fc040b4689",
+        "slide": 3,
+        "mediaSettings": [
+          {
+            "vol": "100000"
+          }
+        ],
+        "crcError": null,
+        "limitation": "Read-only structure check. Human listening/classroom playback not tested."
+      }
+    },
+    {
+      "name": "edited_markdown_local_links",
+      "status": "PASS",
+      "details": {
+        "localLinks": 418,
+        "broken": [],
+        "bytePreservedArchivesExcluded": [
+          "docs/02-requirements/archive/original-four-sprint-backlog.md",
+          "docs/02-requirements/archive/original-requirements-scrum-plan.md",
+          "docs/04-process/archive/member-f-2026-11-30/team-weeks-01-12.md"
+        ]
+      }
+    }
+  ]
+}

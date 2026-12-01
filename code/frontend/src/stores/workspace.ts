@@ -3,7 +3,7 @@ import type { DocInfo, DocRole, DocType } from '../api/docs'
 import { WORKSPACE_ACTIVE_KEY, WORKSPACE_TABS_KEY } from '../api/client'
 
 // Sprint 2:协同编辑器/看板统一外壳的标签页状态(A)。
-// 打开的资源以 docId 为唯一键,标签顺序即打开顺序;刷新页面后从 localStorage 恢复。
+// 打开的资源以 docId 为唯一键，按浏览器标签页恢复，避免多账号的工作区互相覆盖。
 
 export interface WorkspaceTab {
   docId: string
@@ -40,8 +40,8 @@ function parseTabs(raw: string | null): WorkspaceTab[] {
 }
 
 function createInitialState() {
-  const tabs = parseTabs(localStorage.getItem(WORKSPACE_TABS_KEY))
-  const saved = localStorage.getItem(WORKSPACE_ACTIVE_KEY) ?? ''
+  const tabs = parseTabs(sessionStorage.getItem(WORKSPACE_TABS_KEY))
+  const saved = sessionStorage.getItem(WORKSPACE_ACTIVE_KEY) ?? ''
   const activeDocId = tabs.some((tab) => tab.docId === saved) ? saved : tabs[0]?.docId ?? ''
   return { tabs, activeDocId }
 }
@@ -55,9 +55,9 @@ export const useWorkspaceStore = defineStore('workspace', {
   },
   actions: {
     persist() {
-      localStorage.setItem(WORKSPACE_TABS_KEY, JSON.stringify(this.tabs))
-      if (this.activeDocId) localStorage.setItem(WORKSPACE_ACTIVE_KEY, this.activeDocId)
-      else localStorage.removeItem(WORKSPACE_ACTIVE_KEY)
+      sessionStorage.setItem(WORKSPACE_TABS_KEY, JSON.stringify(this.tabs))
+      if (this.activeDocId) sessionStorage.setItem(WORKSPACE_ACTIVE_KEY, this.activeDocId)
+      else sessionStorage.removeItem(WORKSPACE_ACTIVE_KEY)
     },
 
     /** 打开(或重新聚焦)一个资源标签,已存在时同步最新元数据 */

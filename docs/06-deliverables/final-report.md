@@ -1,18 +1,20 @@
 # DevCollab: Engineering an Authorized Collaborative Workspace for Small Software Teams
 
-**Team 15 · Submission review manuscript · 29 November 2026**
+**Team 15 · Submission review manuscript · 1 December 2026**
 
 **Group number:** 15
 
-**Team name:** Pending team confirmation
+**Team name:** team15
 
 **GitHub repository:** https://github.com/Fenr1X/city-udg-software-engineering-project-team15
 
-**Repository publication:** The public GitHub repository contains the existing source and branch history. Its default branch is `codex/team-integration-20261127`; main retains the Sprint 1 snapshot. The original [Gitee Team 15](https://gitee.com/Fenr1X/city-udg-software-engineering-project-team15) remains available. Anonymous repository, source and commit-history access passed on 29 November. The formal team name still requires confirmation. [Publication evidence](github-publication-2026-11-29.md) · [Final-notice checklist](submission-notice-2026-11-29.md)
+**Gitee repository:** https://gitee.com/Fenr1X/city-udg-software-engineering-project-team15
+
+**Repository publication:** Development commits were primarily recorded on Gitee. GitHub mirrors the preserved branch history and publishes the latest delivery; its default branch is `codex/team-integration-20261127`, while main retains the Sprint 1 snapshot. The original Gitee repository remains the development-history reference; the two remote branch tips may differ. See the [1 December delivery record](delivery-2026-12-01.md) for the actual uploaded revision and checks. Publication does not imply a Canvas upload or team approval.
 
 The 21 November baseline is the archived repair working tree based on `b44112c` and packaged in `586293c` on `codex/submission-ready-20261121`. [Baseline evidence manifest](../05-evaluation/evidence/2026-11-21/after-fix/manifest.json)
 
-Sections 2–8 explain the architecture using the historical baseline, with current feature status corrected where necessary. All numerical results in Section 8 and Sections 9.1–9.6 retain their original dates and revisions. Section 9.7 is the current 29 November regression and real-provider status. The editor and AI increment on `70bee79` covers remote carets and selections, an AI preview and confirmation interface, and document-to-board task import with a source-document link. Its AI checks used a simulated provider. Section 9.5 records F's subsequent browser, synchronization, and test-automation evidence separately. Section 9.6 records local integration regression on code `7d291a8` and the remaining review and acceptance boundaries. [22 November editor and AI addendum](member-c-addendum-2026-11-22.md) · [Acceptance status by revision](../05-evaluation/acceptance-status-2026-11-25.md) · [W1–12 process record](../04-process/weekly-records/team-weeks-01-12.md)
+Sections 2–8 explain the architecture using the historical baseline, with current feature status corrected where necessary. All numerical results in Section 8 and Sections 9.1–9.6 retain their original dates and revisions. Section 9.7 records the 29 November regression and real-provider status; Section 9.8 adds existing 30 November deletion and session results; Section 9.9 records the complete 1 December local regression. Section 7.5 and Appendix B add retrospective process evidence and figures. The editor and AI increment on `70bee79` covers remote carets and selections, an AI preview and confirmation interface, and document-to-board task import with a source-document link. Its AI checks used a simulated provider. Section 9.5 records F's subsequent browser, synchronization, and test-automation evidence separately. Section 9.6 records local integration regression on code `7d291a8` and the remaining review and acceptance boundaries. [22 November editor and AI addendum](member-c-addendum-2026-11-22.md) · [Acceptance status by revision](../05-evaluation/acceptance-status-2026-11-25.md) · [W1–12 process record](../04-process/weekly-records/team-weeks-01-12.md)
 
 | Member | Student number | Role / attribution status |
 | --- | --- | --- |
@@ -20,14 +22,14 @@ Sections 2–8 explain the architecture using the historical baseline, with curr
 | 韩文健 (Han Wenjian) | 72611010 | B |
 | 肖人元 (Xiao Renyuan) | 72610884 | C; integration and editor |
 | 孙瑞延 (Sun Ruiyan) | 72610534 | D |
-| 朱门第 (Zhu Mendi) | 72610208 | E; Git identity not yet confirmed |
+| 朱门第 (Zhu Mendi) | 72610208 | E; Capybaza by repository self-identification |
 | 温尔轩 (Wen Erxuan) | 72610048 | F |
 
-Romanizations accompany the supplied Chinese names and require member confirmation for formal authorship. `Capybaza` is a separately recorded Git author awaiting a real-name mapping, not an additional member. Personal biographies, reflections, and relative contribution statements await the six members' approval. This file is the updated manuscript source. The matching HTML, IEEEtran source, PDF, and word-count record are regenerated from this manuscript. The PDF uses the IEEEtran Computer Society journal class; this is a course manuscript, not a journal submission or an assertion of editorial approval. The teacher's final notice confirms a deadline of 1 December 2026 at 23:59 Beijing time (UTC+8): one member uploads one PDF per group to the Canvas assignment “Mini-project Report and Source Code”. The first page must identify the group, team, project and all members with student IDs, and link to an accessible GitHub repository showing source code and weekly development history. The screenshot does not provide the Canvas URL.
+Romanizations accompany the supplied Chinese names and require member confirmation for formal authorship. `Capybaza` is attributed to Zhu Mendi through repository self-identification at `ead6aa4` and `163f321`; it is not an additional member. Personal biographies, reflections, and relative contribution statements await the six members' approval. This file is the updated manuscript source. The matching HTML, IEEEtran source, PDF, and word-count record are regenerated from this manuscript. The PDF uses the IEEEtran Computer Society journal class; this is a course manuscript, not a journal submission or an assertion of editorial approval. The teacher's final notice confirms a deadline of 1 December 2026 at 23:59 Beijing time (UTC+8): one member uploads one PDF per group to the Canvas assignment “Mini-project Report and Source Code”. The first page must identify the group, team, project and all members with student IDs, and link to an accessible GitHub repository showing source code and weekly development history. The screenshot does not provide the Canvas URL.
 
 ## Abstract
 
-DevCollab combines collaborative rich text, a shared Kanban board, and resource permissions for small software teams. Vue, Tiptap, Yjs, Hocuspocus, and Spring Boot separate interaction, synchronization, and authorization. Local integration repairs stale permissions on established connections and preserves explicit confirmation for assisted edits. The latest regression passed 63 backend tests, 35 board checks, 32 editor and API checks, and 20 authorization probes. Two independent browser sessions converged after concurrent document edits and card moves. Four real provider calls validated summary generation, preview cancellation, confirmed synchronization, and task import, without establishing model accuracy or productivity gains. Earlier controlled browser experiments each collected 1,200 operations with no timeouts; their loopback measurements remain distinct from current functional evidence. The report documents design alternatives, three sprint increments, reproducible checks, and limitations. Human approval, original process measurements, individual reflections, and deployment evaluation remain outstanding and are explicitly distinguished from completed implementation and automated validation.
+DevCollab combines collaborative rich text, a shared Kanban board, and resource permissions for small software teams. Vue, Tiptap, Yjs, Hocuspocus, and Spring Boot separate interaction, synchronization, and authorization. Local integration repairs stale permissions on established connections and preserves explicit confirmation for assisted edits. The latest regression passed 67 backend tests, 35 board checks, 40 editor and API checks, and 20 authorization probes. Two independent browser sessions converged after concurrent document edits and card moves. Four real provider calls validated summary generation, preview cancellation, confirmed synchronization, and task import, without establishing model accuracy or productivity gains. Earlier controlled browser experiments each collected 1,200 operations with no timeouts; their loopback measurements remain distinct from current functional evidence. The report documents design alternatives, three sprint increments, reproducible checks, and limitations. Human approval, original process measurements, individual reflections, and deployment evaluation remain outstanding and are explicitly distinguished from completed implementation and automated validation.
 
 ## 1. Introduction
 
@@ -240,7 +242,7 @@ The script records process identity using more than a numeric PID. A later invoc
 
 The course identifies three sprint ranges, W2–5, W6–9, and W10–13. The repository now contains a plan or retrospective document for each. A verified mapping between these teaching weeks and calendar dates is not available, so this report does not infer deadlines from the current date. It organizes delivered increments by their observable content and uses Git dates only for source events. A commit date is evidence that a snapshot was recorded, not that every associated task was performed on that exact day or discussed in a meeting.
 
-The first increment established the engineering and documentation skeleton, the initial editor, authentication-related frontend work, and a board demonstration. Xiao Renyuan's initial skeleton is recorded at `74bbb17`; the frontend submission at `018a5f7` preserves the requested migration scope. Wu Lingyun's `cbc4f81` adds account and resource frontend work, and Wen Erxuan's September commits add the board interface and test materials. The CRDT data work recorded under `Capybaza` is retained with its original author. These components were not yet one verified full-stack product at that stage.
+The first increment established the engineering and documentation skeleton, the initial editor, authentication-related frontend work, and a board demonstration. Xiao Renyuan's initial skeleton is recorded at `74bbb17`; the frontend submission at `018a5f7` preserves the requested migration scope. Wu Lingyun's `cbc4f81` adds account and resource frontend work, and Wen Erxuan's September commits add the board interface and test materials. Zhu Mendi's CRDT data work recorded under `Capybaza` is retained with its original author. These components were not yet one verified full-stack product at that stage.
 
 The second increment added the services needed to move beyond mocks and static demonstration data. Han Wenjian's authentication and permission work appears at `70b84d5`. Sun Ruiyan's resource/member and AI-gateway work appears at `18e731f` and `6daf57f`. Further board movement and testing work is recorded by Wen Erxuan. This created substantial modules, but a module's presence on a member branch did not prove end-to-end compatibility. Resource identifiers, response wrappers, service configuration, and collaboration authorization still needed integration.
 
@@ -256,17 +258,29 @@ Future integration should occur earlier and more frequently. A small vertical sl
 
 ### 7.3 Records, burndown, and attribution
 
-The documentation includes earlier personal weekly records, a team work log, risk tracking, and sprint materials. Some records were reconstructed later at the user's request. They are labelled as retrospective organization where applicable and cannot serve as contemporaneous attendance evidence. A reasonable narrative timeline is not equivalent to a verified list of meetings, hours, or decisions. This report keeps source milestones separate from estimated daily activity and does not infer a member's effort from the number of commits carrying their name.
+The documentation includes personal weekly records, a team work log, risk tracking, and sprint materials. Some were organized retrospectively at the user's request. They are not contemporaneous attendance records. The additional three coordination summaries prepared on 1 December identify source milestones, dependencies and suggested improvements without inventing meeting dates, speakers or approval. A commit date records a source snapshot; it cannot establish hours or attendance.
 
-The burndown directory contains an ideal plan and a checkpoint structure, but actual remaining-work measurements are incomplete. Blank values mean unknown, not zero remaining work. No actual Sprint 2, Sprint 3, or overall completion curve is invented to make the figures look finished. A valid burn chart would need a stated unit, an initial scope, dated observations, and a rule for scope changes. Members should supply original records if they exist; otherwise the submission should explain the missing evidence rather than draw a smooth fictional curve.
+The original requirements file has now been recovered byte for byte. Its 21 stories sum to 66 points, with the original owners and individual estimates retained. On 1 December the user explicitly confirmed that this was the team's allocation and instructed the report to reuse it. This is the selected project baseline. A separate later four-sprint draft totals 105 points and includes re-estimation, additional stories, technical items, testing and buffer; it is preserved as history and is not added to or substituted for the selected 66 points. The previous 27-point Sprint 1 ideal line belongs to that later draft.
 
-Attribution follows traceable outputs. Wu Lingyun is confirmed as `wly`. All six student numbers are now supplied, including Han Wenjian (72611010) and Zhu Mendi (72610208), confirmed on 29 November. The mapping from `Capybaza` to Zhu Mendi remains unconfirmed and is not filled by assumption. Relative contributions require a shared explanation across implementation, testing, documentation, review, and coordination. The report therefore leaves percentages and personal reflections to the members instead of presenting generated statements as their own views.
+For the three course increments, the original scope is grouped retrospectively as 15 points for accounts, resources and collaboration foundations, 27 for board interaction and assisted writing, and 24 for AI instructions, tasks, testing and delivery. The mapping retains every original story exactly once. It was prepared on 1 December rather than recovered as a dated three-sprint planning decision. Cross-cutting testing and integration occurred throughout the project. The planning reference shows 66, 51, 24 and zero remaining at the relative sprint boundaries; those are planned values, not observed completion.
+
+The missing evidence is now more specific: the baseline is available, while daily remaining scope, dated scope changes and formal story-acceptance deductions are not. Blank actual values mean unknown, not zero. No measured burndown or completion percentage is inferred from commits or test totals. Appendix B and the reproducible CSV files expose this distinction. [Selected point baseline and sources](../04-process/burndown/README.md)
+
+Attribution follows traceable outputs. Wu Lingyun is confirmed as wly. Capybaza identifies as zhumendi in ead6aa4 and 163f321, supporting attribution to member E, Zhu Mendi, through repository self-identification. All six student numbers are recorded. Appendix A now provides each member's contribution and its rationale from actual changes. Percentages, hours and authentic first-person reflections are not invented from this evidence. [Six-member contribution record](../04-process/contributions.md)
 
 ### 7.4 Coding-agent use and review status
 
 The repository's coding-agent contract calls for bounded tasks, repository context, tests, rationale, and a reviewable pull request. It also reserves ownership for the team: an owner must read the diff, challenge the output, and accept, revise, or reject it. The current assistance was authorized to advance the documented gaps, integrate updates, repair behavior, and prepare evidence and delivery materials. It did not authorize bypassing the contract's human review requirement by declaring automatic test success to be acceptance.
 
 The current work is published on `codex/team-integration-20261127`, building on `codex/submission-ready-20261121`, with [draft pull request 1](https://github.com/Fenr1X/city-udg-software-engineering-project-team15/pull/1) against main and explicit limitations. The PR is open for review; no human approval or merge is recorded. The proposed owner should inspect authorization timing, board deletion rules, credential handling, and evidence correspondence, and record real objections or changes. The agent-assistance log captures what was delegated and produced, while the final decision to merge and submit remains with the team.
+
+### 7.5 Retrospective process evidence and measurement limits
+
+The 30 November consolidation preserves 24 dated delivery milestones and a Git export with full hashes, author dates, committer dates, names and subjects. It remains a historical offline snapshot. For example, authentication commit 70b84d5 has an author date of 29 October and a committer date of 30 October; process records through 23 November were committed on 27 November as 369b72b. These differences are retained rather than rewritten as contemporaneous daily reporting.
+
+On 1 December both remotes were fetched, the initial point tables were recovered, and F's later documentation branch was inspected. Its source materials are archived without wholesale replacement of newer delivery files. E's week-12 statements about new checks remain self-reported because corresponding implementation and raw results were not located. The three retrospective coordination summaries describe observable outputs, unresolved integration dependencies and future improvements; no meeting attendance or decisions are asserted.
+
+The selected planning figure in Appendix B uses the user-confirmed 66-point backlog and the explicitly retrospective 15/27/24 grouping. Actual series are absent. This recovers a defensible unit and initial scope but does not recover the missing daily measurements. A future protocol should preserve fixed-time observations of scope, additions, removals, accepted stories, remaining points and source records. Unrecorded days remain missing. [Process dossier](../04-process/burndown/README.md) · [Coordination summaries](../04-process/meeting-minutes/retrospective-index-2026-12-01.md)
 
 ## 8. Evaluation Methodology
 
@@ -374,7 +388,7 @@ On 25 November, F added the two-session browser check to the existing GitHub Act
 
 ### 9.6 Team integration and regression on 27 November
 
-The review branch `codex/team-integration-20261127` combines D's `759c02b` (including B's `72dc74b` and `ae8e2f2`), E-branch `42eed22`, and F's `a52e4ca` with the C baseline. A's branch had no newer update. Original authorship is retained; the real-name mapping of Git author Capybaza remains unconfirmed. C's assisted integration repairs duplicate controllers, pagination and role compatibility, standalone task migration, peer lifecycle and synchronization acknowledgement, permission notifications, and regression port isolation. [Integration and responsibilities](team-integration-2026-11-27.md)
+The review branch `codex/team-integration-20261127` combines D's `759c02b` (including B's `72dc74b` and `ae8e2f2`), E-branch `42eed22`, and F's `a52e4ca` with the C baseline. A's branch had no newer update. Original authorship is retained; Capybaza is attributed to Zhu Mendi by the repository self-identification described in Section 7.3. C's assisted integration repairs duplicate controllers, pagination and role compatibility, standalone task migration, peer lifecycle and synchronization acknowledgement, permission notifications, and regression port isolation. [Integration and responsibilities](team-integration-2026-11-27.md)
 
 | Check | Result on integration code 7d291a8 |
 | --- | --- |
@@ -413,6 +427,33 @@ A separate earlier run on 29 November used the active local provider, lingsuan.t
 
 Provider credentials are read locally and passed only to the backend child process. They are absent from frontend storage, launch arguments, public reports, and source packages. The launcher tests examine selection, proxy handling, temporary environment injection, and safe errors. This design reuses an existing local configuration without distributing it to teammates. Another machine must configure its own provider or use the credential-free collaboration workflow. The archive includes source and reproducible commands, not private accounts or runtime databases.
 
+### 9.8 Existing resource and session checks archived on 30 November
+
+The 30 November frontend increment adds confirmation interfaces for deleting a whole document or board, and stores account state per browser tab. Existing results contain nine passing resource/session scenarios, 32 passing editor and simulated-AI checks, and 35 passing board checks, with empty error lists. The resource scenarios cover three account identities in ordinary tabs, refresh, collaboration roles, viewer restrictions, deletion permissions, cancellation and retry, and logout or unauthorized responses affecting only the current tab. These overlapping categories are reported separately.
+
+The JSON results were copied byte for byte from the local test-results directory during documentation consolidation; no tests or real model calls were repeated for this archival step. Editor and board results identify `28ebe4b` plus a working tree. The resource/session result does not embed a revision, so the archival manifest records that limitation. Source hashes observed when archiving establish archival provenance, not a reconstructed execution-time snapshot. At the archival checkpoint the code was uncommitted and no new remote CI result had been verified. Section 9.9 supersedes that checkpoint for local regression; current publication status is recorded separately. These checks do not establish multiple-human acceptance, physical input-method behavior, crash recovery or production deployment. [Archived results and hashes](../05-evaluation/evidence/2026-11-30-resources-session/README.md)
+
+### 9.9 Complete local regression on 1 December
+
+The submission regression ran from 17:19:43 to 17:22:27 Beijing time on 1 December, using 28ebe4b plus the feature working tree. The backend and frontend were built before the browser run. The environment used Windows, Node 24.21.0, JDK 17, Maven 3.9.9 and Edge 158.0.4370.45. Disposable H2 and SQLite stores separated test accounts and documents from user data. This batch made zero real-model requests.
+
+| Check on the 1 December working tree | Result |
+| --- | --- |
+| Backend package and JUnit | 67 passed; zero failures, errors or skips |
+| Frontend Node entries | 21 passed |
+| Frontend type check and production build | Passed; existing large-chunk warning retained |
+| Peer state and Markdown helper | 3 state tests and separate helper assertions passed |
+| Python API launcher | 7 passed |
+| Board browser and REST | 35 passed |
+| Editor, API and simulated AI | 40 passed |
+| Independent authorization | 20 passed |
+| Whole-resource deletion and per-tab sessions | 9 passed |
+| Two-session concurrency | Document merge, card uniqueness and refresh convergence passed; zero latency samples |
+
+The increment adds whole-document and whole-board deletion with explicit owner confirmation, per-tab account storage so different tabs can use different accounts, remembered local API activation without storing credentials in the project, empty-document AI instructions, and structured Markdown preview and insertion. The simulated-AI suite checks formatting and cancellation without a paid provider. The dedicated resource/session entry starts isolated collaboration services and a temporary store, then cleans them up; it is also wired into CI.
+
+Raw JSON and logs are archived without rewriting their results. The manifest records source hashes observed after execution, so it is archival provenance rather than a fabricated execution-time snapshot. Test categories overlap and are not summed. No new latency, production, crash-recovery, physical-IME, model-quality or multiple-human acceptance claim follows. Earlier real-provider runs retain their own dates and scope. [Raw evidence and hashes](../05-evaluation/evidence/2026-12-01-submission/README.md)
+
 ## 10. Discussion and Threats to Validity
 
 ### 10.1 Correctness beyond library guarantees
@@ -447,7 +488,7 @@ Generated prose creates a related ownership issue. An assistant can organize fac
 
 ### 11.1 Product priorities
 
-The B/D/E/F integration was locally verified on 7d291a8 and the current working tree was regressed on 29 November; the immediate priority is member review and the remaining human acceptance work. The 22 November editor increment includes remote carets and selections. Final-candidate checks should cover room isolation and connection teardown, plus keyboard and physical input-method behavior. The automated composition checks are limited to synthetic events.
+The B/D/E/F integration was locally verified on 7d291a8 and the current feature working tree was fully regressed on 1 December; the immediate priority is member review and the remaining human acceptance work. The 22 November editor increment includes remote carets and selections. Final-candidate checks should cover room isolation and connection teardown, plus keyboard and physical input-method behavior. The automated composition checks are limited to synthetic events.
 
 The editor and AI increment exercises preview, cancellation, user-confirmed edits, and task import with a document link using a simulated provider. Frozen source-passage or version references remain an open requirement if the team selects that acceptance scope. The independent Provider is integrated and tested with a model stub. The real model has separately validated the human-confirmed preview and task-import route. The direct-write peer still needs a constrained identity or an agreed scope decision, generation-time revocation and concurrency checks, and persistence evidence.
 
@@ -463,9 +504,9 @@ The assisted workflow is now available for EVAL-01, but the experiment has not b
 
 ### 11.3 Course materials and human review
 
-The delivery candidate contains the updated report source, IEEEtran journal-format PDF and build instructions, an editable presentation and offline PDF, bilingual notes, a timed demonstration guide, regression artifacts, and a clean source archive. The latest presentation allocates 300 seconds, followed by the announced two minutes of questions and one minute for changeover. The presentation is on 1 December, 09:30–12:20 in AC5-515; the group's exact slot remains in the email attachment. Human rehearsal and recording have not occurred.
+The delivery candidate contains the updated report source, IEEEtran journal-format PDF and build instructions, an editable presentation and offline PDF, bilingual notes, a timed demonstration guide, regression artifacts, and a clean source archive. The latest presentation allocates 300 seconds, followed by the announced two minutes of questions and one minute for changeover. The presentation is on 1 December, 09:30–12:20 in AC5-515; the group's exact slot remains in the email attachment. The final Group_15.pptx embeds the user's 89.514-second H.264/AAC demonstration on slide 3, with sound enabled. Its media stream was retained byte for byte and native playback was checked; human audio listening, classroom playback and a timed human rehearsal were not recorded. Slide 5 introduces the three sprint increments.
 
-The final teacher notice sets the deadline at 23:59 Beijing time (UTC+8) on 1 December 2026. One member per group must upload one PDF to the Canvas assignment Mini-project Report and Source Code. The public GitHub repository now provides the integrated source and preserved branch history; anonymous access passed, although existing history does not establish complete weekly coverage. All six student numbers are recorded, while the formal team name and the real-name mapping of Capybaza remain unconfirmed. GitHub publication does not imply a Canvas upload, main-branch merge or team acceptance.
+The final teacher notice sets the deadline at 23:59 Beijing time (UTC+8) on 1 December 2026. One member per group must upload one PDF to the Canvas assignment Mini-project Report and Source Code. The public GitHub repository now provides the integrated source and preserved branch history; anonymous access passed, although existing history does not establish complete weekly coverage. All six student numbers are recorded, and the user confirmed the formal team name as team15 on 30 November. Capybaza is attributed to Zhu Mendi by repository self-identification; the basis is linked in Section 7.3. GitHub publication does not imply a Canvas upload, main-branch merge or team acceptance.
 
 The current word-count artifact measures approximately ten thousand body words, excluding tables, references, front matter, and individual statements, with a 150-word abstract. The PDF is generated with the unmodified IEEEtran class and the Computer Society journal option. The template build and visual inspection are distinct from instructor acceptance. Original meeting records and measured burndown values are unavailable. Individual reflections and relative contributions still require members' own input and agreement. If those materials cannot be recovered, the limitations must remain visible in the submission.
 
@@ -475,9 +516,9 @@ The published review branch and draft PR make the final decision concrete. An ow
 
 DevCollab now has a runnable integrated local foundation combining real accounts, resources, collaborative text, a shared board, and resource membership. The most significant repair addresses stale authorization on established collaboration connections through awaited message checks, idle rechecks, and a latched frontend response. Card and column operations include concrete safeguards for stale drafts and references, while the supported startup and verification paths make the result easier to inspect and reproduce.
 
-The latest working-tree checks passed 63 backend tests, 19 frontend Node entries, 3 peer-state tests, 35 board checks, 32 editor/API/AI checks, and 20 independent authorization probes. The two-session concurrency entry also passed without collecting performance samples. Four earlier real-provider requests validated the human-confirmed assistance route. Historical performance experiments remain attached to their own revisions and loopback workloads. These results establish selected local integration behavior, not production capacity, universal security, crash durability, extraction accuracy, or productivity gains.
+The latest working-tree checks passed 67 backend tests, 21 frontend Node entries, 3 peer-state tests, 7 launcher tests, 35 board checks, 40 editor/API/AI checks, 20 independent authorization probes, and 9 resource/session scenarios. The two-session concurrency entry also passed without collecting performance samples. Four earlier real-provider requests validated the human-confirmed assistance route. Historical performance experiments remain attached to their own revisions and loopback workloads. These results establish selected local integration behavior, not production capacity, universal security, crash durability, extraction accuracy, or productivity gains.
 
-The course delivery candidate includes matching report exports, presentation materials, reproducible scripts, a source package and a public repository with preserved history. Remote checks are recorded with their actual revision and outcome. Original process data, individual statements, human rehearsal and team approval remain unresolved. Their status is retained explicitly so a reviewer can distinguish delivered implementation from unperformed evaluation and decisions that belong to the team.
+The course delivery candidate includes matching report exports, presentation materials, reproducible scripts, a source package and a public repository with preserved history. Remote checks are recorded with their actual revision and outcome. The original 66-point scope and owners are recovered and confirmed; daily actual burndown, original meeting records, authentic personal reflections, human rehearsal and team approval remain unresolved. Their status is retained explicitly so a reviewer can distinguish delivered implementation from unperformed evaluation and decisions that belong to the team.
 
 
 ## References
@@ -494,33 +535,54 @@ The course delivery candidate includes matching report exports, presentation mat
 9. Team 15. [29 November submission regression](../05-evaluation/evidence/2026-11-29-submission/README.md) and [real-provider integration](../05-evaluation/evidence/2026-11-29-codex-api/README.md).
 10. Michael Shell. [IEEEtran class and journal templates](https://www.michaelshell.org/tex/ieeetran/), version 1.8b; [CTAN distribution](https://ctan.org/pkg/ieeetran).
 
-## Appendix A. Member Statements Awaiting Confirmation
+## Appendix A. Evidence-Based Member Contributions
 
-| Member | Biography | Personal reflection | Relative contribution and rationale |
-| --- | --- | --- | --- |
-| 吴凌云 | Pending member input | Pending member input | Pending group confirmation |
-| 韩文健 | Pending member input | Pending member input | Pending group confirmation |
-| 肖人元 | Draft A.2 below | Personal response pending | Draft evidence; group confirmation pending |
-| 孙瑞延 | Pending member input | Pending member input | Pending group confirmation |
-| 朱门第 | Pending member input | Pending member input | Pending group confirmation |
-| 温尔轩 | Draft below | Draft below, pending personal approval | See individual contribution below |
+The following six statements describe observable work in the third person. They supply contribution explanations and rationale from Git history, not fabricated first-person reflections, hours or approved percentages. Original authorship is preserved when modules are integrated. [Detailed contribution record](../04-process/contributions.md)
 
-Each statement should identify an actual responsibility, a linked output, a decision or difficulty the member can explain, what they learned, and a justified contribution assessment agreed by the team. This is a collection guide, not a set of declarations already made by the members.
+### A.1 Wu Lingyun — A — 72610720
 
-### A.1 Wen Erxuan's draft statement
+Wu Lingyun, confirmed as Git author wly, developed the account and resource frontend: login and registration interactions, API/state handling, route guards, resource listing and creation. Commits cbc4f81 and 9e24835 connect those entry paths to the workspace and board and improve error feedback. This work supports original stories US-201 and US-205 and the frontend entry of US-301. The contribution is the usable navigation and resource flow around the editor, rather than authorship of the underlying authentication or CRDT services. The integration tests exercise actual accounts and resources produced by the backend. Member-specific learning and first-person reflection remain for Wu to confirm.
 
-**Biography and work.** Wen Erxuan (72610048) was responsible for DevCollab's Kanban interface, testing, and related documentation. He built the initial three-column board and its card components, then added drag sorting, movement across columns and into empty columns, and a move menu. He connected those actions to the shared Yjs board model and checked synchronization, refresh, reconnection, and recovery after a normal restart. [Contribution record](../04-process/contributions.md)
+### A.2 Han Wenjian — B — 72611010
 
-**Self-reflection.** I initially verified that cards could be dragged between columns. The behavior still failed for a right-to-left drag into the space below cards in a populated column. I changed how that area accepts a drop and added browser cases for the movement. Checking the complete card order in a second session gave me a way to verify the shared result as well as the drag itself. In a future board, I would include both directions and drops below existing cards when I first write the test plan.
+Han Wenjian developed backend authentication and authorization, including token handling, collaboration permission callbacks, consistent errors and subsequent revocation/blacklist changes. The traceable series includes 70b84d5, 89ffafa, 15807a4, ae8e2f2 and 72dc74b. Deployment notes, security analysis and defense material accompany the code. The original responsibilities include US-101/102 and deployment/process collaboration under US-502/503. This contribution is central to making browser roles enforceable at service boundaries. Later integration repairs and established-connection tests are separately attributed, so their results do not imply every safeguard existed in B's initial module. Original author and committer dates are retained; personal reflection and final approval await Han's input.
 
-**Individual contribution.** I verified Viewer restrictions and tested two sessions acting on the same card or document. I ran the six-session browser measurements and added the two-session regression to the existing CI workflow.
+### A.3 Xiao Renyuan — C — 72610884
 
-I wrote the initial team test plan, the interim test records, and the final test report. I also compiled my weekly records and wrote the section of the team evaluation covering Kanban and collaboration tests. The test documentation includes manual acceptance steps, commands to reproduce the runs, screenshots, and raw results. The board implementation and earlier tests are recorded in `00cb80d`, `2be8f18`, `1979050`, and `1eae8ed`. The later acceptance and CI changes are in `9a8532f` and `26a875f`. [F verification evidence](../05-evaluation/evidence/2026-11-24-member-f/README.md)
+Xiao Renyuan developed the project/document skeleton, migrated the initial editor frontend, and worked on Tiptap interaction and AI frontend flow. Commits 74bbb17, 018a5f7, ee42fa5, 3c572d2, 586293c and 9c9a752 record the skeleton, editor, module integration, card interface and later interaction repairs. The assisted integration series d04c5a4, 4e60666, 7a48509, c57057b and 7d291a8 combines B/D/E/F changes, resolves API and lifecycle mismatches and provides regression entry points. Publication and presentation work is recorded in 9851e7b, 73910f7 and 28ebe4b; the 1 December working tree adds the documented deletion, session, API-startup and Markdown corrections.
 
-### A.2 Xiao Renyuan's contribution draft
+C's original responsibilities include the editor, the frontend side of US-401 and the US-402 streaming interface. Later work adds preview/confirmation, command/task-import interfaces, local launchers, evidence consolidation, report exports, bilingual presentation notes and repository publication. The contribution rationale includes both user interaction and cross-module coordination. Substantial repairs and documentation use disclosed coding-agent assistance. This work depends on the other members' business services, authentication, shared model and board; C does not claim independent authorship of the entire product. Personal learning statements and final owner acceptance remain C's responsibility.
 
-Xiao Renyuan (72610884, member C) works on rich-text editing, AI interaction, frontend integration, and delivery preparation. Repository evidence includes the editor and AI increment, integration repairs, local startup scripts, and the current verification and reporting materials. These changes build on the account, business-service, CRDT, gateway, and board work supplied by other members; they are not claimed as an independently authored whole system. Coding-agent assistance is disclosed in the contract and assistance log. A linked personal-material draft lists decisions the member must explain and review. The authentic first-person reflection, time records, owner approval, and any relative contribution percentage remain for the member and team to supply. [C personal-material draft](member-c-personal-draft.md)
+### A.4 Sun Ruiyan — D — 72610534
 
-## Appendix B. Process Evidence Still Required
+Sun Ruiyan supplied document/resource and member business APIs, the model gateway and SSE/prompt handling, followed by REST task extraction, permission notifications, internal callbacks, Swagger and backend test material. Commits 18e731f, 6daf57f, 8e05679, 88409fc and 759c02b identify the progression. Original responsibilities cover US-203/204, the backend of US-301 and US-401, and collaboration on US-404. These services replace frontend-only assumptions with real accounts, resource identifiers and permission decisions. The latest 67-test suite includes subsequent integration and gateway repairs, so that total is not assigned exclusively to D. Relational doc_task entries and Yjs cards remain separate stores. D's authentic reflection and final contribution agreement still require personal input.
 
-Actual sprint and overall burndown observations, original weekly meeting records and attendance, authentic review outcomes, and final owner acceptance have not been supplied. Existing plans and retrospective summaries must not be relabelled as those observations. See the [burndown notes](../04-process/burndown/README.md) and [current submission status](submission-readiness-2026-11-29.md) for the gaps. Earlier frontend-stage materials are preserved in the archive and are historical, not the current integration report.
+### A.5 Zhu Mendi — E — 72610208
+
+Zhu Mendi is associated with Capybaza through repository self-identification: ead6aa4 renames E to zhumendi and 163f321 marks zhumendi as Developer. Contributions include the Yjs board model, shared columns/cards and CRDT design/tests at 10f2c77 and d29d4e5, followed by the virtual-collaborator Provider/UI at 42eed22. Original responsibilities include collaboration support and the data side of US-304/305/307/403/404. This work provides the shared state on which visible board and AI operations depend. The peer still uses the triggering owner's token; acknowledgement does not prove SQLite flush or a separate constrained identity. E's later week-12 claims are preserved as self-reported material without treating missing source or raw results as integrated validation. No personal percentage is derived from the self-reported S1 estimate. Reflection and final agreement remain for Zhu.
+
+### A.6 Wen Erxuan — F — 72610048
+
+Wen Erxuan developed the three-column Kanban interface and card interactions, then added drag ordering, cross/empty-column movement, move menus and synchronization checks. The early sequence is 00cb80d, 2be8f18, 1979050 and 1eae8ed. Subsequent work, including 26a875f, dbeb232 and a52e4ca, supplies browser/concurrency evidence, controlled pressure experiments and the CI entry. Test plans, interim/final reports, weekly summaries and defense materials appear with the implementation; b975d04 and 7aea2bd provide later document deliveries, retained separately where they would replace newer files.
+
+Original responsibilities cover US-302/303, the interaction side of US-304, US-306 and quality/deployment work under US-501/502. The contribution rationale is both the visible board workflow and reproducible quality checks. Historical latency and six-session results remain tied to their tested revisions; current concurrency checks do not renew those measurements. F's supplied reflection about testing right-to-left drops is retained in the historical source rather than generated anew as an approved statement. Final personal reflection and group contribution agreement remain for Wen to confirm.
+
+
+## Appendix B. Original Point Baseline and Reconstructed Process Evidence
+
+The original requirements table contains 21 stories totalling 66 points. The user confirmed this scope and its original owners on 1 December. The table was archived without altering its bytes; the recovery manifest retains source paths and SHA-256 values. The separate 105-point four-sprint draft is historical and is not the selected baseline. The three-course-sprint grouping below was prepared retrospectively, not recovered as an original dated planning decision.
+
+| Course increment | Original story IDs | Points |
+| --- | --- | --- |
+| S1 W2–5 | US-101/102, US-201–205, US-301 | 15 |
+| S2 W6–9 | US-302–307, US-401/402 | 27 |
+| S3 W10–13 | US-403/404, US-501–503 | 24 |
+| Total | 21 original stories; owners and estimates unchanged | 66 |
+
+![Selected 66-point scope and ideal planning references. The 15/27/24 split is retrospective grouping. No actual remaining-work observations are plotted. Relative week and sprint boundaries are not calendar dates or evidence of accepted completion.](../04-process/burndown/selected-66-point-plan.png)
+
+The delivery timeline below was reconstructed on 30 November from locally available Git history and dated evidence. Equal row spacing indicates event order, not elapsed time, effort or story acceptance. It is retained as a historical snapshot; the 1 December regression and recovery are documented separately.
+
+![Traceable delivery checkpoints reconstructed on 30 November 2026.](../04-process/burndown/delivery-timeline.png)
+
+The three retrospective coordination summaries identify source outputs, problems, dependencies and suggested actions. They are not original minutes: no attendance, meeting dates, speeches, votes or signatures have been invented. Actual daily burndown, scope-change observations, formal acceptance deductions and original meeting records remain unavailable. The recovered baseline and planned lines cannot substitute for those observations. [Point tables, sources and scripts](../04-process/burndown/README.md) · [Three-stage summaries](../04-process/meeting-minutes/retrospective-index-2026-12-01.md) · [1 December delivery status](delivery-2026-12-01.md)

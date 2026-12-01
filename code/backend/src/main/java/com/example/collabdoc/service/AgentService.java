@@ -34,13 +34,13 @@ public class AgentService {
 
   /** 非流式:一次性返回完整结果 */
   public String run(String action, String text, String targetLang, String instruction) {
-    validate(action, instruction);
+    validate(action, text, instruction);
     return llmService.chat(systemFor(action), userFor(action, text, targetLang, instruction));
   }
 
   /** 流式:返回 SseEmitter,逐段推送 delta,结束推送 done */
   public SseEmitter stream(String action, String text, String targetLang, String instruction) {
-    validate(action, instruction);
+    validate(action, text, instruction);
     // 建立 SSE 之前先同步校验,未配置 Key 时直接抛错,避免先返回 200 再发 error 事件
     llmService.checkConfigured();
 
@@ -73,13 +73,16 @@ public class AgentService {
     return emitter;
   }
 
-  private void validate(String action, String instruction) {
+  private void validate(String action, String text, String instruction) {
     if (action == null || !ACTIONS.contains(action)) {
       throw new BusinessException(ErrorCode.BAD_REQUEST,
           "不支持的 action：" + action + ",可选值：" + ACTIONS);
     }
     if ("instruction".equals(action) && (instruction == null || instruction.isBlank())) {
       throw new BusinessException(ErrorCode.BAD_REQUEST, "请输入 AI 指令");
+    }
+    if (!"instruction".equals(action) && (text == null || text.isBlank())) {
+      throw new BusinessException(ErrorCode.BAD_REQUEST, "请先输入正文，再使用 AI");
     }
   }
 

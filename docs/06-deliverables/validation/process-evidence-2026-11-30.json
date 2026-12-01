@@ -1,0 +1,876 @@
+{
+  "asOf": "2026-11-30",
+  "checkedAt": "2026-11-30T15:04:58.108684+00:00",
+  "scope": "Offline consistency and provenance checks for the retrospective dossier and report exports.",
+  "baseCommit": "28ebe4b67fe70750f1dc40a9286bc094399b81e4",
+  "workingTree": true,
+  "status": "PASS",
+  "checks": [
+    {
+      "name": "dossier_counts",
+      "status": "PASS",
+      "details": {
+        "milestones": 24,
+        "checkpoints": 21,
+        "localCommits": 52
+      }
+    },
+    {
+      "name": "actual_points_remain_unknown",
+      "status": "PASS",
+      "details": {
+        "actualObservationRows": 0,
+        "actualPointValues": 0,
+        "interpretation": "Empty is unknown, not zero; no actual burndown is reconstructed."
+      }
+    },
+    {
+      "name": "milestone_dates_and_sources",
+      "status": "PASS",
+      "details": {
+        "errors": []
+      }
+    },
+    {
+      "name": "history_matches_available_local_refs",
+      "status": "PASS",
+      "details": {
+        "scope": "Available local refs only; no fetch",
+        "head": "28ebe4b67fe70750f1dc40a9286bc094399b81e4"
+      }
+    },
+    {
+      "name": "figure_manifest_hashes",
+      "status": "PASS",
+      "details": {
+        "files": 27,
+        "mismatches": []
+      }
+    },
+    {
+      "name": "original_s1_ideal_reference",
+      "status": "PASS",
+      "details": "Original 27-point S1 ideal plan only. S2, S3 and overall point baselines are unavailable."
+    },
+    {
+      "name": "existing_result_archive",
+      "status": "PASS",
+      "details": [
+        {
+          "file": "resources-session.json",
+          "sha256": "156c31245eab725ae970b1ee072a767434c4de5ce203bc6c4b165a3e7fd940b7",
+          "passCount": 9,
+          "matchesArchive": true
+        },
+        {
+          "file": "editor-ai.json",
+          "sha256": "cc5f3fd27c07e9cdd3f5e728b03f68884a3770b3ad7526165581139896770bc3",
+          "passCount": 32,
+          "matchesArchive": true
+        },
+        {
+          "file": "kanban.json",
+          "sha256": "b2e707f78b3878ef461a60475a9cfc776aa1a67804978f59fd23c477ace08a0d",
+          "passCount": 35,
+          "matchesArchive": true
+        }
+      ]
+    },
+    {
+      "name": "archival_source_snapshot_unchanged",
+      "status": "PASS",
+      "details": {
+        "files": 55,
+        "mismatches": [],
+        "limitation": "Snapshot at archival time; not proof of exact source at historical test execution."
+      }
+    },
+    {
+      "name": "historical_evidence_preserved",
+      "status": "PASS",
+      "details": {
+        "files": 97,
+        "changed": []
+      }
+    },
+    {
+      "name": "markdown_local_links",
+      "status": "PASS",
+      "details": {
+        "markdownFiles": 19,
+        "localLinks": 325,
+        "broken": []
+      }
+    },
+    {
+      "name": "report_source_and_word_count",
+      "status": "PASS",
+      "details": {
+        "normalizedSourceSha256": "8bb7bde550fba24e77aa7f49a1696e2a5b9a96af09e528455b9f4f78af2b9962",
+        "bodyWords": 11555,
+        "abstractWords": 150,
+        "method": "ASCII alphanumeric words with internal apostrophes/hyphens. Markdown link labels retained, URLs omitted. Sections 1–12 prose only; excludes headings, tables, abstract, references, front matter and appendices."
+      }
+    },
+    {
+      "name": "figures_in_all_source_exports",
+      "status": "PASS",
+      "details": {
+        "figureFiles": [
+          "delivery-timeline.png",
+          "burndown-data-status.png"
+        ]
+      }
+    },
+    {
+      "name": "report_team_name_confirmed",
+      "status": "PASS",
+      "details": {
+        "confirmedTeamName": "team15",
+        "confirmedBy": "User on 30 November 2026",
+        "pdfFirstPageMatches": true,
+        "scope": "Team name only; not member approval."
+      }
+    },
+    {
+      "name": "pdf_identity_and_content",
+      "status": "PASS",
+      "details": {
+        "pages": 18,
+        "firstPageIdsPresent": true,
+        "githubFirstPageLinkPresent": true,
+        "missingPhrases": [],
+        "emptyPages": []
+      }
+    },
+    {
+      "name": "pdf_text_inside_pages",
+      "status": "PASS",
+      "details": {
+        "outsideTextSpans": []
+      }
+    },
+    {
+      "name": "pdf_figures_match_png_pixels",
+      "status": "PASS",
+      "details": [
+        {
+          "page": 18,
+          "source": [
+            "delivery-timeline.png"
+          ],
+          "pixelsSha256": "a2ba855241de0d43bffb8bf9a7f7de87ceddf72e6d239fdd3bcac6ac220474fe"
+        },
+        {
+          "page": 18,
+          "source": [
+            "burndown-data-status.png"
+          ],
+          "pixelsSha256": "64220f36ea235541bb3992d5e974d63929b263dba679c542a6575192e37ff354"
+        }
+      ]
+    },
+    {
+      "name": "pdf_copies_identical",
+      "status": "PASS",
+      "details": {
+        "sha256": "58902a897d26f5098991b0c826f01650a875ef272dcf112f8e20b2e4c0aff03b"
+      }
+    },
+    {
+      "name": "local_report_compilation",
+      "status": "PASS",
+      "details": {
+        "successfulPages": 18,
+        "overfull": false,
+        "warnings": "Font substitutions and underfull boxes retained; no overfull boxes."
+      }
+    },
+    {
+      "name": "git_diff_whitespace",
+      "status": "PASS",
+      "details": {
+        "exitCode": 0,
+        "output": ""
+      }
+    }
+  ],
+  "historicalEvidence": {
+    "origin": "Private before-edit hash baseline; expected hashes preserved here for rechecking.",
+    "files": [
+      {
+        "path": "docs/05-evaluation/evidence/2026-11-21/after-fix/README.md",
+        "expectedSha256": "bf256a2e1ce392f2185fc6caa33cb71f9c1b602f59fb2054ce2fd467528232cb",
+        "actualSha256": "bf256a2e1ce392f2185fc6caa33cb71f9c1b602f59fb2054ce2fd467528232cb",
+        "unchanged": true
+      },
+      {
+        "path": "docs/05-evaluation/evidence/2026-11-21/after-fix/card-create.png",
+        "expectedSha256": "ec03b90e12b4fe0143c7250aa82bdb6be395cbcb98a991c810e647a8ce3574d6",
+        "actualSha256": "ec03b90e12b4fe0143c7250aa82bdb6be395cbcb98a991c810e647a8ce3574d6",
+        "unchanged": true
+      },
+      {
+        "path": "docs/05-evaluation/evidence/2026-11-21/after-fix/card-edit-mobile.png",
+        "expectedSha256": "16b74d0a551b95c0f24330af14a56cdaec4de4e5caeb8b3d4a380c9aaa252ccf",
+        "actualSha256": "16b74d0a551b95c0f24330af14a56cdaec4de4e5caeb8b3d4a380c9aaa252ccf",
+        "unchanged": true
+      },
+      {
+        "path": "docs/05-evaluation/evidence/2026-11-21/after-fix/desktop.png",
+        "expectedSha256": "dfca2c4969c605ad3aa49a14ab5a99bd6febf4f5f4ed4831b17537ce4613dd1d",
+        "actualSha256": "dfca2c4969c605ad3aa49a14ab5a99bd6febf4f5f4ed4831b17537ce4613dd1d",
+        "unchanged": true
+      },
+      {
+        "path": "docs/05-evaluation/evidence/2026-11-21/after-fix/editor.png",
+        "expectedSha256": "d33caee6389cef26444ec1dde57486677aa4fdb4b9b6b97962c63a2ded1c5f23",
+        "actualSha256": "d33caee6389cef26444ec1dde57486677aa4fdb4b9b6b97962c63a2ded1c5f23",
+        "unchanged": true
+      },
+      {
+        "path": "docs/05-evaluation/evidence/2026-11-21/after-fix/kanban.json",
+        "expectedSha256": "8f58296b116d06c4527595bb556f6836e642cf939fbf358bc28b03e4f51c6c12",
+        "actualSha256": "8f58296b116d06c4527595bb556f6836e642cf939fbf358bc28b03e4f51c6c12",
+        "unchanged": true
+      },
+      {
+        "path": "docs/05-evaluation/evidence/2026-11-21/after-fix/latency.csv",
+        "expectedSha256": "477cfc022076601f3a937009e6b731f375bb42d7fad432ed4e736b2e72ee3bf9",
+        "actualSha256": "477cfc022076601f3a937009e6b731f375bb42d7fad432ed4e736b2e72ee3bf9",
+        "unchanged": true
+      },
+      {
+        "path": "docs/05-evaluation/evidence/2026-11-21/after-fix/latency.json",
+        "expectedSha256": "26ef0462371871a20d7eef3c8fd19654578faa1a91cbd8d90f10eb2188165afb",
+        "actualSha256": "26ef0462371871a20d7eef3c8fd19654578faa1a91cbd8d90f10eb2188165afb",
+        "unchanged": true
+      },
+      {
+        "path": "docs/05-evaluation/evidence/2026-11-21/after-fix/manifest.json",
+        "expectedSha256": "ddb2e07299aed36d638e2a82391983bbd3f2eadd176e92da59cd892155f24473",
+        "actualSha256": "ddb2e07299aed36d638e2a82391983bbd3f2eadd176e92da59cd892155f24473",
+        "unchanged": true
+      },
+      {
+        "path": "docs/05-evaluation/evidence/2026-11-21/after-fix/members-mobile.png",
+        "expectedSha256": "a4b0d1ece9f8480f3e5fb213dc4a53140a669b36a515ea885798d5ffd4d3ea7b",
+        "actualSha256": "a4b0d1ece9f8480f3e5fb213dc4a53140a669b36a515ea885798d5ffd4d3ea7b",
+        "unchanged": true
+      },
+      {
+        "path": "docs/05-evaluation/evidence/2026-11-21/after-fix/mobile.png",
+        "expectedSha256": "3b71dcb5ee49a11339ac5e0aef80964ef85c90e3b31c3323e0b33f09fb7b9cd2",
+        "actualSha256": "3b71dcb5ee49a11339ac5e0aef80964ef85c90e3b31c3323e0b33f09fb7b9cd2",
+        "unchanged": true
+      },
+      {
+        "path": "docs/05-evaluation/evidence/2026-11-21/after-fix/security.json",
+        "expectedSha256": "d7fca1dd0cc35647d5ebc61c9c58e0240cfaa2257c17589809236cac37c1c460",
+        "actualSha256": "d7fca1dd0cc35647d5ebc61c9c58e0240cfaa2257c17589809236cac37c1c460",
+        "unchanged": true
+      },
+      {
+        "path": "docs/05-evaluation/evidence/2026-11-21/kanban.json",
+        "expectedSha256": "c05781925c4de401b5907c90a9ab57df236e452952cfc767973b705e01032f55",
+        "actualSha256": "c05781925c4de401b5907c90a9ab57df236e452952cfc767973b705e01032f55",
+        "unchanged": true
+      },
+      {
+        "path": "docs/05-evaluation/evidence/2026-11-21/permission-probe.json",
+        "expectedSha256": "594cff8c70219aa6234338a1c5f44d88f937fc5ca94bf8da2ef92d94daffccee",
+        "actualSha256": "594cff8c70219aa6234338a1c5f44d88f937fc5ca94bf8da2ef92d94daffccee",
+        "unchanged": true
+      },
+      {
+        "path": "docs/05-evaluation/evidence/2026-11-22/README.md",
+        "expectedSha256": "3899b3f76eb5591e8c868a1b019dc3281ab91bcbe294b78d233a35956144764f",
+        "actualSha256": "3899b3f76eb5591e8c868a1b019dc3281ab91bcbe294b78d233a35956144764f",
+        "unchanged": true
+      },
+      {
+        "path": "docs/05-evaluation/evidence/2026-11-22/build-checks.json",
+        "expectedSha256": "b7a372063ba19db6fdf2363a5afb132dd00572de61cfae280695301104ded475",
+        "actualSha256": "b7a372063ba19db6fdf2363a5afb132dd00572de61cfae280695301104ded475",
+        "unchanged": true
+      },
+      {
+        "path": "docs/05-evaluation/evidence/2026-11-22/editor-ai-mobile.png",
+        "expectedSha256": "e73845552d0af16409fb4af574e8bb67d7ccff226f7c41eca051f4f22aea0cb7",
+        "actualSha256": "e73845552d0af16409fb4af574e8bb67d7ccff226f7c41eca051f4f22aea0cb7",
+        "unchanged": true
+      },
+      {
+        "path": "docs/05-evaluation/evidence/2026-11-22/editor-ai-preview.png",
+        "expectedSha256": "5a6cf013d121786d31b33af84541fcd4159f553899ffabe0116aed94db9c8151",
+        "actualSha256": "5a6cf013d121786d31b33af84541fcd4159f553899ffabe0116aed94db9c8151",
+        "unchanged": true
+      },
+      {
+        "path": "docs/05-evaluation/evidence/2026-11-22/editor-ai.json",
+        "expectedSha256": "813d2edc2287f1842ed882cedb17911afab69af4e3429c6e8c5f44c1ae63fee0",
+        "actualSha256": "813d2edc2287f1842ed882cedb17911afab69af4e3429c6e8c5f44c1ae63fee0",
+        "unchanged": true
+      },
+      {
+        "path": "docs/05-evaluation/evidence/2026-11-22/editor-collaboration.png",
+        "expectedSha256": "3f4009437d3f5bc797f22aa45ffbfaf4dd6232f03df83a5433703a73a5946b88",
+        "actualSha256": "3f4009437d3f5bc797f22aa45ffbfaf4dd6232f03df83a5433703a73a5946b88",
+        "unchanged": true
+      },
+      {
+        "path": "docs/05-evaluation/evidence/2026-11-22/editor-selection-menu.png",
+        "expectedSha256": "273a4ebcf8e27a3c7ad0ab0a38bc5989d6908b21b77db5c4912ea5fb4e410565",
+        "actualSha256": "273a4ebcf8e27a3c7ad0ab0a38bc5989d6908b21b77db5c4912ea5fb4e410565",
+        "unchanged": true
+      },
+      {
+        "path": "docs/05-evaluation/evidence/2026-11-22/editor-task-import.png",
+        "expectedSha256": "02b7f7d56af88dd980e11916e261ec0151309322738189afb87ec3182a42114f",
+        "actualSha256": "02b7f7d56af88dd980e11916e261ec0151309322738189afb87ec3182a42114f",
+        "unchanged": true
+      },
+      {
+        "path": "docs/05-evaluation/evidence/2026-11-22/export-check.json",
+        "expectedSha256": "93953c42581bd36f4aa85aa2eb35e5767590c980fa7db509e5c6117fafa483a3",
+        "actualSha256": "93953c42581bd36f4aa85aa2eb35e5767590c980fa7db509e5c6117fafa483a3",
+        "unchanged": true
+      },
+      {
+        "path": "docs/05-evaluation/evidence/2026-11-22/kanban.json",
+        "expectedSha256": "40f5ced11d243b2e16f13aa9a0b66f5ee752018b5e73df77042e425ddcdd51cb",
+        "actualSha256": "40f5ced11d243b2e16f13aa9a0b66f5ee752018b5e73df77042e425ddcdd51cb",
+        "unchanged": true
+      },
+      {
+        "path": "docs/05-evaluation/evidence/2026-11-22/local-startup-check.json",
+        "expectedSha256": "0460bf784bdf8e9faf1a6417ac59d7bb78a683ebaa901c081e2fd494c42771f3",
+        "actualSha256": "0460bf784bdf8e9faf1a6417ac59d7bb78a683ebaa901c081e2fd494c42771f3",
+        "unchanged": true
+      },
+      {
+        "path": "docs/05-evaluation/evidence/2026-11-22/manifest.json",
+        "expectedSha256": "3d3a2d2fa28e973dd5c2e0526d5579fe0ab9fbd1da77d2d1e6a37ce01356d0f5",
+        "actualSha256": "3d3a2d2fa28e973dd5c2e0526d5579fe0ab9fbd1da77d2d1e6a37ce01356d0f5",
+        "unchanged": true
+      },
+      {
+        "path": "docs/05-evaluation/evidence/2026-11-22/security.json",
+        "expectedSha256": "0cdd985280773c353ea1e096f8be38f29f20905c9b2e45d652a3bc814b4ea324",
+        "actualSha256": "0cdd985280773c353ea1e096f8be38f29f20905c9b2e45d652a3bc814b4ea324",
+        "unchanged": true
+      },
+      {
+        "path": "docs/05-evaluation/evidence/2026-11-23-member-f/README.md",
+        "expectedSha256": "7cd6587e0365a98180ba11a439a171dcf8b244ab9fe93b7682d7d795637f165b",
+        "actualSha256": "7cd6587e0365a98180ba11a439a171dcf8b244ab9fe93b7682d7d795637f165b",
+        "unchanged": true
+      },
+      {
+        "path": "docs/05-evaluation/evidence/2026-11-23-member-f/kanban-before-scroll-fix.json",
+        "expectedSha256": "a286a56e7c7890d3d4abdaff87216e881adcd9af54cd2ee8ee41b58fcfa05fca",
+        "actualSha256": "a286a56e7c7890d3d4abdaff87216e881adcd9af54cd2ee8ee41b58fcfa05fca",
+        "unchanged": true
+      },
+      {
+        "path": "docs/05-evaluation/evidence/2026-11-23-member-f/kanban.json",
+        "expectedSha256": "484faad46a71faac04c0c753a7065235f98bdfa9dea8da8a9f62fbb08cc7ec0b",
+        "actualSha256": "484faad46a71faac04c0c753a7065235f98bdfa9dea8da8a9f62fbb08cc7ec0b",
+        "unchanged": true
+      },
+      {
+        "path": "docs/05-evaluation/evidence/2026-11-23-member-f/viewer-board.png",
+        "expectedSha256": "fc601188bb0d5107f745732d3089898252e0fd4121918af654903ad930ce6811",
+        "actualSha256": "fc601188bb0d5107f745732d3089898252e0fd4121918af654903ad930ce6811",
+        "unchanged": true
+      },
+      {
+        "path": "docs/05-evaluation/evidence/2026-11-24-member-f/README.md",
+        "expectedSha256": "2c3ba7fd9e6749232dbfd6d683293d0fedde19025eac88de90433360b898fba4",
+        "actualSha256": "2c3ba7fd9e6749232dbfd6d683293d0fedde19025eac88de90433360b898fba4",
+        "unchanged": true
+      },
+      {
+        "path": "docs/05-evaluation/evidence/2026-11-24-member-f/editor-ai-after-assertion-fix.json",
+        "expectedSha256": "4f7f79d0e9561b9680cc9d30b6457bca47be6537f12ee482573224dc2ae3a558",
+        "actualSha256": "4f7f79d0e9561b9680cc9d30b6457bca47be6537f12ee482573224dc2ae3a558",
+        "unchanged": true
+      },
+      {
+        "path": "docs/05-evaluation/evidence/2026-11-24-member-f/editor-ai-failure.png",
+        "expectedSha256": "188bfbde83a5f498ba392946e8ed5bac6527d7cd85bf94a68b3720a2e0a63317",
+        "actualSha256": "188bfbde83a5f498ba392946e8ed5bac6527d7cd85bf94a68b3720a2e0a63317",
+        "unchanged": true
+      },
+      {
+        "path": "docs/05-evaluation/evidence/2026-11-24-member-f/editor-ai.json",
+        "expectedSha256": "f127503aed8c6e6e8591283118a7916eb25178296a3541765323cf4b796d6ffb",
+        "actualSha256": "f127503aed8c6e6e8591283118a7916eb25178296a3541765323cf4b796d6ffb",
+        "unchanged": true
+      },
+      {
+        "path": "docs/05-evaluation/evidence/2026-11-24-member-f/kanban.json",
+        "expectedSha256": "d9ab2ace60b82829240cfca59f6f8d752da7bf1f2682c5e13a2148bb78e58718",
+        "actualSha256": "d9ab2ace60b82829240cfca59f6f8d752da7bf1f2682c5e13a2148bb78e58718",
+        "unchanged": true
+      },
+      {
+        "path": "docs/05-evaluation/evidence/2026-11-24-member-f/latency.csv",
+        "expectedSha256": "ae6fd143b847ac1e7746d08edd4cfe5223b3e923a055dce98218875749d63469",
+        "actualSha256": "ae6fd143b847ac1e7746d08edd4cfe5223b3e923a055dce98218875749d63469",
+        "unchanged": true
+      },
+      {
+        "path": "docs/05-evaluation/evidence/2026-11-24-member-f/latency.json",
+        "expectedSha256": "185058d2e8f9e6ad1789156405883c1b92f60bbdd2a9fa9ba69faf8f0f04f417",
+        "actualSha256": "185058d2e8f9e6ad1789156405883c1b92f60bbdd2a9fa9ba69faf8f0f04f417",
+        "unchanged": true
+      },
+      {
+        "path": "docs/05-evaluation/evidence/2026-11-24-member-f/member-f-browser-concurrency-performance.json",
+        "expectedSha256": "c12a5989de388f823e7e4d60c379b9fa2d4551267cf338cf9ba21b28133a7df5",
+        "actualSha256": "c12a5989de388f823e7e4d60c379b9fa2d4551267cf338cf9ba21b28133a7df5",
+        "unchanged": true
+      },
+      {
+        "path": "docs/05-evaluation/evidence/2026-11-24-member-f/member-f-browser-replay.json",
+        "expectedSha256": "ae91e87aaf3dcf3f1cbbbb7d456ac8b1fbf37319480a1789cb7cda94c7ae633a",
+        "actualSha256": "ae91e87aaf3dcf3f1cbbbb7d456ac8b1fbf37319480a1789cb7cda94c7ae633a",
+        "unchanged": true
+      },
+      {
+        "path": "docs/05-evaluation/evidence/2026-11-24-member-f/viewer-board.png",
+        "expectedSha256": "61719bae0b90bc4bfceeabc5ad156292058093bc92f364c9f8a171d9f55575b3",
+        "actualSha256": "61719bae0b90bc4bfceeabc5ad156292058093bc92f364c9f8a171d9f55575b3",
+        "unchanged": true
+      },
+      {
+        "path": "docs/05-evaluation/evidence/2026-11-25-member-f/member-f-browser-concurrency.json",
+        "expectedSha256": "928b3628c050502f43e8176fbfcb54c52bff2bbaac2a1d77e33d445c34545572",
+        "actualSha256": "928b3628c050502f43e8176fbfcb54c52bff2bbaac2a1d77e33d445c34545572",
+        "unchanged": true
+      },
+      {
+        "path": "docs/05-evaluation/evidence/2026-11-26-member-f-parallel-load/README.md",
+        "expectedSha256": "dc629ccdb5d82f86ef69229f6f7f2765b34b7ca91b53e42c09be2feaf2bfb702",
+        "actualSha256": "dc629ccdb5d82f86ef69229f6f7f2765b34b7ca91b53e42c09be2feaf2bfb702",
+        "unchanged": true
+      },
+      {
+        "path": "docs/05-evaluation/evidence/2026-11-26-member-f-parallel-load/member-f-parallel-load.json",
+        "expectedSha256": "17218526b651cef2a9eca7f031f4aa0253d29757c5cebfe3ef84ff2e0ef6d369",
+        "actualSha256": "17218526b651cef2a9eca7f031f4aa0253d29757c5cebfe3ef84ff2e0ef6d369",
+        "unchanged": true
+      },
+      {
+        "path": "docs/05-evaluation/evidence/2026-11-27-presentation/README.md",
+        "expectedSha256": "dd38e65ac602ddc6380e81066444c6e1f726bbc44282864e8a8ef0976fb2b2bf",
+        "actualSha256": "dd38e65ac602ddc6380e81066444c6e1f726bbc44282864e8a8ef0976fb2b2bf",
+        "unchanged": true
+      },
+      {
+        "path": "docs/05-evaluation/evidence/2026-11-27-presentation/backend-test-summary.json",
+        "expectedSha256": "9785713f0d765322b7c850b0b2de72dedc6de8d08e8dce23fd8f9284cb34627c",
+        "actualSha256": "9785713f0d765322b7c850b0b2de72dedc6de8d08e8dce23fd8f9284cb34627c",
+        "unchanged": true
+      },
+      {
+        "path": "docs/05-evaluation/evidence/2026-11-27-presentation/board.png",
+        "expectedSha256": "0eb5443b2374df02075bdbb2db9a7adc9ac24bcc2f42494df3fc4e855eed881c",
+        "actualSha256": "0eb5443b2374df02075bdbb2db9a7adc9ac24bcc2f42494df3fc4e855eed881c",
+        "unchanged": true
+      },
+      {
+        "path": "docs/05-evaluation/evidence/2026-11-27-presentation/demo-check.json",
+        "expectedSha256": "ae4c4ba5e9a38e5ff39cc53383e4e441819f11cf596d7d354a10c909a611ecb4",
+        "actualSha256": "ae4c4ba5e9a38e5ff39cc53383e4e441819f11cf596d7d354a10c909a611ecb4",
+        "unchanged": true
+      },
+      {
+        "path": "docs/05-evaluation/evidence/2026-11-27-presentation/document.png",
+        "expectedSha256": "ec10c6278ced25db5d7d431fcfaaf45c0acd86fcf97a9f016dd97fc0ce22b004",
+        "actualSha256": "ec10c6278ced25db5d7d431fcfaaf45c0acd86fcf97a9f016dd97fc0ce22b004",
+        "unchanged": true
+      },
+      {
+        "path": "docs/05-evaluation/evidence/2026-11-27-presentation/members.png",
+        "expectedSha256": "e582ffd2142724cb6b8461cece99322333d4ad1ac18e2cadafd4f55ab990ce27",
+        "actualSha256": "e582ffd2142724cb6b8461cece99322333d4ad1ac18e2cadafd4f55ab990ce27",
+        "unchanged": true
+      },
+      {
+        "path": "docs/05-evaluation/evidence/2026-11-27-presentation/readonly.png",
+        "expectedSha256": "fd36bd1bf19d9e790f45c64ffe865bb7d6c4bd60ff135f3db85e3a04807424ff",
+        "actualSha256": "fd36bd1bf19d9e790f45c64ffe865bb7d6c4bd60ff135f3db85e3a04807424ff",
+        "unchanged": true
+      },
+      {
+        "path": "docs/05-evaluation/evidence/2026-11-27-team-integration/README.md",
+        "expectedSha256": "599e4f0be868ccd9aad0df1eee33653dd23f22eb4433ceeea932a5728119abec",
+        "actualSha256": "599e4f0be868ccd9aad0df1eee33653dd23f22eb4433ceeea932a5728119abec",
+        "unchanged": true
+      },
+      {
+        "path": "docs/05-evaluation/evidence/2026-11-27-team-integration/build-checks.json",
+        "expectedSha256": "2e6f478a04bb74622307b106dcea4868b9eeb25031e9cfb7f24dd26f734c836a",
+        "actualSha256": "2e6f478a04bb74622307b106dcea4868b9eeb25031e9cfb7f24dd26f734c836a",
+        "unchanged": true
+      },
+      {
+        "path": "docs/05-evaluation/evidence/2026-11-27-team-integration/editor-ai-before-port-fix.json",
+        "expectedSha256": "b1c04f8f227d0f637f7fd5127d29365d4c2aadec5dec73b637177711aa5c5ec7",
+        "actualSha256": "b1c04f8f227d0f637f7fd5127d29365d4c2aadec5dec73b637177711aa5c5ec7",
+        "unchanged": true
+      },
+      {
+        "path": "docs/05-evaluation/evidence/2026-11-27-team-integration/editor-ai.json",
+        "expectedSha256": "e7920b17c0cb7efd373a8aec519bddd28b14fed216c37a31ece1fd1e42201b04",
+        "actualSha256": "e7920b17c0cb7efd373a8aec519bddd28b14fed216c37a31ece1fd1e42201b04",
+        "unchanged": true
+      },
+      {
+        "path": "docs/05-evaluation/evidence/2026-11-27-team-integration/kanban-before-port-fix.json",
+        "expectedSha256": "5044fd5b063b86ba07f833a5fc62a4de12445b96c59ab73dcea3e37beeb32f84",
+        "actualSha256": "5044fd5b063b86ba07f833a5fc62a4de12445b96c59ab73dcea3e37beeb32f84",
+        "unchanged": true
+      },
+      {
+        "path": "docs/05-evaluation/evidence/2026-11-27-team-integration/kanban.json",
+        "expectedSha256": "e695cf1101c914fdf271b6fa8f767ccb860b28851fed020de769f310607d6940",
+        "actualSha256": "e695cf1101c914fdf271b6fa8f767ccb860b28851fed020de769f310607d6940",
+        "unchanged": true
+      },
+      {
+        "path": "docs/05-evaluation/evidence/2026-11-27-team-integration/manifest.json",
+        "expectedSha256": "90ea6596acf4408e6058eb17e12f3569dff6e0cd89f3cc89b68fd3cee3c7873e",
+        "actualSha256": "90ea6596acf4408e6058eb17e12f3569dff6e0cd89f3cc89b68fd3cee3c7873e",
+        "unchanged": true
+      },
+      {
+        "path": "docs/05-evaluation/evidence/2026-11-27-team-integration/member-f-browser-concurrency.json",
+        "expectedSha256": "86e5c131527ea479c45742b9382678a879e54f0d944d2a9d29759240ba3353c1",
+        "actualSha256": "86e5c131527ea479c45742b9382678a879e54f0d944d2a9d29759240ba3353c1",
+        "unchanged": true
+      },
+      {
+        "path": "docs/05-evaluation/evidence/2026-11-27-team-integration/security.json",
+        "expectedSha256": "dbbbe16b992573beb0520f053e3b20c97a68698402873a9a57edb1c06702a219",
+        "actualSha256": "dbbbe16b992573beb0520f053e3b20c97a68698402873a9a57edb1c06702a219",
+        "unchanged": true
+      },
+      {
+        "path": "docs/05-evaluation/evidence/2026-11-27-team-integration/team-ai-direct-write.png",
+        "expectedSha256": "cd59dfc7323e1b0d7ee86837cfc29dfcc4431c345b196c9ba89ad8b070d03386",
+        "actualSha256": "cd59dfc7323e1b0d7ee86837cfc29dfcc4431c345b196c9ba89ad8b070d03386",
+        "unchanged": true
+      },
+      {
+        "path": "docs/05-evaluation/evidence/2026-11-29-codex-api/README.md",
+        "expectedSha256": "29de46541749ceab250050c7f5374b528736f3e64809111c7cbb11fd403ae71e",
+        "actualSha256": "29de46541749ceab250050c7f5374b528736f3e64809111c7cbb11fd403ae71e",
+        "unchanged": true
+      },
+      {
+        "path": "docs/05-evaluation/evidence/2026-11-29-codex-api/build-checks.json",
+        "expectedSha256": "9c96b58a5d46951fbbbc95ef87122730643e0a281a4034a47dfadf8498c4ed4f",
+        "actualSha256": "9c96b58a5d46951fbbbc95ef87122730643e0a281a4034a47dfadf8498c4ed4f",
+        "unchanged": true
+      },
+      {
+        "path": "docs/05-evaluation/evidence/2026-11-29-codex-api/checks-attempt-2026-11-29T05-39-02-966Z.json",
+        "expectedSha256": "dbec3405469032856475e9652fccb278e1cab400b72b04d2ee07bcce0bb8bc03",
+        "actualSha256": "dbec3405469032856475e9652fccb278e1cab400b72b04d2ee07bcce0bb8bc03",
+        "unchanged": true
+      },
+      {
+        "path": "docs/05-evaluation/evidence/2026-11-29-codex-api/checks.json",
+        "expectedSha256": "506fd23f510f29a4fe1bb8567609b5dd69fb55c6c71f8ffb43247559808864b6",
+        "actualSha256": "506fd23f510f29a4fe1bb8567609b5dd69fb55c6c71f8ffb43247559808864b6",
+        "unchanged": true
+      },
+      {
+        "path": "docs/05-evaluation/evidence/2026-11-29-codex-api/diagnostic-attempt.json",
+        "expectedSha256": "8d189e061e9a02a99c0d573a6377f2d4a111abf5f84755d04484952f7efaf159",
+        "actualSha256": "8d189e061e9a02a99c0d573a6377f2d4a111abf5f84755d04484952f7efaf159",
+        "unchanged": true
+      },
+      {
+        "path": "docs/05-evaluation/evidence/2026-11-29-codex-api/editor-ai-mock.json",
+        "expectedSha256": "c67ade8ef8a0e5a8278ff2e3b025eb7fbc87f4514037013fc7d3082832d1c19c",
+        "actualSha256": "c67ade8ef8a0e5a8278ff2e3b025eb7fbc87f4514037013fc7d3082832d1c19c",
+        "unchanged": true
+      },
+      {
+        "path": "docs/05-evaluation/evidence/2026-11-29-codex-api/final-checks.json",
+        "expectedSha256": "12241d7edc67eba95b05bcd89ea28affc83549964f56f0c20c1449384e9fe351",
+        "actualSha256": "12241d7edc67eba95b05bcd89ea28affc83549964f56f0c20c1449384e9fe351",
+        "unchanged": true
+      },
+      {
+        "path": "docs/05-evaluation/evidence/2026-11-29-codex-api/launcher-checks.json",
+        "expectedSha256": "1191384790654745c63c04007eed4079ed84dd5e6cc67e05e36450f2c3b0e7d6",
+        "actualSha256": "1191384790654745c63c04007eed4079ed84dd5e6cc67e05e36450f2c3b0e7d6",
+        "unchanged": true
+      },
+      {
+        "path": "docs/05-evaluation/evidence/2026-11-29-codex-api/launcher-unittest.txt",
+        "expectedSha256": "36dd3e58a297a5e9374b3d1fd1fa17d1fed6690ee54a44eb4cac47edbb446997",
+        "actualSha256": "36dd3e58a297a5e9374b3d1fd1fa17d1fed6690ee54a44eb4cac47edbb446997",
+        "unchanged": true
+      },
+      {
+        "path": "docs/05-evaluation/evidence/2026-11-29-codex-api/maven-build-summary.txt",
+        "expectedSha256": "ddd7c8d166e5bbfc63b39894a38b6f37ffed8252dd1afe09a97f4967155abf28",
+        "actualSha256": "ddd7c8d166e5bbfc63b39894a38b6f37ffed8252dd1afe09a97f4967155abf28",
+        "unchanged": true
+      },
+      {
+        "path": "docs/05-evaluation/evidence/2026-11-29-codex-api/real-preview.png",
+        "expectedSha256": "46ab54fd4f3b206bfa0e38a43de5d8c09cb0d3d75563018dbe3536ff4dfe7547",
+        "actualSha256": "46ab54fd4f3b206bfa0e38a43de5d8c09cb0d3d75563018dbe3536ff4dfe7547",
+        "unchanged": true
+      },
+      {
+        "path": "docs/05-evaluation/evidence/2026-11-29-codex-api/real-task-candidates.png",
+        "expectedSha256": "c1e699e581deb95d211cab147a39cf5d362eb4883d7f9990e288d4785cb7b124",
+        "actualSha256": "c1e699e581deb95d211cab147a39cf5d362eb4883d7f9990e288d4785cb7b124",
+        "unchanged": true
+      },
+      {
+        "path": "docs/05-evaluation/evidence/2026-11-29-codex-api/real-task-import.png",
+        "expectedSha256": "1cdf35c5621f35274cf19bd41cbef8178feec477a0db4138f5e7289674e7d3df",
+        "actualSha256": "1cdf35c5621f35274cf19bd41cbef8178feec477a0db4138f5e7289674e7d3df",
+        "unchanged": true
+      },
+      {
+        "path": "docs/05-evaluation/evidence/2026-11-29-codex-api/sha256.json",
+        "expectedSha256": "9e1f3c0f850c6b4714c7c3c49250e29b8c63d8948ac706579f6f5838b4f83390",
+        "actualSha256": "9e1f3c0f850c6b4714c7c3c49250e29b8c63d8948ac706579f6f5838b4f83390",
+        "unchanged": true
+      },
+      {
+        "path": "docs/05-evaluation/evidence/2026-11-29-submission/README.md",
+        "expectedSha256": "019e432af942063e355972b589cd69aca3e708b3f24b6aa0fc4b8c5766e11f45",
+        "actualSha256": "019e432af942063e355972b589cd69aca3e708b3f24b6aa0fc4b8c5766e11f45",
+        "unchanged": true
+      },
+      {
+        "path": "docs/05-evaluation/evidence/2026-11-29-submission/backend-tests.json",
+        "expectedSha256": "076bd6fd06286bd9527f0ac7b63ba49b4ba8d7723b9a857d4aa1e047bcf30a00",
+        "actualSha256": "076bd6fd06286bd9527f0ac7b63ba49b4ba8d7723b9a857d4aa1e047bcf30a00",
+        "unchanged": true
+      },
+      {
+        "path": "docs/05-evaluation/evidence/2026-11-29-submission/editor-ai.json",
+        "expectedSha256": "95e50a43a368533e5604b81dc909a6da9a1b052d2e7ae3d54fc2617b3ce56c8b",
+        "actualSha256": "95e50a43a368533e5604b81dc909a6da9a1b052d2e7ae3d54fc2617b3ce56c8b",
+        "unchanged": true
+      },
+      {
+        "path": "docs/05-evaluation/evidence/2026-11-29-submission/frontend-checks.txt",
+        "expectedSha256": "63526e1af82bb3d9d05a85b4880372ef866a6d061198533acbae8b049d91c536",
+        "actualSha256": "63526e1af82bb3d9d05a85b4880372ef866a6d061198533acbae8b049d91c536",
+        "unchanged": true
+      },
+      {
+        "path": "docs/05-evaluation/evidence/2026-11-29-submission/kanban.json",
+        "expectedSha256": "480838ad87a1395aacc8d07cdccfd6191525bec24852318dd86ea58f9ea128df",
+        "actualSha256": "480838ad87a1395aacc8d07cdccfd6191525bec24852318dd86ea58f9ea128df",
+        "unchanged": true
+      },
+      {
+        "path": "docs/05-evaluation/evidence/2026-11-29-submission/launcher-checks.json",
+        "expectedSha256": "1191384790654745c63c04007eed4079ed84dd5e6cc67e05e36450f2c3b0e7d6",
+        "actualSha256": "1191384790654745c63c04007eed4079ed84dd5e6cc67e05e36450f2c3b0e7d6",
+        "unchanged": true
+      },
+      {
+        "path": "docs/05-evaluation/evidence/2026-11-29-submission/launcher-unittest.txt",
+        "expectedSha256": "36dd3e58a297a5e9374b3d1fd1fa17d1fed6690ee54a44eb4cac47edbb446997",
+        "actualSha256": "36dd3e58a297a5e9374b3d1fd1fa17d1fed6690ee54a44eb4cac47edbb446997",
+        "unchanged": true
+      },
+      {
+        "path": "docs/05-evaluation/evidence/2026-11-29-submission/local-service-health.json",
+        "expectedSha256": "c66149d5a1788653229c6f95728efca23ef5237f213c8daef5ee6325f713ff81",
+        "actualSha256": "c66149d5a1788653229c6f95728efca23ef5237f213c8daef5ee6325f713ff81",
+        "unchanged": true
+      },
+      {
+        "path": "docs/05-evaluation/evidence/2026-11-29-submission/manifest.json",
+        "expectedSha256": "8134f275f7de2986b9bdf7e84a916cd0247b834a63b41cc61f74033f7aaef25c",
+        "actualSha256": "8134f275f7de2986b9bdf7e84a916cd0247b834a63b41cc61f74033f7aaef25c",
+        "unchanged": true
+      },
+      {
+        "path": "docs/05-evaluation/evidence/2026-11-29-submission/member-f-browser-concurrency.json",
+        "expectedSha256": "5d1986a9ffaea58966bef150b5cf64d2f412884e14b2cd5313116e3cb4090445",
+        "actualSha256": "5d1986a9ffaea58966bef150b5cf64d2f412884e14b2cd5313116e3cb4090445",
+        "unchanged": true
+      },
+      {
+        "path": "docs/05-evaluation/evidence/2026-11-29-submission/run.json",
+        "expectedSha256": "100b64da39ac8010930229b3879fddf87a35b0e186b82bfe44d878ac6f12b035",
+        "actualSha256": "100b64da39ac8010930229b3879fddf87a35b0e186b82bfe44d878ac6f12b035",
+        "unchanged": true
+      },
+      {
+        "path": "docs/05-evaluation/evidence/2026-11-29-submission/security.json",
+        "expectedSha256": "b00df6b98329b17e4a36ff0c115be181e53eb884a6d26f85549beb284e5683b3",
+        "actualSha256": "b00df6b98329b17e4a36ff0c115be181e53eb884a6d26f85549beb284e5683b3",
+        "unchanged": true
+      },
+      {
+        "path": "docs/05-evaluation/evidence/2026-11-29-submission/source-archive-check.json",
+        "expectedSha256": "05e6cc7f6d1adeb6dc83ae04922d954a9dd61b96ffbdba355b3743326e71383e",
+        "actualSha256": "05e6cc7f6d1adeb6dc83ae04922d954a9dd61b96ffbdba355b3743326e71383e",
+        "unchanged": true
+      },
+      {
+        "path": "docs/06-deliverables/validation/browser-export-check.json",
+        "expectedSha256": "4932add35197d2852aedd8416a3fca3a556d2a0556c9ca0768d47556b8ea94c6",
+        "actualSha256": "4932add35197d2852aedd8416a3fca3a556d2a0556c9ca0768d47556b8ea94c6",
+        "unchanged": true
+      },
+      {
+        "path": "docs/06-deliverables/validation/github-actions-2026-11-29.json",
+        "expectedSha256": "b201a0628a85012d779e0aae85a9fc8665d9d8aec3ccf33d57d8b6270d89d451",
+        "actualSha256": "b201a0628a85012d779e0aae85a9fc8665d9d8aec3ccf33d57d8b6270d89d451",
+        "unchanged": true
+      },
+      {
+        "path": "docs/06-deliverables/validation/github-publication-2026-11-29.json",
+        "expectedSha256": "b57a89de21c0884d7a20f88c2fdbaada7119200a61c6696d0e0df3edfae17d7b",
+        "actualSha256": "b57a89de21c0884d7a20f88c2fdbaada7119200a61c6696d0e0df3edfae17d7b",
+        "unchanged": true
+      },
+      {
+        "path": "docs/06-deliverables/validation/powershell-syntax.json",
+        "expectedSha256": "b9976166dea3400e3c25794d343e82a72065744670b13abd64d08e1445628539",
+        "actualSha256": "b9976166dea3400e3c25794d343e82a72065744670b13abd64d08e1445628539",
+        "unchanged": true
+      },
+      {
+        "path": "docs/06-deliverables/validation/presentation-2026-12-01-structure.json",
+        "expectedSha256": "df1b2abf3e50a0dad1c1311d7c5e222bf30e3419e60431e12ec3cf85b67d4891",
+        "actualSha256": "df1b2abf3e50a0dad1c1311d7c5e222bf30e3419e60431e12ec3cf85b67d4891",
+        "unchanged": true
+      },
+      {
+        "path": "docs/06-deliverables/validation/presentation-2026-12-01-validation.json",
+        "expectedSha256": "ff9d06ae61574bf2fb2370190adcea38b8c02c7c76f257921a00c88769959e0e",
+        "actualSha256": "ff9d06ae61574bf2fb2370190adcea38b8c02c7c76f257921a00c88769959e0e",
+        "unchanged": true
+      },
+      {
+        "path": "docs/06-deliverables/validation/presenter-cues-2026-12-01-validation.json",
+        "expectedSha256": "d8a1344b197412f4d9ddd7feb1b3f184e3ba7a337477f2075997b4925009a586",
+        "actualSha256": "d8a1344b197412f4d9ddd7feb1b3f184e3ba7a337477f2075997b4925009a586",
+        "unchanged": true
+      },
+      {
+        "path": "docs/06-deliverables/validation/release-check.json",
+        "expectedSha256": "03764fb0dfc6a6be53880cbc48ed86af82e0000b3aa1d173a64ae7e7e0adada1",
+        "actualSha256": "03764fb0dfc6a6be53880cbc48ed86af82e0000b3aa1d173a64ae7e7e0adada1",
+        "unchanged": true
+      },
+      {
+        "path": "docs/06-deliverables/validation/submission-2026-11-29.json",
+        "expectedSha256": "dc4a3eb0c9d0edd6ca08ae92134180595886a260a35f2dc9445554d0aa41f629",
+        "actualSha256": "dc4a3eb0c9d0edd6ca08ae92134180595886a260a35f2dc9445554d0aa41f629",
+        "unchanged": true
+      }
+    ]
+  },
+  "visualInspection": {
+    "performedBy": "Coding agent in this task",
+    "items": [
+      "Both generated PNG figures",
+      "Report page 1",
+      "Report page 18 with both figures"
+    ],
+    "result": "Readable; no observed overlap or cropping. Not a human full-manuscript review."
+  },
+  "newProductTestRuns": 0,
+  "newRealModelCalls": 0,
+  "newRemoteChecks": 0,
+  "pushed": false,
+  "submittedToCanvas": false,
+  "limitations": [
+    "Actual sprint and overall burndown observations remain missing.",
+    "Meeting attendance, effort, acceptance, contribution shares and approval are not inferred.",
+    "Member-authored material and confirmation, author mapping, human review and upload remain pending.",
+    "The 29 November desktop candidate package is stale; no new package was produced.",
+    "Historical CI is revision-specific and is not a current working-tree result."
+  ],
+  "artifacts": [
+    {
+      "path": "docs/04-process/burndown/recovery-2026-11-30.md",
+      "sha256": "0ccdbaadf58b251de4bd4de6317b7b18bbd9f3a06a39695e1238b557af19d74c"
+    },
+    {
+      "path": "docs/04-process/burndown/milestones.csv",
+      "sha256": "316fd5f96e6b4f2472c85bd6f7a5b787bfa63f26e9ba6b70350bcac3d20d6a45"
+    },
+    {
+      "path": "docs/04-process/burndown/checkpoints.csv",
+      "sha256": "17ae102f2b96b4896ec620ae796958287cb5779d6cb67fb645bcd6e8508ddcad"
+    },
+    {
+      "path": "docs/04-process/burndown/git-history.csv",
+      "sha256": "a80cb66040336111a222a66011c920d3d6c32b39de2625e42c6578a64e14f42f"
+    },
+    {
+      "path": "docs/04-process/burndown/delivery-timeline.png",
+      "sha256": "7c28a6afff08d11f0fa6820298c671ed4c86fd053dcaa57e42feb800572083ce"
+    },
+    {
+      "path": "docs/04-process/burndown/burndown-data-status.png",
+      "sha256": "8157d87fac93a1beceb95d51551c3d3e4f1f0ba1c02c1c21bab01343f31a305f"
+    },
+    {
+      "path": "docs/04-process/burndown/process-evidence-check-2026-11-30.json",
+      "sha256": "aca88e7ef90477e5358dcdbc5b4b78e3ddae62992b0d57defdda73b75306a3fa"
+    },
+    {
+      "path": "docs/06-deliverables/final-report.md",
+      "sha256": "726c6135372dba4c345a0954f791de104bacd6bb4aea1386a873336bf95caf4a"
+    },
+    {
+      "path": "docs/06-deliverables/final-report.html",
+      "sha256": "b3f442a0da2e4c323fb4c9229935c6822418b1c2af6c748e72d215321d5da75b"
+    },
+    {
+      "path": "docs/06-deliverables/final-report.pdf",
+      "sha256": "58902a897d26f5098991b0c826f01650a875ef272dcf112f8e20b2e4c0aff03b"
+    },
+    {
+      "path": "docs/06-deliverables/ieee/final-report.tex",
+      "sha256": "de2a0838976ff87e5464b13a494a6ebd3c07814043bcad979a4107153e3df995"
+    },
+    {
+      "path": "docs/06-deliverables/ieee/final-report.pdf",
+      "sha256": "58902a897d26f5098991b0c826f01650a875ef272dcf112f8e20b2e4c0aff03b"
+    },
+    {
+      "path": "docs/06-deliverables/word-count.json",
+      "sha256": "6c1f0b5f0cfa9c360d9cd48a5fd7a6f1e6c672e6348d0a7831c9dcd8b37c273a"
+    },
+    {
+      "path": "docs/06-deliverables/SUBMISSION-README.md",
+      "sha256": "01240570eac2d3d255d9af393948c7dc45b2bf0f6793c8fc31a89b60017488b7"
+    },
+    {
+      "path": "scripts/validate-process-evidence.py",
+      "sha256": "ecc4a560be74046ee9a00328c38f316e3193c17bf512091d4b8e0060385c2e5f"
+    },
+    {
+      "path": "scripts/build-process-evidence.py",
+      "sha256": "4e627cb13ba270f9246225110fccfa1a71d13bef306165cb4a0a623c3c41270f"
+    },
+    {
+      "path": "scripts/build-report.py",
+      "sha256": "483507a15144361756d4f76f3c5faea4e590dc8cd1af1cef38af507961f62405"
+    }
+  ]
+}

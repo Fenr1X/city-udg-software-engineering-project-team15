@@ -4,6 +4,7 @@ import assert from 'node:assert/strict'
 import { mkdir, readFile, rename, writeFile } from 'node:fs/promises'
 import { fileURLToPath } from 'node:url'
 import { chromium } from '../code/frontend/node_modules/playwright/index.mjs'
+import { authenticateContext } from '../code/frontend/tests/browser-session.mjs'
 
 if (!process.argv.includes('--real-api')) {
   console.error('Use --real-api to authorize four real model requests on the running local stack.')
@@ -78,10 +79,8 @@ try {
   report.browser = browser.version()
   const pages = []
   for (const [account, token] of [[accounts.owner, ownerToken], [accounts.editor, editorToken]]) {
-    const context = await browser.newContext({ viewport: { width: 1440, height: 1000 },
-      storageState: { cookies: [], origins: [{ origin, localStorage: [
-        { name: 'AUTH_TOKEN', value: token }, { name: 'AUTH_USER_ID', value: account.username },
-      ] }] } })
+    const context = await browser.newContext({ viewport: { width: 1440, height: 1000 } })
+    await authenticateContext(context, origin, token, account.username)
     const page = await context.newPage()
     page.on('pageerror', e => pageErrors.push(e.message))
     pages.push(page)

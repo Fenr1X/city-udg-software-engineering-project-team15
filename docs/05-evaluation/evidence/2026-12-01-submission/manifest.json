@@ -1,0 +1,787 @@
+{
+  "recordedAt": "2026-12-01T09:27:37.198895+00:00",
+  "baseCommit": "28ebe4b67fe70750f1dc40a9286bc094399b81e4",
+  "workingTree": true,
+  "hashMethod": "SHA-256 of raw bytes",
+  "limitation": "Source hashes observed during post-run archival, not an execution-time snapshot. Raw run JSON retains its original revision fields. No database or backend runtime log is published.",
+  "sources": [
+    {
+      "path": ".github/workflows/ci.yml",
+      "sha256": "35bbda1419e18256723ed3b92c1ca1434d481ded6802ac6aeebc308cb3223ed7"
+    },
+    {
+      "path": "code/backend/.dockerignore",
+      "sha256": "b46bfad81c73dc8253eba860e18d72ed55e331573e97483a9b8959735b6e5774"
+    },
+    {
+      "path": "code/backend/Dockerfile",
+      "sha256": "b1f3ffb3ec01ae35ebd93be0241054f8b91e591f20ce2bc9c66e018e4b853e80"
+    },
+    {
+      "path": "code/backend/README.md",
+      "sha256": "4ab8ed075edfcaed69a564cceec7d13981ddd271023c118085d6a383bb53aa3c"
+    },
+    {
+      "path": "code/backend/pom.xml",
+      "sha256": "861b8c2ae39dbc9025e5ad02a79cfdd5edd21a4e55bf19701970c361846f19ff"
+    },
+    {
+      "path": "code/backend/src/main/java/com/example/collabdoc/CollabDocApplication.java",
+      "sha256": "6ceed82e03ee21c9deae4fca8a3868fcd1e39ff6ca9fe7499ac0e41a6daa07b3"
+    },
+    {
+      "path": "code/backend/src/main/java/com/example/collabdoc/annotation/CurrentUser.java",
+      "sha256": "f52c31cfbc7aca8e01a34d50effc7ade7785c047731178469baba73922caf91d"
+    },
+    {
+      "path": "code/backend/src/main/java/com/example/collabdoc/annotation/RequireRole.java",
+      "sha256": "583ff7a4e3020eb0e45e0c0966e12293fc4a5a50c5b0f11b2819b9a1bf050175"
+    },
+    {
+      "path": "code/backend/src/main/java/com/example/collabdoc/aop/RequireRoleAspect.java",
+      "sha256": "5e0d7a1b0040f90489a29ae38bde12bd7abef38faae2c441cab030b64a507676"
+    },
+    {
+      "path": "code/backend/src/main/java/com/example/collabdoc/common/ApiResponse.java",
+      "sha256": "5981daadc58632d707b223af3e4fa334da1846f755d9afb55467f36d6d36b105"
+    },
+    {
+      "path": "code/backend/src/main/java/com/example/collabdoc/common/BusinessException.java",
+      "sha256": "2bb75c803f37fc2099d82f5e63e289e98d287ce81b869f9be19f400e1f806793"
+    },
+    {
+      "path": "code/backend/src/main/java/com/example/collabdoc/common/ErrorCode.java",
+      "sha256": "7f3dc457843b30a38a715adfe070efef533be97c7c6cbcb7f4eef09e05768292"
+    },
+    {
+      "path": "code/backend/src/main/java/com/example/collabdoc/config/CorsConfig.java",
+      "sha256": "4a7660bf12eba88b65548e67333a6984d036eb4e0b76d73cb0c3c3e6ecd7897b"
+    },
+    {
+      "path": "code/backend/src/main/java/com/example/collabdoc/config/CurrentUserArgumentResolver.java",
+      "sha256": "63011b2ab5b6799050b0ce4981a31a9ba1e94f08ad692ec0a9601b0d1b94653f"
+    },
+    {
+      "path": "code/backend/src/main/java/com/example/collabdoc/config/JacksonConfig.java",
+      "sha256": "f8cd571d87fc23911268af5337790c708c96191d6abd911bca21c699de9e25bc"
+    },
+    {
+      "path": "code/backend/src/main/java/com/example/collabdoc/config/LlmProperties.java",
+      "sha256": "5dbd434db40e6d32e4da132861f0b2f895942097d5d7a2428a6bf0d989d558be"
+    },
+    {
+      "path": "code/backend/src/main/java/com/example/collabdoc/config/MyBatisPlusConfig.java",
+      "sha256": "909cc041e700ef662f05ccc8c17bd5502f8ca9ca652adb8c587247c144547802"
+    },
+    {
+      "path": "code/backend/src/main/java/com/example/collabdoc/config/OpenApiConfig.java",
+      "sha256": "717917b16a304d9543f65e0ff14b04bbb9090585164e4b413f4e9fbd650d6eb6"
+    },
+    {
+      "path": "code/backend/src/main/java/com/example/collabdoc/config/SecurityConfig.java",
+      "sha256": "28415e8ea66557334418be031a3f7dea9ee458089fe9aeba9772f10402f34905"
+    },
+    {
+      "path": "code/backend/src/main/java/com/example/collabdoc/config/WebMvcConfig.java",
+      "sha256": "11a86962c00667eee4b8753047f82f56ec28cb0db264b062bef85d44421ff5e4"
+    },
+    {
+      "path": "code/backend/src/main/java/com/example/collabdoc/controller/AgentController.java",
+      "sha256": "91a9749bf64964a76b63b5be32439c7f1f3faa18a0d31b6816594d00871e08e8"
+    },
+    {
+      "path": "code/backend/src/main/java/com/example/collabdoc/controller/AuthController.java",
+      "sha256": "f43224ea028cca8a9983171b6409e9d82a60bc79a465862173abb7f673a79549"
+    },
+    {
+      "path": "code/backend/src/main/java/com/example/collabdoc/controller/CollabController.java",
+      "sha256": "138f0f26574191272c712397f71b275daecec75219bbf3ab5e09599bd2bf19fc"
+    },
+    {
+      "path": "code/backend/src/main/java/com/example/collabdoc/controller/DocMemberController.java",
+      "sha256": "1a57a4360307a404e7964b84441313ef366cc2ae9dfadcd7f84c7347b21e6c91"
+    },
+    {
+      "path": "code/backend/src/main/java/com/example/collabdoc/controller/DocumentController.java",
+      "sha256": "1450f01ec76a3372e0f291ff262c7d82c4f57efb52bef7540fc9a30fc74942b1"
+    },
+    {
+      "path": "code/backend/src/main/java/com/example/collabdoc/controller/InternalCollabController.java",
+      "sha256": "e6f60110c39db611c3dc1fe30abe30e3de15bd93a5f742525d1aefd313aa8979"
+    },
+    {
+      "path": "code/backend/src/main/java/com/example/collabdoc/controller/PermissionEventController.java",
+      "sha256": "cb23d30afeb7bb87503b327c4ecb5a2fb272cdfb8bf356562216859b6d6b1d52"
+    },
+    {
+      "path": "code/backend/src/main/java/com/example/collabdoc/controller/TodoController.java",
+      "sha256": "bc2e4c8278d2f8462a169672f8f10668ac55190763bf3b80f7c9c7f2fb3a0034"
+    },
+    {
+      "path": "code/backend/src/main/java/com/example/collabdoc/controller/UserController.java",
+      "sha256": "518c49be0d23a1afa023899a7c53e135084fa3b962bdd6606f066c3c415e0d17"
+    },
+    {
+      "path": "code/backend/src/main/java/com/example/collabdoc/domain/DocDocument.java",
+      "sha256": "ee415283a9d10ac6a3386628492b8faa203af7cc9c3767eb0bcd406accec45a4"
+    },
+    {
+      "path": "code/backend/src/main/java/com/example/collabdoc/domain/DocMember.java",
+      "sha256": "074650d58a6e8f75d08d2addf1f33a77ae9106226f3b9037dfb997368f3f27d1"
+    },
+    {
+      "path": "code/backend/src/main/java/com/example/collabdoc/domain/DocTask.java",
+      "sha256": "2b8a59242336c13db4e5ad3d1607c92a4529094c2ea7681adb4c7736034c2447"
+    },
+    {
+      "path": "code/backend/src/main/java/com/example/collabdoc/domain/User.java",
+      "sha256": "1af285ddb8f4639404c72ba4ec05dec47599ccb6ea15cec0ae151a43ab86ec64"
+    },
+    {
+      "path": "code/backend/src/main/java/com/example/collabdoc/dto/AgentRequest.java",
+      "sha256": "d12bbe22b1b340b145e45c6f59cd95d5927270bc162c7208f70889cf71dab212"
+    },
+    {
+      "path": "code/backend/src/main/java/com/example/collabdoc/dto/AgentResultVO.java",
+      "sha256": "ad76297b4e7292f36b7c473b8065f116dca05595046ff68a6050ea76d8947d9c"
+    },
+    {
+      "path": "code/backend/src/main/java/com/example/collabdoc/dto/CollabAuthResponse.java",
+      "sha256": "fbaba0c03f0708c89375d0fe4422575d6203e27303b6e8dcf2ceb215cddf2900"
+    },
+    {
+      "path": "code/backend/src/main/java/com/example/collabdoc/dto/DocCreateRequest.java",
+      "sha256": "459ac98e76a34682e25e07f825d0dd10c97d89e874a75ffb4abd88259dce49f1"
+    },
+    {
+      "path": "code/backend/src/main/java/com/example/collabdoc/dto/DocDTO.java",
+      "sha256": "ea635bc0e2233a4f47ff644da071986ec1e0a649f6228bdd780a747b2e4bfe9b"
+    },
+    {
+      "path": "code/backend/src/main/java/com/example/collabdoc/dto/DocPermissionSnapshot.java",
+      "sha256": "902f335ba79398f25cdb9247ba711dc819ceb6e7e56b0efadf165705c9959d3b"
+    },
+    {
+      "path": "code/backend/src/main/java/com/example/collabdoc/dto/DocTaskVO.java",
+      "sha256": "cb1cfacc6dbcab76679b30923e63d3c696fb29eba6a9bc3740fd516b55b3dc83"
+    },
+    {
+      "path": "code/backend/src/main/java/com/example/collabdoc/dto/DocUpdateRequest.java",
+      "sha256": "6023c5592f85e40bcc2c755cf5fc51c9de1405e4c1d73e237f0b322b355b7c6c"
+    },
+    {
+      "path": "code/backend/src/main/java/com/example/collabdoc/dto/ExtractTodoRequest.java",
+      "sha256": "72f40e3f24020d4228add6c1cd03a298c0451ed6190629743d2cd1b8b5ff7fdf"
+    },
+    {
+      "path": "code/backend/src/main/java/com/example/collabdoc/dto/LoginRequest.java",
+      "sha256": "5e7fce4886464f9850e37cb822df5faf01c88084213895910329e404675939e2"
+    },
+    {
+      "path": "code/backend/src/main/java/com/example/collabdoc/dto/MemberAddRequest.java",
+      "sha256": "badfa66dfdc62c401a6973a3d2ac00dd168e4dc7f772e2ee8faf6e4b9b89abda"
+    },
+    {
+      "path": "code/backend/src/main/java/com/example/collabdoc/dto/MemberDTO.java",
+      "sha256": "cabebd20626ceeb7c4171dd4f6c3469083f68e686c2549414834c8c734a93b45"
+    },
+    {
+      "path": "code/backend/src/main/java/com/example/collabdoc/dto/MemberRoleRequest.java",
+      "sha256": "eeef876eba95e8684023430613d42064da95b0651c10bd5b5cef55f5ac6c475b"
+    },
+    {
+      "path": "code/backend/src/main/java/com/example/collabdoc/dto/PageResult.java",
+      "sha256": "47e9554e3161e289f56961710fadc641147edb06594c272f7dfbd96d1e48fe2b"
+    },
+    {
+      "path": "code/backend/src/main/java/com/example/collabdoc/dto/PermissionChangedEvent.java",
+      "sha256": "037a0d64852b1a28626fb830b190a4900af873916936f15ab4b4bcd1e1a68ef5"
+    },
+    {
+      "path": "code/backend/src/main/java/com/example/collabdoc/dto/RegisterRequest.java",
+      "sha256": "7af7a2b6ebc7235951834fea2ca1793b6f005c3dd52054a81140b5774cb33153"
+    },
+    {
+      "path": "code/backend/src/main/java/com/example/collabdoc/dto/TodoExtractResultVO.java",
+      "sha256": "4cc820159d5d5702faf9bdd85e0f3507ece8b8edd1855e327a4d775d43504408"
+    },
+    {
+      "path": "code/backend/src/main/java/com/example/collabdoc/dto/TokenResponse.java",
+      "sha256": "90002cb4079b00d730c237998e5d71e1911477f3149da821c18721e4a89574a1"
+    },
+    {
+      "path": "code/backend/src/main/java/com/example/collabdoc/dto/UpdateTaskStatusRequest.java",
+      "sha256": "a49d9a2208e12b9861c60b5a2cd1bdffe7490e933aa7ebd9a7cbc66123549528"
+    },
+    {
+      "path": "code/backend/src/main/java/com/example/collabdoc/dto/UserInfoDTO.java",
+      "sha256": "c2017cb10e411a7a58858a71138b465708a03a943de7b4e0a6b1fee8870e40b5"
+    },
+    {
+      "path": "code/backend/src/main/java/com/example/collabdoc/dto/UserUpdateRequest.java",
+      "sha256": "a6a0bc14862bca2bc2836ff184d19bbaf64a82df57101d909156b5a4d933b8b2"
+    },
+    {
+      "path": "code/backend/src/main/java/com/example/collabdoc/dto/VirtualPeerRequest.java",
+      "sha256": "e8f47ad2cef57fe15a881c2e56c7907349ff1142c3b9ee0e2ff1a96171cfc28a"
+    },
+    {
+      "path": "code/backend/src/main/java/com/example/collabdoc/exception/GlobalExceptionHandler.java",
+      "sha256": "c83bc93f81b146cc2b571e512d5bad1d919284364dfa14290a33ddbab76ea50d"
+    },
+    {
+      "path": "code/backend/src/main/java/com/example/collabdoc/mapper/DocDocumentMapper.java",
+      "sha256": "c2e8dc9887b7d4890ee4621180d6d82ee6923fab4a9b7dd65cfa2f41cc531698"
+    },
+    {
+      "path": "code/backend/src/main/java/com/example/collabdoc/mapper/DocMemberMapper.java",
+      "sha256": "f004eb32bd472e6263fa1b0a0bd711ba8d66da6388d5923fbbe0cd2fad806ada"
+    },
+    {
+      "path": "code/backend/src/main/java/com/example/collabdoc/mapper/DocTaskMapper.java",
+      "sha256": "ee0c8246b099dc47f2e61760f89cf1722a8f1b275a5d4bd9cc52b4001d94dc17"
+    },
+    {
+      "path": "code/backend/src/main/java/com/example/collabdoc/mapper/UserMapper.java",
+      "sha256": "4eb83888d5a325a1ba669fa8838d825a5b0fcebbdb723671655330146ba26430"
+    },
+    {
+      "path": "code/backend/src/main/java/com/example/collabdoc/security/CurrentUser.java",
+      "sha256": "6c88ac4e24a0ca1a2a9ad275b2759c147cdc694e64dadf009af52694470324e6"
+    },
+    {
+      "path": "code/backend/src/main/java/com/example/collabdoc/security/JwtAccessDeniedHandler.java",
+      "sha256": "f1679a4ad1ec39089d218042baac165296026358fef9d6686e10131e57c21936"
+    },
+    {
+      "path": "code/backend/src/main/java/com/example/collabdoc/security/JwtAuthFilter.java",
+      "sha256": "faf12e02184e6c0d4d15d1afa40bb9f7ae4024d58a211b6595f5d1442ca9b850"
+    },
+    {
+      "path": "code/backend/src/main/java/com/example/collabdoc/security/JwtAuthenticationEntryPoint.java",
+      "sha256": "e57c2180e00b32a67604917ffa21a919b12476fba750c7ac65c8f0b6921df180"
+    },
+    {
+      "path": "code/backend/src/main/java/com/example/collabdoc/security/JwtTokenException.java",
+      "sha256": "03bc2ab7d1782b8690e8a215ce3b46943bb7003692dc6715f3fb575fb852d521"
+    },
+    {
+      "path": "code/backend/src/main/java/com/example/collabdoc/security/JwtTokenProvider.java",
+      "sha256": "fb591986eabc96caff26bafa9b976528cb9070ab3f4e602355f1284ab1fa0eb8"
+    },
+    {
+      "path": "code/backend/src/main/java/com/example/collabdoc/security/TokenService.java",
+      "sha256": "8cd4b327a0ecabb39810d1cd2e03e23c0de57d77976e4a242f629e6b2440e742"
+    },
+    {
+      "path": "code/backend/src/main/java/com/example/collabdoc/service/AgentService.java",
+      "sha256": "77b3a26a4a8f821028fd7126c95fb6dea555a65a60e6e984ab417f8e138e7188"
+    },
+    {
+      "path": "code/backend/src/main/java/com/example/collabdoc/service/AuthService.java",
+      "sha256": "561eb500a9328a32097a6a54fb019240b8a1e216d9dfe129f3578ddf5374c662"
+    },
+    {
+      "path": "code/backend/src/main/java/com/example/collabdoc/service/CollabNotifyService.java",
+      "sha256": "2b830ed0d80d48636b4d8ed019f38160028b04befa4fa7cd5d1215dd26d3ca51"
+    },
+    {
+      "path": "code/backend/src/main/java/com/example/collabdoc/service/DocumentService.java",
+      "sha256": "928c7efb6731b70ac17f6300ac59f2bfc2c115dfb9d5de4ffba5caaa238d3886"
+    },
+    {
+      "path": "code/backend/src/main/java/com/example/collabdoc/service/InternalAuthService.java",
+      "sha256": "bcca02993551d4c287d055a880c17296364fe5c3f55281392e5cc6ee4899ef3d"
+    },
+    {
+      "path": "code/backend/src/main/java/com/example/collabdoc/service/LlmService.java",
+      "sha256": "a6814bc4d542cc71bca93f68d3c705fee6594ce41811831b7e146c266806628d"
+    },
+    {
+      "path": "code/backend/src/main/java/com/example/collabdoc/service/PermissionEventService.java",
+      "sha256": "6d68da8ed973898f4b9fecc227cd4ee8396fdfee9b1c1dff3edfdca836a8e92d"
+    },
+    {
+      "path": "code/backend/src/main/java/com/example/collabdoc/service/PermissionService.java",
+      "sha256": "62265dcbb2529e9bc45b8faafa2dd49324b5b0f399c69baca1cf9e0a65e36132"
+    },
+    {
+      "path": "code/backend/src/main/java/com/example/collabdoc/service/PromptTemplateService.java",
+      "sha256": "ca265b101aa66d4f2cc12b3efe248f1a8f84dbf42848aa22185ce3e4163abc65"
+    },
+    {
+      "path": "code/backend/src/main/java/com/example/collabdoc/service/TodoExtractService.java",
+      "sha256": "a88c5b5120b71579919144777ec82cd137b4fd2c178af45df1c105e9ec262eb4"
+    },
+    {
+      "path": "code/backend/src/main/java/com/example/collabdoc/service/UserService.java",
+      "sha256": "b30417eb32ccc13867577bb3dea20603ffb6ed3358a1c8ff1f06256fafdb4b63"
+    },
+    {
+      "path": "code/backend/src/main/resources/application-dev.yml",
+      "sha256": "8e31f31f7c1c44e91a95d7e127d860ead34de3d3aa210a5b29b7fff3e69fe38f"
+    },
+    {
+      "path": "code/backend/src/main/resources/application-prod.yml",
+      "sha256": "df8cabbfc3f57af4dd45ce9238099d35322afbead78caef709567590fe9fcefb"
+    },
+    {
+      "path": "code/backend/src/main/resources/application-standalone.yml",
+      "sha256": "3ffcff44706eb1db9473c2b8b6193e1344177a1220af3f01c8870fe02927cc9e"
+    },
+    {
+      "path": "code/backend/src/main/resources/application.yml",
+      "sha256": "82bd2f6ac28a3d93ca19396a3c1c99bdbf91ed797730f9225b0fe91163f12f47"
+    },
+    {
+      "path": "code/backend/src/main/resources/db/migration/V1__init.sql",
+      "sha256": "72aa6584b45a75fe8b77d3e1483d21eccc6a53e53503a4c924362e04289df27c"
+    },
+    {
+      "path": "code/backend/src/main/resources/db/migration/V2__demo_seed.sql",
+      "sha256": "f787049b877f61495ac07ae6bbbd19e066c4c759fb6692c79220887bd7a65476"
+    },
+    {
+      "path": "code/backend/src/main/resources/db/migration/V3__doc_task.sql",
+      "sha256": "3e00cc8d5f409ae343ef3777b75d01145608b257a81c7b59cecbb97b4590e6ee"
+    },
+    {
+      "path": "code/backend/src/main/resources/db/standalone/V1__init.sql",
+      "sha256": "cc22eb97fd893d7fd73290f451e320251b22623ed9bce74e4ab31be532eb30b6"
+    },
+    {
+      "path": "code/backend/src/main/resources/db/standalone/V3__doc_task.sql",
+      "sha256": "6d810b46702e70feca9b84f6d930ec0337b0784ae0b1dcdef16f9dc95c74872d"
+    },
+    {
+      "path": "code/backend/src/main/resources/prompts/continue.txt",
+      "sha256": "5e59e6cbff2525ee3a8acae8e1f745107493e23730e3bc74555327872c770374"
+    },
+    {
+      "path": "code/backend/src/main/resources/prompts/instruction.txt",
+      "sha256": "deb24e086cc1484ad021c3cd367c704c2f9b928208a3bf535f57918df601fe1f"
+    },
+    {
+      "path": "code/backend/src/main/resources/prompts/polish.txt",
+      "sha256": "d0d3500b36694d3c707019eb9b7d79a9cc9b5e6c59a9e08676a2ae76b47f276b"
+    },
+    {
+      "path": "code/backend/src/main/resources/prompts/summarize.txt",
+      "sha256": "d5fb01e60ac6ba70dff4d8557ca1c91a52c76dd4aeb45bae0009785162279e5c"
+    },
+    {
+      "path": "code/backend/src/main/resources/prompts/tasks.txt",
+      "sha256": "6733a2e53bccd4a848f5b64ba1a5ba2631507d6720380e15e91b9c8d73f6fdc8"
+    },
+    {
+      "path": "code/backend/src/main/resources/prompts/todo.txt",
+      "sha256": "ac8688b86e7073426f8643bbdaa3ab8ed37f61644a3c7ffe2f390f258a225ddc"
+    },
+    {
+      "path": "code/backend/src/main/resources/prompts/translate.txt",
+      "sha256": "371711efddcb031aa377b93ebc0bc38211f03a69306a23c1fbe7c2676677857d"
+    },
+    {
+      "path": "code/backend/src/test/java/com/example/collabdoc/aop/RequireRoleAspectTest.java",
+      "sha256": "d4205d59f84095cda8cd63d294b5af6568042fbee58bffea57d12f904e5d88d8"
+    },
+    {
+      "path": "code/backend/src/test/java/com/example/collabdoc/controller/TodoControllerTest.java",
+      "sha256": "08f660cf1d15761c01b48e7e976b9bd5bf0a60591f835f1ea3d07c1d4f563ce5"
+    },
+    {
+      "path": "code/backend/src/test/java/com/example/collabdoc/security/JwtTokenProviderTest.java",
+      "sha256": "78b4f019c4dd1126b5d0f968dae0c604c6b97a52b6004aff8b2effcd08b2d148"
+    },
+    {
+      "path": "code/backend/src/test/java/com/example/collabdoc/service/AgentServiceTest.java",
+      "sha256": "ddf595929473e7e249ece6b28ea75df0c4a01ceae98c23f8ad919a7445fb9c0e"
+    },
+    {
+      "path": "code/backend/src/test/java/com/example/collabdoc/service/InternalAuthServiceTest.java",
+      "sha256": "0ead9abf02d77b4ad7944f2653133460eedda5262103cf10b69a0a9758468fa2"
+    },
+    {
+      "path": "code/backend/src/test/java/com/example/collabdoc/service/LlmServiceTest.java",
+      "sha256": "8d0ef7a9c00d4dec6dd3f02d55cc071e986362ac1cdae63fd73d22599a659f9c"
+    },
+    {
+      "path": "code/backend/src/test/java/com/example/collabdoc/service/PermissionEventServiceTest.java",
+      "sha256": "2c1e4728db032a011a59d990ddeec2a86926f241fbdb1f898a451584d0b6e6fc"
+    },
+    {
+      "path": "code/backend/src/test/java/com/example/collabdoc/service/PermissionServiceTest.java",
+      "sha256": "2d500f5de833450bf7784e1e8159860399c45b9294531373c96d863336e02119"
+    },
+    {
+      "path": "code/backend/src/test/java/com/example/collabdoc/service/TodoExtractServiceTest.java",
+      "sha256": "349bab223ffeb963acc0e33ee253f9805a07ca4738dda0801ff1b0b284c1665a"
+    },
+    {
+      "path": "code/collab-server/Dockerfile",
+      "sha256": "b450985d10c91e5a031b096d08672eb4e86401cb08d4d7b35747798bb49326a2"
+    },
+    {
+      "path": "code/collab-server/README.md",
+      "sha256": "57d5f19df41b609bf67ad6883616229900471e6e0aa20314d63519b1d4d6ebc3"
+    },
+    {
+      "path": "code/collab-server/ai-markdown.cjs",
+      "sha256": "f4047f437210c70206b22fbde295237476e7b81977bcf6f01998d51a5f85d4e2"
+    },
+    {
+      "path": "code/collab-server/http-utils.cjs",
+      "sha256": "0f5284ccf5815e5a3e72d7d340f382b47302302e96904a5a7d6c85e7e230d46b"
+    },
+    {
+      "path": "code/collab-server/index.cjs",
+      "sha256": "d2420266ce824ec7255cf5c0e40a6e44c1dbb156afc75ab14c9a3dd49b21b22e"
+    },
+    {
+      "path": "code/collab-server/package-lock.json",
+      "sha256": "edb1a1bb0a5348f604b37aa80f9fff763a66636cd34711bd132c302258df7529"
+    },
+    {
+      "path": "code/collab-server/package.json",
+      "sha256": "b79261847b4fd60c2bccf6bf8e1f3a31360a21594dd5604188e24e1c76782787"
+    },
+    {
+      "path": "code/collab-server/virtual-peer-state.test.cjs",
+      "sha256": "e206cb736c8f1db6af9e48663b6963bc142bb919940a5184a9070b76c179e75d"
+    },
+    {
+      "path": "code/collab-server/virtual-peer.cjs",
+      "sha256": "5427ef168848eff43e869cdc5916220cae64b42f0ffc04cf4fe25245bafb88a9"
+    },
+    {
+      "path": "code/collab-server/virtual-peer.test.cjs",
+      "sha256": "f045f23497f2038343a9fad63700d804de39ad435fc560a996f2f01d5c3c6fd5"
+    },
+    {
+      "path": "code/frontend/README.md",
+      "sha256": "6321d81be59d69fd2b1e37439d8c5e32025cba2a040b1a94e5c5c221c6d1cb75"
+    },
+    {
+      "path": "code/frontend/index.html",
+      "sha256": "76f9a80dd4f2992a3b1356aac4e680a715129e5ab72955e4ffeec3931f25ed72"
+    },
+    {
+      "path": "code/frontend/package-lock.json",
+      "sha256": "12964ba70568e61b86d0224ccc8fa68d40313ef820b1ea40f3568604f369c45b"
+    },
+    {
+      "path": "code/frontend/package.json",
+      "sha256": "e975d0d2688516c525fa2c112879908f227856f82a0853b842d1703b9dd46454"
+    },
+    {
+      "path": "code/frontend/src/App.vue",
+      "sha256": "48b33ca8240f6360d6e7e51079f194ce7c7666d73f84cd29da2d89532a271e43"
+    },
+    {
+      "path": "code/frontend/src/ai/markdown.test.ts",
+      "sha256": "c358034d7cf1198f95458208238831f061f29fc28acf1a8630a89ab73ca0897b"
+    },
+    {
+      "path": "code/frontend/src/ai/markdown.ts",
+      "sha256": "a8abdd6f860caa6efc9a1401f513c9582fe45be031e5d46564f5f49758fd4ece"
+    },
+    {
+      "path": "code/frontend/src/ai/stream.test.ts",
+      "sha256": "9521ed2fb1e37955071b44e69033fa9421890301469344ae35144c124e70e272"
+    },
+    {
+      "path": "code/frontend/src/ai/stream.ts",
+      "sha256": "38a08fa2cd26ff1a067defa295263b28679f95b6fa120ed4015dd2f7373c747a"
+    },
+    {
+      "path": "code/frontend/src/ai/tasks.test.ts",
+      "sha256": "e2ada2a6139fd21cb9c90320a6ec9a1d0768e395cb8d8ebfeb43b39343f66523"
+    },
+    {
+      "path": "code/frontend/src/ai/tasks.ts",
+      "sha256": "cad3f9e430edd601e172fc827fe95cf2e99d74be814a088bb2803745f31dedda"
+    },
+    {
+      "path": "code/frontend/src/api/agent.ts",
+      "sha256": "fe9223c62391e06aac495e7f9db760aa190d4d51fd4fe612155001f61b4acc32"
+    },
+    {
+      "path": "code/frontend/src/api/auth.ts",
+      "sha256": "024c5b8a4d6104a1f9957c6dbb993be044eab104b510ac8d5599415e3b2bd6a7"
+    },
+    {
+      "path": "code/frontend/src/api/board.ts",
+      "sha256": "f7856933060cf7e16eeb751f4fe1828796123cfd42bcda41a3565f210696dd81"
+    },
+    {
+      "path": "code/frontend/src/api/client.ts",
+      "sha256": "f662232d978568783d914f3017a8c24d3ce3fe1b577ac3b7a38a283ad8c864ca"
+    },
+    {
+      "path": "code/frontend/src/api/collab.ts",
+      "sha256": "c7ba836beffca4e5080907c20e9c5c7406166742cf557863c6cbdfc3353b3289"
+    },
+    {
+      "path": "code/frontend/src/api/docs.ts",
+      "sha256": "71e40883d4fb3d2c2aba3aaa60923651636a360250e0979d64a4c86615f71d54"
+    },
+    {
+      "path": "code/frontend/src/api/mock.ts",
+      "sha256": "1ab88c388b31711531a4beb45b36f9abed7cd47d79752a34e4cb3b6c8f43b78d"
+    },
+    {
+      "path": "code/frontend/src/collab/boardSpike.ts",
+      "sha256": "23d0f91b8377e8e36494e2a44dea1a05ef083e0dd150345ca936ed8bb87781c3"
+    },
+    {
+      "path": "code/frontend/src/collab/boardView.test.ts",
+      "sha256": "fab1635826b91646c7d5c25f6f8f7b5adb5da9c6392a052f21cc77bd6dc95295"
+    },
+    {
+      "path": "code/frontend/src/collab/boardView.ts",
+      "sha256": "bdee8840b038ca196be4dd55de6a4b7073759c0a209fb6695bbe813549f68cce"
+    },
+    {
+      "path": "code/frontend/src/collab/boardYjs.test.ts",
+      "sha256": "8b69ff7fd9ce10ee70f75eed3d044acb7976edf9469db6f3a3629c4e54f367b4"
+    },
+    {
+      "path": "code/frontend/src/collab/boardYjs.ts",
+      "sha256": "d7b41e24474669d35a424c77d56b806f59556c4a08496351eca857903f45174a"
+    },
+    {
+      "path": "code/frontend/src/collab/taskImport.test.ts",
+      "sha256": "3b40f606f14fc308869e59f6887e247329139e848f097f022918bc9673fe01a1"
+    },
+    {
+      "path": "code/frontend/src/collab/taskImport.ts",
+      "sha256": "8bfb48eef77c1116262011766d143db2813cff439664c18e4a42ddf3697b6874"
+    },
+    {
+      "path": "code/frontend/src/components/AppHeader.vue",
+      "sha256": "933d1477597e2981fa0e7419f656203ea329684b29994053d3fe9162764d8ab1"
+    },
+    {
+      "path": "code/frontend/src/components/editor/EditorAiPanel.vue",
+      "sha256": "70967db4e9246e6ec8bdf8ea9caad0f944a29a80c492e7e723859db7866732f0"
+    },
+    {
+      "path": "code/frontend/src/components/feedback/GlobalFeedback.vue",
+      "sha256": "97d1327c00af4c501ed12a29ef7bcccff6f7d1aa074c43021144456561dd3f8b"
+    },
+    {
+      "path": "code/frontend/src/components/kanban/CardDialog.vue",
+      "sha256": "c76bae86d62ca1c33842da958af422e40b36f0c9c012609731ea18d8960e863a"
+    },
+    {
+      "path": "code/frontend/src/components/kanban/ColumnDialog.vue",
+      "sha256": "044bb0dce43993e18a0ef53e393eba608c25591d1b53807a4b9af394df960977"
+    },
+    {
+      "path": "code/frontend/src/components/kanban/KanbanCard.vue",
+      "sha256": "fd109b1235fcfd130c16bbf093666e69d43a8588fdfbf29739ca641de414103f"
+    },
+    {
+      "path": "code/frontend/src/components/kanban/KanbanColumn.vue",
+      "sha256": "7aa0b3edf05592ecdc000791f2e15e4d945b7f7e71e0536529ca6aacce66c523"
+    },
+    {
+      "path": "code/frontend/src/components/kanban/TaskImportPanel.vue",
+      "sha256": "9a5776ac3da0264b22087312141bb5e10aa4cad43be0cfa4272e9a5b2dacd6c7"
+    },
+    {
+      "path": "code/frontend/src/components/workspace/BoardPanel.vue",
+      "sha256": "8ba226b4366f02582fd571d8014002770680d2eae551a180cbe34a072119f561"
+    },
+    {
+      "path": "code/frontend/src/components/workspace/DeleteResourceDialog.vue",
+      "sha256": "ab5a59d202f67711eaab5d9af74d4b85537276bd8f72a2068db9679dc9a325c4"
+    },
+    {
+      "path": "code/frontend/src/components/workspace/MemberDialog.vue",
+      "sha256": "e31538761bed12ae8225b283575f4eaee985bb41b5352e59bf30f7072ffcb616"
+    },
+    {
+      "path": "code/frontend/src/components/workspace/WorkspaceTabs.vue",
+      "sha256": "e4cfdc58271e65fa026ce98e39fb47e5265a5db0dea5fc41b0d0cc23816267f0"
+    },
+    {
+      "path": "code/frontend/src/components/workspace/WorkspaceToolbar.vue",
+      "sha256": "6d89c333cb6ca54e8494751a32e1578c11be306b2d6b6a36f6501c114b65ce31"
+    },
+    {
+      "path": "code/frontend/src/main.ts",
+      "sha256": "65686aad06566d95a04490c022381298c45d47e5bfbb3c8beae372ae0fa2dec9"
+    },
+    {
+      "path": "code/frontend/src/pages/DocsList.vue",
+      "sha256": "6742c7f8a539d5f57c260df9c528c2f4d4fd9250b723c8129d42a1ea8862fe8e"
+    },
+    {
+      "path": "code/frontend/src/pages/KanbanBoard.vue",
+      "sha256": "e2b48226187c9ec10e8a54abca7f9e5ccc1c2b46ef8b6d3468dfbce086813af9"
+    },
+    {
+      "path": "code/frontend/src/pages/Login.vue",
+      "sha256": "3254cf7c4f26adf3606b786df80646e248f075b954d1c65f10042d2f43f597be"
+    },
+    {
+      "path": "code/frontend/src/pages/TiptapEditor.vue",
+      "sha256": "21e267e38502feb1ac9eabd16f310ade413cc7b2d301e99ac37b8fefe5ef2fe2"
+    },
+    {
+      "path": "code/frontend/src/pages/WorkspaceView.vue",
+      "sha256": "b41d6126a81671eee0902bb1e54fad15df4c2fdaec978f74ebb7cec3436c8855"
+    },
+    {
+      "path": "code/frontend/src/router/index.ts",
+      "sha256": "52a35138d8c47deb96081da3d86717620d7c50dbc39f04ade0715e5ade12ba44"
+    },
+    {
+      "path": "code/frontend/src/services/appBridge.ts",
+      "sha256": "dfbd318835bd225e5a1a5962caef95c889e8b1942adf8c1174150a0568709caf"
+    },
+    {
+      "path": "code/frontend/src/services/feedback.ts",
+      "sha256": "63458dec41cb65224f68d940d8b55112f19759754e917b71400f873db9e1b31c"
+    },
+    {
+      "path": "code/frontend/src/stores/auth.ts",
+      "sha256": "df765812f9858fa74399d6a53dfeb4af2105c0a1c407a64c1ce64d2f9f437d19"
+    },
+    {
+      "path": "code/frontend/src/stores/workspace.ts",
+      "sha256": "ec1a7aaf5e72c13d3d37586e33270ee35d0964cbb89e3fd595c8821d5eaf1da3"
+    },
+    {
+      "path": "code/frontend/src/style.css",
+      "sha256": "23a3e989dbd6973e53e0bb36814c4637517a0600220b1da7e29971063152a91f"
+    },
+    {
+      "path": "code/frontend/src/utils/navigation.ts",
+      "sha256": "21ae6a59c131a05c93b065c9aac2bcc0890a9a66b293b23f82e8877db3d73173"
+    },
+    {
+      "path": "code/frontend/tests/browser-session.mjs",
+      "sha256": "d4a47980f745af04d06a31737f45e7c0834a0aba6a8bcb109b0c951f9018b79e"
+    },
+    {
+      "path": "code/frontend/tests/collab-harness.mjs",
+      "sha256": "8e2a1a5f13c2f088bc1bb996d2bb3eec632ec608312bb40a46ac758155fa5e77"
+    },
+    {
+      "path": "code/frontend/tests/collab.evaluation.mjs",
+      "sha256": "b90d16707b1f8d76181d6f92f7ed73dbb71f67b66bcfbdf0284dc4b2a1c396c4"
+    },
+    {
+      "path": "code/frontend/tests/editor-ai.e2e.mjs",
+      "sha256": "bb13bfda1ebacd730448617fb6e6a2d8b51d0d0c792199f8f7029112339f5d4c"
+    },
+    {
+      "path": "code/frontend/tests/kanban.e2e.mjs",
+      "sha256": "cae6a759d214f541a6787f0bc30fb18d37c0a769ede8bb6372b5976067ec562c"
+    },
+    {
+      "path": "code/frontend/tests/member-f-browser.e2e.mjs",
+      "sha256": "984372fd94acf945587f3e3136407c5c126deaab0c52e87b5b8148ba113fa27b"
+    },
+    {
+      "path": "code/frontend/tests/member-f-parallel-load.e2e.mjs",
+      "sha256": "35389c59364f1854f51c710652adbc72034d3962c93c5d2f80ad7b4fe090e485"
+    },
+    {
+      "path": "code/frontend/tests/resources-session.e2e.mjs",
+      "sha256": "e7f7a40b538cd1786e2b7d2c19808bd62b6bbb617fe80d08f3a89cb8109882e1"
+    },
+    {
+      "path": "code/frontend/tests/security.e2e.mjs",
+      "sha256": "b0b98b10df0d82afb1086c48b2161eefe62c92f3b998a1ac9cd669217dbad702"
+    },
+    {
+      "path": "code/frontend/tests/team-integration-checks.mjs",
+      "sha256": "d2e49f73b278458799eb13d0053d97d94fff85fbc4a05bca432efb63bfb78616"
+    },
+    {
+      "path": "code/frontend/tsconfig.json",
+      "sha256": "30f3de567d8462c38a608a650a69e2b99d0cae156bbce580ab887b748f475b7b"
+    },
+    {
+      "path": "code/frontend/vite.config.js",
+      "sha256": "c7a69f1a501aced545030305916eefec4245e489a4dd79c2e3cf6ddea51abc81"
+    },
+    {
+      "path": "scripts/start-local.ps1",
+      "sha256": "9d1106f6689b3f45206b55f8b8f4ad063190df61a9dc407717af4710990d569c"
+    },
+    {
+      "path": "scripts/start-with-codex-api.py",
+      "sha256": "f54b0c4d72d8b8c45360c889470e4ed69a18ccaea6270cd4c209c704bb15a414"
+    },
+    {
+      "path": "scripts/test_codex_api_launcher.py",
+      "sha256": "0d676955c8d6faaa5371290fc8cda71b06161ae8d6b23dc1390e3adad694edd2"
+    },
+    {
+      "path": "scripts/verify-submission.py",
+      "sha256": "8fba4fa212e14ef30ba3dfb687fee2e0c439e71228f14797b2358c8e89a3b9af"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "backend-build.txt",
+      "sha256": "bc6e894ce8ea0a84c2f5e869d5ebd39e5b68041bbc7cf3834f44649be9bc7295"
+    },
+    {
+      "path": "backend-tests.json",
+      "sha256": "fe5fdf42db8860039f0ee35e3aa18ea82073d0193fb8ff7e2d1f11a086d62377"
+    },
+    {
+      "path": "browser-regression.txt",
+      "sha256": "b85af7d1e22eeaed538ec6046f3cd33f66e59aca4eac0923d4843c4d0d10b1fa"
+    },
+    {
+      "path": "editor-ai.json",
+      "sha256": "3b40cb39ba73acf865fced0e7c46d90e0fef98972e558a3f674005b932d85771"
+    },
+    {
+      "path": "frontend-build.txt",
+      "sha256": "a6850be8a5a0e40cd4f9c00538b7290c97ec185e41db284dc7089e9f7ec0ee2c"
+    },
+    {
+      "path": "frontend-typecheck.txt",
+      "sha256": "9d24a727de3ef49b934730d2f7731839378fb979e928f5be219262e8836d38c7"
+    },
+    {
+      "path": "frontend-unit.txt",
+      "sha256": "39c6ba4641fe7d139c223bbb491546804b8a0585a5855d8c35060b56dc37d13c"
+    },
+    {
+      "path": "kanban.json",
+      "sha256": "54cd951fb04daf6755869c599de7747ef67f57aac7323c3c6786db39ab504c57"
+    },
+    {
+      "path": "launcher.txt",
+      "sha256": "38592c2e2426272245e063ba4810cf662c6d97337d17f6564f38e687511dd252"
+    },
+    {
+      "path": "member-f-browser-concurrency.json",
+      "sha256": "6e4f2fb7845ec372fe6dfcf543495d5772e4dc3e7167b4c140f334be2790eb0c"
+    },
+    {
+      "path": "peer.txt",
+      "sha256": "7d2f5ce138b65a1cd98968e44e2907343dfd402004c08cebafa56fe716e160c7"
+    },
+    {
+      "path": "resources-session.json",
+      "sha256": "f8a17dca469ef5766acfac933e5b71c0297ebc1b74c0125b45e78a549a333990"
+    },
+    {
+      "path": "run.json",
+      "sha256": "10ea2cc34d3117d6515bbee6dfddc706a5ac030a83492f899b4247bf581cf2d6"
+    },
+    {
+      "path": "security.json",
+      "sha256": "b7693570f0e9d2373814a28d15fa34eb8723e2b5c2b428f106653e47d9f5f714"
+    }
+  ]
+}

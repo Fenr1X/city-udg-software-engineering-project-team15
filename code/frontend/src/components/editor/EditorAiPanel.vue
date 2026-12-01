@@ -5,9 +5,10 @@ import { BubbleMenu } from '@tiptap/vue-3/menus'
 import { useRouter } from 'vue-router'
 import { streamAgent, type AgentAction } from '../../api/agent'
 import { invokeVirtualPeer } from '../../api/collab'
-import { AUTH_USER_ID_KEY, getApiErrorMessage } from '../../api/client'
+import { readUserId, getApiErrorMessage } from '../../api/client'
 import { createDoc, listDocs, type DocInfo } from '../../api/docs'
 import { parseTaskCandidates, saveTaskBatch, type TaskCandidate } from '../../ai/tasks'
+import { renderAiMarkdown } from '../../ai/markdown'
 
 const props = defineProps<{ editor: Editor; revision: number; canEdit: boolean; owner: boolean; docId: string; title: string }>()
 const router = useRouter()
@@ -16,6 +17,7 @@ const actions = ['polish', 'translate', 'summarize', 'continue'] as const
 const action = ref<AgentAction>('polish')
 const open = ref(false), busy = ref(false), complete = ref(false), transferring = ref(false), virtualPeerBusy = ref(false)
 const preview = ref(''), error = ref(''), message = ref(''), targetLang = ref('英文'), instruction = ref('')
+const formattedPreview = computed(() => renderAiMarkdown(preview.value))
 const candidates = ref<TaskCandidate[]>([]), boards = ref<DocInfo[]>([]), boardId = ref(''), boardTitle = ref('')
 const source = ref({ text: '', json: '', from: 0, to: 0 })
 let controller: AbortController | undefined
@@ -52,13 +54,14 @@ function launch(next: AgentAction) {
     from: fullDocument ? 0 : from, to: fullDocument ? props.editor.state.doc.content.size : to,
   }
   open.value = true
-  if (!source.value.text.trim()) { error.value = '请先输入正文，再使用 AI'; return }
+  if (next !== 'instruction' && !source.value.text.trim()) { error.value = '请先输入正文，再使用 AI'; return }
   if (source.value.text.length > 20000) { error.value = '处理范围最多 20000 字符，请选择更短的文本'; return }
   if (next !== 'instruction' && next !== 'translate') void generate()
 }
 async function generate() {
   if (!allowed.value || busy.value || virtualPeerBusy.value) return
-  if (!source.value.text.trim() || source.value.text.length > 20000) { error.value = '处理范围需要 1–20000 字符'; return }
+  if (source.value.text.length > 20000) { error.value = '处理范围最多 20000 字符'; return }
+  if (action.value !== 'instruction' && !source.value.text.trim()) { error.value = '请先输入正文，再使用 AI'; return }
   if (action.value === 'instruction' && !instruction.value.trim()) { error.value = '请输入 AI 指令'; return }
   stop()
   const request = new AbortController(); controller = request
@@ -93,10 +96,7 @@ async function loadBoards() {
 function insert(mode: 'replace' | 'append') {
   if (!insertable.value) return
   if (mode === 'replace' && stale.value) { error.value = '文档已变化，请重新生成或追加到文末'; return }
-  // Explicit text nodes prevent interpreting model output as HTML or executable markup.
-  const content = preview.value.replace(/\r\n?/g, '\n').split('\n').map(text => ({
-    type: 'paragraph', ...(text ? { content: [{ type: 'text', text }] } : {}),
-  }))
+  const content = formattedPreview.value
   const range = mode === 'replace' ? { from: source.value.from, to: source.value.to } : props.editor.state.doc.content.size
   if (props.editor.chain().focus().insertContentAt(range, content).run()) { close(); message.value = 'AI 结果已写入，可以撤销' }
   else error.value = '当前内容不支持插入，请选择追加到文末'
@@ -114,7 +114,7 @@ async function prepareImport() {
     }
     if (!allowed.value) throw new Error('权限已变化，请刷新后重试')
     const id = crypto.randomUUID()
-    saveTaskBatch({ id, user: localStorage.getItem(AUTH_USER_ID_KEY) || '', boardId: target,
+    saveTaskBatch({ id, user: readUserId(), boardId: target,
       sourceDocId: props.docId, sourceTitle: props.title, createdAt: Date.now(), tasks: candidates.value.filter(task => task.selected) })
     await router.push({ path: `/workspace/${encodeURIComponent(target)}`, query: { aiImport: id } })
   } catch (e) { error.value = e instanceof Error ? e.message : '准备导入失败，请重试' }
@@ -167,7 +167,7 @@ onBeforeUnmount(stop)
     <p v-if="error" role="alert" class="error-box">{{ error }}</p>
     <p v-if="stale" class="hint">文档在预览期间已变化。为保护其他修改，已禁用替换；可以重新打开 AI，或追加到文末。</p>
     <p v-if="busy" aria-live="polite">正在生成…</p>
-    <pre v-if="preview && !candidates.length" class="preview" aria-label="生成结果">{{ preview }}</pre>
+    <div v-if="preview && !candidates.length" class="preview" aria-label="生成结果" v-html="formattedPreview" />
     <div v-if="candidates.length" class="candidates">
       <div v-for="(item, index) in candidates" :key="item.id" class="candidate">
         <label><input v-model="item.selected" type="checkbox" />任务 {{ index + 1 }}</label>
@@ -205,7 +205,13 @@ header { justify-content: space-between; } h3 { margin: 0; font-size: 15px; }
 .hint { font-size: 13px; color: #475569; }
 label { display: block; margin: 10px 0; font-size: 13px; }
 input:not([type=checkbox]), textarea, select { display: block; width: 100%; max-width: 100%; box-sizing: border-box; padding: 8px; border: 1px solid #cbd5e1; border-radius: 6px; font: inherit; background: white; }
-.preview { max-height: 300px; overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere; background: white; padding: 12px; border-radius: 6px; font: inherit; }
+.preview { max-height: 300px; overflow: auto; overflow-wrap: anywhere; background: white; padding: 12px; border-radius: 6px; font: inherit; }
+.preview :deep(:first-child) { margin-top: 0; }
+.preview :deep(blockquote) { margin-left: 0; padding-left: 12px; border-left: 3px solid #93c5fd; color: #475569; }
+.preview :deep(table) { border-collapse: collapse; width: 100%; }
+.preview :deep(th), .preview :deep(td) { border: 1px solid #94a3b8; padding: 6px 8px; }
+.preview :deep(th) { background: #f1f5f9; }
+.preview :deep(pre) { padding: 10px; background: #f1f5f9; overflow-x: auto; }
 .candidate { margin: 12px 0; padding: 8px 12px; background: white; border: 1px solid #e2e8f0; border-radius: 6px; }
 footer { margin-top: 12px; }
 </style>

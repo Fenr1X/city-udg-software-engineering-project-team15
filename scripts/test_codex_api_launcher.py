@@ -20,6 +20,10 @@ class LauncherTests(unittest.TestCase):
         self.temporary = tempfile.TemporaryDirectory()
         self.addCleanup(self.temporary.cleanup)
         self.config = Path(self.temporary.name) / "config.toml"
+        self.settings = Path(self.temporary.name) / ".local-run" / "startup-settings.json"
+        settings_patch = patch.object(launcher, "SETTINGS_PATH", self.settings)
+        settings_patch.start()
+        self.addCleanup(settings_patch.stop)
         self.config.write_text('''model_provider = "selected"
 model = "test-model"
 model_reasoning_effort = "high"
@@ -55,6 +59,25 @@ experimental_bearer_token = "wrong-credential"
         self.assertIn("-SkipBuild", command)
         bridge = json.loads(call.call_args.kwargs["env"]["DEVCOLLAB_CODEX_LLM_CONFIG"])
         self.assertEqual(bridge["LLM_API_KEY"], "fake-test-credential")
+        self.assertNotIn("-UseCodexApi", command)
+        self.assertEqual(json.loads(self.settings.read_text(encoding="utf-8")), {"useCodexApi": True})
+
+    def test_check_does_not_start_services_or_remember_opt_in(self):
+        with patch.dict(os.environ, {"CODEX_HOME": str(self.config.parent)}), \
+             patch.object(sys, "argv", ["launcher", "--check"]), \
+             patch.object(launcher.subprocess, "call") as call, \
+             contextlib.redirect_stdout(io.StringIO()):
+            self.assertEqual(launcher.main(), 0)
+        call.assert_not_called()
+        self.assertFalse(self.settings.exists())
+
+    def test_failed_startup_does_not_remember_opt_in(self):
+        with patch.dict(os.environ, {"CODEX_HOME": str(self.config.parent)}), \
+             patch.object(sys, "argv", ["launcher"]), \
+             patch.object(launcher.subprocess, "call", return_value=1), \
+             contextlib.redirect_stdout(io.StringIO()):
+            self.assertEqual(launcher.main(), 1)
+        self.assertFalse(self.settings.exists())
 
     def test_invalid_config_does_not_echo_source_secrets(self):
         self.config.write_text('fake-test-credential = "unterminated', encoding="utf-8")

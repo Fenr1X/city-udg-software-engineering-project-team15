@@ -1,10 +1,10 @@
 # 12月1日展示：中英双语演讲者提词
 
-更新：2026-11-29。前5页主展示共300秒，后5页隐藏备用。中英口播任选一种，不逐句重复翻译；方括号时间和操作说明不朗读。
+更新：2026-12-01。第4页为两项非功能需求及其设计理由，第5页为三个Sprint的工作介绍。前5页主展示共300秒，后5页隐藏备用。中英口播任选一种，不逐句重复翻译；方括号时间和操作说明不朗读。
 
 **展示安排：2026-12-01（周二）09:30–12:20，AC5-515；5分钟展示与演示＋2分钟问答＋1分钟换场。** 本组时段仍需查邮件附件，语言及全员发言要求未明确。
 
-[可编辑PPTX（已内嵌全部提词）](presentation-2026-12-01.pptx) · [主屏PDF](presentation-2026-12-01.pdf) · [离线大字提词页](presenter-cues-2026-12-01.html) · [详细演示流程](demo-runbook-2026-12-01.md)
+[含有声演示视频PPTX](Group_15.pptx) · [原版PPTX（已内嵌全部提词）](presentation-2026-12-01.pptx) · [主屏PDF](presentation-2026-12-01.pdf) · [离线大字提词页](presenter-cues-2026-12-01.html) · [详细演示流程](demo-runbook-2026-12-01.md)
 
 ## 怎样打开演讲者模式
 
@@ -20,11 +20,11 @@
 | --- | --- | --- |
 | 1 | 00:00–00:30 | 问题：分散 → 一个工作区 |
 | 2 | 00:30–01:15 | 两条路径：协作状态 / 业务权限 |
-| 3 | 01:15–03:30 | 文档35秒 → 看板75秒 → 看板降权25秒 |
-| 4 | 03:30–04:30 | 63 / 35 / 32 / 20；证据范围与下一步评估 |
-| 5 | 04:30–05:00 | 共享讨论 → 跟踪行动 → 控制修改；Questions |
+| 3 | 01:15–03:30 | 登录与文档/AI45秒 → 邀请协作30秒 → 文档只读15秒 → 看板45秒 |
+| 4 | 03:30–04:30 | 同步P95 <500ms与收敛；REST/WS统一权限及持续复验 |
+| 5 | 04:30–05:00 | Sprint 1 基础原型 → Sprint 2 服务模块 → Sprint 3 集成、验证与演示材料；Questions |
 
-应用演示超过10秒仍未恢复，使用第6–8页离线截图并说明日期；备用解释替代原演示时间，不延长五分钟。AI只作问答备用。
+应用演示超过10秒仍未恢复，使用第6–7页离线截图并说明日期；备用解释替代原演示时间，不延长五分钟。AI在文档环节介绍功能及已生成的backlog，详细技术问答见第9页。第8页为旧看板权限证据，与本次文档只读演示的资源不同。
 
 ## 第1页：问题与目标 / Problem and objective
 
@@ -96,116 +96,125 @@
 
 **时间：01:15–03:30 · 135秒 / 135 seconds**
 
-速记：Edit 35s → cards 75s → board access 25s / 文档 → 看板 → 看板权限
+速记：Log in → document + AI → invite + edit → document read-only → Kanban / 登录 → 文档与AI → 邀请协作 → 文档只读 → 看板
 
 ### English cues
 
-**[01:15–01:50]** These are two independent signed-in sessions. I add a decision; the peer receives it and adds a follow-up. Both views show the shared text and remote caret.
+**[01:15–01:30]** First, let me log in and open a document.
 
-**[01:50–02:10]** Next, I create a task with an owner and a due date. It appears in the peer's board.
+**[01:30–01:50]** This is an online rich-text editor with integrated AI features. Once an API key is configured, we can use AI to polish and revise the text.
 
-**[02:10–02:25]** The peer can update the same card, and the owner sees the new title.
+**[01:50–02:00]** The backlog you see here was also generated using AI.
 
-**[02:25–02:40]** I move the card to Done. The status changes in both sessions.
+**[02:00–02:30]** Next, I'll invite another user to collaborate. The document now appears in their document list. They can open it, and we can edit it together in real time.
 
-**[02:40–02:50]** After a refresh, this card and its column are retained.
+**[02:30–02:45]** Now I'll change their document permission to read-only. As you can see, they can no longer edit the document.
 
-**[02:50–03:05]** Finally, I delete the temporary card. It disappears from the peer's board too.
+**[02:45–03:00]** Next, let's look at the Kanban board. It also supports multiple collaborators viewing and working on the same board at the same time.
 
-**[03:05–03:30]** The owner now changes this board member to viewer. The existing session becomes read-only, including after a refresh. Let us look at the evidence behind these results.
+**[03:00–03:30]** I'll create a card, and it appears in both views. When I drag the card to another column, the other user's board updates in real time.
 
 ### 中文提词
 
-**[01:15–01:50]** 这里是两个独立登录的会话。我先补一条决定，对方收到后再补一句。两边都能看到共享内容和远端光标。
+**[01:15–01:30]** 首先，我们先登录账号，然后打开一个文档。
 
-**[01:50–02:10]** 接着创建一张带负责人和截止日期的任务卡，协作者的看板也会出现它。
+**[01:30–01:50]** 这是一个集成了AI功能的在线富文本编辑器。配置API密钥后，就可以用AI对文本进行润色和修改。
 
-**[02:10–02:25]** 协作者修改同一张卡片，所有者也能看到更新后的标题。
+**[01:50–02:00]** 目前大家看到的这份backlog，也是我用AI生成的。
 
-**[02:25–02:40]** 我把卡片移动到 Done，两边的任务状态都会更新。
+**[02:00–02:30]** 接下来，我邀请另一位用户协同工作。对方的文档列表中会出现这个文档，打开后，我们就可以实时共同编辑。
 
-**[02:40–02:50]** 刷新后，这张卡片及其所在列仍然保留。
+**[02:30–02:45]** 现在，我把这位用户的文档权限改为只读。可以看到，对方已经无法继续编辑这个文档。
 
-**[02:50–03:05]** 最后删除临时卡片，协作者一侧也会同步消失。
+**[02:45–03:00]** 接下来是Kanban看板功能，它同样支持多名协作者同时查看和协作。
 
-**[03:05–03:30]** 现在把这张看板的协作者改为只读。已有会话停止编辑，刷新后仍是只读。接下来介绍验证结果。
+**[03:00–03:30]** 比如我现在创建一张卡片，两边都可以看到。随后把它拖到另一列，另一位协作者的看板也会实时更新。
 
 ### 操作提示（不朗读）
 
-- **01:15–01:50** 切应用。所有者输入“决定：发布前完成验收。”；协作者输入“补充：由C整理验收结果。”；回所有者指远端光标。
-- **01:50–02:10** To Do→新增卡片：标题“现场演示任务”，说明“这是一张演示卡片”，负责人“肖人元”，日期2026-12-01；创建。
-- **02:10–02:25** 协作者点编辑→标题改“现场演示任务（已编辑）”、说明改“由协作者更新”→保存；回所有者。
-- **02:25–02:40** 拖右上角手柄到Done；拖动不顺则编辑→所属列→Done，继续。
-- **02:40–02:50** Ctrl+R，等“已同步”，确认卡片仍在Done；只说明观察到的刷新保留。
-- **02:50–03:05** 删除→确认删除；保留三张原有种子卡，不删除列。
-- **03:05–03:30** 所有者回顶部→成员→协作者改只读；切协作者确认写操作禁用并刷新。03:30回PPT直接进第4页。
+- **01:15–01:30** 从第3页切到应用，登录所有者账号并打开准备好的文档；另一用户保留独立标签页。
+- **01:30–01:50** 展示文档编辑界面与AI入口；提前配置API，现场介绍功能，不展示密钥或临时输入配置。
+- **01:50–02:00** 指向文档里事先用AI生成的backlog内容，给听众时间看清。
+- **02:00–02:30** 在文档成员设置中邀请已注册的协作者并授予编辑权限；切到对方文档列表打开文档，双方各输入一句，展示同步。
+- **02:30–02:45** 在当前文档的成员设置中将该用户改为只读；切到对方已有文档页面，等权限状态更新后展示编辑被禁用。
+- **02:45–03:00** 打开已提前邀请该协作者的看板，两端进入同一看板；文档和看板的权限分别管理。
+- **03:00–03:30** 所有者创建一张演示卡片，展示两端可见；拖到另一列并展示协作者同步更新。03:30切回PPT第4页。
 
 提醒：
 
-- 操作时停顿，让听众看结果；不要持续念所有按钮。两个普通标签页共享登录，需InPrivate或独立浏览器配置文件。
-- 本页讲解和操作合计135秒；不额外叠加AI展示。看板降权不等于文档降权。
-- 单步异常处理超过10秒：说“我切换到准备时的验证截图 / I will switch to our recorded verification screenshots.”，文档跳6、看板跳7、权限跳8；解释后回4。
-- 故障备用占用当前演示时段，不额外延长五分钟；不要现场排查密钥或清空数据。
+- 按用户指定顺序演示：登录→打开文档→介绍AI与已生成backlog→邀请协作→文档只读→看板创建和拖动。操作后停顿，让听众看结果。
+- 两个普通标签页支持分别登录；演示前确认各自账号和资源。先准备好API配置与backlog，现场只介绍AI功能和已有结果，不展示凭据。
+- 本页预算135秒，需按实际操作彩排；时间分配不是已通过的真人计时结果。提前确认协作者未加入待邀请文档，且已加入演示看板。
+- 只读操作针对文档。看板成员权限独立，提前保留可访问权限。第8页旧权限截图展示的是看板，不能作为本次文档降权的同一证据。
+- 单步异常超过10秒可切离线备用：第6页文档、第7页看板；说明截图日期与范围，随后回第4页。故障说明占用当前时段，不现场排查密钥。
 
-## 第4页：验证与边界 / Evaluation and limits
+## 第4页：非功能需求 / Non-functional requirements
 
 **时间：03:30–04:30 · 60秒 / 60 seconds**
 
-速记：Observed behavior → traceable checks → remaining evaluation / 行为 → 证据 → 边界
+速记：Fast sync + convergence → consistent authorization / 毫秒级同步与收敛 → 跨通道统一授权
 
 ### English cues
 
-**[03:30]** Our local regression on 29 November passed 63 backend tests, 35 board checks, 32 editor, API and AI checks, and 20 permission checks. These categories overlap; they are not one combined sample.
+**[03:30]** We focus on two non-functional requirements. First, real-time synchronization should keep P95 below 500 milliseconds and make concurrent clients converge. We use Yjs CRDT with Hocuspocus WebSocket to merge edits without serial locks, avoiding the complexity of custom OT.
 
-**[03:50]** The checks cover shared editing, card changes, refresh retention and role changes. Earlier real-provider testing used four project requests for five integration checks. The published candidate also passed all three CI jobs at commit 73910f7.
+**[03:50]** Second, access control must stay consistent across REST and WebSocket. Non-members are denied, and viewers cannot write. Spring provides one membership source; the collaboration service enforces it and rechecks messages and idle connections, so role changes affect existing sessions.
 
-**[04:12]** This supports the tested integration paths. AI quality and time savings still need evaluation, as do cross-device performance and crash recovery. Those are our next validation steps.
+**[04:12]** These choices connect quality goals to architecture. The performance target applies to our measured local workloads. Revocation includes detection and in-flight boundaries; it is not instantaneous. Together, the requirements support responsive, controlled collaboration.
 
 ### 中文提词
 
-**[03:30]** 11月29日的本地回归通过了63项后端、35项看板、32项编辑器/API/AI和20项权限检查。类别有交叉，不能相加当成独立样本。
+**[03:30]** 我们重点设计了两项非功能需求。第一是实时同步性能与收敛：P95低于500毫秒，并发修改后各端保持一致。我们采用Yjs CRDT和Hocuspocus WebSocket，合并并发修改，避免锁串行化以及自研OT的复杂度。
 
-**[03:50]** 检查覆盖共享编辑、卡片操作、刷新保留和权限变化。较早的真实API批次用4次请求完成5项链路检查；已发布候选73910f7的三项CI也全部通过。
+**[03:50]** 第二是安全性与权限控制：REST和WebSocket使用同一套成员与角色规则，非成员不能访问，只读成员不能写。Spring集中判定权限，协作服务执行，并对消息和空闲连接持续复验，让角色变化也能作用于已有会话。
 
-**[04:12]** 这些结果支持已测试的集成链路。AI质量与节时效果、跨设备性能和崩溃恢复仍需进一步评估，也是下一步验证重点。
+**[04:12]** 这两项需求把质量目标落实到架构设计中。性能指标针对已测的本地负载；撤权存在检测和在途操作边界，并不承诺瞬间生效。二者共同支撑响应及时、权限可控的协作。
 
 ### 操作提示（不朗读）
 
-- **03:30** 指四组数字，不把所有检查数量相加。32项使用模型桩。
-- **03:50** 指覆盖范围及GitHub/CI条。CI为记录中73910f7版本的通过结果，不声称PPT本轮改动已经再次运行CI。
-- **04:12** 04:30切第5页；剩余边界用一句话讲清，不再展开技术问答。
+- **03:30** 指左栏，按“性能目标→CRDT/WebSocket→选择理由”讲解；P95读作ninety-fifth percentile。
+- **03:50** 指右栏，强调服务端统一判定及持续复验；仅隐藏按钮或只在连接时检查均不充分。
+- **04:12** 简述页底适用范围；04:30切第5页。不读历史回归数量、候选提交或CI状态。
 
 提醒：
 
-- 11/29产品回归基于693f2b4之后的工作树；已随9851e7b发布。不是本轮PPT编辑后重跑产品全套。
-- 13项默认栈演示及备用截图保留11/27日期。4次真实请求属11/29较早API批次；最终流式限时/取消修复用桩回归，未再次付费验证。
-- 不把历史同机毫秒数说成跨设备表现；刷新成功不等于断电/崩溃耐久性。
+- 需求与设计依据：docs/02-requirements/nfr-architecture.md及报告4.2节。这两项是本项目选择的重点，不声称课程指定了名称。
+- 被问性能证据时：11/26同机六浏览器会话、五人同批操作，每类600个有效样本；文档P95 97.12ms、看板44.44ms，非跨设备或生产承诺。归档见2026-11-26-member-f-parallel-load/README.md。
+- 权限复验：逐消息及约1秒空闲轮询，回调2秒超时；不承诺瞬时撤权或严格1秒上限。仅前端隐藏按钮及仅握手鉴权不足以覆盖已有连接。
+- 本页为非功能需求及架构理由，不作为最终提交状态或本次新增产品测试结果。
 
-## 第5页：成果与下一步 / Takeaway and next steps
+## 第5页：各Sprint工作介绍 / Sprint overview
 
 **时间：04:30–05:00 · 30秒 / 30 seconds**
 
-速记：Discuss → track → control / 共享讨论 → 跟踪行动 → 控制修改
+速记：Sprint 1: foundation → Sprint 2: core services → Sprint 3: integration / 基础原型 → 服务模块 → 集成验证
 
 ### English cues
 
-**[04:30]** DevCollab connects three practical needs: discuss together, track the next action, and control who can change it. The integrated local prototype supports that workflow.
+**[04:30]** In Sprint One, we built the frontend foundation: the rich-text editor, login pages and initial board interface.
 
-**[04:46]** Our next step is broader validation of usability, AI benefits and durability. Source code, history and evidence are available on GitHub. Thank you. We welcome your questions.
+**[04:38]** In Sprint Two, we developed authentication, resource APIs, board synchronization and the AI gateway as service modules.
+
+**[04:46]** In Sprint Three, we integrated the full stack, improved collaboration and AI workflows, and prepared regression checks and presentation materials. Thank you. We welcome your questions.
 
 ### 中文提词
 
-**[04:30]** DevCollab 把三个实际需求串在一起：共同讨论、跟踪下一步行动，以及控制谁能修改。目前本地集成原型已支持这条工作流。
+**[04:30]** 第一个Sprint，我们搭建了前端基础，包括富文本编辑器、登录页面和初版看板界面。
 
-**[04:46]** 下一步重点验证可用性、AI收益和持久化边界。源码、历史和证据已经放在 GitHub。谢谢，欢迎提问。
+**[04:38]** 第二个Sprint，我们开发了认证和权限、资源接口、看板同步以及AI网关等服务模块。
+
+**[04:46]** 第三个Sprint，我们完成全栈集成，完善协作和AI工作流，并整理回归验证及演示材料。谢谢，欢迎提问。
 
 ### 操作提示（不朗读）
 
-- **04:30** 指三行总结；不要在结尾再启动演示。
-- **04:46** 05:00停讲，留在本页。链接可点击，但不在正式五分钟内等待网页加载。
+- **04:30** 指左侧Sprint 1。介绍基础原型，不暗示此时已完成整套真实协作链路。
+- **04:38** 指中间Sprint 2。模块在分支交付，整栈集成放到下一阶段介绍。
+- **04:46** 指右侧Sprint 3，05:00停讲并留在本页。GitHub链接保留，不在结尾再启动演示或等待网页加载。
 
 提醒：
 
+- 依据docs/04-process/sprint-plans/sprint1.md、sprint2.md、sprint3.md及team-work-log.md；页面周次采用课程W2–5、W6–9、W10–13，不额外编排自然日期。
+- 介绍各阶段开发增量，不宣称全部计划点数、正式Review/Retro、真人评审或所有交付材料已经验收。
 - 后5页已设置为隐藏备用，正常翻页会在第5页后结束主展示。问答需要时输入页码并回车跳转：6文档、7看板、8权限、9 AI、10技术。
 - 本组有2分钟问答、1分钟换场；不计入主展示300秒。真人计时结果仍待实际记录。
 
@@ -361,6 +370,8 @@
 
 ## 证据与版本
 
+- 第5页于12/1改为Sprint工作介绍，依据[Sprint 1](../04-process/sprint-plans/sprint1.md)、[Sprint 2](../04-process/sprint-plans/sprint2.md)、[Sprint 3](../04-process/sprint-plans/sprint3.md)及[团队工作记录](../04-process/team-work-log.md)；区分模块开发与后续集成，不把阶段介绍作为全项验收证明。
+- 第4页已于11/30替换为[非功能需求及架构理由](../02-requirements/nfr-architecture.md)，性能目标为P95 <500ms及状态收敛，安全目标为REST/WS统一授权。下列测试与CI均为历史证据，不是本次改稿的新测试结果。
 - [11/29本地回归与源文件哈希](../05-evaluation/evidence/2026-11-29-submission/README.md)：基于693f2b4之后的工作树，产品改动已随9851e7b发布。后端63、前端19、peer3、启动器5、看板35、编辑器/API/模型桩32、权限20及并发检查通过；类别交叉，不合计为独立样本。
 - [11/29较早真实API证据](../05-evaluation/evidence/2026-11-29-codex-api/README.md)：4次真实请求完成5项集成检查，后续流式限时/取消修复仅用桩回归。质量和节时未评估。
 - [11/27默认栈13项检查](../05-evaluation/evidence/2026-11-27-presentation/demo-check.json)：备用截图保留11/27实际日期。
@@ -368,4 +379,4 @@
 - [成员贡献台账](../04-process/contributions.md)：Capybaza实名映射未确认，不直接归给E。
 - 本轮只优化展示材料；未新增真实模型调用、人工评审批准或真人计时彩排。
 
-重建：编辑[presentation-cues-2026-12-01.json](presentation-cues-2026-12-01.json)和生成脚本，运行 `python scripts/build-presentation.py`；再运行 `powershell -NoProfile -ExecutionPolicy Bypass -File scripts/export-presentation.ps1` 导出PDF。手工直接修改PPT备注后再重建会被覆盖，请把要保留的提词同步回JSON源。
+仅更新第5页并保留视频及其他手工编辑：运行 `python scripts/build-presentation.py --slide5-only`，含视频版再运行 `python scripts/build-presentation.py --slide5-only --target docs/06-deliverables/Group_15.pptx`。完整重建则编辑[presentation-cues-2026-12-01.json](presentation-cues-2026-12-01.json)和生成脚本，运行 `python scripts/build-presentation.py`；完整重建不会保留手工修改或嵌入视频。之后运行 `powershell -NoProfile -ExecutionPolicy Bypass -File scripts/export-presentation.ps1` 导出PDF。请把要保留的提词同步回JSON源。

@@ -1,0 +1,41 @@
+{
+  "startedAt": "2026-11-30T15:20:54.825Z",
+  "origin": "http://127.0.0.1:5173",
+  "results": [
+    {
+      "name": "local startup preference remembers only the API opt-in",
+      "status": "PASS"
+    },
+    {
+      "name": "existing accounts still authenticate after service restart",
+      "status": "PASS"
+    },
+    {
+      "name": "real streaming generation works on an empty document; preview and cancellation do not write content",
+      "status": "PASS"
+    },
+    {
+      "name": "real AI direct write fills an empty document, reaches the collaborator and survives reload",
+      "status": "PASS"
+    },
+    {
+      "name": "no uncaught browser errors",
+      "status": "PASS"
+    }
+  ],
+  "pageErrors": [],
+  "scope": "Local remembered-startup and empty-document instruction smoke check; synthetic data only, not model quality evaluation.",
+  "browser": "158.0.4370.45",
+  "preview": {
+    "text": "模拟示例｜进展：本轮Sprint已完成登录原型。\n模拟示例｜阻碍：测试环境未就绪，待协调资源。\n模拟示例｜计划：开发角色修复缺陷，测试角色跟进验证。",
+    "elapsedMs": 5839,
+    "firstVisibleDeltaMs": 5292
+  },
+  "directWrite": {
+    "text": "模拟示例：Sprint 会议确定本轮目标为完成登录模块。\n进度同步：成员甲负责页面，成员乙负责接口联调。\n后续安排：优先修复测试问题，下次会议检查进展。",
+    "elapsedMs": 4683
+  },
+  "status": "PASS",
+  "realModelRequestsAttempted": 2,
+  "finishedAt": "2026-11-30T15:21:07.396Z"
+}

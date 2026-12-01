@@ -1,0 +1,28 @@
+{
+  "slides": 10,
+  "mainSlides": 5,
+  "backupSlides": 5,
+  "mainDurationsSeconds": [
+    30,
+    45,
+    135,
+    60,
+    30
+  ],
+  "totalMainSeconds": 300,
+  "notesSlides": 10,
+  "backupSlidesHidden": true,
+  "cueSource": "docs/06-deliverables/presentation-cues-2026-12-01.json",
+  "cueFormats": [
+    "PowerPoint speaker notes",
+    "Markdown",
+    "standalone HTML"
+  ],
+  "screenshots": "Actual local stack captured 2026-11-27",
+  "nfrOnScreen": [
+    "P95 <500 ms and convergence",
+    "Consistent REST/WebSocket access control"
+  ],
+  "editable": "Native PowerPoint text, diagrams and cards; application screenshots are raster.",
+  "humanRehearsal": "not performed"
+}

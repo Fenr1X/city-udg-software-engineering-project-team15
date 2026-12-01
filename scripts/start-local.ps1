@@ -1,6 +1,18 @@
-param([switch]$SkipBuild, [switch]$Install, [switch]$UseCodexApi)
+param([switch]$SkipBuild, [switch]$Install, [switch]$UseCodexApi, [switch]$NoCodexApi)
 $ErrorActionPreference = 'Stop'
-if ($UseCodexApi) {
+if ($UseCodexApi -and $NoCodexApi) { throw 'Choose either -UseCodexApi or -NoCodexApi.' }
+$repo = Split-Path $PSScriptRoot -Parent
+$run = Join-Path $repo '.local-run'
+$settingsFile = Join-Path $run 'startup-settings.json'
+$rememberedCodexApi = $false
+if (!$NoCodexApi -and !$UseCodexApi -and !$env:DEVCOLLAB_CODEX_LLM_CONFIG -and (Test-Path $settingsFile)) {
+    try {
+        $settings = Get-Content -Raw -Encoding UTF8 -LiteralPath $settingsFile | ConvertFrom-Json
+        $rememberedCodexApi = ($settings.useCodexApi -is [bool]) -and $settings.useCodexApi
+    } catch { throw 'Cannot read .local-run/startup-settings.json. Fix the local preference or use -NoCodexApi.' }
+}
+# The Python launcher calls back with this bridge: consume it instead of relaunching.
+if (($UseCodexApi -or $rememberedCodexApi) -and !$env:DEVCOLLAB_CODEX_LLM_CONFIG) {
     $python = (Get-Command python.exe -ErrorAction Stop).Source
     $launcherArgs = @((Join-Path $PSScriptRoot 'start-with-codex-api.py'))
     if ($SkipBuild) { $launcherArgs += '--skip-build' }
@@ -22,8 +34,6 @@ if ($env:DEVCOLLAB_CODEX_LLM_CONFIG) {
         }
     } finally { Remove-Item Env:DEVCOLLAB_CODEX_LLM_CONFIG -ErrorAction SilentlyContinue }
 }
-$repo = Split-Path $PSScriptRoot -Parent
-$run = Join-Path $repo '.local-run'
 $stateFile = Join-Path $run 'processes.json'
 New-Item -ItemType Directory -Force -Path $run | Out-Null
 if (Test-Path $stateFile) {

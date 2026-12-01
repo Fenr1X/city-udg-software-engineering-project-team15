@@ -6,6 +6,7 @@ import { createRequire } from 'node:module'
 import { fileURLToPath } from 'node:url'
 import { version } from './collab-harness.mjs'
 import { chromium } from 'playwright'
+import { authenticateContext } from './browser-session.mjs'
 import * as Y from 'yjs'
 
 const root = fileURLToPath(new URL('../', import.meta.url))
@@ -75,12 +76,9 @@ async function okApi(...args) {
   return result.data
 }
 async function contextFor(token, name = username) {
-  return browser.newContext({
-    viewport: { width: 1440, height: 1000 },
-    storageState: { cookies: [], origins: [{ origin, localStorage: [
-      { name: 'AUTH_TOKEN', value: token }, { name: 'AUTH_USER_ID', value: name },
-    ] }] },
-  })
+  const context = await browser.newContext({ viewport: { width: 1440, height: 1000 } })
+  await authenticateContext(context, origin, token, name)
+  return context
 }
 const cardOn = (page, title) => page.locator('li[data-card-id]').filter({ has: page.getByRole('heading', { name: title, exact: true }) })
 async function fillCard(page, fields) {
@@ -173,11 +171,14 @@ try {
   await okApi(`/docs/${docRoom}`, editorToken, { title: 'Edited document title' }, 'PATCH')
   pass('resource membership, editor update, viewer denial and owner-only deletion')
   url = `${origin}/board/${room}`
-  server = start(serverRoot, ['index.cjs'], { PORT: '1235', VIRTUAL_PEER_PORT: '11235', SQLITE_DB: database })
-  frontend = start(root, ['node_modules/vite/bin/vite.js', '--host', '127.0.0.1', '--port', '5175', '--strictPort'], { VITE_COLLAB_URL: 'ws://127.0.0.1:1235' })
-  await until(async () => (await fetch('http://127.0.0.1:1235')).ok, 'WebSocket service')
+  // Keep the running local stack's peer HTTP port (1235) available.
+  server = start(serverRoot, ['index.cjs'], { PORT: '1236', VIRTUAL_PEER_PORT: '11236', SQLITE_DB: database })
+  frontend = start(root, ['node_modules/vite/bin/vite.js', '--host', '127.0.0.1', '--port', '5175', '--strictPort'], { VITE_COLLAB_URL: 'ws://127.0.0.1:1236' })
+  await until(async () => (await fetch('http://127.0.0.1:1236')).ok, 'WebSocket service')
   await until(async () => (await fetch(url)).ok, 'frontend')
-  browser = await chromium.launch({ channel: process.env.BROWSER_CHANNEL || (process.platform === 'win32' ? 'msedge' : 'chromium'), headless: true })
+  browser = await chromium.launch({ ...(process.env.BROWSER_EXECUTABLE_PATH
+    ? { executablePath: process.env.BROWSER_EXECUTABLE_PATH }
+    : { channel: process.env.BROWSER_CHANNEL || (process.platform === 'win32' ? 'msedge' : 'chromium') }), headless: true })
   const a = await browser.newContext({ viewport: { width: 1440, height: 1000 } })
   const b = await contextFor(editorToken, `${username}_e`)
   const p = await a.newPage()
@@ -431,6 +432,11 @@ try {
   const isolated = await a.newPage()
   isolated.on('pageerror', error => errors.push(error.message))
   await isolated.goto(`${origin}/board/${otherRoom}`)
+  // A new tab has its own session; explicitly sign in before opening the board.
+  await isolated.locator('input[name="userId"]').fill(username)
+  await isolated.locator('input[name="password"]').fill(password)
+  await isolated.getByRole('button', { name: '登录', exact: true }).click()
+  await isolated.waitForURL(`${origin}/workspace/${otherRoom}`)
   await ready(isolated)
   await expectShape(isolated, [[], [], []])
   await createCard(isolated, 'Done', '临时任务')
@@ -514,7 +520,7 @@ try {
   await until(async () => await p.locator('.drag-handle:disabled').count() === 3, 'disabled editing after disconnect')
   assert.equal(await p.locator('.add-card:disabled').count(), 3)
   assert.equal(await p.getByRole('button', { name: '保存修改', exact: true }).isDisabled(), true)
-  server = start(serverRoot, ['index.cjs'], { PORT: '1235', VIRTUAL_PEER_PORT: '11235', SQLITE_DB: database })
+  server = start(serverRoot, ['index.cjs'], { PORT: '1236', VIRTUAL_PEER_PORT: '11236', SQLITE_DB: database })
   await Promise.all([ready(p), ready(q)])
   await expectShape(p, expected)
   await expectShape(q, expected)
@@ -526,8 +532,8 @@ try {
   await b.close()
   // Restart once more without any old client that could upload its memory state.
   await stop(server)
-  server = start(serverRoot, ['index.cjs'], { PORT: '1235', VIRTUAL_PEER_PORT: '11235', SQLITE_DB: database })
-  await until(async () => (await fetch('http://127.0.0.1:1235')).ok, 'SQLite recovery service')
+  server = start(serverRoot, ['index.cjs'], { PORT: '1236', VIRTUAL_PEER_PORT: '11236', SQLITE_DB: database })
+  await until(async () => (await fetch('http://127.0.0.1:1236')).ok, 'SQLite recovery service')
   const fresh = await contextFor(ownerToken)
   const restored = await fresh.newPage()
   restored.on('pageerror', error => errors.push(error.message))

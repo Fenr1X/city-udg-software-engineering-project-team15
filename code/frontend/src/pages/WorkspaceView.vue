@@ -8,8 +8,10 @@ import { onReconnect } from '../services/feedback'
 import WorkspaceToolbar from '../components/workspace/WorkspaceToolbar.vue'
 import WorkspaceTabs from '../components/workspace/WorkspaceTabs.vue'
 import MemberDialog from '../components/workspace/MemberDialog.vue'
+import DeleteResourceDialog from '../components/workspace/DeleteResourceDialog.vue'
 import BoardPanel from '../components/workspace/BoardPanel.vue'
 import TiptapEditor from './TiptapEditor.vue'
+import { pushFeedback } from '../services/feedback'
 
 // Sprint 2:协同编辑器/看板的统一外壳(A)。
 // 路由 /workspace/:docId 作为唯一入口,外壳负责标签页、顶部工具栏与资源加载;
@@ -23,6 +25,7 @@ const detail = ref<DocInfo | null>(null)
 const loading = ref(false)
 const loadError = ref('')
 const showMembers = ref(false)
+const showDelete = ref(false)
 let requestSeq = 0
 let stopReconnect: (() => void) | null = null
 
@@ -31,6 +34,7 @@ const activeTabId = computed(() => props.docId)
 
 async function load(docId: string) {
   showMembers.value = false
+  showDelete.value = false
   const seq = ++requestSeq
   // 重新确认成员权限后再连接协同服务，缓存标签不作为授权来源。
   detail.value = null
@@ -106,6 +110,16 @@ function closeAll() {
   workspace.closeAll()
   router.replace('/')
 }
+
+function openDelete() {
+  if (doc.value?.role === 'owner') showDelete.value = true
+}
+
+function handleDeleted(docId: string) {
+  showDelete.value = false
+  pushFeedback({ kind: 'success', message: '资源已删除', duration: 3500 })
+  closeTab(docId)
+}
 </script>
 
 <template>
@@ -119,6 +133,7 @@ function closeAll() {
       @close="closeCurrent"
       @close-all="closeAll"
       @members="showMembers = true"
+      @delete="openDelete"
     />
 
     <WorkspaceTabs
@@ -153,6 +168,13 @@ function closeAll() {
       <BoardPanel v-else :key="`board-${doc.docId}`" :doc="doc" />
     </main>
     <MemberDialog v-if="showMembers && doc" :key="doc.docId" :doc="doc" @close="showMembers = false" />
+    <DeleteResourceDialog
+      v-if="showDelete && doc"
+      :key="`delete-${doc.docId}`"
+      :doc="doc"
+      @close="showDelete = false"
+      @deleted="handleDeleted"
+    />
   </div>
 </template>
 

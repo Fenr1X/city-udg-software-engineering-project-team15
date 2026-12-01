@@ -5,6 +5,7 @@ import os
 from pathlib import Path
 import subprocess
 import sys
+import tempfile
 from urllib.parse import urlsplit
 from urllib.request import getproxies, proxy_bypass
 
@@ -12,6 +13,23 @@ try:
     import tomllib
 except ImportError:
     sys.exit("Python 3.11+ is required to read Codex config.toml.")
+
+SETTINGS_PATH = Path(__file__).resolve().parent.parent / ".local-run" / "startup-settings.json"
+
+
+def remember_codex_api() -> None:
+    """Remember the local opt-in only; always reload credentials from Codex on launch."""
+    SETTINGS_PATH.parent.mkdir(parents=True, exist_ok=True)
+    temporary_path = None
+    try:
+        with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", dir=SETTINGS_PATH.parent,
+                                         prefix="startup-settings-", suffix=".tmp", delete=False) as handle:
+            temporary_path = Path(handle.name)
+            handle.write(json.dumps({"useCodexApi": True}, indent=2) + "\n")
+        temporary_path.replace(SETTINGS_PATH)
+    finally:
+        if temporary_path is not None:
+            temporary_path.unlink(missing_ok=True)
 
 
 def load_config(config_path: Path) -> tuple[dict[str, str], dict]:
@@ -92,7 +110,16 @@ def main() -> int:
         command.append("-SkipBuild")
     if args.install:
         command.append("-Install")
-    return subprocess.call(command, env=child_environment)
+    result = subprocess.call(command, env=child_environment)
+    if result == 0:
+        try:
+            remember_codex_api()
+        except OSError:
+            print("Services started, but the local API startup preference could not be saved. "
+                  "Use -UseCodexApi again next time.", file=sys.stderr)
+        else:
+            print("Local Codex API preference saved; ordinary startup will reload it next time.")
+    return result
 
 
 if __name__ == "__main__":

@@ -101,6 +101,17 @@ export function createMockAdapter(): AxiosAdapter {
       return ok(config, { docId, title, docType })
     }
 
+    const deleteMatch = method === 'delete' ? /^\/api\/docs\/([^/]+)$/.exec(url) : null
+    if (deleteMatch) {
+      const me = requireUser(config, db)
+      const index = db.docs.findIndex((item) => item.docId === decodeURIComponent(deleteMatch[1]))
+      if (index < 0) return fail(config, 404, '文档不存在')
+      if (db.docs[index].ownerId !== me) return fail(config, 403, '只有所有者可以删除')
+      db.docs.splice(index, 1)
+      saveDb(db)
+      return ok(config, { ok: true })
+    }
+
     const detailMatch = method === 'get' ? /^\/api\/docs\/([^/]+)$/.exec(url) : null
     if (detailMatch) {
       const me = requireUser(config, db)

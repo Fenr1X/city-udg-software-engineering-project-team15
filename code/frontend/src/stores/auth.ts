@@ -1,12 +1,12 @@
 import { defineStore } from 'pinia'
-import { AUTH_TOKEN_KEY, AUTH_USER_ID_KEY, clearStoredAuth } from '../api/client'
+import { AUTH_TOKEN_KEY, AUTH_USER_ID_KEY, clearStoredAuth, readToken, readUserId } from '../api/client'
 
-// 认证状态(US-101/102):token 持久化在 localStorage,刷新后保持登录;
+// 认证状态按浏览器标签页保存在 sessionStorage，刷新保留，不覆盖其他标签页的账号。
 // 与 api/client.ts 共用存储键,401 时由拦截器统一清除。
 export const useAuthStore = defineStore('auth', {
   state: () => ({
-    token: localStorage.getItem(AUTH_TOKEN_KEY) ?? '',
-    userId: localStorage.getItem(AUTH_USER_ID_KEY) ?? '',
+    token: readToken(),
+    userId: readUserId(),
   }),
   getters: {
     loggedIn: (state) => !!state.token,
@@ -15,8 +15,8 @@ export const useAuthStore = defineStore('auth', {
     setAuth(token: string, userId: string) {
       this.token = token
       this.userId = userId
-      localStorage.setItem(AUTH_TOKEN_KEY, token)
-      localStorage.setItem(AUTH_USER_ID_KEY, userId)
+      sessionStorage.setItem(AUTH_TOKEN_KEY, token)
+      sessionStorage.setItem(AUTH_USER_ID_KEY, userId)
     },
     clearAuth() {
       this.token = ''

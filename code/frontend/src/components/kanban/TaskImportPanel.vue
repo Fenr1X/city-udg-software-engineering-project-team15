@@ -5,14 +5,14 @@ import type * as Y from 'yjs'
 import type { BoardColumnView } from '../../collab/boardView'
 import { importTasks } from '../../collab/taskImport'
 import { loadTaskBatch, discardTaskBatch, type TaskBatch } from '../../ai/tasks'
-import { AUTH_USER_ID_KEY } from '../../api/client'
+import { readUserId } from '../../api/client'
 
 const props = defineProps<{ docId: string; doc: Y.Doc; columns: BoardColumnView[]; canEdit: boolean }>()
 const route = useRoute(), router = useRouter()
 const batch = ref<TaskBatch | null>(null), error = ref(''), message = ref(''), columnId = ref('')
 watch(() => route.query.aiImport, value => {
   message.value = ''; error.value = ''
-  try { batch.value = typeof value === 'string' ? loadTaskBatch(value, props.docId, localStorage.getItem(AUTH_USER_ID_KEY) || '') : null }
+  try { batch.value = typeof value === 'string' ? loadTaskBatch(value, props.docId, readUserId()) : null }
   catch { batch.value = null }
   if (value && !batch.value) error.value = '导入草稿已过期或不属于当前账号/看板，请从来源文档重新生成'
 }, { immediate: true })

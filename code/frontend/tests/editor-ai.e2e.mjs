@@ -8,6 +8,7 @@ import { existsSync } from 'node:fs'
 import { mkdir, writeFile } from 'node:fs/promises'
 import { fileURLToPath } from 'node:url'
 import { chromium } from 'playwright'
+import { authenticateContext } from './browser-session.mjs'
 import { version } from './collab-harness.mjs'
 import { checkTeamApis, checkPeerHttp } from './team-integration-checks.mjs'
 
@@ -74,10 +75,8 @@ async function launch(page, action, nextPlan) {
 const panel = page => page.getByRole('region', { name: 'AI 预览', exact: true })
 const complete = page => until(() => panel(page).getByRole('button', { name: '追加到文末', exact: true }).isEnabled(), 'AI completed')
 async function newPage(user) {
-  const context = await browser.newContext({ viewport: { width: 1440, height: 1000 },
-    storageState: { cookies: [], origins: [{ origin, localStorage: [
-      { name: 'AUTH_TOKEN', value: user.token }, { name: 'AUTH_USER_ID', value: user.name },
-    ] }] } })
+  const context = await browser.newContext({ viewport: { width: 1440, height: 1000 } })
+  await authenticateContext(context, origin, user.token, user.name)
   const page = await context.newPage()
   page.on('pageerror', error => errors.push(error.message))
   return page
@@ -139,6 +138,14 @@ try {
   }
   assert.equal(requests.length, 0)
   pass('both AI endpoints reject anonymous/viewer/outsider, owner-only actions, missing docId and board sources before LLM calls')
+  for (const endpoint of ['/agent/run', '/agent/stream']) {
+    for (const action of ['polish', 'translate', 'summarize', 'continue', 'tasks']) {
+      assert.equal((await api(endpoint, owner.token, { ...payload, action, text: '' })).status, 400)
+    }
+    assert.equal((await api(endpoint, owner.token, { ...payload, action: 'instruction', text: '', instruction: ' ' })).status, 400)
+  }
+  assert.equal(requests.length, 0)
+  pass('empty source remains invalid for text transforms/tasks and blank instructions never reach the model')
   await checkTeamApis({ backend, api, ok, owner, editor, viewer, outsider, doc, board, setPlan: value => { plan = value }, pass })
   for (const action of ['polish', 'translate', 'summarize', 'continue']) await ok('/agent/run', editor.token, { ...payload, action })
   for (const action of ['instruction', 'tasks']) await ok('/agent/run', owner.token, { ...payload, action, instruction: '提取要点' })
@@ -150,12 +157,103 @@ try {
   await until(async () => (await fetch('http://127.0.0.1:1237')).ok, 'collaboration server')
   await until(async () => (await fetch(origin)).ok, 'frontend')
   await checkPeerHttp({ pass })
-  browser = await chromium.launch({ channel: process.env.BROWSER_CHANNEL || (process.platform === 'win32' ? 'msedge' : 'chromium'), headless: true })
+  browser = await chromium.launch({ ...(process.env.BROWSER_EXECUTABLE_PATH
+    ? { executablePath: process.env.BROWSER_EXECUTABLE_PATH }
+    : { channel: process.env.BROWSER_CHANNEL || (process.platform === 'win32' ? 'msedge' : 'chromium') }), headless: true })
   p = await newPage(owner); const q = await newPage(editor), v = await newPage(viewer)
   const docUrl = `${origin}/workspace/${doc}`, boardUrl = `${origin}/workspace/${board}`
   await Promise.all([p.goto(docUrl), q.goto(docUrl), v.goto(docUrl)])
   await Promise.all([ready(p), ready(q), ready(v)])
   assert.match(await p.locator('.workspace-toolbar').innerText(), new RegExp(doc))
+  assert.equal(await content(p), '')
+  plan = { text: '空文档的模拟会议日志。' }
+  await p.getByRole('button', { name: 'AI 指令', exact: true }).click()
+  assert.equal(await panel(p).getByRole('alert').count(), 0)
+  await panel(p).getByLabel('指令', { exact: true }).fill('生成一份模拟会议日志')
+  await panel(p).getByRole('button', { name: '开始生成', exact: true }).click(); await complete(p)
+  assert.equal(await panel(p).getByLabel('生成结果', { exact: true }).innerText(), plan.text)
+  assert.equal(await content(q), '')
+  await panel(p).getByRole('button', { name: '取消', exact: true }).click()
+  assert.equal(await content(p), '')
+  pass('empty-document instruction streams a preview; cancellation leaves both documents empty')
+  await p.getByRole('button', { name: 'AI 指令', exact: true }).click()
+  await panel(p).getByLabel('指令', { exact: true }).fill('生成一份模拟会议日志')
+  const emptyPeerResponse = p.waitForResponse(response => response.url().includes('/virtual-peer') && response.request().method() === 'POST')
+  await panel(p).getByRole('button', { name: 'AI 直接写入', exact: true }).click()
+  assert.equal((await emptyPeerResponse).status(), 200)
+  await until(async () => (await content(q)).includes(plan.text), 'empty-document virtual peer write')
+  await p.reload(); await ready(p)
+  assert.match(await content(p), /空文档的模拟会议日志/)
+  pass('virtual peer can generate directly into an empty document, synchronize and survive reload')
+  const markdownSource = '# Sprint 会议日志（模拟）\n\n## 本轮计划\n\n- **负责人**：成员甲\n- *测试*与~~旧计划~~\n\n1. 完成登录\n2. 验证同步\n\n> 本记录是模拟示例。\n\n| 任务 | 状态 |\n| --- | --- |\n| 登录 | 完成 |\n\n```js\nconst sprint = 1\n```\n\n<script>window.aiExecuted=true</script>\n\n[不安全链接](javascript:alert(1))'
+  async function checkMarkdown(page, scope = page.locator('.tiptap')) {
+    await scope.locator('h1').filter({ hasText: 'Sprint 会议日志（模拟）' }).first().waitFor()
+    assert.ok(await scope.locator('ul li strong').filter({ hasText: '负责人' }).count())
+    assert.ok(await scope.locator('ol li').filter({ hasText: '验证同步' }).count())
+    assert.ok(await scope.locator('blockquote').filter({ hasText: '模拟示例' }).count())
+    assert.ok(await scope.locator('table th').filter({ hasText: '任务' }).count())
+    assert.ok(await scope.locator('table td').filter({ hasText: '完成' }).count())
+    assert.ok(await scope.locator('pre code').filter({ hasText: 'const sprint = 1' }).count())
+    assert.equal(await scope.locator('script, a[href^="javascript:"]').count(), 0)
+    assert.equal(await page.evaluate(() => window.aiExecuted), undefined)
+  }
+  const markdownDoc = (await ok('/docs', owner.token, { title: 'Markdown 排版回归（模拟）', docType: 'doc' })).docId
+  await ok(`/docs/${markdownDoc}/members`, owner.token, { userId: editor.id, role: 'editor' })
+  await Promise.all([p.goto(`${origin}/workspace/${markdownDoc}`), q.goto(`${origin}/workspace/${markdownDoc}`)])
+  await Promise.all([ready(p), ready(q)])
+  plan = { text: markdownSource }
+  await p.getByRole('button', { name: 'AI 指令', exact: true }).click()
+  await panel(p).getByLabel('指令', { exact: true }).fill('生成模拟 Markdown 会议记录')
+  await panel(p).getByRole('button', { name: '开始生成', exact: true }).click(); await complete(p)
+  await checkMarkdown(p, panel(p).locator('.preview'))
+  assert.equal(await content(p), '')
+  assert.equal(await content(q), '')
+  await p.screenshot({ path: fileURLToPath(new URL('editor-markdown-preview.png', output)), fullPage: true })
+  pass('AI Markdown preview renders headings, lists, bold, quotes, code and tables without writing or executing HTML')
+  await panel(p).getByRole('button', { name: '替换原文', exact: true }).click()
+  await checkMarkdown(q)
+  assert.doesNotMatch(await content(q), /# Sprint|\*\*负责人\*\*|\| ---/)
+  await p.getByRole('button', { name: '撤销', exact: true }).click()
+  await until(async () => await content(q) === '', 'undo formatted AI replacement')
+  await p.getByRole('button', { name: '重做', exact: true }).click(); await checkMarkdown(q)
+  await p.reload(); await ready(p); await checkMarkdown(p)
+  pass('confirmed Markdown replacement synchronizes, supports undo/redo and preserves formatting after reload')
+  await launch(p, 'AI 指令', { text: '## 追加小节\n\n- **新增**事项' })
+  await panel(p).getByLabel('指令', { exact: true }).fill('追加一个模拟小节')
+  await panel(p).getByRole('button', { name: '开始生成', exact: true }).click(); await complete(p)
+  await panel(p).getByRole('button', { name: '追加到文末', exact: true }).click()
+  await q.locator('.tiptap h2').filter({ hasText: '追加小节' }).waitFor()
+  await checkMarkdown(q)
+  pass('Markdown append preserves the existing formatted document')
+  await launch(p, 'AI 指令', { text: markdownSource })
+  await panel(p).getByLabel('指令', { exact: true }).fill('再生成一份模拟 Markdown 会议记录')
+  const markdownPeerResponse = p.waitForResponse(response => response.url().includes('/virtual-peer') && response.request().method() === 'POST')
+  await panel(p).getByRole('button', { name: 'AI 直接写入', exact: true }).click()
+  assert.equal((await markdownPeerResponse).status(), 200)
+  await until(async () => await q.locator('.tiptap h1').count() === 2, 'formatted virtual peer write')
+  await until(async () => await panel(p).count() === 0, 'formatted direct-write panel closes')
+  await checkMarkdown(q)
+  assert.equal(await q.locator('.tiptap table').count(), 2)
+  await p.reload(); await ready(p); await checkMarkdown(p)
+  assert.equal(await p.locator('.tiptap h1').count(), 2)
+  await p.screenshot({ path: fileURLToPath(new URL('editor-markdown-direct-write.png', output)), fullPage: true })
+  pass('virtual peer writes Markdown nodes/marks/tables that synchronize and persist without executable HTML')
+  const legacyDoc = (await ok('/docs', owner.token, { title: '旧纯文本 Markdown 转换（模拟）', docType: 'doc' })).docId
+  await ok(`/docs/${legacyDoc}/members`, owner.token, { userId: editor.id, role: 'editor' })
+  await Promise.all([p.goto(`${origin}/workspace/${legacyDoc}`), q.goto(`${origin}/workspace/${legacyDoc}`)])
+  await Promise.all([ready(p), ready(q)])
+  await p.locator('.tiptap').fill(markdownSource)
+  await until(async () => (await content(q)).includes('# Sprint'), 'legacy raw Markdown sync')
+  await delay(600)
+  await p.getByRole('button', { name: '转换 Markdown', exact: true }).click(); await checkMarkdown(q)
+  assert.equal(await p.getByRole('button', { name: '转换 Markdown', exact: true }).isDisabled(), true)
+  await p.getByRole('button', { name: '撤销', exact: true }).click()
+  await until(async () => (await content(q)).includes('# Sprint'), 'legacy conversion undo')
+  await p.getByRole('button', { name: '重做', exact: true }).click(); await checkMarkdown(q)
+  await p.reload(); await ready(p); await checkMarkdown(p)
+  pass('existing plain Markdown converts explicitly, synchronizes, supports undo/redo and survives reload')
+  await Promise.all([p.goto(docUrl), q.goto(docUrl)])
+  await Promise.all([ready(p), ready(q)])
   await p.locator('.tiptap').fill('共同编辑的需求正文。')
   await until(async () => await content(q) === '共同编辑的需求正文。', 'document synchronization')
   await selectAll(q)

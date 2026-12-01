@@ -21,14 +21,18 @@ export const WORKSPACE_TABS_KEY = 'WORKSPACE_TABS'
 export const WORKSPACE_ACTIVE_KEY = 'WORKSPACE_ACTIVE'
 
 export function readToken(): string {
-  return localStorage.getItem(AUTH_TOKEN_KEY) ?? ''
+  return sessionStorage.getItem(AUTH_TOKEN_KEY) ?? ''
+}
+
+export function readUserId(): string {
+  return sessionStorage.getItem(AUTH_USER_ID_KEY) ?? ''
 }
 
 export function clearStoredAuth(): void {
-  localStorage.removeItem(AUTH_TOKEN_KEY)
-  localStorage.removeItem(AUTH_USER_ID_KEY)
-  localStorage.removeItem(WORKSPACE_TABS_KEY)
-  localStorage.removeItem(WORKSPACE_ACTIVE_KEY)
+  sessionStorage.removeItem(AUTH_TOKEN_KEY)
+  sessionStorage.removeItem(AUTH_USER_ID_KEY)
+  sessionStorage.removeItem(WORKSPACE_TABS_KEY)
+  sessionStorage.removeItem(WORKSPACE_ACTIVE_KEY)
 }
 
 // ---------- Sprint 3:全局异常拦截参数 ----------

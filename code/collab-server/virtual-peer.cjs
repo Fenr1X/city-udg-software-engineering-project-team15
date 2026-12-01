@@ -1,13 +1,17 @@
 const Y = require('yjs')
 const { HocuspocusProvider } = require('@hocuspocus/provider')
 const WebSocket = require('ws')
+const { appendMarkdown } = require('./ai-markdown.cjs')
 
 const DEFAULT_FIELD = 'default'
 
 function toPlainText(value) {
-  if (value instanceof Y.XmlText) return value.toString()
+  if (value instanceof Y.XmlText) return value.toDelta().map(part => typeof part.insert === 'string' ? part.insert : '').join('')
+  if (value?.nodeName === 'hardBreak') return '\n'
   if (value && typeof value.toArray === 'function') {
-    return value.toArray().map(toPlainText).join('')
+    const separator = value.nodeName === 'tableRow' ? '\t' :
+      ['bulletList', 'orderedList', 'listItem', 'blockquote', 'table', 'tableCell', 'tableHeader'].includes(value.nodeName) ? '\n' : ''
+    return value.toArray().map(toPlainText).join(separator)
   }
   return ''
 }
@@ -126,7 +130,7 @@ async function runVirtualPeer({
   try {
     await waitForState(provider, () => provider.synced && !provider.hasUnsyncedChanges, ['synced', 'unsyncedChanges'], timeoutMs, signal)
     const text = fragmentToText(document)
-    if (!text.trim() || text.length > 20000) throw Object.assign(new Error('文档正文需要 1–20000 字符'), { status: 400 })
+    if (text.length > 20000) throw Object.assign(new Error('文档正文最多 20000 字符'), { status: 400 })
     const generated = await requestGeneratedText({
       backendUrl,
       internalKey,
@@ -138,7 +142,7 @@ async function runVirtualPeer({
     })
     signal.throwIfAborted()
     if (!generated.trim()) throw new Error('AI 返回了空结果')
-    appendPlainText(document, generated)
+    appendMarkdown(document, generated)
     // SyncStatus acknowledges application by Hocuspocus, not a durable SQLite flush.
     await waitForState(provider, () => !provider.hasUnsyncedChanges, 'unsyncedChanges', timeoutMs, signal)
     return { generated, length: generated.length }

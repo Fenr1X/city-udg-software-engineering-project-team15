@@ -62,6 +62,11 @@ export async function getDoc(docId: string) {
   return normalizeDoc(data as DocResponse)
 }
 
+// 文档与看板共用删除接口，后端校验只有 owner 可以删除。
+export async function deleteDoc(docId: string): Promise<void> {
+  await api.delete(`/api/docs/${encodeURIComponent(docId)}`)
+}
+
 export interface DocMember {
   userId: string | number
   username: string

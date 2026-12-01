@@ -1,0 +1,33 @@
+sprint,id,description,points,status
+1,US-101,用户注册,2,original S1 plan
+1,US-102,登录、登出与会话,3,original S1 plan
+1,US-201,文档创建与列表,5,original S1 plan
+1,US-206,富文本编辑器·基础版,5,original S1 plan
+1,US-202,多人实时协同编辑,4,original S1 plan
+1,TECH-101,"前端工程初始化:Vue3 + Vite + TS + Pinia + Router,目录规范,axios 封装",2,original S1 plan
+1,TECH-102,"后端工程初始化:Spring Boot 3 + MyBatis-Plus + Flyway + 校验;数据库迁移脚本(用户/会话/文档/成员四张表,文档表含 doc_type);CORS;统一异常 JSON",3,original S1 plan
+1,TECH-103,协同服务初始化:Node + Hocuspocus + SQLite 持久化扩展,2,original S1 plan
+1,TECH-105,"一键环境与 README:docker compose 起 MySQL,README 三步启动说明",1,original S1 plan
+2,US-203,邀请与角色,3,provisional; original text requires Sprint Planning
+2,US-204,viewer 只读,3,provisional; original text requires Sprint Planning
+2,US-205,非成员 403 指引,2,provisional; original text requires Sprint Planning
+2,US-207,编辑器完善,3,provisional; original text requires Sprint Planning
+2,US-208,协同鉴权完善:成员校验 + WS 层拒写,3,provisional; original text requires Sprint Planning
+2,US-301,看板骨架,3,provisional; original text requires Sprint Planning
+2,US-110,看板数据结构验证,3,provisional; original text requires Sprint Planning
+2,US-302,列管理,2,provisional; original text requires Sprint Planning
+2,US-303,卡片管理,3,provisional; original text requires Sprint Planning
+2,,接口测试集,1,provisional; original text requires Sprint Planning
+3,US-304,拖拽排序与跨列,5,provisional; original text requires Sprint Planning
+3,US-305,看板多人实时同步,5,provisional; original text requires Sprint Planning
+3,US-306,看板 viewer 只读,2,provisional; original text requires Sprint Planning
+3,US-307,看板持久化,2,provisional; original text requires Sprint Planning
+3,US-401,AI 文本操作,5,provisional; original text requires Sprint Planning
+3,US-402,流式展示与插入,3,provisional; original text requires Sprint Planning
+3,,双人协作场景测试,3,provisional; original text requires Sprint Planning
+3,,缓冲,1,provisional; original text requires Sprint Planning
+4,US-403,AI 虚拟协作者,8,provisional; original text requires Sprint Planning
+4,US-404,文档生成看板任务,5,provisional; original text requires Sprint Planning
+4,US-501,测试报告与压测,5,provisional; original text requires Sprint Planning
+4,US-502,部署、演示脚本与彩排,3,provisional; original text requires Sprint Planning
+4,,风险缓冲,5,provisional; original text requires Sprint Planning

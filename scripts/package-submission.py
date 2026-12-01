@@ -18,7 +18,7 @@ import tomllib
 import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
-DEFAULT_OUT = ROOT.parent / 'DevCollab-Team15-提交候选-2026-11-29'
+DEFAULT_DATE = '2026-12-01'
 PREFIX = 'DevCollab-Team15/'
 EXCLUDED_PARTS = {'.git', '.local-run', '.local-tools', 'node_modules', 'target',
                   'dist', 'dist-ssr', '__pycache__', '.venv', 'venv', '.idea',
@@ -47,7 +47,7 @@ def inventory() -> list[str]:
             continue
         if path.suffix.lower() in EXCLUDED_SUFFIXES:
             continue
-        if any(p.startswith(('hs_err_pid', 'replay_pid')) for p in path.parts):
+        if any(p.startswith(('hs_err_pid', 'replay_pid', '~$')) for p in path.parts):
             continue
         if name == 'docs/06-deliverables/ieee/final-report.pdf':
             continue  # The matching PDF already exists at the parent level.
@@ -114,9 +114,11 @@ def scan(files: list[str]) -> dict:
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--out', type=Path, default=DEFAULT_OUT)
+    parser.add_argument('--date', default=DEFAULT_DATE, help='Candidate date, YYYY-MM-DD')
+    parser.add_argument('--out', type=Path)
     parser.add_argument('--check-only', action='store_true')
     args = parser.parse_args()
+    candidate_date = datetime.strptime(args.date, '%Y-%m-%d')
     files = inventory()
     result = scan(files)
     if result['status'] != 'PASS':
@@ -125,22 +127,23 @@ def main():
     if args.check_only:
         print(json.dumps(result, ensure_ascii=False, indent=2))
         return
-    out = args.out.resolve()
+    out = (args.out or ROOT.parent / ('DevCollab-Team15-提交候选-' + args.date)).resolve()
     if out == ROOT or ROOT in out.parents:
         raise SystemExit('Output must be outside the source project to avoid recursive packaging.')
     out.mkdir(parents=True, exist_ok=True)
     entries = [{'path': name, 'bytes': (ROOT/name).stat().st_size,
                 'sha256': sha((ROOT/name).read_bytes())} for name in files]
     head = subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=ROOT, text=True).strip()
+    dirty = bool(subprocess.check_output(['git', 'status', '--porcelain'], cwd=ROOT))
     manifest = {'createdAt': datetime.now(timezone.utc).isoformat(),
-                'baseCommit': head, 'workingTree': True,
+                'candidateDate': args.date, 'baseCommit': head, 'workingTree': dirty,
                 'status': 'Local review candidate; not a submitted or approved release',
                 'archivePrefix': PREFIX,
                 'hashMethod': 'SHA-256 of raw file bytes',
                 'secretScan': result, 'fileCount': len(entries), 'files': entries}
     manifest_data = (json.dumps(manifest, indent=2, ensure_ascii=False)+'\n').encode()
     manifest_name = 'package-manifest.json'
-    archive_path = out / 'DevCollab-Team15-source-and-docs-2026-11-29.zip'
+    archive_path = out / ('DevCollab-Team15-source-and-docs-' + args.date + '.zip')
     temporary = archive_path.with_suffix('.zip.tmp')
     try:
         with zipfile.ZipFile(temporary, 'w', zipfile.ZIP_DEFLATED, compresslevel=6) as archive:
@@ -149,7 +152,8 @@ def main():
                 if sha(data) != entry['sha256']:
                     raise RuntimeError('File changed during packaging: '+entry['path'])
                 # Stable timestamps/permissions make file payload assembly reproducible.
-                info = zipfile.ZipInfo(PREFIX+entry['path'], (2026, 11, 29, 0, 0, 0))
+                info = zipfile.ZipInfo(PREFIX+entry['path'],
+                                       (candidate_date.year, candidate_date.month, candidate_date.day, 0, 0, 0))
                 info.compress_type = zipfile.ZIP_DEFLATED
                 info.external_attr = 0o100644 << 16
                 archive.writestr(info, data)
@@ -170,22 +174,29 @@ def main():
     (out/manifest_name).write_bytes(manifest_data)
     (out/(archive_path.name+'.sha256')).write_text(sha(archive_path.read_bytes())+'  '+archive_path.name+'\n', encoding='ascii')
     deliverables = ROOT/'docs/06-deliverables'
-    for name in ['final-report.pdf', 'presentation-2026-12-01.pptx',
+    for name in ['final-report.pdf', 'Group_15.pptx', 'presentation-2026-12-01.pptx',
                  'presentation-2026-12-01.pdf', 'presentation-2026-12-01.md',
-                 'presenter-cues-2026-12-01.html', 'demo-runbook-2026-12-01.md']:
+                 'presenter-cues-2026-12-01.html', 'demo-runbook-2026-12-01.md',
+                 'demo-script-en-2026-12-01.md', 'delivery-2026-12-01.md']:
         shutil.copy2(deliverables/name, out/name)
     (out/'先读我.txt').write_text(
-        'Team 15 本地提交候选 / 2026-11-29\n'
+        'Team 15 本地提交候选 / ' + args.date + '\n'
         '截止：2026-12-01 23:59（北京时间UTC+8）；每组一人向Canvas上传一份PDF。本文件夹尚未代为提交。\n'
         '公开GitHub：https://github.com/Fenr1X/city-udg-software-engineering-project-team15\n'
+        '原开发Gitee：https://gitee.com/Fenr1X/city-udg-software-engineering-project-team15\n'
         '最新集成版本在默认分支codex/team-integration-20261127；原有分支历史已保留，未合并main。\n'
-        '报告首页正式队名仍待确认；现有历史不保证覆盖每周，ZIP不含.git，不能代替远程历史。\n'
+        '正式队名team15；开发提交主要记录在Gitee，GitHub镜像历史并提供最新交付，两个远端tip可能不同。\n'
+        '现有历史不保证覆盖每周，ZIP不含.git，不能代替远程历史。\n'
         '请先打开报告和PPT核对。ZIP解压后的DevCollab-Team15为项目根目录，\n'
-        'PPT十页含中英演讲者备注；前五页主展示、后五页隐藏备用，PDF保留十页。\n'
+        '最终带声版请用Group_15.pptx：第三页含演示视频（点击播放），第五页介绍三个Sprint。\n'
+        'presentation-2026-12-01.pptx/PDF为无视频备用版；投影电脑上请实际播放并检查声音。\n'
         'presentation-2026-12-01.md为双语讲稿；presenter-cues-2026-12-01.html为离线大字提词页。\n'
         '中英选一种讲；大字提词页只供讲者看，计时不会控制PPT。完整相对链接请在解压目录中使用。\n'
         '完整材料入口：docs/06-deliverables/SUBMISSION-README.md。\n'
-        '需要的人工工作：六人真实反思/贡献确认、原始过程和实际燃尽、owner评审/远程检查、按所选功能计时彩排；其他通知要求时再录屏。\n'
+        '原始21故事/66点与负责人已确认；15/27/24是回溯归组，燃尽图只画计划，不是实际观测。\n'
+        '六人贡献按Git提交写齐；会议摘要为事后回顾，未冒充原件。\n'
+        '实际推送SHA、匿名访问及CI检查见delivery-2026-12-01.md及项目内validation。\n'
+        '需要的人工工作：真实个人反思/贡献确认、原始过程和实际燃尽、owner评审、实际播放与计时、Canvas上传并保存回执。\n'
         '源码不包含API密钥、演示账号、数据库、依赖或本机工具。接收者应按README准备环境。\n'
         'package-manifest.json提供逐文件SHA-256，ZIP的.sha256文件用于传输核验。\n'
         '任何修改之后重新运行打包脚本；不要把旧哈希用于新文件。\n', encoding='utf-8-sig')

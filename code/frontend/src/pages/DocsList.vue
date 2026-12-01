@@ -5,7 +5,8 @@ import { createDoc, listDocs, type DocInfo, type DocType } from '../api/docs'
 import { getApiErrorMessage } from '../api/client'
 import { useAuthStore } from '../stores/auth'
 import { useWorkspaceStore } from '../stores/workspace'
-import { onReconnect } from '../services/feedback'
+import { onReconnect, pushFeedback } from '../services/feedback'
+import DeleteResourceDialog from '../components/workspace/DeleteResourceDialog.vue'
 
 // US-201:文档和看板创建与列表页。
 // 含类型筛选、创建弹窗、排序徽标;列表为"我的 + 分享给我的"。
@@ -27,6 +28,7 @@ const createType = ref<DocType>('doc')
 const creating = ref(false)
 const createError = ref('')
 const titleInput = ref<HTMLInputElement | null>(null)
+const pendingDelete = ref<DocInfo | null>(null)
 
 // 排序徽标:按最近更新倒序
 const sorted = computed(() =>
@@ -95,7 +97,23 @@ function openResource(doc: DocInfo) {
 }
 
 function isMine(doc: DocInfo) {
-  return doc.role ? doc.role === 'owner' : !!doc.ownerId && doc.ownerId === auth.userId
+  return doc.role === 'owner' || (!doc.role && !!doc.ownerId && doc.ownerId === auth.userId)
+}
+
+function openDelete(doc: DocInfo) {
+  if (doc.role !== 'owner') return
+  pendingDelete.value = doc
+}
+
+function closeDelete() {
+  pendingDelete.value = null
+}
+
+function handleDeleted(docId: string) {
+  docs.value = docs.value.filter((item) => item.docId !== docId)
+  workspace.closeTab(docId)
+  pendingDelete.value = null
+  pushFeedback({ kind: 'success', message: '资源已删除', duration: 3500 })
 }
 
 function formatTime(value?: string) {
@@ -158,34 +176,52 @@ onBeforeUnmount(() => stopReconnect?.())
         <article
           v-for="doc in filtered"
           :key="doc.docId"
-          class="card resource-card clickable"
-          :title="`打开${doc.docType === 'doc' ? '文档' : '看板'}`"
-          tabindex="0"
-          role="button"
-          @click="openResource(doc)"
-          @keydown.enter="openResource(doc)"
-          @keydown.space.prevent="openResource(doc)"
+          class="card resource-card"
         >
-          <div class="card-top">
-            <span
-              class="badge"
-              :class="doc.docType === 'doc' ? 'badge-type-doc' : 'badge-type-board'"
-            >
-              {{ doc.docType === 'doc' ? '文档' : '看板' }}
-            </span>
-            <span class="badge" :class="isMine(doc) ? 'badge-mine' : 'badge-shared'">
-              {{ isMine(doc) ? '我的' : '分享给我' }}
-            </span>
-          </div>
-          <h3 class="resource-title">{{ doc.title }}</h3>
-          <div class="meta">
-            <span v-if="doc.ownerId">所有者:{{ doc.ownerId }}</span>
-            <span v-if="doc.updatedAt">更新于 {{ formatTime(doc.updatedAt) }}</span>
-            <span class="mono">docId:{{ doc.docId }}</span>
-          </div>
+          <button
+            type="button"
+            class="resource-open"
+            :title="`打开${doc.docType === 'doc' ? '文档' : '看板'}`"
+            :aria-label="`打开${doc.docType === 'doc' ? '文档' : '看板'} ${doc.title}`"
+            @click="openResource(doc)"
+          >
+            <div class="card-top">
+              <span
+                class="badge"
+                :class="doc.docType === 'doc' ? 'badge-type-doc' : 'badge-type-board'"
+              >
+                {{ doc.docType === 'doc' ? '文档' : '看板' }}
+              </span>
+              <span class="badge" :class="isMine(doc) ? 'badge-mine' : 'badge-shared'">
+                {{ isMine(doc) ? '我的' : '分享给我' }}
+              </span>
+            </div>
+            <h3 class="resource-title">{{ doc.title }}</h3>
+            <div class="meta">
+              <span v-if="doc.ownerId">所有者:{{ doc.ownerId }}</span>
+              <span v-if="doc.updatedAt">更新于 {{ formatTime(doc.updatedAt) }}</span>
+              <span class="mono">docId:{{ doc.docId }}</span>
+            </div>
+          </button>
+          <button
+            v-if="doc.role === 'owner'"
+            type="button"
+            class="delete-resource"
+            :aria-label="`删除${doc.docType === 'doc' ? '文档' : '看板'} ${doc.title}`"
+            @click="openDelete(doc)"
+          >
+            删除{{ doc.docType === 'doc' ? '文档' : '看板' }}
+          </button>
         </article>
       </div>
     </section>
+
+    <DeleteResourceDialog
+      v-if="pendingDelete"
+      :doc="pendingDelete"
+      @close="closeDelete"
+      @deleted="handleDeleted"
+    />
 
     <div v-if="showCreate" class="modal-mask" @click.self="closeCreate" @keydown.esc="closeCreate">
       <form
@@ -282,13 +318,38 @@ onBeforeUnmount(() => stopReconnect?.())
 .count { font-size: 12px; opacity: .75; }
 .state { padding: 24px 0; }
 .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
-.resource-card { padding: 14px 16px; }
-.resource-card.clickable { cursor: pointer; }
-.resource-card.clickable:hover { border-color: var(--color-primary); }
-.resource-card.clickable:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 2px; }
+.resource-card { position: relative; padding: 0; }
+.resource-open {
+  display: block;
+  width: 100%;
+  padding: 14px 16px 12px;
+  border: none;
+  border-radius: inherit;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  font: inherit;
+  cursor: pointer;
+}
+.resource-open:hover { color: var(--color-text); }
+.resource-open:focus-visible { outline: 2px solid var(--color-primary); outline-offset: -2px; }
+.resource-card:has(.resource-open:hover) { border-color: var(--color-primary); }
 .card-top { display: flex; gap: 6px; margin-bottom: 10px; }
 .resource-title { margin: 0 0 10px; font-size: 16px; word-break: break-word; }
 .meta { display: flex; flex-direction: column; gap: 3px; color: var(--color-text-muted); font-size: 12px; }
+.delete-resource {
+  display: block;
+  margin: 0 16px 14px auto;
+  padding: 5px 9px;
+  border: 1px solid var(--color-danger-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-danger-bg);
+  color: var(--color-danger);
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+.delete-resource:hover { background: var(--color-danger); color: #fff; }
 .modal-mask {
   position: fixed;
   inset: 0;

@@ -5,6 +5,9 @@ Edit the deliverable JSON for cue text; all cue formats share that source.
 """
 from html import escape
 from pathlib import Path
+from io import BytesIO
+from zipfile import ZipFile
+import argparse
 import json
 
 from PIL import Image
@@ -16,13 +19,28 @@ from pptx.util import Inches, Pt
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / 'docs/06-deliverables'
-VALID = OUT / 'validation'
+VALID = OUT / 'validation/presentation-nfr-2026-11-30'
 EVIDENCE = ROOT / 'docs/05-evaluation/evidence/2026-11-27-presentation'
 PPTX = OUT / 'presentation-2026-12-01.pptx'
 CUE_SOURCE = OUT / 'presentation-cues-2026-12-01.json'
 REPO = 'https://github.com/Fenr1X/city-udg-software-engineering-project-team15'
 CI = REPO + '/actions/runs/46251519065'
 DATA = json.loads(CUE_SOURCE.read_text(encoding='utf-8'))
+parser = argparse.ArgumentParser(description=__doc__)
+update_mode = parser.add_mutually_exclusive_group()
+update_mode.add_argument('--slide4-only', action='store_true',
+                         help='Preserve the current deck except slide 4 and notes 3–4; refresh cue files.')
+update_mode.add_argument('--slide5-only', action='store_true',
+                         help='Preserve the current deck except slide 5 and its notes; refresh cue files.')
+update_mode.add_argument('--notes-only', type=int, choices=range(1, 11), metavar='SLIDE',
+                         help='Update only the selected slide speaker notes; refresh cue files.')
+parser.add_argument('--target', type=Path,
+                    help='Existing PPTX to update; requires a partial-update mode.')
+ARGS = parser.parse_args()
+if ARGS.target:
+    if not (ARGS.slide4_only or ARGS.slide5_only or ARGS.notes_only):
+        parser.error('--target requires a partial-update mode')
+    PPTX = ARGS.target.resolve()
 assert [n['slide'] for n in DATA['slides']] == list(range(1, 11))
 assert sum(DATA['mainDurationsSeconds']) == 300
 VALID.mkdir(parents=True, exist_ok=True)
@@ -146,7 +164,7 @@ def slide(section, title, index, time='', backup=False):
     return s
 
 
-# Main story: problem → architecture → workflow → evidence → takeaway.
+# Main story: problem → architecture → workflow → NFRs → sprint overview.
 s = slide('01 / Problem & objective', 'From discussion to done.', 1, '00:00–00:30')
 txt(s, 'DevCollab', .66, 2.03, 10, .83, 49, TEAL, True)
 txt(s, 'A shared workspace for small software teams.', .68, 3.02, 11.9, .55, 25)
@@ -199,31 +217,46 @@ for y, number, title, duration, body in [
 picture(s, 'board.png', 5.36, 2.44, 7.23, 3.89, (260, 515, 1180, 900))
 txt(s, 'Recorded UI · 27 Nov 2026   /   Live workflow opens in the app', 5.37, 6.50, 7.21, .27, 10.5, MUTED)
 
-s = slide('04 / Evaluation & limits', 'Checked behavior. Explicit limits.', 4, '03:30–04:30')
-for i, (n, label) in enumerate([('63', 'Backend JUnit'), ('35', 'Board checks'),
-                                ('32', 'Editor / API / AI*'), ('20', 'Permission checks')]):
-    x = .68+3.04*i
-    box(s, x, 2.04, 2.85, 1.34, WHITE, LINE, True)
-    txt(s, n, x+.19, 2.18, 2.46, .66, 39, TEAL, True)
-    txt(s, label, x+.19, 2.97, 2.49, .28, 14, MUTED)
-box(s, .68, 3.68, 11.97, .55, PALE, radius=True)
-txt(s, 'PUBLIC CANDIDATE  /  73910f7', .86, 3.85, 4.6, .25, 11.5, TEAL, True)
-txt(s, 'GitHub CI: launcher + frontend + integration passed', 5.11, 3.84, 7.28, .26, 13, TEAL, link=CI)
-txt(s, 'Observed in the checks', .68, 4.62, 5.65, .40, 22, INK, True)
-txt(s, 'Shared edits and task changes\nRefresh retains the observed state\nExisting peer becomes read-only', .68, 5.24, 5.71, 1.15, 18, MUTED)
-txt(s, 'Next validation', 7.03, 4.62, 5.62, .40, 22, INK, True)
-txt(s, 'AI quality and time savings\nCross-device performance / load\nCrash recovery and usability', 7.03, 5.24, 5.62, 1.15, 18, MUTED)
-txt(s, '29 Nov local regression; categories overlap. *32 checks use a model stub. Earlier real API: 4 requests / 5 checks.', .68, 6.65, 11.97, .22, 10.5, MUTED)
+s = slide('04 / Non-functional requirements', 'Fast collaboration. Controlled access.', 4, '03:30–04:30')
+for x, label, title, target, design, rationale in [
+    (.68, 'NFR 01 / PERFORMANCE', 'Real-time sync & convergence',
+     'P95 < 500 ms\nConcurrent clients converge',
+     'Yjs CRDT + Hocuspocus WebSocket',
+     'Merge concurrent edits without serial locks;\nreuse Yjs instead of custom OT.'),
+    (6.83, 'NFR 02 / SECURITY', 'Consistent access control',
+     'Non-members denied · viewers cannot write\nRole changes invalidate existing write access',
+     'Spring roles + REST / WebSocket checks',
+     'One server-side membership source;\nrecheck messages and idle connections.')]:
+    box(s, x, 1.96, 5.82, 4.51, WHITE, LINE, True)
+    tag(s, label, x+.22, 2.17, 3.47)
+    txt(s, title, x+.22, 2.73, 5.38, .45, 22, INK, True)
+    txt(s, 'REQUIREMENT', x+.22, 3.39, 5.38, .23, 10.5, TEAL, True)
+    txt(s, target, x+.22, 3.76, 5.38, .76, 17, INK)
+    txt(s, 'DESIGN & RATIONALE', x+.22, 4.76, 5.38, .23, 10.5, TEAL, True)
+    txt(s, design, x+.22, 5.12, 5.38, .36, 17, INK, True)
+    txt(s, rationale, x+.22, 5.66, 5.38, .65, 15.5, MUTED)
+txt(s, 'Performance target applies to measured local workloads. Revocation includes detection and in-flight boundaries.',
+    .70, 6.65, 11.95, .25, 11, MUTED)
 
-s = slide('05 / Takeaway & next steps', 'From shared decisions to visible action.', 5, '04:30–05:00')
-txt(s, 'Discuss together.\nTrack the next action.\nControl who can change it.', .68, 2.28, 7.21, 2.70, 32, TEAL, True)
-box(s, 8.26, 2.23, 4.37, 2.88, WHITE, LINE, True)
-txt(s, 'NEXT: VALIDATE FURTHER', 8.50, 2.49, 3.89, .30, 12, TEAL, True)
-txt(s, 'Usability\nAI benefits\nDurability', 8.50, 3.10, 3.89, 1.61, 24, INK, True)
-box(s, .68, 5.55, 11.95, .98, INK, radius=True)
-txt(s, 'Source · history · evidence', .93, 5.74, 5.20, .34, 20, WHITE, True, link=REPO)
-txt(s, 'GitHub / Fenr1X / Team15', .94, 6.18, 7.50, .20, 11, 'BFD8D7', link=REPO)
-txt(s, 'Questions  →', 9.80, 5.86, 2.55, .36, 21, WHITE, True)
+s = slide('05 / Sprint overview', 'Three sprints. One integrated workspace.', 5, '04:30–05:00')
+for x, number, weeks, title, body, outcome in [
+    (.68, 'SPRINT 1', 'WEEKS 2–5', 'Foundation',
+     'Vue frontend scaffold\nRich-text editor\nLogin & board UI prototypes', 'MODULE PROTOTYPES'),
+    (4.76, 'SPRINT 2', 'WEEKS 6–9', 'Core services',
+     'Authentication & roles\nDocument & member APIs\nBoard sync & AI gateway', 'SERVICE MODULES'),
+    (8.84, 'SPRINT 3', 'WEEKS 10–13', 'Integration',
+     'Full-stack collaboration\nAI workflow & usability fixes\nRegression & demo materials', 'INTEGRATED LOCAL PROTOTYPE')]:
+    box(s, x, 2.08, 3.81, 3.34, WHITE, LINE, True)
+    tag(s, number, x+.22, 2.30, 1.36)
+    txt(s, weeks, x+1.90, 2.37, 1.69, .24, 10.5, MUTED, True)
+    txt(s, title, x+.22, 2.94, 3.37, .45, 25, INK, True)
+    txt(s, body, x+.22, 3.65, 3.37, 1.19, 16.5, MUTED)
+    box(s, x+.22, 4.97, 3.37, .012, LINE)
+    txt(s, outcome, x+.22, 5.13, 3.37, .20, 10, TEAL, True)
+box(s, .68, 5.78, 11.95, .82, INK, radius=True)
+txt(s, 'Source · history · evidence', .93, 5.95, 5.20, .30, 18, WHITE, True, link=REPO)
+txt(s, 'GitHub / Fenr1X / Team15', .94, 6.33, 7.50, .18, 10, 'BFD8D7', link=REPO)
+txt(s, 'Questions  →', 9.80, 6.00, 2.55, .36, 21, WHITE, True)
 
 for idx, title, name, detail, crop in [
     (6, 'Shared document · recorded evidence', 'document.png', 'Shared text and a named remote caret. Process checks are archived separately.', (190, 300, 1250, 755)),
@@ -260,12 +293,36 @@ for i, (q, a) in enumerate([
     txt(s, a, 4.63, y+.18, 7.75, .43, 15.5, MUTED)
 txt(s, 'EVIDENCE IN THE REPOSITORY', .73, 6.16, 11.8, .27, 12, TEAL, True, link=REPO+'/tree/codex/team-integration-20261127/docs/05-evaluation/evidence')
 txt(s, '29 Nov: regression + earlier real API checks   /   27 Nov: default-stack demonstration + screenshots', .73, 6.57, 11.8, .25, 11.5, MUTED)
-prs.save(PPTX)
+if ARGS.slide4_only or ARGS.slide5_only or ARGS.notes_only:
+    # Replace only the requested parts, including notes-only updates.
+    # Retain every other ZIP part, including existing manual edits and metadata.
+    generated = BytesIO()
+    prs.save(generated)
+    generated.seek(0)
+    original = PPTX.read_bytes()
+    if ARGS.notes_only:
+        changed_parts = {f'ppt/notesSlides/notesSlide{ARGS.notes_only}.xml'}
+    elif ARGS.slide5_only:
+        changed_parts = {'ppt/slides/slide5.xml', 'ppt/slides/_rels/slide5.xml.rels',
+                         'ppt/notesSlides/notesSlide5.xml'}
+    else:
+        changed_parts = {'ppt/slides/slide4.xml', 'ppt/slides/_rels/slide4.xml.rels',
+                         'ppt/notesSlides/notesSlide3.xml', 'ppt/notesSlides/notesSlide4.xml'}
+    merged = BytesIO()
+    with ZipFile(BytesIO(original)) as current, ZipFile(generated) as fresh, ZipFile(merged, 'w') as target:
+        if not changed_parts.issubset(current.namelist()) or not changed_parts.issubset(fresh.namelist()):
+            raise ValueError('The selected slide or notes parts are missing; the deck was not changed.')
+        for entry in current.infolist():
+            target.writestr(entry, fresh.read(entry.filename) if entry.filename in changed_parts
+                            else current.read(entry.filename))
+    PPTX.write_bytes(merged.getvalue())
+else:
+    prs.save(PPTX)
 
 body = ['# 12月1日展示：中英双语演讲者提词', '',
-        '更新：2026-11-29。前5页主展示共300秒，后5页隐藏备用。中英口播任选一种，不逐句重复翻译；方括号时间和操作说明不朗读。', '',
+        '更新：2026-12-01。第4页为两项非功能需求及其设计理由，第5页为三个Sprint的工作介绍。前5页主展示共300秒，后5页隐藏备用。中英口播任选一种，不逐句重复翻译；方括号时间和操作说明不朗读。', '',
         '**展示安排：2026-12-01（周二）09:30–12:20，AC5-515；5分钟展示与演示＋2分钟问答＋1分钟换场。** 本组时段仍需查邮件附件，语言及全员发言要求未明确。', '',
-        '[可编辑PPTX（已内嵌全部提词）](presentation-2026-12-01.pptx) · [主屏PDF](presentation-2026-12-01.pdf) · [离线大字提词页](presenter-cues-2026-12-01.html) · [详细演示流程](demo-runbook-2026-12-01.md)', '',
+        '[含有声演示视频PPTX](presentation-2026-12-01-with-video.pptx) · [原版PPTX（已内嵌全部提词）](presentation-2026-12-01.pptx) · [主屏PDF](presentation-2026-12-01.pdf) · [离线大字提词页](presenter-cues-2026-12-01.html) · [详细演示流程](demo-runbook-2026-12-01.md)', '',
         '## 怎样打开演讲者模式', '',
         '1. 用桌面版PowerPoint打开PPTX，在“幻灯片放映”勾选“使用演讲者视图”。投影使用扩展桌面；投影显示幻灯片，电脑显示备注和下一页。上台前核对屏幕方向。',
         '2. 按F5从头开始，或Shift+F5从当前页开始。放映中可右键选择“显示演讲者视图”；单屏可在放映中尝试Alt+F5，具体取决于PowerPoint版本。',
@@ -276,10 +333,10 @@ body = ['# 12月1日展示：中英双语演讲者提词', '',
         '| 页 | 累计时间 | 关键词 |', '| --- | --- | --- |',
         '| 1 | 00:00–00:30 | 问题：分散 → 一个工作区 |',
         '| 2 | 00:30–01:15 | 两条路径：协作状态 / 业务权限 |',
-        '| 3 | 01:15–03:30 | 文档35秒 → 看板75秒 → 看板降权25秒 |',
-        '| 4 | 03:30–04:30 | 63 / 35 / 32 / 20；证据范围与下一步评估 |',
-        '| 5 | 04:30–05:00 | 共享讨论 → 跟踪行动 → 控制修改；Questions |', '',
-        '应用演示超过10秒仍未恢复，使用第6–8页离线截图并说明日期；备用解释替代原演示时间，不延长五分钟。AI只作问答备用。', '']
+        '| 3 | 01:15–03:30 | 登录与文档/AI45秒 → 邀请协作30秒 → 文档只读15秒 → 看板45秒 |',
+        '| 4 | 03:30–04:30 | 同步P95 <500ms与收敛；REST/WS统一权限及持续复验 |',
+        '| 5 | 04:30–05:00 | Sprint 1 基础原型 → Sprint 2 服务模块 → Sprint 3 集成、验证与演示材料；Questions |', '',
+        '应用演示超过10秒仍未恢复，使用第6–7页离线截图并说明日期；备用解释替代原演示时间，不延长五分钟。AI在文档环节介绍功能及已生成的backlog，详细技术问答见第9页。第8页为旧看板权限证据，与本次文档只读演示的资源不同。', '']
 for cue in DATA['slides']:
     body.extend([f'## 第{cue["slide"]}页：{cue["titleZh"]} / {cue["title"]}', '',
                  f'**时间：{cue["timing"]}**', '', f'速记：{cue["anchor"]}', '', '### English cues', ''])
@@ -295,13 +352,15 @@ for cue in DATA['slides']:
     body.extend('- '+item for item in cue['stageNotes'])
     body.append('')
 body.extend(['## 证据与版本', '',
+             '- 第5页于12/1改为Sprint工作介绍，依据[Sprint 1](../04-process/sprint-plans/sprint1.md)、[Sprint 2](../04-process/sprint-plans/sprint2.md)、[Sprint 3](../04-process/sprint-plans/sprint3.md)及[团队工作记录](../04-process/team-work-log.md)；区分模块开发与后续集成，不把阶段介绍作为全项验收证明。',
+             '- 第4页已于11/30替换为[非功能需求及架构理由](../02-requirements/nfr-architecture.md)，性能目标为P95 <500ms及状态收敛，安全目标为REST/WS统一授权。下列测试与CI均为历史证据，不是本次改稿的新测试结果。',
              '- [11/29本地回归与源文件哈希](../05-evaluation/evidence/2026-11-29-submission/README.md)：基于693f2b4之后的工作树，产品改动已随9851e7b发布。后端63、前端19、peer3、启动器5、看板35、编辑器/API/模型桩32、权限20及并发检查通过；类别交叉，不合计为独立样本。',
              '- [11/29较早真实API证据](../05-evaluation/evidence/2026-11-29-codex-api/README.md)：4次真实请求完成5项集成检查，后续流式限时/取消修复仅用桩回归。质量和节时未评估。',
              '- [11/27默认栈13项检查](../05-evaluation/evidence/2026-11-27-presentation/demo-check.json)：备用截图保留11/27实际日期。',
              f'- [公开GitHub]({REPO})与[已记录的CI]({CI})：73910f7的launcher、frontend、integration三项通过；不是对后续PPT变更的CI结果。',
              '- [成员贡献台账](../04-process/contributions.md)：Capybaza实名映射未确认，不直接归给E。',
              '- 本轮只优化展示材料；未新增真实模型调用、人工评审批准或真人计时彩排。', '',
-             '重建：编辑[presentation-cues-2026-12-01.json](presentation-cues-2026-12-01.json)和生成脚本，运行 `python scripts/build-presentation.py`；再运行 `powershell -NoProfile -ExecutionPolicy Bypass -File scripts/export-presentation.ps1` 导出PDF。手工直接修改PPT备注后再重建会被覆盖，请把要保留的提词同步回JSON源。', ''])
+             '仅更新第5页并保留视频及其他手工编辑：运行 `python scripts/build-presentation.py --slide5-only`，含视频版再运行 `python scripts/build-presentation.py --slide5-only --target docs/06-deliverables/presentation-2026-12-01-with-video.pptx`。完整重建则编辑[presentation-cues-2026-12-01.json](presentation-cues-2026-12-01.json)和生成脚本，运行 `python scripts/build-presentation.py`；完整重建不会保留手工修改或嵌入视频。之后运行 `powershell -NoProfile -ExecutionPolicy Bypass -File scripts/export-presentation.ps1` 导出PDF。请把要保留的提词同步回JSON源。', ''])
 (OUT/'presentation-2026-12-01.md').write_text('\n'.join(body), encoding='utf-8')
 
 # Self-contained cues: no network, account data, or automatic slide advance.
@@ -386,7 +445,7 @@ structure = {
     'cueSource': CUE_SOURCE.relative_to(ROOT).as_posix(),
     'cueFormats': ['PowerPoint speaker notes', 'Markdown', 'standalone HTML'],
     'screenshots': 'Actual local stack captured 2026-11-27',
-    'ciOnScreen': {'commit': '73910f7', 'jobsPassed': 3, 'recordedRun': CI},
+    'nfrOnScreen': ['P95 <500 ms and convergence', 'Consistent REST/WebSocket access control'],
     'editable': 'Native PowerPoint text, diagrams and cards; application screenshots are raster.',
     'humanRehearsal': 'not performed',
 }

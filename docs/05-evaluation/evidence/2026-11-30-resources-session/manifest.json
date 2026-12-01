@@ -1,0 +1,252 @@
+{
+  "archivedAt": "2026-11-30T14:48:46.843366+00:00",
+  "baseCommit": "28ebe4b67fe70750f1dc40a9286bc094399b81e4",
+  "workingTree": true,
+  "action": "Byte-for-byte archival of pre-existing results; no new product test run",
+  "results": [
+    {
+      "file": "resources-session.json",
+      "source": "code/frontend/test-results/resources-session.json",
+      "sha256": "156c31245eab725ae970b1ee072a767434c4de5ce203bc6c4b165a3e7fd940b7",
+      "passCount": 9,
+      "recordedAt": "2026-11-30T11:21:06.970Z"
+    },
+    {
+      "file": "editor-ai.json",
+      "source": "code/frontend/test-results/editor-ai.json",
+      "sha256": "cc5f3fd27c07e9cdd3f5e728b03f68884a3770b3ad7526165581139896770bc3",
+      "passCount": 32,
+      "recordedAt": "2026-11-30T11:22:11.980Z"
+    },
+    {
+      "file": "kanban.json",
+      "source": "code/frontend/test-results/kanban.json",
+      "sha256": "b2e707f78b3878ef461a60475a9cfc776aa1a67804978f59fd23c477ace08a0d",
+      "passCount": 35,
+      "recordedAt": "2026-11-30T11:25:35.614Z"
+    }
+  ],
+  "sourceSnapshotPurpose": "Frontend source and test hashes observed at archival time only; not an execution-time manifest. Resource/session result has no embedded revision.",
+  "sourceSnapshotAtArchive": [
+    {
+      "path": "code/frontend/src/App.vue",
+      "sha256": "48b33ca8240f6360d6e7e51079f194ce7c7666d73f84cd29da2d89532a271e43"
+    },
+    {
+      "path": "code/frontend/src/ai/stream.test.ts",
+      "sha256": "9521ed2fb1e37955071b44e69033fa9421890301469344ae35144c124e70e272"
+    },
+    {
+      "path": "code/frontend/src/ai/stream.ts",
+      "sha256": "38a08fa2cd26ff1a067defa295263b28679f95b6fa120ed4015dd2f7373c747a"
+    },
+    {
+      "path": "code/frontend/src/ai/tasks.test.ts",
+      "sha256": "e2ada2a6139fd21cb9c90320a6ec9a1d0768e395cb8d8ebfeb43b39343f66523"
+    },
+    {
+      "path": "code/frontend/src/ai/tasks.ts",
+      "sha256": "cad3f9e430edd601e172fc827fe95cf2e99d74be814a088bb2803745f31dedda"
+    },
+    {
+      "path": "code/frontend/src/api/agent.ts",
+      "sha256": "fe9223c62391e06aac495e7f9db760aa190d4d51fd4fe612155001f61b4acc32"
+    },
+    {
+      "path": "code/frontend/src/api/auth.ts",
+      "sha256": "024c5b8a4d6104a1f9957c6dbb993be044eab104b510ac8d5599415e3b2bd6a7"
+    },
+    {
+      "path": "code/frontend/src/api/board.ts",
+      "sha256": "f7856933060cf7e16eeb751f4fe1828796123cfd42bcda41a3565f210696dd81"
+    },
+    {
+      "path": "code/frontend/src/api/client.ts",
+      "sha256": "f662232d978568783d914f3017a8c24d3ce3fe1b577ac3b7a38a283ad8c864ca"
+    },
+    {
+      "path": "code/frontend/src/api/collab.ts",
+      "sha256": "c7ba836beffca4e5080907c20e9c5c7406166742cf557863c6cbdfc3353b3289"
+    },
+    {
+      "path": "code/frontend/src/api/docs.ts",
+      "sha256": "71e40883d4fb3d2c2aba3aaa60923651636a360250e0979d64a4c86615f71d54"
+    },
+    {
+      "path": "code/frontend/src/api/mock.ts",
+      "sha256": "1ab88c388b31711531a4beb45b36f9abed7cd47d79752a34e4cb3b6c8f43b78d"
+    },
+    {
+      "path": "code/frontend/src/collab/boardSpike.ts",
+      "sha256": "23d0f91b8377e8e36494e2a44dea1a05ef083e0dd150345ca936ed8bb87781c3"
+    },
+    {
+      "path": "code/frontend/src/collab/boardView.test.ts",
+      "sha256": "fab1635826b91646c7d5c25f6f8f7b5adb5da9c6392a052f21cc77bd6dc95295"
+    },
+    {
+      "path": "code/frontend/src/collab/boardView.ts",
+      "sha256": "bdee8840b038ca196be4dd55de6a4b7073759c0a209fb6695bbe813549f68cce"
+    },
+    {
+      "path": "code/frontend/src/collab/boardYjs.test.ts",
+      "sha256": "8b69ff7fd9ce10ee70f75eed3d044acb7976edf9469db6f3a3629c4e54f367b4"
+    },
+    {
+      "path": "code/frontend/src/collab/boardYjs.ts",
+      "sha256": "d7b41e24474669d35a424c77d56b806f59556c4a08496351eca857903f45174a"
+    },
+    {
+      "path": "code/frontend/src/collab/taskImport.test.ts",
+      "sha256": "3b40f606f14fc308869e59f6887e247329139e848f097f022918bc9673fe01a1"
+    },
+    {
+      "path": "code/frontend/src/collab/taskImport.ts",
+      "sha256": "8bfb48eef77c1116262011766d143db2813cff439664c18e4a42ddf3697b6874"
+    },
+    {
+      "path": "code/frontend/src/components/AppHeader.vue",
+      "sha256": "933d1477597e2981fa0e7419f656203ea329684b29994053d3fe9162764d8ab1"
+    },
+    {
+      "path": "code/frontend/src/components/editor/EditorAiPanel.vue",
+      "sha256": "60591408363234c4db6fd6ccbada1ef5ad670c0f303f49b3ca3376a038bd4fd2"
+    },
+    {
+      "path": "code/frontend/src/components/feedback/GlobalFeedback.vue",
+      "sha256": "97d1327c00af4c501ed12a29ef7bcccff6f7d1aa074c43021144456561dd3f8b"
+    },
+    {
+      "path": "code/frontend/src/components/kanban/CardDialog.vue",
+      "sha256": "c76bae86d62ca1c33842da958af422e40b36f0c9c012609731ea18d8960e863a"
+    },
+    {
+      "path": "code/frontend/src/components/kanban/ColumnDialog.vue",
+      "sha256": "044bb0dce43993e18a0ef53e393eba608c25591d1b53807a4b9af394df960977"
+    },
+    {
+      "path": "code/frontend/src/components/kanban/KanbanCard.vue",
+      "sha256": "fd109b1235fcfd130c16bbf093666e69d43a8588fdfbf29739ca641de414103f"
+    },
+    {
+      "path": "code/frontend/src/components/kanban/KanbanColumn.vue",
+      "sha256": "7aa0b3edf05592ecdc000791f2e15e4d945b7f7e71e0536529ca6aacce66c523"
+    },
+    {
+      "path": "code/frontend/src/components/kanban/TaskImportPanel.vue",
+      "sha256": "9a5776ac3da0264b22087312141bb5e10aa4cad43be0cfa4272e9a5b2dacd6c7"
+    },
+    {
+      "path": "code/frontend/src/components/workspace/BoardPanel.vue",
+      "sha256": "8ba226b4366f02582fd571d8014002770680d2eae551a180cbe34a072119f561"
+    },
+    {
+      "path": "code/frontend/src/components/workspace/DeleteResourceDialog.vue",
+      "sha256": "ab5a59d202f67711eaab5d9af74d4b85537276bd8f72a2068db9679dc9a325c4"
+    },
+    {
+      "path": "code/frontend/src/components/workspace/MemberDialog.vue",
+      "sha256": "e31538761bed12ae8225b283575f4eaee985bb41b5352e59bf30f7072ffcb616"
+    },
+    {
+      "path": "code/frontend/src/components/workspace/WorkspaceTabs.vue",
+      "sha256": "e4cfdc58271e65fa026ce98e39fb47e5265a5db0dea5fc41b0d0cc23816267f0"
+    },
+    {
+      "path": "code/frontend/src/components/workspace/WorkspaceToolbar.vue",
+      "sha256": "6d89c333cb6ca54e8494751a32e1578c11be306b2d6b6a36f6501c114b65ce31"
+    },
+    {
+      "path": "code/frontend/src/main.ts",
+      "sha256": "65686aad06566d95a04490c022381298c45d47e5bfbb3c8beae372ae0fa2dec9"
+    },
+    {
+      "path": "code/frontend/src/pages/DocsList.vue",
+      "sha256": "6742c7f8a539d5f57c260df9c528c2f4d4fd9250b723c8129d42a1ea8862fe8e"
+    },
+    {
+      "path": "code/frontend/src/pages/KanbanBoard.vue",
+      "sha256": "e2b48226187c9ec10e8a54abca7f9e5ccc1c2b46ef8b6d3468dfbce086813af9"
+    },
+    {
+      "path": "code/frontend/src/pages/Login.vue",
+      "sha256": "3254cf7c4f26adf3606b786df80646e248f075b954d1c65f10042d2f43f597be"
+    },
+    {
+      "path": "code/frontend/src/pages/TiptapEditor.vue",
+      "sha256": "80972928ffff6ed9facc3bc6c652f93f90da8eb32ef8503cbfc090024a0d8d4d"
+    },
+    {
+      "path": "code/frontend/src/pages/WorkspaceView.vue",
+      "sha256": "b41d6126a81671eee0902bb1e54fad15df4c2fdaec978f74ebb7cec3436c8855"
+    },
+    {
+      "path": "code/frontend/src/router/index.ts",
+      "sha256": "52a35138d8c47deb96081da3d86717620d7c50dbc39f04ade0715e5ade12ba44"
+    },
+    {
+      "path": "code/frontend/src/services/appBridge.ts",
+      "sha256": "dfbd318835bd225e5a1a5962caef95c889e8b1942adf8c1174150a0568709caf"
+    },
+    {
+      "path": "code/frontend/src/services/feedback.ts",
+      "sha256": "63458dec41cb65224f68d940d8b55112f19759754e917b71400f873db9e1b31c"
+    },
+    {
+      "path": "code/frontend/src/stores/auth.ts",
+      "sha256": "df765812f9858fa74399d6a53dfeb4af2105c0a1c407a64c1ce64d2f9f437d19"
+    },
+    {
+      "path": "code/frontend/src/stores/workspace.ts",
+      "sha256": "ec1a7aaf5e72c13d3d37586e33270ee35d0964cbb89e3fd595c8821d5eaf1da3"
+    },
+    {
+      "path": "code/frontend/src/style.css",
+      "sha256": "23a3e989dbd6973e53e0bb36814c4637517a0600220b1da7e29971063152a91f"
+    },
+    {
+      "path": "code/frontend/src/utils/navigation.ts",
+      "sha256": "21ae6a59c131a05c93b065c9aac2bcc0890a9a66b293b23f82e8877db3d73173"
+    },
+    {
+      "path": "code/frontend/tests/browser-session.mjs",
+      "sha256": "d4a47980f745af04d06a31737f45e7c0834a0aba6a8bcb109b0c951f9018b79e"
+    },
+    {
+      "path": "code/frontend/tests/collab-harness.mjs",
+      "sha256": "8e2a1a5f13c2f088bc1bb996d2bb3eec632ec608312bb40a46ac758155fa5e77"
+    },
+    {
+      "path": "code/frontend/tests/collab.evaluation.mjs",
+      "sha256": "b90d16707b1f8d76181d6f92f7ed73dbb71f67b66bcfbdf0284dc4b2a1c396c4"
+    },
+    {
+      "path": "code/frontend/tests/editor-ai.e2e.mjs",
+      "sha256": "3acab2f73a55a5ca4a6ea2a53ccf368afeaa9197c36752b774820b85371022cd"
+    },
+    {
+      "path": "code/frontend/tests/kanban.e2e.mjs",
+      "sha256": "cae6a759d214f541a6787f0bc30fb18d37c0a769ede8bb6372b5976067ec562c"
+    },
+    {
+      "path": "code/frontend/tests/member-f-browser.e2e.mjs",
+      "sha256": "984372fd94acf945587f3e3136407c5c126deaab0c52e87b5b8148ba113fa27b"
+    },
+    {
+      "path": "code/frontend/tests/member-f-parallel-load.e2e.mjs",
+      "sha256": "35389c59364f1854f51c710652adbc72034d3962c93c5d2f80ad7b4fe090e485"
+    },
+    {
+      "path": "code/frontend/tests/resources-session.e2e.mjs",
+      "sha256": "91e4e6064c16ce5a2871dd0def991757d4c7d4e1cae69492deacb236987fe942"
+    },
+    {
+      "path": "code/frontend/tests/security.e2e.mjs",
+      "sha256": "b0b98b10df0d82afb1086c48b2161eefe62c92f3b998a1ac9cd669217dbad702"
+    },
+    {
+      "path": "code/frontend/tests/team-integration-checks.mjs",
+      "sha256": "d2e49f73b278458799eb13d0053d97d94fff85fbc4a05bca432efb63bfb78616"
+    }
+  ]
+}

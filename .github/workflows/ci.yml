@@ -79,6 +79,7 @@ jobs:
           node tests/security.e2e.mjs
           npm run test:editor
           node tests/member-f-browser.e2e.mjs --concurrency-only
+          npm run test:resources -- --isolated
       - uses: actions/upload-artifact@v4
         if: always()
         with:

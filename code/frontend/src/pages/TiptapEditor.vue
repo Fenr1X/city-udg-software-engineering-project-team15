@@ -8,8 +8,9 @@ import { TableKit } from '@tiptap/extension-table'
 import Image from '@tiptap/extension-image'
 import { HocuspocusProvider } from '@hocuspocus/provider'
 import * as Y from 'yjs'
-import { readToken, AUTH_USER_ID_KEY } from '../api/client'
+import { readToken, readUserId } from '../api/client'
 import EditorAiPanel from '../components/editor/EditorAiPanel.vue'
+import { renderAiMarkdown } from '../ai/markdown'
 
 const props = defineProps<{ docId: string; title?: string; role?: string; readOnly?: boolean; wsUrl?: string }>()
 
@@ -23,10 +24,21 @@ const accessChanged = ref(false)
 const status = ref('连接中')
 const version = ref(0)
 const textLength = ref(0)
+const plainMarkdown = computed(() => {
+  version.value
+  const content = editor.value?.getJSON().content || []
+  return content.length > 0 && content.every(node => node.type === 'paragraph' &&
+    (node.content || []).every(child => ['text', 'hardBreak'].includes(child.type) && !child.marks?.length))
+})
+function convertMarkdown() {
+  if (!canEdit.value || !plainMarkdown.value || !editor.value) return
+  const content = renderAiMarkdown(editor.value.getText({ blockSeparator: '\n' }))
+  editor.value.chain().focus().insertContentAt({ from: 0, to: editor.value.state.doc.content.size }, content).run()
+}
 const canEdit = computed(() => ready.value && !props.readOnly && !accessChanged.value)
 const imageOpen = ref(false), imageUrl = ref(''), imageAlt = ref(''), imageError = ref('')
 const onlineUsers = ref<{ id: number; name: string; color: string }[]>([])
-const username = localStorage.getItem(AUTH_USER_ID_KEY) || '成员'
+const username = readUserId() || '成员'
 const palette = ['#2563eb', '#9333ea', '#059669', '#dc2626', '#b45309', '#0891b2']
 const color = palette[Array.from(username).reduce((hash, char) => (hash * 31 + char.charCodeAt(0)) >>> 0, 0) % palette.length]!
 function refreshPresence() {
@@ -156,6 +168,7 @@ onBeforeUnmount(() => {
         <button type="button" @click="run(() => editor!.chain().focus().deleteTable().run())">删除表格</button>
       </template>
       <button type="button" @click="imageOpen = !imageOpen">插入图片</button>
+      <button type="button" :disabled="!canEdit || !plainMarkdown" title="将全文纯文本 Markdown 转成排版，可撤销；已有富文本排版时不可用" @click="convertMarkdown">转换 Markdown</button>
       <span class="separator" aria-hidden="true" />
       <button type="button" title="Ctrl/Cmd+Z" @click="run(() => editor!.chain().focus().undo().run())">撤销</button>
       <button type="button" title="Ctrl/Cmd+Shift+Z" @click="run(() => editor!.chain().focus().redo().run())">重做</button>
@@ -181,7 +194,7 @@ onBeforeUnmount(() => {
 
     <footer class="editor-footer">
       <span role="status">{{ characterCount }} 个字符 · {{ status }}</span>
-      <span>Markdown：<code># </code>标题 · <code>- </code>列表 · <code>&gt; </code>引用 · <code>**文字**</code>加粗</span>
+      <span>输入快捷语法：<code># </code>标题 · <code>- </code>列表 · <code>&gt; </code>引用 · <code>**文字**</code>加粗；AI 结果自动排版</span>
     </footer>
   </section>
 </template>

@@ -1,43 +1,27 @@
-# Team 15 提交候选入口（2026-11-29）
+# team15 最新提交入口（2026-12-01）
 
-教师正式通知确认：**2026-12-01（周二）23:59，北京时间 UTC+8 截止；每组一名成员向 Canvas 的 Mini-project Report and Source Code 上传一份 PDF**。首页须含组号、团队名称、项目标题、全员姓名/学号及可供教师访问源码和每周开发历史的 GitHub 链接。详见[正式通知逐项核对](submission-notice-2026-11-29.md)。本目录是本地候选材料，尚未向课程平台提交或取得组员批准。
+截止：**2026-12-01 23:59，北京时间UTC+8；每组一人向Canvas的Mini-project Report and Source Code上传一份PDF。** 首页已列组号15、team15、项目标题、六人姓名学号、公开GitHub和Gitee，注明开发提交主要记录在Gitee。当前材料未代为上传Canvas或取得组员批准。
 
-**当前优先缺口：正式团队名称、六人真实个人材料、原始过程和实际燃尽数据、人工评审。** [公开GitHub](https://github.com/Fenr1X/city-udg-software-engineering-project-team15)已发布代码及13分支真实历史，匿名访问通过，PDF首页已补实际链接，队名仍待确认。已有历史不保证覆盖每周，不能把候选稿当作已满足全部要求。Canvas作业URL和本组展示时段仍未提供。
+| 材料 | 文件与说明 |
+| --- | --- |
+| 最终报告 | [PDF](final-report.pdf)、[源稿](final-report.md)、[HTML](final-report.html)、[词数](word-count.json)；IEEEtran双栏，摘要150词，正文约一万词；六人贡献和原66点基线已更新 |
+| 最终带声演示PPT | **[Group_15.pptx](Group_15.pptx)**；第3页89.514秒H.264/AAC录屏、声音启用、点击播放；第5页介绍三Sprint。保留用户当前打开版本，教室电脑与人耳听音仍需实际检查 |
+| 讲稿/备用版 | [英文操作脚本](demo-script-en-2026-12-01.md)、[双语讲稿](presentation-2026-12-01.md)、[大字提词](presenter-cues-2026-12-01.html)、[演示流程](demo-runbook-2026-12-01.md)；presentation-2026-12-01.pptx/PDF为无视频备用版，不能替代最终带声PPT |
+| 本地运行与源码 | [README](../../README.md)、[启动脚本](../../scripts/start-local.ps1)；新机需Node/JDK17/Maven，读取本机Codex配置另需Python3.11+；依赖/账号/数据/密钥不随包分发 |
+| 最新产品验证 | [12/1真实日志和JSON](../05-evaluation/evidence/2026-12-01-submission/README.md)：后端67、前端21、peer3及辅助、启动器7、看板35、编辑器/API/模拟AI40、权限20、资源/标签会话9及双端并发通过；0真实模型调用，无性能复测 |
+| 故事点与过程 | [66点说明与图](../04-process/burndown/README.md)、[原始文件](../02-requirements/archive/README.md)、[三阶段回溯摘要](../04-process/meeting-minutes/retrospective-index-2026-12-01.md)；用户确认21条/66点及负责人，15/27/24是本次回溯归组。计划线没有冒充实际线，会议摘要没有冒充原件 |
+| 六人贡献 | [证据说明](../04-process/contributions.md)、报告附录A；保留模块原作者，C集成与代理辅助单列；本人反思/认可与未经确认的百分比不代填 |
+| 发布与检查 | [12/1记录](delivery-2026-12-01.md)、[草稿PR #1](https://github.com/Fenr1X/city-udg-software-engineering-project-team15/pull/1)；实际SHA/远端/CI按执行结果登记，不把历史CI当本轮结果 |
 
-## 当前材料
+GitHub：[公开代码与最新交付](https://github.com/Fenr1X/city-udg-software-engineering-project-team15)。Gitee：[原始开发历史](https://gitee.com/Fenr1X/city-udg-software-engineering-project-team15)。默认集成分支codex/team-integration-20261127，main为S1历史快照；两个远端tip可以不同，不能把“记录在Gitee”理解为新文件已双向同步。
 
-| 材料 | 当前文件 | 说明 |
-| --- | --- | --- |
-| 最终报告 | [PDF](final-report.pdf)、[Markdown 源稿](final-report.md)、[HTML](final-report.html) | IEEEtran Computer Society journal 双栏；摘要 150 词，正文 11,122 词，计数口径见 [JSON](word-count.json)；约一万词要求的最终接受情况由教师判断 |
-| 报告排版源 | [TeX 与许可说明](ieee/README.md) | 保留官方 IEEEtran 类和许可，不表示 IEEE 或教师已批准 |
-| 展示材料 | [PPTX](presentation-2026-12-01.pptx)、[PDF](presentation-2026-12-01.pdf)、[双语演讲者提词](presentation-2026-12-01.md)、[离线大字提词页](presenter-cues-2026-12-01.html) | 10 页均内嵌中英备注；前 5 页主展示共 300 秒、后 5 页在PPT中隐藏备用，PDF保留全部；提词附时间、操作和转场，截图来自 11/27 |
-| 演示流程 | [本地启动、操作与故障备用](demo-runbook-2026-12-01.md) | 两个独立会话展示文档、看板与权限；AI 为可选段落 |
-| 源码与启动 | [项目 README](../../README.md)、[启动脚本](../../scripts/start-local.ps1) | Windows 本地路径；新机器需安装 Node、JDK 17、Maven，使用 Codex 配置时另需 Python 3.11+；包中不带依赖或凭据 |
-| GitHub、PR与远程CI | [发布记录](github-publication-2026-11-29.md)、[草稿PR #1](https://github.com/Fenr1X/city-udg-software-engineering-project-team15/pull/1) | 默认集成分支，保留原始作者/日期；9851e7b的启动器、前端和集成三项远程检查通过，真人批准待完成 |
-| 最新验证 | [11/29 功能证据](../05-evaluation/evidence/2026-11-29-submission/README.md)、[材料检查结果](validation/submission-2026-11-29.json) | 自动化本地检查；与真人验收、远程 CI 分开 |
-| 真实 API 批次 | [原始记录](../05-evaluation/evidence/2026-11-29-codex-api/README.md) | 较早 4 次成功项目请求完成 5 项检查；随后流式限时修复用桩回归，没有对最终源码重复付费验证 |
-| 差距和评审 | [当前差距](submission-readiness-2026-11-29.md)、[评审正文](submission-review-request-2026-11-29.md) | 可直接分派的人工收尾，不代填批准 |
+## 人工收尾
 
-打包入口为 `python scripts/package-submission.py`。默认在桌面建立独立的 `DevCollab-Team15-提交候选-2026-11-29` 文件夹：含源码/文档 ZIP、逐文件 SHA-256 清单、ZIP 校验文件及可直接打开的报告、PPT、流程说明。ZIP/PPT是本地审阅与传输材料；本次邮件明确的Canvas上传项是一份PDF。ZIP不含`.git`，不能代替要求的远程开发历史。文件内容变化后应重新打包和校验。解压后的 `DevCollab-Team15/` 是项目根目录，完整材料之间的相对链接在此目录内使用。
+1. 六人核对贡献、补真实个人反思；owner读diff并在现有PR记录实际评审，不代签。
+2. 原始会议、每日剩余点数/范围变化/正式故事验收没有原件；保留本次缺失说明，不能称实际燃尽齐全。
+3. 在接收电脑打开Group_15.pptx，实际播放第三页并听声音；按所选功能做五分钟彩排。
+4. 截止前一名成员上传final-report.pdf至Canvas并保存回执；未向邮箱或课程平台发送。
 
-## 提交前仍需实际完成
+桌面11/29候选是旧快照。最新12/1候选在本轮打包后生成，以其中manifest与SHA为准。ZIP不含.git，历史从远程仓库查阅；不含本机密钥、数据库、依赖或工具。
 
-1. 六名成员提供并核对本人简介、真实反思、贡献及理由；C/F 现有个人草稿不等于本人批准。`Capybaza` 的实名对应仍待确认。
-2. 补交已有的三 Sprint 会议、验收、估点/剩余量与个人原件；目前用户确认暂无，不能补造每日燃尽或会议签到。已保存的事件检查点不等于实际燃尽曲线。
-3. Owner 通读本次 diff，在已创建的草稿PR #1中完成真实成员评审；查看选定提交的实际远程检查。首批发布为 `9851e7b`，后续文档更新继续在同一分支；已通过的检查不代替真人批准。
-4. 按用户选定的展示功能做五分钟计时和彩排；实体中文输入法/协同验收属于产品验证。双人投影不是本次邮件规定的上传项，用户不选的功能不加入现场展示。如其他课程通知要求视频，再录制实际成品；目前没有视频文件或本轮真人验收结果。
-5. 补齐正式队名；公开GitHub和匿名源码/历史访问已完成，重新导出的PDF首页链接需最终人工打开核对。选定提交后再次核对远端及对应检查；现有历史的周覆盖缺口如实保留。
-6. 登录Canvas核实作业URL及额外文件限制，在截止前由一人上传最终PDF并保存回执。尚无真实模型质量/节时评估，报告对此保留限制。
-
-## 六人身份
-
-| 角色 | 姓名 | 学号 |
-| --- | --- | --- |
-| A | 吴凌云 | 72610720 |
-| B | 韩文健 | 72611010 |
-| C | 肖人元 | 72610884 |
-| D | 孙瑞延 | 72610534 |
-| E | 朱门第 | 72610208 |
-| F | 温尔轩 | 72610048 |
-
-本包保留历史报告与证据的原日期和结果；判断当前状态以本入口和 11/29 清单为准。私有 `.local-run`、`.local-tools`、`.git`、环境文件、账号、数据库、依赖与构建目录均不属于共享包。AI 凭据只在本机启动时注入后端，接收者需要自己的配置。
+成员：吴凌云72610720（A）、韩文健72611010（B）、肖人元72610884（C）、孙瑞延72610534（D）、朱门第72610208（E，Capybaza仓库自我署名）、温尔轩72610048（F）。

@@ -1,0 +1,80 @@
+{
+  "date": "2026-11-30",
+  "scope": "Slide 4 NFR rewrite and bilingual speaker cues; no product tests rerun",
+  "checks": [
+    {
+      "check": "PPTX package parts retained",
+      "passed": true
+    },
+    {
+      "check": "Only slide 4, its relationships, and notes 3–4 changed",
+      "passed": true
+    },
+    {
+      "check": "Five main slides and five hidden backups",
+      "passed": true
+    },
+    {
+      "check": "Total main presentation remains 300 seconds",
+      "passed": true
+    },
+    {
+      "check": "Both NFR targets and architecture choices appear",
+      "passed": true
+    },
+    {
+      "check": "Previous submission status removed from slide 4",
+      "passed": true
+    },
+    {
+      "check": "Chinese and English speaker notes match cue source",
+      "passed": true
+    },
+    {
+      "check": "Slide 3 transition matches cue source",
+      "passed": true
+    },
+    {
+      "check": "presentation-2026-12-01.md has synchronized bilingual NFR cues",
+      "passed": true
+    },
+    {
+      "check": "presenter-cues-2026-12-01.html has synchronized bilingual NFR cues",
+      "passed": true
+    },
+    {
+      "check": "Chinese cues preserved without encoding damage",
+      "passed": true
+    },
+    {
+      "check": "PDF includes all ten pages",
+      "passed": true
+    },
+    {
+      "check": "Other PDF slides retain the same text",
+      "passed": true
+    },
+    {
+      "check": "PDF page 4 contains new NFR text without old status",
+      "passed": true
+    },
+    {
+      "check": "Every slide 4 text paragraph survives PDF export",
+      "passed": true
+    }
+  ],
+  "changedPptxParts": [
+    "ppt/notesSlides/notesSlide3.xml",
+    "ppt/notesSlides/notesSlide4.xml",
+    "ppt/slides/_rels/slide4.xml.rels",
+    "ppt/slides/slide4.xml"
+  ],
+  "slide4EnglishWords": 111,
+  "visualReview": "PASS: PDF page 4 rendered and inspected; both cards, requirement text, rationale and footer are visible without clipping.",
+  "sha256": {
+    "presentation-2026-12-01.pptx": "1fcce5715bf2ac1ceabf7b27c985961048f87170e3ed9c8a4592a7b937419918",
+    "presentation-2026-12-01.pdf": "1193474b70dc75e78981956bf26d349ccb6530c77a5b448935222aad988505ec",
+    "presentation-cues-2026-12-01.json": "83508744fab7cedd859546413051a7ad6066acff10bb64f183137f7ef60c3f84"
+  },
+  "preview": "docs/06-deliverables/validation/presentation-nfr-2026-11-30/slide-04.png"
+}

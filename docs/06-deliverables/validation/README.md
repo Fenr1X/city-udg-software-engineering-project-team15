@@ -1,6 +1,10 @@
-> 最新导出复核见[11/29结果](submission-2026-11-29.json)与[提交入口](../SUBMISSION-README.md)。下文保留11/21历史结论；10058词/16页不可用于当前稿。当前词数见[新JSON](../word-count.json)。
+> 最新材料核查见[12/1结果](submission-2026-12-01.json)和[提交入口](../SUBMISSION-README.md)：报告21页、正文11,959词、摘要150词，见[词数JSON](../word-count.json)。原21条故事/66点及负责人、双仓链接、六人贡献、视频结构、源码/证据哈希及本地链接检查均通过。远端推送与CI另见[发布记录](../delivery-2026-12-01.md)。历史测试原件及manifest保留其原日期与结论。
 
-11/29当前稿：报告17页、正文11,122词、摘要150词；首页已补实际GitHub链接，正式队名待确认。[公开访问/分支证据](github-publication-2026-11-29.json)与[9851e7b远程CI](github-actions-2026-11-29.json)单独记录。PPTX/PDF为10页，10页均含中英文备注，主流程300秒。文件链接、JSON、PowerShell语法、PDF文字和幻灯片边界由脚本检查。代理已目视两份总览，无明显裁切；真人逐页通读与计时彩排待完成。[材料校验脚本](../../../scripts/validate-deliverables.py)和[打包脚本](../../../scripts/package-submission.py)在有Git及本地编译/语法检查产物的维护者工作区执行；解压包可按根README运行产品及功能回归，演示和回归脚本的版本号会改读包内清单。
+> **12/1验证：** 见[最新交付记录](../delivery-2026-12-01.md)；产品全回归在[证据目录](../../05-evaluation/evidence/2026-12-01-submission/README.md)，材料复核结果为[submission-2026-12-01.json](submission-2026-12-01.json)。旧验证只对应其原日期与版本。
+
+11/30新增材料包括[三周期整理总览](../../04-process/burndown/recovery-2026-11-30.md)、24项里程碑、21个剩余点数为空的检查点、52条本地提交和两张已嵌报告的过程图。三份既有测试按原字节[归档](../../05-evaluation/evidence/2026-11-30-resources-session/README.md)，分别9/32/35项PASS；归档时源码快照不能补作历史执行时manifest。正式队名已按用户确认补为`team15`，核查包括报告源稿及HTML、TeX和PDF首页的一致性。报告首页和附录图已由代理目视；真人完整通读仍待完成。真实燃尽、个人材料/确认和正式审阅/上传的缺口均保留。
+
+**11/29历史导出：** [当时结果](submission-2026-11-29.json)记录报告17页、正文11,122词、摘要150词；首页已补实际GitHub链接，正式队名待确认。[公开访问/分支证据](github-publication-2026-11-29.json)与[9851e7b远程CI](github-actions-2026-11-29.json)单独记录。PPTX/PDF为10页，10页均含中英文备注，主流程300秒。文件链接、JSON、PowerShell语法、PDF文字和幻灯片边界由当时脚本检查。代理已目视当时总览，无明显裁切；真人逐页通读与计时彩排待完成。旧[材料校验脚本](../../../scripts/validate-deliverables.py)和[打包脚本](../../../scripts/package-submission.py)会刷新历史日期输出，本次没有运行；桌面11/29候选包仍为旧快照，打包前还须排除PPT锁文件。
 
 # 本地交付复核（2026-11-21）
 

@@ -1,0 +1,53 @@
+commit,author_date,committer_date,author,subject
+74bbb173dd59e6db701b6923e3c9bb7ede23e2c2,2026-09-10T20:24:56+08:00,2026-09-10T20:24:56+08:00,肖人元,chore: initialize DevCollab repository — docs framework + code skeleton
+10f2c77fd97eb1ff4d14c0771abd6f161b1b5bbc,2026-09-27T22:23:01+08:00,2026-09-27T22:23:01+08:00,Capybaza,feat(board): add Yjs data layer and spike
+d29d4e562ba02f628d51fb019dc609359dede00a,2026-09-27T22:23:07+08:00,2026-09-27T22:23:07+08:00,Capybaza,docs(design): add board CRDT data model
+3f32877e09ed8c7880078573aeb6b8117f6ebea9,2026-09-27T22:23:14+08:00,2026-09-27T22:23:14+08:00,Capybaza,docs(process): add Sprint 1 evidence
+ead6aa4e841fc09df3ef241ed1f5efac2acda02e,2026-09-27T22:23:20+08:00,2026-09-27T22:23:20+08:00,Capybaza,chore(identity): rename E to zhumendi
+018a5f7fc2bce53264dfe5aee81ce6bc03ab1d3b,2026-09-28T19:34:26+08:00,2026-09-28T19:34:26+08:00,肖人元,提交sprint1，前端
+93e98d593d1471bf17653fc5ddd093125f5dbeca,2026-09-28T23:06:41+08:00,2026-09-28T23:06:41+08:00,Capybaza,docs(requirements): add Sprint 1 E user stories
+cbc4f81979b9604019bb37af70369b114c3d2d70,2026-09-29T11:04:09+08:00,2026-09-29T11:04:09+08:00,wly,前端骨架
+00cb80d412095e32cc796fd39086745ec3268df7,2026-09-30T00:03:04+08:00,2026-09-30T00:03:04+08:00,温尔轩,feat(kanban): add Sprint 1 three-column demo UI
+2be8f18b41dccade1e090507c19a580e1df1cbb0,2026-09-30T00:03:22+08:00,2026-09-30T00:03:22+08:00,温尔轩,docs(test): record Sprint 1 testing plan and Kanban checks
+163f321fd8c4001f7ff347efaed9f86c59b64bd1,2026-10-28T01:38:00+08:00,2026-10-28T01:38:00+08:00,Capybaza,docs(identity): mark zhumendi as Developer
+c649b0e9e5607c5af5a47a5f8ea46a8b111e075d,2026-10-28T01:44:02+08:00,2026-10-28T01:44:02+08:00,Capybaza,revert team process docs and keep personal developer content
+70b84d5da0a483b20a96ff0df9d8c14e56588962,2026-10-29T19:08:35+08:00,2026-10-30T19:32:22+08:00,韩文健,feat(security): 实现组员B认证与安全模块(对齐需求精简版)
+1979050b52c1627ad79da4ec1e6a832c8ada1833,2026-11-02T00:31:58+08:00,2026-11-02T00:31:58+08:00,温尔轩,feat(kanban): add shared card movement and browser checks
+1eae8edfe66a09635bb5a7a3d7397430d56300ce,2026-11-02T00:33:03+08:00,2026-11-02T00:33:03+08:00,温尔轩,docs(test): record board review and final verification
+18e731f9161819f74e2373464c4a5208f26df985,2026-11-02T18:24:41+08:00,2026-11-02T18:24:41+08:00,孙瑞延,feat(doc): 文档 CRUD 与成员管理(US-201/203)
+6daf57fefc0bfb7b620b89568fdcd22105f6b5ad,2026-11-02T18:24:49+08:00,2026-11-02T18:24:49+08:00,孙瑞延,feat(agent): AI 网关 SSE 与 Prompt 模板(US-401)
+9e24835a536ae5b37a29984641a872a7d8571140,2026-11-09T22:58:43+08:00,2026-11-09T22:58:43+08:00,wly,memberA:sprint2+sprint3：kanban+前端+异常处理
+e273373e2247a6c21c27b8b306a00e60f06d030c,2026-11-09T23:04:14+08:00,2026-11-09T23:04:14+08:00,肖人元,docs: preserve local team records before integration
+284d34af57f0786352935acfd9a0b3c26a8431cc,2026-11-09T23:04:14+08:00,2026-11-09T23:04:14+08:00,肖人元,Merge remote-tracking branch 'origin/feat/member-d' into codex/integrate-team-20261109
+f6d39564c099853f623001b4268dec4949bf3b25,2026-11-09T23:04:19+08:00,2026-11-09T23:04:19+08:00,肖人元,Merge remote-tracking branch 'origin/feat/meberA_sprint3' into codex/integrate-team-20261109
+095e4de39ea38b22c7488fba118d42f44d2f9ce6,2026-11-09T23:06:00+08:00,2026-11-09T23:06:00+08:00,肖人元,Merge remote-tracking branch 'origin/feat/member-f-sprint1-kanban-testing-plan' into codex/integrate-team-20261109
+9f2aa68d5e3e77f1e16105fe51b668c5998c4f58,2026-11-09T23:06:17+08:00,2026-11-09T23:06:17+08:00,肖人元,Merge remote-tracking branch 'origin/feat/US-110-board-crdt-data-model' into codex/integrate-team-20261109
+ee42fa513ce34654862265dae27fac90bf00f2b0,2026-11-09T23:31:54+08:00,2026-11-09T23:31:54+08:00,肖人元,fix: integrate team modules and enable local full-stack startup
+3c572d2938660e592b405f78b9a18c7d60fd5674,2026-11-09T23:42:53+08:00,2026-11-09T23:42:53+08:00,肖人元,feat: add collaborative kanban card management
+89ffafa7789a053b5bc5dc9610f284dcb73e7a6d,2026-11-17T15:03:55+08:00,2026-11-17T15:03:55+08:00,韩文健,feat(security): 补齐第9-10周交付物(部署文档/越权测试脚本/演示种子数据)
+15807a4aa5d464266faa597d18058d632773a665,2026-11-17T15:16:18+08:00,2026-11-17T15:16:18+08:00,韩文健,fix(security): 修复权限切面放行、错误码统一 200、黑名单不清理等问题
+b44112cf07439d3149e0931d907315c0fcaa8eae,2026-11-21T21:28:17+08:00,2026-11-21T21:28:17+08:00,肖人元,merge: integrate member B security and deployment updates
+586293cda03c6c2fd2d371a903c8df3e0e6cd013,2026-11-21T22:37:45+08:00,2026-11-21T22:37:45+08:00,肖人元,feat(integration): complete collaboration controls and review deliverables
+ae8e2f29fde356218b373908357a7e13cc3768d4,2026-11-22T20:04:37+08:00,2026-11-22T20:04:37+08:00,韩文健,docs(security): 完成第11周交付(最终报告章节/接口核对/缺陷闭环/答辩讲稿)
+9c9a752a7da3c45cadcf7d8c5c2cd03d4ae441de,2026-11-22T21:18:20+08:00,2026-11-22T21:18:20+08:00,肖人元,feat(editor): complete member C collaboration and AI confirmation flows
+70bee7971ff9560588bc5f5b0e099648aa1658a8,2026-11-22T21:19:20+08:00,2026-11-22T21:19:20+08:00,肖人元,docs(review): record pushed branch and PR authentication blocker
+72dc74bdc07678438eb47db6dba8bfae76856e96,2026-11-23T09:32:53+08:00,2026-11-23T09:32:53+08:00,韩文健,feat(backend): 补齐文档/成员/用户接口并修复构建与契约问题
+42eed22fd2a0ce2f123fe0fe3a042ba5b50de42f,2026-11-23T18:22:01+08:00,2026-11-23T18:22:01+08:00,Capybaza,feat(collab): add AI virtual peer write path
+d7d8ebf43868215905c4a8453addcab6c2270705,2026-11-24T20:20:04+08:00,2026-11-24T20:20:04+08:00,孙瑞延,merge: 并入 feat/member-b 最新后端(文档/成员接口补齐)
+8e05679c123e0d8f5226e489b50c5b153d9e169b,2026-11-24T20:20:13+08:00,2026-11-24T20:20:13+08:00,孙瑞延,feat(todo): 文档待办提取与看板任务接口(US-402)
+88409fc764be5d008ec9306099ed1eb0fb983319,2026-11-24T20:20:20+08:00,2026-11-24T20:20:20+08:00,孙瑞延,feat(permission): 权限变更事件与协同内部鉴权(US-403)
+759c02bc0ab7ff3a662fab3d3d6fc46bf84e9714,2026-11-24T20:20:25+08:00,2026-11-24T20:20:25+08:00,孙瑞延,test(backend): Swagger 接口文档与 43 个单元/越权用例(Sprint 4)
+26a875fffc59bd6a5230aad60ae01fb0c6a8bb4b,2026-11-25T00:54:42+08:00,2026-11-25T00:54:42+08:00,温尔轩,test: run two-session collaboration regression in CI
+dbeb232f8344a38d979dda2fc3c5dcecdac71708,2026-11-25T02:10:14+08:00,2026-11-25T02:10:14+08:00,温尔轩,docs: publish Team15 report and member F acceptance evidence
+a52e4ca63145d52f229b9ee51416b4649e9505db,2026-11-26T17:43:38+08:00,2026-11-26T17:43:38+08:00,温尔轩,test: record five-session parallel browser pressure run
+369b72bff788048d5f57b201ee1a89e0f8f31550,2026-11-27T16:47:20+08:00,2026-11-27T16:47:20+08:00,肖人元,docs(process): preserve work records and burndown evidence through November 23
+d04c5a43ad61c755fb71f61ceb9c2043506d41ae,2026-11-27T16:51:13+08:00,2026-11-27T16:51:13+08:00,肖人元,merge(integration): integrate member B/D APIs and preserve frontend contracts
+4e60666227b67d3a45c0362cdf2ba0cbaeb10c1a,2026-11-27T16:52:54+08:00,2026-11-27T16:52:54+08:00,肖人元,merge(integration): integrate AI virtual peer with acknowledged writes and bounded requests
+7a4850991bbe058e43ffddd74fe61e54a36d14dc,2026-11-27T16:53:16+08:00,2026-11-27T16:53:16+08:00,肖人元,merge(integration): include member F regression evidence and isolate collaboration ports
+c57057bd004ad90af449808ae02329b5532b16d1,2026-11-27T16:58:05+08:00,2026-11-27T16:58:05+08:00,肖人元,fix(integration): verify merged APIs and acknowledge AI writes
+7d291a85a5866cfeb7fb72697a55cda0d32247d1,2026-11-27T17:00:52+08:00,2026-11-27T17:00:52+08:00,肖人元,test(integration): isolate Kanban peer port and run peer state checks
+b7a6a6121043c03d08962a5f8011604040bdd9e9,2026-11-27T17:21:31+08:00,2026-11-27T17:21:31+08:00,肖人元,docs(team): consolidate November 27 integration evidence and remaining responsibilities
+693f2b40ebd2f69ff633ae55d75a746fda4a3c9c,2026-11-27T17:22:06+08:00,2026-11-27T17:22:06+08:00,肖人元,docs(team): record verified remote delivery and review blocker
+9851e7b94869131aae0747e707847bdbd102203c,2026-11-29T18:04:04+08:00,2026-11-29T18:04:04+08:00,肖人元,"chore(submission): publish integrated source, report and presentation for review"
+73910f7f1083edfdefd43f46ee2f31c8abda2579,2026-11-29T18:15:58+08:00,2026-11-29T18:15:58+08:00,肖人元,docs(submission): link public GitHub repository and publication evidence
+28ebe4b67fe70750f1dc40a9286bc094399b81e4,2026-11-29T19:28:40+08:00,2026-11-29T19:28:40+08:00,肖人元,优化展示PPT，添加中英双语演讲者提词

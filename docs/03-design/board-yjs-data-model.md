@@ -220,7 +220,7 @@ const provider = new HocuspocusProvider({
   url: 'ws://127.0.0.1:1234',
   name: boardDocId,
   document: ydoc,
-  token: localStorage.getItem('AUTH_TOKEN')
+  token: sessionStorage.getItem('AUTH_TOKEN')
 })
 ```
 

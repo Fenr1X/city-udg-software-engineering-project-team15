@@ -18,7 +18,7 @@ public class AgentRequest {
   @NotBlank(message = "action 不能为空")
   private String action;
 
-  @NotBlank(message = "text 不能为空")
+  /** 自由指令可从空文档生成；其余 action 的非空要求由 AgentService 校验。 */
   @Size(max = 20000, message = "文本最多 20000 字符")
   private String text;
 

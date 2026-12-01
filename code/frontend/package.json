@@ -10,7 +10,8 @@
     "test": "tsx --test src/collab/*.test.ts src/ai/*.test.ts",
     "typecheck": "vue-tsc --noEmit",
     "test:e2e": "node tests/kanban.e2e.mjs",
-    "test:editor": "node tests/editor-ai.e2e.mjs"
+    "test:editor": "node tests/editor-ai.e2e.mjs",
+    "test:resources": "node tests/resources-session.e2e.mjs"
   },
   "dependencies": {
     "@hocuspocus/provider": "^2.15.3",
@@ -22,6 +23,7 @@
     "@tiptap/vue-3": "^3.0.0",
     "@tiptap/y-tiptap": "3.2.0",
     "axios": "^1.6.8",
+    "markdown-it": "15.0.3",
     "pinia": "^2.1.7",
     "sortablejs": "^1.15.7",
     "vue": "^3.4.31",
@@ -29,6 +31,7 @@
     "yjs": "^13.6.33"
   },
   "devDependencies": {
+    "@types/markdown-it": "^14.2.0",
     "@types/node": "^26.6.6",
     "@types/sortablejs": "^1.15.9",
     "@vitejs/plugin-vue": "^5.1.0",

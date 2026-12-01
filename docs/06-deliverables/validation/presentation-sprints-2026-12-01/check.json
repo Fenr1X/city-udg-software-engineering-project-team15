@@ -1,0 +1,81 @@
+{
+  "date": "2026-12-01",
+  "scope": "Slide 5: sprint overview and bilingual notes; preserve other slides and embedded video",
+  "sources": [
+    "docs/04-process/sprint-plans/sprint1.md",
+    "docs/04-process/sprint-plans/sprint2.md",
+    "docs/04-process/sprint-plans/sprint3.md",
+    "docs/04-process/team-work-log.md"
+  ],
+  "decks": [
+    {
+      "file": "docs\\06-deliverables\\presentation-2026-12-01-with-video.pptx",
+      "slide_count": 10,
+      "hidden_slides": [
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "other_slide_content_geometry_images_and_notes_preserved": [
+        1,
+        2,
+        3,
+        4,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "bilingual_notes_match_source": true,
+      "changed_zip_parts": [
+        "ppt/slides/slide5.xml",
+        "ppt/slides/_rels/slide5.xml.rels",
+        "ppt/notesSlides/notesSlide5.xml"
+      ],
+      "all_other_zip_parts_identical": true,
+      "video_bytes_preserved": true,
+      "video_sha256": {
+        "ppt/media/media1.mp4": "9545807335d2c057a360cf17e879205faf253bc02ad3eac37e5010fc040b4689"
+      }
+    },
+    {
+      "file": "docs\\06-deliverables\\presentation-2026-12-01.pptx",
+      "slide_count": 10,
+      "hidden_slides": [
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "other_slide_content_geometry_images_and_notes_preserved": [
+        1,
+        2,
+        3,
+        4,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "bilingual_notes_match_source": true,
+      "edit_method": "Targeted native PowerPoint shape and notes update in the user-opened presentation; current unsaved edits were backed up before updating."
+    }
+  ],
+  "both_slide5_renders_pixel_identical": true,
+  "render": {
+    "file": "slide5.png",
+    "size": [
+      1600,
+      900
+    ],
+    "visual_review": "Three cards and footer are readable; no clipped or overlapping text observed."
+  },
+  "pdf_updated": true,
+  "product_tests": "Not run: presentation-only change.",
+  "human_acceptance": "Not claimed; user review pending."
+}

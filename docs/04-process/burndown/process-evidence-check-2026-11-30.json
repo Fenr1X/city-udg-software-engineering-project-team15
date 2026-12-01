@@ -1,0 +1,134 @@
+{
+  "asOf": "2026-11-30",
+  "generatedAt": "2026-11-30T14:55:31.093653+00:00",
+  "reconstruction": true,
+  "baseCommit": "28ebe4b67fe70750f1dc40a9286bc094399b81e4",
+  "historyScope": "All currently available local Git refs; no network fetch",
+  "commits": 52,
+  "milestones": 24,
+  "checkpoints": 21,
+  "actualRemainingPointsRecorded": 0,
+  "archivedExistingChecks": {
+    "resources-session.json": 9,
+    "editor-ai.json": 32,
+    "kanban.json": 35
+  },
+  "newProductTestRuns": 0,
+  "newRealModelCalls": 0,
+  "limitations": [
+    "No actual burndown reconstructed",
+    "No effort or attendance inferred",
+    "No new remote access or CI verification",
+    "November 30 source snapshot is archival-time provenance, not a historical execution manifest"
+  ],
+  "files": [
+    {
+      "path": "docs/03-design/board-yjs-data-model.md",
+      "sha256": "7fc812ae3747afcb371932da41c2b851ebc564dab3f9380dc85a6390dfdd0600"
+    },
+    {
+      "path": "docs/04-process/burndown/actual-observations-template.csv",
+      "sha256": "8500f7a66b528231fa91ef9e15b35489ecfcab29abb9c28d2a169cbd332c5461"
+    },
+    {
+      "path": "docs/04-process/burndown/burndown-data-status.pdf",
+      "sha256": "f60cc9d2eb1ad3d0d3ea917969089a080a55c06fe47ba42736d72e05be7ccbae"
+    },
+    {
+      "path": "docs/04-process/burndown/burndown-data-status.png",
+      "sha256": "8157d87fac93a1beceb95d51551c3d3e4f1f0ba1c02c1c21bab01343f31a305f"
+    },
+    {
+      "path": "docs/04-process/burndown/burndown-data-status.svg",
+      "sha256": "a771037528fff74e13c5550bd389eda18dfd39c3bf21deeb73a02bec5aa4bf2a"
+    },
+    {
+      "path": "docs/04-process/burndown/checkpoints.csv",
+      "sha256": "17ae102f2b96b4896ec620ae796958287cb5779d6cb67fb645bcd6e8508ddcad"
+    },
+    {
+      "path": "docs/04-process/burndown/delivery-timeline.pdf",
+      "sha256": "796e9d3a4a0a8fc95f3eba25944511c8379071fc09ee0aa37925395e2385ec35"
+    },
+    {
+      "path": "docs/04-process/burndown/delivery-timeline.png",
+      "sha256": "7c28a6afff08d11f0fa6820298c671ed4c86fd053dcaa57e42feb800572083ce"
+    },
+    {
+      "path": "docs/04-process/burndown/delivery-timeline.svg",
+      "sha256": "3cb36901e4890f721ed4d20e8af0b3b872b344c78c7a34f595b87a51dbc2179b"
+    },
+    {
+      "path": "docs/04-process/burndown/git-history.csv",
+      "sha256": "a80cb66040336111a222a66011c920d3d6c32b39de2625e42c6578a64e14f42f"
+    },
+    {
+      "path": "docs/04-process/burndown/ideal-plan.csv",
+      "sha256": "d2f149c5c461d8cd767a6cb843376dca57c9af2dd4334f9a2cddd825026da978"
+    },
+    {
+      "path": "docs/04-process/burndown/ideal-plan.png",
+      "sha256": "2bf6155fa27eb5c5a76909931ab9110080f525412519a72f4b590f7c2b634c39"
+    },
+    {
+      "path": "docs/04-process/burndown/ideal-plan.svg",
+      "sha256": "0769cafd8550093771c065954a7acfa71082ea9c84b32c41ce131ca085cfa3a4"
+    },
+    {
+      "path": "docs/04-process/burndown/milestones.csv",
+      "sha256": "316fd5f96e6b4f2472c85bd6f7a5b787bfa63f26e9ba6b70350bcac3d20d6a45"
+    },
+    {
+      "path": "docs/04-process/sprint-plans/sprint1.md",
+      "sha256": "e1ac5820b2ca819363fb6f32d6d02087b86d602e9603134ede920bb474a3d267"
+    },
+    {
+      "path": "docs/04-process/sprint-plans/sprint2.md",
+      "sha256": "03d50ef2130e3cbb8747483f4b85328f02d21bec67815b1d496d7b35ae7df10d"
+    },
+    {
+      "path": "docs/04-process/team-work-log.md",
+      "sha256": "0895a69e07a232bebbc6cd71c956ecc2b0fe1de0ab105176934ce45bf9dae661"
+    },
+    {
+      "path": "docs/04-process/weekly-records/README.md",
+      "sha256": "670af2a2b9c0a2658fa67717758b4ca156261bfe8148b23df6c87a9a4d6c3212"
+    },
+    {
+      "path": "docs/05-evaluation/evidence/2026-11-21/after-fix/README.md",
+      "sha256": "bf256a2e1ce392f2185fc6caa33cb71f9c1b602f59fb2054ce2fd467528232cb"
+    },
+    {
+      "path": "docs/05-evaluation/evidence/2026-11-22/README.md",
+      "sha256": "3899b3f76eb5591e8c868a1b019dc3281ab91bcbe294b78d233a35956144764f"
+    },
+    {
+      "path": "docs/05-evaluation/evidence/2026-11-27-team-integration/README.md",
+      "sha256": "599e4f0be868ccd9aad0df1eee33653dd23f22eb4433ceeea932a5728119abec"
+    },
+    {
+      "path": "docs/05-evaluation/evidence/2026-11-29-codex-api/README.md",
+      "sha256": "29de46541749ceab250050c7f5374b528736f3e64809111c7cbb11fd403ae71e"
+    },
+    {
+      "path": "docs/05-evaluation/evidence/2026-11-29-submission/README.md",
+      "sha256": "019e432af942063e355972b589cd69aca3e708b3f24b6aa0fc4b8c5766e11f45"
+    },
+    {
+      "path": "docs/05-evaluation/evidence/2026-11-30-resources-session/README.md",
+      "sha256": "c44afbb8fed1d0586db30bd46bd795959e4f6c0081be0cf82008a276af2c70f6"
+    },
+    {
+      "path": "docs/06-deliverables/github-publication-2026-11-29.md",
+      "sha256": "99c1e4a3f7bcbddfc56f05805b96d0e688fa6b1bdf7b9f88fac25ee2c2e98e1c"
+    },
+    {
+      "path": "docs/06-deliverables/presentation-2026-12-01.md",
+      "sha256": "49f775f4c7762803f86bab87f60f5ae83f3b47f207b2b93d8c9a514add29297f"
+    },
+    {
+      "path": "docs/06-deliverables/validation/github-actions-2026-11-29.json",
+      "sha256": "b201a0628a85012d779e0aae85a9fc8665d9d8aec3ccf33d57d8b6270d89d451"
+    }
+  ]
+}

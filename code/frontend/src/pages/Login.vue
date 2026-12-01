@@ -22,10 +22,15 @@ const errorMessage = ref('')
 const canLogin = computed(
   () => !submitting.value && userId.value.trim().length > 0 && password.value.length > 0,
 )
-const canRegister = computed(
-  () => !submitting.value && userId.value.trim().length >= 3 && userId.value.trim().length <= 32
-    && password.value.length >= 6 && password.value.length <= 64,
-)
+
+function validateRegistration(): string {
+  const username = userId.value.trim()
+  if (!username) return '请输入账号，再点击“注册新账号”'
+  if (username.length < 3 || username.length > 32) return '注册账号需要 3–32 位'
+  if (!password.value.trim()) return '请输入密码，注册密码需要 6–64 位'
+  if (password.value.length < 6 || password.value.length > 64) return '注册密码需要 6–64 位'
+  return ''
+}
 
 async function onLogin() {
   if (!canLogin.value) return
@@ -43,7 +48,9 @@ async function onLogin() {
 }
 
 async function onRegister() {
-  if (!canRegister.value) return
+  if (submitting.value) return
+  errorMessage.value = validateRegistration()
+  if (errorMessage.value) return
   submitting.value = true
   errorMessage.value = ''
   try {
@@ -89,17 +96,17 @@ async function onRegister() {
           />
         </label>
 
-        <p v-if="errorMessage" class="error-box">{{ errorMessage }}</p>
+        <p v-if="errorMessage" class="error-box" role="alert">{{ errorMessage }}</p>
 
         <div class="actions">
           <button type="submit" class="btn" :disabled="!canLogin">
             {{ submitting ? '处理中…' : '登录' }}
           </button>
-          <button type="button" class="btn-ghost" :disabled="!canRegister" @click="onRegister">
+          <button type="button" class="btn-ghost" :disabled="submitting" @click="onRegister">
             注册新账号
           </button>
         </div>
-        <p class="muted hint">注册要求：账号 3–32 位，密码 6–64 位。</p>
+        <p class="muted hint">新用户请先填写账号和密码，再点击“注册新账号”。账号 3–32 位，密码 6–64 位。</p>
       </form>
     </section>
   </main>

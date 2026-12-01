@@ -3,6 +3,7 @@ import { spawn } from 'node:child_process'
 import { once } from 'node:events'
 import { fileURLToPath } from 'node:url'
 import { chromium } from 'playwright'
+import { authenticateContext } from './browser-session.mjs'
 import { account, backend, harness, ok, report, until, version } from './collab-harness.mjs'
 
 const origin = 'http://127.0.0.1:5178'
@@ -159,11 +160,8 @@ try {
   browser = await chromium.launch({ channel: process.env.BROWSER_CHANNEL || (process.platform === 'win32' ? 'msedge' : 'chromium'), headless: true })
   result.browser = browser.version()
   for (const user of users) {
-    const context = await browser.newContext({ viewport: { width: 1440, height: 1000 }, storageState: {
-      cookies: [], origins: [{ origin, localStorage: [
-        { name: 'AUTH_TOKEN', value: user.token }, { name: 'AUTH_USER_ID', value: user.username },
-      ] }],
-    } })
+    const context = await browser.newContext({ viewport: { width: 1440, height: 1000 } })
+    await authenticateContext(context, origin, user.token, user.username)
     const page = await context.newPage()
     page.on('pageerror', error => result.errors.push(error.message))
     pages.push(page)

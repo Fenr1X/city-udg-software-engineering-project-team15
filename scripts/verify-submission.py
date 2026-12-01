@@ -25,7 +25,7 @@ def main():
     jar = ROOT / "code/backend/target/collab-doc-backend-0.1.0-SNAPSHOT.jar"
     if not jar.is_file():
         raise SystemExit("Package code/backend first (mvn package).")
-    for port in (18080, 18082, 18765, 1236, 1237, 1238, 5174, 5175, 5177):
+    for port in (18080, 18081, 18082, 18765, 1236, 1237, 1238, 1239, 11236, 11237, 11238, 11239, 5174, 5175, 5177, 5178):
         with socket.socket() as check:
             if check.connect_ex(("127.0.0.1", port)) == 0:
                 raise SystemExit(f"Test port {port} is occupied; close its service first.")
@@ -64,6 +64,7 @@ def main():
             ("security", "security.e2e.mjs", []),
             ("editor-ai", "editor-ai.e2e.mjs", []),
             ("concurrency", "member-f-browser.e2e.mjs", ["--concurrency-only"]),
+            ("resources-session", "resources-session.e2e.mjs", ["--isolated"]),
         ]:
             before = datetime.now(timezone.utc).isoformat()
             with (run / (name + ".log")).open("w", encoding="utf-8") as log:
@@ -74,7 +75,7 @@ def main():
             print(f"{name}: {'PASS' if result.returncode == 0 else 'FAIL'}", flush=True)
             if result.returncode:
                 raise RuntimeError(f"{name} failed; see {run / (name + '.log')}")
-        for name in ("kanban.json", "security.json", "editor-ai.json", "member-f-browser-concurrency.json"):
+        for name in ("kanban.json", "security.json", "editor-ai.json", "member-f-browser-concurrency.json", "resources-session.json"):
             source = ROOT / "code/frontend/test-results" / name
             if source.is_file():
                 shutil.copy2(source, run / name)

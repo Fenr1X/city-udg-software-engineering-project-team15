@@ -1,7 +1,7 @@
 {
   "source": "final-report.md",
-  "sha256": "77089f39442e7001fdb085b422776a4e3036ec0e0f53bdaabce0d253ea68a890",
-  "bodyWords": 11122,
+  "sha256": "39fa5c9c32b566fca1ca901fda93df37697f1e70aa7b3a592b85b5ca3f4a96dd",
+  "bodyWords": 11959,
   "abstractWords": 150,
   "method": "ASCII alphanumeric words with internal apostrophes/hyphens. Markdown link labels retained, URLs omitted. Sections 1–12 prose only; excludes headings, tables, abstract, references, front matter and appendices.",
   "hashMethod": "SHA-256 of UTF-8 source with CRLF normalized to LF.",

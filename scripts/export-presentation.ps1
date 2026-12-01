@@ -25,7 +25,11 @@ try {
         [void][Runtime.InteropServices.Marshal]::FinalReleaseComObject($presentation)
     }
     if ($null -ne $application) {
-        $application.Quit()
+        # PowerPoint may reuse the user's running application. Only quit when
+        # no other presentations remain; never close a user's open deck.
+        if ($application.Presentations.Count -eq 0) {
+            $application.Quit()
+        }
         [void][Runtime.InteropServices.Marshal]::FinalReleaseComObject($application)
     }
 }

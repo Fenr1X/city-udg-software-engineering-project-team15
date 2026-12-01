@@ -15,6 +15,7 @@ defineEmits<{
   close: []
   closeAll: []
   members: []
+  delete: []
 }>()
 
 const typeLabel = computed(() => (props.doc ? DOC_TYPE_LABEL[props.doc.docType] : ''))
@@ -57,6 +58,15 @@ function formatTime(value?: string) {
 
     <div class="actions">
       <button type="button" class="btn-ghost action" :disabled="!doc || loading" @click="$emit('members')">成员</button>
+      <button
+        v-if="doc?.role === 'owner'"
+        type="button"
+        class="btn-ghost action danger-action"
+        :disabled="!doc || loading"
+        @click="$emit('delete')"
+      >
+        删除{{ doc?.docType === 'doc' ? '文档' : '看板' }}
+      </button>
       <span v-if="loading" class="status" aria-live="polite">加载中…</span>
       <button type="button" class="btn-ghost action" :disabled="!doc || loading" @click="$emit('reload')">
         刷新
@@ -99,6 +109,8 @@ function formatTime(value?: string) {
 .meta { flex: none; color: var(--color-text-muted); font-size: 12px; }
 .actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 .action { padding: 6px 10px; font-size: 13px; }
+.danger-action { border-color: var(--color-danger-border); color: var(--color-danger); }
+.danger-action:hover:not(:disabled) { border-color: var(--color-danger); background: var(--color-danger-bg); }
 .status { color: var(--color-text-muted); font-size: 12px; }
 .doc-id { width: 100%; margin: 0; font-size: 12px; color: #64748b; overflow-wrap: anywhere; user-select: all; }
 @media (max-width: 720px) {
