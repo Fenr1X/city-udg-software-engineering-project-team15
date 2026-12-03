@@ -1,0 +1,19 @@
+{
+  "date": "2026-11-30",
+  "scope": "User-directed English demo narration and slide 3 bilingual speaker notes",
+  "pptx": "docs/06-deliverables/presentation-2026-12-01.pptx",
+  "pptxSha256": "44a08423c022fcdad72641119f58227e23071da02933c706fe9bc603c0954115",
+  "pptxChangedParts": [
+    "ppt/notesSlides/notesSlide3.xml"
+  ],
+  "slides": 10,
+  "mainSlides": 5,
+  "hiddenBackupSlides": 5,
+  "zipReadable": true,
+  "allOtherPptxPartsByteIdentical": true,
+  "cueBeats": 7,
+  "cueSourceMatchesPptxMarkdownHtml": true,
+  "englishWordCount": 141,
+  "humanRehearsal": "not performed",
+  "productTests": "not run; speaker notes only"
+}

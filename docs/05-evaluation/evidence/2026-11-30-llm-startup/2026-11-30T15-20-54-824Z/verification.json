@@ -1,0 +1,65 @@
+{
+  "recordedAt": "2026-11-30T15:23:50.972229+00:00",
+  "baseCommit": "28ebe4b67fe70750f1dc40a9286bc094399b81e4",
+  "workingTree": true,
+  "startup": {
+    "source": "Observed local command results during this repair",
+    "initialBuildAndStart": "scripts/start-local.ps1 -UseCodexApi",
+    "thenStoppedWith": "scripts/stop-local.ps1",
+    "ordinaryRestart": "scripts/start-local.ps1 -SkipBuild",
+    "allThreeServicesReady": true,
+    "preferenceContainsOnlyOptIn": true,
+    "existingAccountsLoginAfterRestart": "PASS in checks.json"
+  },
+  "tests": {
+    "backend": {
+      "passed": 67,
+      "source": "backend-test-summary.json"
+    },
+    "launcher": {
+      "passed": 7,
+      "source": "python -X utf8 -m unittest scripts/test_codex_api_launcher.py -v; observed exit 0"
+    },
+    "editorMockIntegration": {
+      "passed": 35,
+      "source": "editor-ai.json"
+    },
+    "frontendNode": {
+      "passed": 19,
+      "source": "npm test; observed exit 0"
+    },
+    "collabPeerState": {
+      "passed": 3,
+      "textHelpersPassed": true,
+      "source": "npm test; observed exit 0"
+    },
+    "frontendTypecheck": "PASS; observed exit 0",
+    "frontendBuild": "PASS; observed exit 0; existing >500 kB chunk warning remains",
+    "realApi": {
+      "passedChecks": 5,
+      "requests": 2,
+      "source": "checks.json"
+    }
+  },
+  "sourceSha256": {
+    "scripts/start-local.ps1": "9d1106f6689b3f45206b55f8b8f4ad063190df61a9dc407717af4710990d569c",
+    "scripts/start-with-codex-api.py": "f54b0c4d72d8b8c45360c889470e4ed69a18ccaea6270cd4c209c704bb15a414",
+    "scripts/test_codex_api_launcher.py": "0d676955c8d6faaa5371290fc8cda71b06161ae8d6b23dc1390e3adad694edd2",
+    "scripts/verify-llm-startup.mjs": "cf89c3dea4c21e54e129e075d8f8cf70f10213bcd38ad67422553502bfe2882d",
+    "code/frontend/src/components/editor/EditorAiPanel.vue": "f661033a10ef52416f2f2e6bb8081f677a8651b8c7c0f05c6118e0a042a5f3b0",
+    "code/frontend/tests/editor-ai.e2e.mjs": "bf12f316e6204653e60d827828b3b0685ef12441cd748f5209483000f8dfc832",
+    "code/frontend/tests/browser-session.mjs": "d4a47980f745af04d06a31737f45e7c0834a0aba6a8bcb109b0c951f9018b79e",
+    "code/backend/src/main/java/com/example/collabdoc/dto/AgentRequest.java": "d12bbe22b1b340b145e45c6f59cd95d5927270bc162c7208f70889cf71dab212",
+    "code/backend/src/main/java/com/example/collabdoc/service/AgentService.java": "77b3a26a4a8f821028fd7126c95fb6dea555a65a60e6e984ab417f8e138e7188",
+    "code/backend/src/test/java/com/example/collabdoc/service/AgentServiceTest.java": "ddf595929473e7e249ece6b28ea75df0c4a01ceae98c23f8ad919a7445fb9c0e",
+    "code/collab-server/virtual-peer.cjs": "7bb3ee6b6f453d707cbccc32055769c324ddc11a473d0f61e751af362ca243d1"
+  },
+  "editorResultCopySha256": "aa4cbfe13a9f1d295879741572e4ad3918ca4c796d07cf7233d2f9808e836630",
+  "activeApiCredentialAbsentFromNonignoredFiles": true,
+  "filesScannedWithoutPrintingSecret": 449,
+  "limitations": [
+    "Local uncommitted worktree, not remote CI or human approval",
+    "Two successful real requests do not establish model quality or guarantee future provider availability",
+    "No new package, report export or external publication"
+  ]
+}

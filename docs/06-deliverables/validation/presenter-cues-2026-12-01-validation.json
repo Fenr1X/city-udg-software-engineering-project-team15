@@ -1,0 +1,43 @@
+{
+  "checkedAt": "2026-11-29T11:25:33.398Z",
+  "result": "PASS",
+  "checks": [
+    {
+      "name": "Offline open, ten sections, Chinese default and first-page boundary",
+      "status": "PASS"
+    },
+    {
+      "name": "English and bilingual language controls display the selected cues",
+      "status": "PASS"
+    },
+    {
+      "name": "All ten pages and three language modes contain their cues without horizontal overflow at 1440px",
+      "status": "PASS"
+    },
+    {
+      "name": "All ten pages and three language modes contain their cues without horizontal overflow at 390px",
+      "status": "PASS"
+    },
+    {
+      "name": "Select, previous/next and arrow navigation; boundaries remain valid",
+      "status": "PASS"
+    },
+    {
+      "name": "Start, pause, resume by space, reset, five-minute warning and no automatic page advance (virtual browser clock)",
+      "status": "PASS"
+    },
+    {
+      "name": "No page exceptions or HTTP(S) requests in isolated headless Edge",
+      "status": "PASS"
+    }
+  ],
+  "browser": "Isolated headless Microsoft Edge via Playwright",
+  "pageErrors": [],
+  "externalRequests": [],
+  "timerMethod": "Playwright virtual clock; not a human rehearsal",
+  "scope": "Offline cue-page behavior only; no project services, accounts or model calls",
+  "screenshots": [
+    "presenter-cues-2026-12-01-desktop.png",
+    "presenter-cues-2026-12-01-mobile.png"
+  ]
+}

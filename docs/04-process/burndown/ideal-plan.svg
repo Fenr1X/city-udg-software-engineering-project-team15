@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="830" viewBox="0 0 1200 830" role="img" aria-labelledby="chart-title chart-desc">
+<title id="chart-title">S1 原 27 点理想计划参考，非实际燃尽图</title>
+<desc id="chart-desc">按 ideal-plan.csv 绘制，S1 相对周边界零至四的理想剩余点数依次为二十七、二十点二五、十三点五、六点七五、零。没有实际点数，不绘制实际曲线。S2、S3 和整项目缺可靠基线及逐日验收数据。</desc>
+<style>text{font-family:'Microsoft YaHei','Noto Sans CJK SC',sans-serif;fill:#243249} .muted{fill:#52617a} .small{font-size:17px} .tick{font-size:18px} .value{font-size:20px;font-weight:600;fill:#1d4ed8}</style>
+<rect width="1200" height="830" rx="20" fill="#f5f7fb"/>
+<rect x="32" y="28" width="1136" height="774" rx="16" fill="#ffffff" stroke="#dce3ed"/>
+<text x="68" y="80" font-size="30" font-weight="700">S1 理想计划参考</text>
+<text x="68" y="112" class="small muted">原计划 27 点 · 相对四周 · 进度材料核查至 2026-11-23</text>
+<rect x="68" y="135" width="1064" height="48" rx="9" fill="#fff5dc" stroke="#f0cc78"/>
+<text x="88" y="166" font-size="20" font-weight="600" style="fill:#81530d">仅计划参考，非实际燃尽图；缺少逐日剩余点数与正式验收扣点记录。</text>
+<text x="100" y="210" class="small muted">剩余故事点</text>
+
+<line x1="100" y1="525.00" x2="1090" y2="525.00" stroke="#e5eaf2"/>
+<text x="82" y="531.00" text-anchor="end" class="tick muted">0</text>
+<line x1="100" y1="450.00" x2="1090" y2="450.00" stroke="#e5eaf2"/>
+<text x="82" y="456.00" text-anchor="end" class="tick muted">6.75</text>
+<line x1="100" y1="375.00" x2="1090" y2="375.00" stroke="#e5eaf2"/>
+<text x="82" y="381.00" text-anchor="end" class="tick muted">13.5</text>
+<line x1="100" y1="300.00" x2="1090" y2="300.00" stroke="#e5eaf2"/>
+<text x="82" y="306.00" text-anchor="end" class="tick muted">20.25</text>
+<line x1="100" y1="225.00" x2="1090" y2="225.00" stroke="#e5eaf2"/>
+<text x="82" y="231.00" text-anchor="end" class="tick muted">27</text>
+<line x1="100.00" y1="225" x2="100.00" y2="525" stroke="#eff2f7"/>
+<text x="100.00" y="557" text-anchor="middle" class="tick muted">0</text>
+<line x1="347.50" y1="225" x2="347.50" y2="525" stroke="#eff2f7"/>
+<text x="347.50" y="557" text-anchor="middle" class="tick muted">1</text>
+<line x1="595.00" y1="225" x2="595.00" y2="525" stroke="#eff2f7"/>
+<text x="595.00" y="557" text-anchor="middle" class="tick muted">2</text>
+<line x1="842.50" y1="225" x2="842.50" y2="525" stroke="#eff2f7"/>
+<text x="842.50" y="557" text-anchor="middle" class="tick muted">3</text>
+<line x1="1090.00" y1="225" x2="1090.00" y2="525" stroke="#eff2f7"/>
+<text x="1090.00" y="557" text-anchor="middle" class="tick muted">4</text>
+<line x1="100" y1="525" x2="1090" y2="525" stroke="#9aa8bb"/>
+<polyline points="100.00,225.00 347.50,300.00 595.00,375.00 842.50,450.00 1090.00,525.00" fill="none" stroke="#2563eb" stroke-width="4" stroke-dasharray="11 7"/>
+<circle cx="100.00" cy="225.00" r="6" fill="#ffffff" stroke="#2563eb" stroke-width="3"/>
+<text x="100.00" y="256.00" text-anchor="middle" class="value">27</text>
+<circle cx="347.50" cy="300.00" r="6" fill="#ffffff" stroke="#2563eb" stroke-width="3"/>
+<text x="347.50" y="285.00" text-anchor="middle" class="value">20.25</text>
+<circle cx="595.00" cy="375.00" r="6" fill="#ffffff" stroke="#2563eb" stroke-width="3"/>
+<text x="595.00" y="360.00" text-anchor="middle" class="value">13.5</text>
+<circle cx="842.50" cy="450.00" r="6" fill="#ffffff" stroke="#2563eb" stroke-width="3"/>
+<text x="842.50" y="435.00" text-anchor="middle" class="value">6.75</text>
+<circle cx="1090.00" cy="525.00" r="6" fill="#ffffff" stroke="#2563eb" stroke-width="3"/>
+<text x="1090.00" y="510.00" text-anchor="middle" class="value">0</text>
+<text x="595" y="592" text-anchor="middle" class="small muted">S1 相对周边界（0 = 开始，4 = 结束；不对应自然日期）</text>
+<line x1="100" y1="625" x2="145" y2="625" stroke="#2563eb" stroke-width="4" stroke-dasharray="11 7"/>
+<text x="158" y="631" class="small">理想剩余（仅计划）</text>
+<text x="420" y="631" class="small muted">实际剩余：未知，未绘制；空值不表示 0。</text>
+
+<rect x="68" y="658" width="254" height="78" rx="9" fill="#f2f5fa"/>
+<text x="82" y="688" class="small" font-weight="600">S1：原计划 27 点</text>
+<text x="82" y="716" class="small muted">实际序列缺失</text>
+<rect x="338" y="658" width="254" height="78" rx="9" fill="#f2f5fa"/>
+<text x="352" y="688" class="small" font-weight="600">S2：基线未记录</text>
+<text x="352" y="716" class="small muted">实际序列缺失</text>
+<rect x="608" y="658" width="254" height="78" rx="9" fill="#f2f5fa"/>
+<text x="622" y="688" class="small" font-weight="600">S3：基线未记录</text>
+<text x="622" y="716" class="small muted">实际序列缺失</text>
+<rect x="878" y="658" width="254" height="78" rx="9" fill="#f2f5fa"/>
+<text x="892" y="688" class="small" font-weight="600">整项目：基线未统一</text>
+<text x="892" y="716" class="small muted">实际序列缺失</text>
+<text x="68" y="770" font-size="16" class="muted">来源：ideal-plan.csv；真实事件见 checkpoints.csv。提交数、测试数和演示卡片数不用于推算燃尽。</text>
+</svg>

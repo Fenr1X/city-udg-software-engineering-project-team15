@@ -1,0 +1,74 @@
+{
+  "httpStatus": 200,
+  "revision": "281919f1369bcde70fa6df52f52681e0d556a316",
+  "runs": [
+    {
+      "id": 46619285861,
+      "html_url": "https://github.com/Fenr1X/city-udg-software-engineering-project-team15/actions/runs/46619285861",
+      "event": "pull_request",
+      "head_sha": "281919f1369bcde70fa6df52f52681e0d556a316",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-01T09:43:05Z",
+      "jobsHttpStatus": 200,
+      "jobs": [
+        {
+          "id": 142544465036,
+          "name": "launcher",
+          "status": "completed",
+          "conclusion": "success",
+          "html_url": "https://github.com/Fenr1X/city-udg-software-engineering-project-team15/actions/runs/46619285861/job/142544465036"
+        },
+        {
+          "id": 142544465770,
+          "name": "integration",
+          "status": "completed",
+          "conclusion": "success",
+          "html_url": "https://github.com/Fenr1X/city-udg-software-engineering-project-team15/actions/runs/46619285861/job/142544465770"
+        },
+        {
+          "id": 142544465945,
+          "name": "frontend",
+          "status": "completed",
+          "conclusion": "success",
+          "html_url": "https://github.com/Fenr1X/city-udg-software-engineering-project-team15/actions/runs/46619285861/job/142544465945"
+        }
+      ]
+    },
+    {
+      "id": 46619276993,
+      "html_url": "https://github.com/Fenr1X/city-udg-software-engineering-project-team15/actions/runs/46619276993",
+      "event": "push",
+      "head_sha": "281919f1369bcde70fa6df52f52681e0d556a316",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-01T09:43:02Z",
+      "jobsHttpStatus": 200,
+      "jobs": [
+        {
+          "id": 142544431514,
+          "name": "launcher",
+          "status": "completed",
+          "conclusion": "success",
+          "html_url": "https://github.com/Fenr1X/city-udg-software-engineering-project-team15/actions/runs/46619276993/job/142544431514"
+        },
+        {
+          "id": 142544431982,
+          "name": "integration",
+          "status": "completed",
+          "conclusion": "success",
+          "html_url": "https://github.com/Fenr1X/city-udg-software-engineering-project-team15/actions/runs/46619276993/job/142544431982"
+        },
+        {
+          "id": 142544432008,
+          "name": "frontend",
+          "status": "completed",
+          "conclusion": "success",
+          "html_url": "https://github.com/Fenr1X/city-udg-software-engineering-project-team15/actions/runs/46619276993/job/142544432008"
+        }
+      ]
+    }
+  ],
+  "observedAt": "2026-12-01T09:47:06.173826+00:00",
+  "scope": "Actual GitHub Actions for the complete source/delivery commit. The follow-up documentation commit archives these observations; it is not this tested revision."
+}

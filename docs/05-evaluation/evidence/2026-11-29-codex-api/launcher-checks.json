@@ -1,0 +1,9 @@
+{
+  "status": "PASS",
+  "checkedAt": "2026-11-29T05:48:39.761823+00:00",
+  "tests": 5,
+  "failures": 0,
+  "networkRequests": 0,
+  "credentials": "fake test values only",
+  "command": "python -m unittest discover -s scripts -p test_codex_api_launcher.py -v"
+}

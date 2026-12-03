@@ -1,0 +1,26 @@
+﻿[
+    {
+        "path":  "scripts/security-tests.ps1",
+        "errors":  [
+
+                   ]
+    },
+    {
+        "path":  "scripts/start-local.ps1",
+        "errors":  [
+
+                   ]
+    },
+    {
+        "path":  "scripts/stop-local.ps1",
+        "errors":  [
+
+                   ]
+    },
+    {
+        "path":  "scripts/verify-local.ps1",
+        "errors":  [
+
+                   ]
+    }
+]

@@ -1,0 +1,1613 @@
+{
+  "organizedOn": "2026-12-01",
+  "provenance": "User-supplied group-chat ZIPs; original creation dates not independently verified.",
+  "archiveCount": 9,
+  "entryCount": 69,
+  "uniqueRecordCount": 63,
+  "archives": [
+    {
+      "originalName": "孙瑞延_周工作记录 (1).zip",
+      "member": "D",
+      "path": "original-zips/01-D.zip",
+      "sha256": "881ac0917e46b0cce0a39b3914f3c87d9f403716bb59f95ee79b2350f8f75887",
+      "bytes": 22186,
+      "entries": [
+        {
+          "entry": "孙瑞延_周工作记录/软工_周工作记录_week1.md",
+          "recordId": "R001",
+          "sha256": "338fda143c67cd01ee1697f9a874570e57c99f4655faf3985371b8510532aa47",
+          "bytes": 1889,
+          "duplicateBytes": false
+        },
+        {
+          "entry": "孙瑞延_周工作记录/软工_周工作记录_week10.md",
+          "recordId": "R002",
+          "sha256": "f726bce1aefe18f14328d324732ae318dec4c6ba2c6f9719aa03aa075dd7eb1e",
+          "bytes": 3464,
+          "duplicateBytes": false
+        },
+        {
+          "entry": "孙瑞延_周工作记录/软工_周工作记录_week11.md",
+          "recordId": "R003",
+          "sha256": "6f382b8370c26bffb91991d6c31849b1bb50cafdc75bdeffe068900c7f79f356",
+          "bytes": 4106,
+          "duplicateBytes": false
+        },
+        {
+          "entry": "孙瑞延_周工作记录/软工_周工作记录_week12.md",
+          "recordId": "R004",
+          "sha256": "302bb82b2bbb4648f6fc28b4707ceb5a155d983a5e37bfa8c8345307c5211e38",
+          "bytes": 4141,
+          "duplicateBytes": false
+        },
+        {
+          "entry": "孙瑞延_周工作记录/软工_周工作记录_week2.md",
+          "recordId": "R005",
+          "sha256": "24166f3b2d69d81b8074d39b42012da3e7f5e932889853087669d87043ac14d2",
+          "bytes": 1956,
+          "duplicateBytes": false
+        },
+        {
+          "entry": "孙瑞延_周工作记录/软工_周工作记录_week3.md",
+          "recordId": "R006",
+          "sha256": "4ddc99be56377f66e97696d368334157e282f9fcc2fc4574fe1b5b5f7ace8623",
+          "bytes": 1877,
+          "duplicateBytes": false
+        },
+        {
+          "entry": "孙瑞延_周工作记录/软工_周工作记录_week4.md",
+          "recordId": "R007",
+          "sha256": "79c4faacaf9720d0951945fe7a68b6dbde5e9a686a8d335c52678000f3cdfa71",
+          "bytes": 1820,
+          "duplicateBytes": false
+        },
+        {
+          "entry": "孙瑞延_周工作记录/软工_周工作记录_week5.md",
+          "recordId": "R008",
+          "sha256": "460d53d61811299def94395c849d2cec11973758433dd7e82e0ccd593be57d13",
+          "bytes": 1709,
+          "duplicateBytes": false
+        },
+        {
+          "entry": "孙瑞延_周工作记录/软工_周工作记录_week6.md",
+          "recordId": "R009",
+          "sha256": "3aec68dff6a97e0fc56093161a0d368eb775af640b95b5c4e81a5ff7b74f89b4",
+          "bytes": 1776,
+          "duplicateBytes": false
+        },
+        {
+          "entry": "孙瑞延_周工作记录/软工_周工作记录_week7.md",
+          "recordId": "R010",
+          "sha256": "027e3f76bc707709ab8362a2d137aad2cb8a8268c6da30e5f32319c49b3e047b",
+          "bytes": 1826,
+          "duplicateBytes": false
+        },
+        {
+          "entry": "孙瑞延_周工作记录/软工_周工作记录_week8.md",
+          "recordId": "R011",
+          "sha256": "0324822089d36292cc90ff897cb1b33ae48b66377cbf3f65fd8c73dcb67d8195",
+          "bytes": 2919,
+          "duplicateBytes": false
+        },
+        {
+          "entry": "孙瑞延_周工作记录/软工_周工作记录_week9.md",
+          "recordId": "R012",
+          "sha256": "540e7762af078a3f8879c49f2092be68857dada537b8b955a192b2de01855a5c",
+          "bytes": 3339,
+          "duplicateBytes": false
+        }
+      ]
+    },
+    {
+      "originalName": "组员B_周工作记录.zip",
+      "member": "B",
+      "path": "original-zips/02-B.zip",
+      "sha256": "95270954ee5a1e6e32f7dcc5b96bff56ff002413079e7313e10705b681c76dca",
+      "bytes": 4081,
+      "entries": [
+        {
+          "entry": "第02周.md",
+          "recordId": "R013",
+          "sha256": "71e2a680f930cd7b5c4e8ca88d5b75ddeb99f2a2e9277dc043fcae2d9f593129",
+          "bytes": 564,
+          "duplicateBytes": false
+        },
+        {
+          "entry": "第03周.md",
+          "recordId": "R014",
+          "sha256": "9fde8ea29e924fe781fae91dc8c050fe7bf92d7457de17d4b05c48aea09ae1df",
+          "bytes": 676,
+          "duplicateBytes": false
+        },
+        {
+          "entry": "第04周.md",
+          "recordId": "R015",
+          "sha256": "0c5a044b3911559883205f99897dc325a44e30fa52f06bac95cc3c8f5b15d933",
+          "bytes": 713,
+          "duplicateBytes": false
+        },
+        {
+          "entry": "第05周.md",
+          "recordId": "R016",
+          "sha256": "f2d69a766725612346a9fdfe386506e3d8498a1706906dc2274e5443830696f7",
+          "bytes": 994,
+          "duplicateBytes": false
+        },
+        {
+          "entry": "第06周.md",
+          "recordId": "R017",
+          "sha256": "11eb9351777cd871fe8441dc27094f876ce69e6270fb3dc73846b7f7722fc4fc",
+          "bytes": 801,
+          "duplicateBytes": false
+        },
+        {
+          "entry": "第07周.md",
+          "recordId": "R018",
+          "sha256": "f69ae0bb05003996552a61e4870fc021c04411eb99096f60a24308d643190a79",
+          "bytes": 835,
+          "duplicateBytes": false
+        }
+      ]
+    },
+    {
+      "originalName": "zhumendi-周工作记录.zip",
+      "member": "E",
+      "path": "original-zips/03-E.zip",
+      "sha256": "cd5b94215473e7391d141b7a631c3b9591660bd5191593295f29f5573da91bfb",
+      "bytes": 6532,
+      "entries": [
+        {
+          "entry": "zhumendi-周工作记录/zhumendi-周工作记录/软工_周工作记录_week1.md",
+          "recordId": "R019",
+          "sha256": "fc59a34cbbfcc826f1498a5a55ba11971caa9f93af1fbef8fd937b4fa23b2851",
+          "bytes": 1311,
+          "duplicateBytes": false
+        },
+        {
+          "entry": "zhumendi-周工作记录/zhumendi-周工作记录/软工_周工作记录_week2.md",
+          "recordId": "R020",
+          "sha256": "be79cf83add2f18bc6069f88976a99a41f0fa0c56361674295abf4d0f181081c",
+          "bytes": 1302,
+          "duplicateBytes": false
+        },
+        {
+          "entry": "zhumendi-周工作记录/zhumendi-周工作记录/软工_周工作记录_week3.md",
+          "recordId": "R021",
+          "sha256": "2d0eb411d5bb08c79deb514d4e0e8522200be0967d45480f1da38bbeba941166",
+          "bytes": 1547,
+          "duplicateBytes": false
+        },
+        {
+          "entry": "zhumendi-周工作记录/zhumendi-周工作记录/软工_周工作记录_week4.md",
+          "recordId": "R022",
+          "sha256": "321944fd8ef6db2ecae4ffeeb2e5875501c74abe27741ea966cfcc49ecbc2194",
+          "bytes": 1590,
+          "duplicateBytes": false
+        },
+        {
+          "entry": "zhumendi-周工作记录/zhumendi-周工作记录/软工_周工作记录_week5.md",
+          "recordId": "R023",
+          "sha256": "042d92cdb4a1c4142637ea49c028c551dfee2138024b389da7bae3d93f091b9f",
+          "bytes": 1416,
+          "duplicateBytes": false
+        }
+      ]
+    },
+    {
+      "originalName": "孙瑞延_周工作记录.zip",
+      "member": "D",
+      "path": "original-zips/04-D.zip",
+      "sha256": "92d91d81f4c432658eb4675d8b62f597ac214448b1d2bd3772b1e21b715b604e",
+      "bytes": 9459,
+      "entries": [
+        {
+          "entry": "孙瑞延_周工作记录/软工_周工作记录_week1.md",
+          "recordId": "R024",
+          "sha256": "e8f57992bbc786a41e5ac1f3becc0cd9526e7932e38cae68b9f085dcdbdd4d5d",
+          "bytes": 1615,
+          "duplicateBytes": false
+        },
+        {
+          "entry": "孙瑞延_周工作记录/软工_周工作记录_week2.md",
+          "recordId": "R025",
+          "sha256": "54dfef0caa4daf15966e33b9180497c82bd24dfd9e36055e35508e96e3a44381",
+          "bytes": 2092,
+          "duplicateBytes": false
+        },
+        {
+          "entry": "孙瑞延_周工作记录/软工_周工作记录_week3.md",
+          "recordId": "R026",
+          "sha256": "d201dffa37168dfd598f082523baf4dd7448a2c1811685ffa704c28fcd2917c1",
+          "bytes": 2062,
+          "duplicateBytes": false
+        },
+        {
+          "entry": "孙瑞延_周工作记录/软工_周工作记录_week4.md",
+          "recordId": "R027",
+          "sha256": "943f3e6f5ea087ffe33b13f6960ef865903865b3379d5648f705aa884dbd894d",
+          "bytes": 1868,
+          "duplicateBytes": false
+        },
+        {
+          "entry": "孙瑞延_周工作记录/软工_周工作记录_week5.md",
+          "recordId": "R028",
+          "sha256": "81449395333636213bc3dafbaaefb0dbde27e8e2888519df1490f9c7990c8f60",
+          "bytes": 2417,
+          "duplicateBytes": false
+        },
+        {
+          "entry": "孙瑞延_周工作记录/软工_周工作记录_week6.md",
+          "recordId": "R029",
+          "sha256": "c57ab044969fd953e7e1fa8c35de7f6f9a9dd7e63e24e065560034fcd1490b6c",
+          "bytes": 2431,
+          "duplicateBytes": false
+        }
+      ]
+    },
+    {
+      "originalName": "吴凌云-周工作记录.zip",
+      "member": "A",
+      "path": "original-zips/05-A.zip",
+      "sha256": "06e7598e5339401e6e8fddf2e36247eb85789f87e48c9f390eae736a477d16e9",
+      "bytes": 7637,
+      "entries": [
+        {
+          "entry": "吴凌云-周工作记录/软工_周工作记录_week1.md",
+          "recordId": "R030",
+          "sha256": "aa91b0203bcc02d9882f428a35b70c56836b015cef71a6faa8f0cecf7e7cf704",
+          "bytes": 1551,
+          "duplicateBytes": false
+        },
+        {
+          "entry": "吴凌云-周工作记录/软工_周工作记录_week2.md",
+          "recordId": "R031",
+          "sha256": "e7e375b848694410d8e423c43fd8e34cf75e63edb0fb29c53ba35772e2648000",
+          "bytes": 1504,
+          "duplicateBytes": false
+        },
+        {
+          "entry": "吴凌云-周工作记录/软工_周工作记录_week3.md",
+          "recordId": "R032",
+          "sha256": "cb40e6f066f86b6fff0ed709278004edf9b88eaf354abd4ce05da3cb61ff2bb5",
+          "bytes": 1883,
+          "duplicateBytes": false
+        },
+        {
+          "entry": "吴凌云-周工作记录/软工_周工作记录_week4.md",
+          "recordId": "R033",
+          "sha256": "a1d98feaaf0c5dca101839b1f7bd91ecf9009e8cabc6256cc18ef91b3df0e7b4",
+          "bytes": 2146,
+          "duplicateBytes": false
+        },
+        {
+          "entry": "吴凌云-周工作记录/软工_周工作记录_week5.md",
+          "recordId": "R034",
+          "sha256": "8fbcb3d367882b8b07315d45a6d9656e13bec046f18120a4fd884589d84e9d1e",
+          "bytes": 1943,
+          "duplicateBytes": false
+        }
+      ]
+    },
+    {
+      "originalName": "组员B工作记录.zip",
+      "member": "B",
+      "path": "original-zips/06-B.zip",
+      "sha256": "c4d9711a0cba135a049e5cf1fcbbd0e419faac9fe4571537138372c697fb2bcc",
+      "bytes": 4146,
+      "entries": [
+        {
+          "entry": "组员B工作记录/第06周.md",
+          "recordId": "R035",
+          "sha256": "842165fcdba999c300502aac3394b5da229d71af3435acece962b9d7ce5fd23b",
+          "bytes": 742,
+          "duplicateBytes": false
+        },
+        {
+          "entry": "组员B工作记录/第07周.md",
+          "recordId": "R018",
+          "sha256": "f69ae0bb05003996552a61e4870fc021c04411eb99096f60a24308d643190a79",
+          "bytes": 835,
+          "duplicateBytes": true
+        },
+        {
+          "entry": "组员B工作记录/第08周.md",
+          "recordId": "R036",
+          "sha256": "06ffabb52bb2727cfd346485b7fa0c997ae03341b912ba4f34b10bbb6ef83d7e",
+          "bytes": 741,
+          "duplicateBytes": false
+        },
+        {
+          "entry": "组员B工作记录/第09周.md",
+          "recordId": "R037",
+          "sha256": "4400d65245b552cef33042c974799180ee3fa6170e29c324f11f399ee3732bbd",
+          "bytes": 695,
+          "duplicateBytes": false
+        },
+        {
+          "entry": "组员B工作记录/第10周.md",
+          "recordId": "R038",
+          "sha256": "663fa35b767ebcef31e2c6b176aa964c3930f313c714eed87a4cf992ca9577b5",
+          "bytes": 655,
+          "duplicateBytes": false
+        },
+        {
+          "entry": "组员B工作记录/第11周.md",
+          "recordId": "R039",
+          "sha256": "7a31b343322cf47a5f0cd5caf2096f58ed2a9d5fad5e4922f43d0e6b2ed1028b",
+          "bytes": 645,
+          "duplicateBytes": false
+        }
+      ]
+    },
+    {
+      "originalName": "组员B_十二周工作记录.zip",
+      "member": "B",
+      "path": "original-zips/07-B.zip",
+      "sha256": "c9ecb20563240f7c4335e9884f5c171077b706e599fbde7b576f1593782fa05f",
+      "bytes": 7370,
+      "entries": [
+        {
+          "entry": "组员B_工作记录/第02周.md",
+          "recordId": "R040",
+          "sha256": "332d561943e63cf052e98e3ffc39b85f160677836b3bc63ce0c263cdb6e602fd",
+          "bytes": 572,
+          "duplicateBytes": false
+        },
+        {
+          "entry": "组员B_工作记录/第03周.md",
+          "recordId": "R041",
+          "sha256": "6b4a809c09d3e5cf89d2ae573a3c30d88b9b6948bc53767e35deffba46345044",
+          "bytes": 688,
+          "duplicateBytes": false
+        },
+        {
+          "entry": "组员B_工作记录/第04周.md",
+          "recordId": "R042",
+          "sha256": "edd899be3d8e6e28d026004e0c759304f32444b6678d944772bb69dff50ccdcd",
+          "bytes": 753,
+          "duplicateBytes": false
+        },
+        {
+          "entry": "组员B_工作记录/第05周.md",
+          "recordId": "R043",
+          "sha256": "ad442c7f1b3852d5e7d2c28369ced4b5fac7279abd3656ed98c8aa15d6e6612c",
+          "bytes": 683,
+          "duplicateBytes": false
+        },
+        {
+          "entry": "组员B_工作记录/第06周.md",
+          "recordId": "R044",
+          "sha256": "2b108e77a142fb718a9a835e09893c2017012e00cb0925a3608b3b0f652c5f3c",
+          "bytes": 466,
+          "duplicateBytes": false
+        },
+        {
+          "entry": "组员B_工作记录/第07周.md",
+          "recordId": "R045",
+          "sha256": "64d31ea7be7ab31f1db0926912c3af919ee33775841138a951c777930be5c3d4",
+          "bytes": 843,
+          "duplicateBytes": false
+        },
+        {
+          "entry": "组员B_工作记录/第08周.md",
+          "recordId": "R046",
+          "sha256": "30f987b816ef4858bafb95a1c39fda8c2df914ac8eaf924e172931ae469095e7",
+          "bytes": 849,
+          "duplicateBytes": false
+        },
+        {
+          "entry": "组员B_工作记录/第09周.md",
+          "recordId": "R047",
+          "sha256": "2deccbdd23014762c2ee7e7b75135ab8f45d3cb8cc2e403122e7b20a3d04386a",
+          "bytes": 743,
+          "duplicateBytes": false
+        },
+        {
+          "entry": "组员B_工作记录/第10周.md",
+          "recordId": "R048",
+          "sha256": "1a0625f1e8d2172ec7c58b063f39bd9fa31d3da2a5b036bc76e138e6ca70e8cc",
+          "bytes": 716,
+          "duplicateBytes": false
+        },
+        {
+          "entry": "组员B_工作记录/第11周.md",
+          "recordId": "R049",
+          "sha256": "6329b81aa7bf1a52040ceaa65e136d048546f3bcd36675e1d8a8f73b846ad19e",
+          "bytes": 666,
+          "duplicateBytes": false
+        },
+        {
+          "entry": "组员B_工作记录/第12周.md",
+          "recordId": "R050",
+          "sha256": "802db41740e878adc30088c80c98232b0a9d4051347d76b1d2439ae731ed7366",
+          "bytes": 663,
+          "duplicateBytes": false
+        }
+      ]
+    },
+    {
+      "originalName": "A-吴凌云-周工作记录part2.zip",
+      "member": "A",
+      "path": "original-zips/08-A.zip",
+      "sha256": "3b17d5dd787bec427eb5048a6d638a83ed66ae95adf9d293dacfb8f9fa9c6772",
+      "bytes": 12645,
+      "entries": [
+        {
+          "entry": "A-吴凌云-周工作记录/软工_周工作记录_week10.md",
+          "recordId": "R051",
+          "sha256": "d30a8e6f3c61cd5136188152d8d616c501f5a59f5bac913906876f30b422f00e",
+          "bytes": 2536,
+          "duplicateBytes": false
+        },
+        {
+          "entry": "A-吴凌云-周工作记录/软工_周工作记录_week11.md",
+          "recordId": "R052",
+          "sha256": "1bd784acb83d03979c88263e86150379813a142224c2cf4ab6fecb83b53f123c",
+          "bytes": 2449,
+          "duplicateBytes": false
+        },
+        {
+          "entry": "A-吴凌云-周工作记录/软工_周工作记录_week12.md",
+          "recordId": "R053",
+          "sha256": "ba3f55c208b6f0fd3389da62c7b252ab7662c1fd5a1c5e4b7aa8a2332338ff4e",
+          "bytes": 2792,
+          "duplicateBytes": false
+        },
+        {
+          "entry": "A-吴凌云-周工作记录/软工_周工作记录_week6.md",
+          "recordId": "R054",
+          "sha256": "a616dcaeb0eb887c5aaee96ba531d78ec0be823b8cc547d578c6bbd131eb274b",
+          "bytes": 2263,
+          "duplicateBytes": false
+        },
+        {
+          "entry": "A-吴凌云-周工作记录/软工_周工作记录_week7.md",
+          "recordId": "R055",
+          "sha256": "97ce712b155405bd2bd472f8e9f008640823df8d2f3add1c5b37b998e7512d45",
+          "bytes": 2082,
+          "duplicateBytes": false
+        },
+        {
+          "entry": "A-吴凌云-周工作记录/软工_周工作记录_week8.md",
+          "recordId": "R056",
+          "sha256": "b0be6cf2738f1483dbb1cd4b1f5c9757760f79c369ba42a5cf6d1295dce65a2f",
+          "bytes": 2558,
+          "duplicateBytes": false
+        },
+        {
+          "entry": "A-吴凌云-周工作记录/软工_周工作记录_week9.md",
+          "recordId": "R057",
+          "sha256": "1efdd7e3961d289aee17b47ac22a3e4a568ad2655130fd4645b465a3bae8b88a",
+          "bytes": 2214,
+          "duplicateBytes": false
+        }
+      ]
+    },
+    {
+      "originalName": "zhumendi-周工作记录 (1).zip",
+      "member": "E",
+      "path": "original-zips/09-E.zip",
+      "sha256": "216b2d01cbb29bf517d6be096f7fdf9986d3d96033ba56162902d0ab9f3013bb",
+      "bytes": 12281,
+      "entries": [
+        {
+          "entry": "zhumendi-周工作记录/软工_周工作记录_week1.md",
+          "recordId": "R019",
+          "sha256": "fc59a34cbbfcc826f1498a5a55ba11971caa9f93af1fbef8fd937b4fa23b2851",
+          "bytes": 1311,
+          "duplicateBytes": true
+        },
+        {
+          "entry": "zhumendi-周工作记录/软工_周工作记录_week10.md",
+          "recordId": "R058",
+          "sha256": "94f58f89c99a9a087e0cefdd4eaf13536ce2026bea6f420931da378e3ed81173",
+          "bytes": 1171,
+          "duplicateBytes": false
+        },
+        {
+          "entry": "zhumendi-周工作记录/软工_周工作记录_week11.md",
+          "recordId": "R059",
+          "sha256": "2a38a696ca8b5575be2f223820775762bc806df7ed04614f504c7af3726df70e",
+          "bytes": 1267,
+          "duplicateBytes": false
+        },
+        {
+          "entry": "zhumendi-周工作记录/软工_周工作记录_week2.md",
+          "recordId": "R020",
+          "sha256": "be79cf83add2f18bc6069f88976a99a41f0fa0c56361674295abf4d0f181081c",
+          "bytes": 1302,
+          "duplicateBytes": true
+        },
+        {
+          "entry": "zhumendi-周工作记录/软工_周工作记录_week3.md",
+          "recordId": "R021",
+          "sha256": "2d0eb411d5bb08c79deb514d4e0e8522200be0967d45480f1da38bbeba941166",
+          "bytes": 1547,
+          "duplicateBytes": true
+        },
+        {
+          "entry": "zhumendi-周工作记录/软工_周工作记录_week4.md",
+          "recordId": "R022",
+          "sha256": "321944fd8ef6db2ecae4ffeeb2e5875501c74abe27741ea966cfcc49ecbc2194",
+          "bytes": 1590,
+          "duplicateBytes": true
+        },
+        {
+          "entry": "zhumendi-周工作记录/软工_周工作记录_week5.md",
+          "recordId": "R023",
+          "sha256": "042d92cdb4a1c4142637ea49c028c551dfee2138024b389da7bae3d93f091b9f",
+          "bytes": 1416,
+          "duplicateBytes": true
+        },
+        {
+          "entry": "zhumendi-周工作记录/软工_周工作记录_week6.md",
+          "recordId": "R060",
+          "sha256": "f8ffa1944f2dbd8cee22f5414fe134742f2bc76fed6efb908b184d9e7eb61fc2",
+          "bytes": 1300,
+          "duplicateBytes": false
+        },
+        {
+          "entry": "zhumendi-周工作记录/软工_周工作记录_week7.md",
+          "recordId": "R061",
+          "sha256": "1d58e5f0ee15afc7c6e2f58770eb8b4ba6f2c10ce1608d2caa0ea998e829d1d3",
+          "bytes": 1272,
+          "duplicateBytes": false
+        },
+        {
+          "entry": "zhumendi-周工作记录/软工_周工作记录_week8.md",
+          "recordId": "R062",
+          "sha256": "797c808ce31d8461530e531d2829dbdb6ce6eaaf693efe62e9948cd2182f2017",
+          "bytes": 1234,
+          "duplicateBytes": false
+        },
+        {
+          "entry": "zhumendi-周工作记录/软工_周工作记录_week9.md",
+          "recordId": "R063",
+          "sha256": "232aaa8b26ad253bd3e39964056b8b6da1d248a592dd0a0fbb484d2a2a7da195",
+          "bytes": 1188,
+          "duplicateBytes": false
+        }
+      ]
+    }
+  ],
+  "records": [
+    {
+      "id": "R001",
+      "member": "D",
+      "week": 1,
+      "path": "records/D-w01-338fda143c.md",
+      "sha256": "338fda143c67cd01ee1697f9a874570e57c99f4655faf3985371b8510532aa47",
+      "bytes": 1889,
+      "status": "member_report",
+      "calendarMapping": "dates_in_source",
+      "sources": [
+        {
+          "archive": "original-zips/01-D.zip",
+          "entry": "孙瑞延_周工作记录/软工_周工作记录_week1.md"
+        }
+      ]
+    },
+    {
+      "id": "R002",
+      "member": "D",
+      "week": 10,
+      "path": "records/D-w10-f726bce1ae.md",
+      "sha256": "f726bce1aefe18f14328d324732ae318dec4c6ba2c6f9719aa03aa075dd7eb1e",
+      "bytes": 3464,
+      "status": "member_report",
+      "calendarMapping": "dates_in_source",
+      "sources": [
+        {
+          "archive": "original-zips/01-D.zip",
+          "entry": "孙瑞延_周工作记录/软工_周工作记录_week10.md"
+        }
+      ]
+    },
+    {
+      "id": "R003",
+      "member": "D",
+      "week": 11,
+      "path": "records/D-w11-6f382b8370.md",
+      "sha256": "6f382b8370c26bffb91991d6c31849b1bb50cafdc75bdeffe068900c7f79f356",
+      "bytes": 4106,
+      "status": "member_report",
+      "calendarMapping": "dates_in_source",
+      "sources": [
+        {
+          "archive": "original-zips/01-D.zip",
+          "entry": "孙瑞延_周工作记录/软工_周工作记录_week11.md"
+        }
+      ]
+    },
+    {
+      "id": "R004",
+      "member": "D",
+      "week": 12,
+      "path": "records/D-w12-302bb82b2b.md",
+      "sha256": "302bb82b2bbb4648f6fc28b4707ceb5a155d983a5e37bfa8c8345307c5211e38",
+      "bytes": 4141,
+      "status": "member_report",
+      "calendarMapping": "dates_in_source",
+      "sources": [
+        {
+          "archive": "original-zips/01-D.zip",
+          "entry": "孙瑞延_周工作记录/软工_周工作记录_week12.md"
+        }
+      ]
+    },
+    {
+      "id": "R005",
+      "member": "D",
+      "week": 2,
+      "path": "records/D-w02-24166f3b2d.md",
+      "sha256": "24166f3b2d69d81b8074d39b42012da3e7f5e932889853087669d87043ac14d2",
+      "bytes": 1956,
+      "status": "member_report",
+      "calendarMapping": "dates_in_source",
+      "sources": [
+        {
+          "archive": "original-zips/01-D.zip",
+          "entry": "孙瑞延_周工作记录/软工_周工作记录_week2.md"
+        }
+      ]
+    },
+    {
+      "id": "R006",
+      "member": "D",
+      "week": 3,
+      "path": "records/D-w03-4ddc99be56.md",
+      "sha256": "4ddc99be56377f66e97696d368334157e282f9fcc2fc4574fe1b5b5f7ace8623",
+      "bytes": 1877,
+      "status": "member_report",
+      "calendarMapping": "dates_in_source",
+      "sources": [
+        {
+          "archive": "original-zips/01-D.zip",
+          "entry": "孙瑞延_周工作记录/软工_周工作记录_week3.md"
+        }
+      ]
+    },
+    {
+      "id": "R007",
+      "member": "D",
+      "week": 4,
+      "path": "records/D-w04-79c4faacaf.md",
+      "sha256": "79c4faacaf9720d0951945fe7a68b6dbde5e9a686a8d335c52678000f3cdfa71",
+      "bytes": 1820,
+      "status": "member_report",
+      "calendarMapping": "dates_in_source",
+      "sources": [
+        {
+          "archive": "original-zips/01-D.zip",
+          "entry": "孙瑞延_周工作记录/软工_周工作记录_week4.md"
+        }
+      ]
+    },
+    {
+      "id": "R008",
+      "member": "D",
+      "week": 5,
+      "path": "records/D-w05-460d53d618.md",
+      "sha256": "460d53d61811299def94395c849d2cec11973758433dd7e82e0ccd593be57d13",
+      "bytes": 1709,
+      "status": "member_report",
+      "calendarMapping": "dates_in_source",
+      "sources": [
+        {
+          "archive": "original-zips/01-D.zip",
+          "entry": "孙瑞延_周工作记录/软工_周工作记录_week5.md"
+        }
+      ]
+    },
+    {
+      "id": "R009",
+      "member": "D",
+      "week": 6,
+      "path": "records/D-w06-3aec68dff6.md",
+      "sha256": "3aec68dff6a97e0fc56093161a0d368eb775af640b95b5c4e81a5ff7b74f89b4",
+      "bytes": 1776,
+      "status": "member_report",
+      "calendarMapping": "dates_in_source",
+      "sources": [
+        {
+          "archive": "original-zips/01-D.zip",
+          "entry": "孙瑞延_周工作记录/软工_周工作记录_week6.md"
+        }
+      ]
+    },
+    {
+      "id": "R010",
+      "member": "D",
+      "week": 7,
+      "path": "records/D-w07-027e3f76bc.md",
+      "sha256": "027e3f76bc707709ab8362a2d137aad2cb8a8268c6da30e5f32319c49b3e047b",
+      "bytes": 1826,
+      "status": "member_report",
+      "calendarMapping": "dates_in_source",
+      "sources": [
+        {
+          "archive": "original-zips/01-D.zip",
+          "entry": "孙瑞延_周工作记录/软工_周工作记录_week7.md"
+        }
+      ]
+    },
+    {
+      "id": "R011",
+      "member": "D",
+      "week": 8,
+      "path": "records/D-w08-0324822089.md",
+      "sha256": "0324822089d36292cc90ff897cb1b33ae48b66377cbf3f65fd8c73dcb67d8195",
+      "bytes": 2919,
+      "status": "member_report",
+      "calendarMapping": "dates_in_source",
+      "sources": [
+        {
+          "archive": "original-zips/01-D.zip",
+          "entry": "孙瑞延_周工作记录/软工_周工作记录_week8.md"
+        }
+      ]
+    },
+    {
+      "id": "R012",
+      "member": "D",
+      "week": 9,
+      "path": "records/D-w09-540e7762af.md",
+      "sha256": "540e7762af078a3f8879c49f2092be68857dada537b8b955a192b2de01855a5c",
+      "bytes": 3339,
+      "status": "member_report",
+      "calendarMapping": "dates_in_source",
+      "sources": [
+        {
+          "archive": "original-zips/01-D.zip",
+          "entry": "孙瑞延_周工作记录/软工_周工作记录_week9.md"
+        }
+      ]
+    },
+    {
+      "id": "R013",
+      "member": "B",
+      "week": 2,
+      "path": "records/B-w02-71e2a680f9.md",
+      "sha256": "71e2a680f930cd7b5c4e8ca88d5b75ddeb99f2a2e9277dc043fcae2d9f593129",
+      "bytes": 564,
+      "status": "member_report",
+      "calendarMapping": "week_number_only_ambiguous",
+      "sources": [
+        {
+          "archive": "original-zips/02-B.zip",
+          "entry": "第02周.md"
+        }
+      ]
+    },
+    {
+      "id": "R014",
+      "member": "B",
+      "week": 3,
+      "path": "records/B-w03-9fde8ea29e.md",
+      "sha256": "9fde8ea29e924fe781fae91dc8c050fe7bf92d7457de17d4b05c48aea09ae1df",
+      "bytes": 676,
+      "status": "member_report",
+      "calendarMapping": "week_number_only_ambiguous",
+      "sources": [
+        {
+          "archive": "original-zips/02-B.zip",
+          "entry": "第03周.md"
+        }
+      ]
+    },
+    {
+      "id": "R015",
+      "member": "B",
+      "week": 4,
+      "path": "records/B-w04-0c5a044b39.md",
+      "sha256": "0c5a044b3911559883205f99897dc325a44e30fa52f06bac95cc3c8f5b15d933",
+      "bytes": 713,
+      "status": "member_report",
+      "calendarMapping": "week_number_only_ambiguous",
+      "sources": [
+        {
+          "archive": "original-zips/02-B.zip",
+          "entry": "第04周.md"
+        }
+      ]
+    },
+    {
+      "id": "R016",
+      "member": "B",
+      "week": 5,
+      "path": "records/B-w05-f2d69a7667.md",
+      "sha256": "f2d69a766725612346a9fdfe386506e3d8498a1706906dc2274e5443830696f7",
+      "bytes": 994,
+      "status": "member_report",
+      "calendarMapping": "week_number_only_ambiguous",
+      "sources": [
+        {
+          "archive": "original-zips/02-B.zip",
+          "entry": "第05周.md"
+        }
+      ]
+    },
+    {
+      "id": "R017",
+      "member": "B",
+      "week": 6,
+      "path": "records/B-w06-11eb935177.md",
+      "sha256": "11eb9351777cd871fe8441dc27094f876ce69e6270fb3dc73846b7f7722fc4fc",
+      "bytes": 801,
+      "status": "member_report",
+      "calendarMapping": "week_number_only_ambiguous",
+      "sources": [
+        {
+          "archive": "original-zips/02-B.zip",
+          "entry": "第06周.md"
+        }
+      ]
+    },
+    {
+      "id": "R018",
+      "member": "B",
+      "week": 7,
+      "path": "records/B-w07-f69ae0bb05.md",
+      "sha256": "f69ae0bb05003996552a61e4870fc021c04411eb99096f60a24308d643190a79",
+      "bytes": 835,
+      "status": "member_report",
+      "calendarMapping": "week_number_only_ambiguous",
+      "sources": [
+        {
+          "archive": "original-zips/02-B.zip",
+          "entry": "第07周.md"
+        },
+        {
+          "archive": "original-zips/06-B.zip",
+          "entry": "组员B工作记录/第07周.md"
+        }
+      ]
+    },
+    {
+      "id": "R019",
+      "member": "E",
+      "week": 1,
+      "path": "records/E-w01-fc59a34cbb.md",
+      "sha256": "fc59a34cbbfcc826f1498a5a55ba11971caa9f93af1fbef8fd937b4fa23b2851",
+      "bytes": 1311,
+      "status": "member_report",
+      "calendarMapping": "dates_in_source",
+      "sources": [
+        {
+          "archive": "original-zips/03-E.zip",
+          "entry": "zhumendi-周工作记录/zhumendi-周工作记录/软工_周工作记录_week1.md"
+        },
+        {
+          "archive": "original-zips/09-E.zip",
+          "entry": "zhumendi-周工作记录/软工_周工作记录_week1.md"
+        }
+      ]
+    },
+    {
+      "id": "R020",
+      "member": "E",
+      "week": 2,
+      "path": "records/E-w02-be79cf83ad.md",
+      "sha256": "be79cf83add2f18bc6069f88976a99a41f0fa0c56361674295abf4d0f181081c",
+      "bytes": 1302,
+      "status": "member_report",
+      "calendarMapping": "dates_in_source",
+      "sources": [
+        {
+          "archive": "original-zips/03-E.zip",
+          "entry": "zhumendi-周工作记录/zhumendi-周工作记录/软工_周工作记录_week2.md"
+        },
+        {
+          "archive": "original-zips/09-E.zip",
+          "entry": "zhumendi-周工作记录/软工_周工作记录_week2.md"
+        }
+      ]
+    },
+    {
+      "id": "R021",
+      "member": "E",
+      "week": 3,
+      "path": "records/E-w03-2d0eb411d5.md",
+      "sha256": "2d0eb411d5bb08c79deb514d4e0e8522200be0967d45480f1da38bbeba941166",
+      "bytes": 1547,
+      "status": "member_report",
+      "calendarMapping": "dates_in_source",
+      "sources": [
+        {
+          "archive": "original-zips/03-E.zip",
+          "entry": "zhumendi-周工作记录/zhumendi-周工作记录/软工_周工作记录_week3.md"
+        },
+        {
+          "archive": "original-zips/09-E.zip",
+          "entry": "zhumendi-周工作记录/软工_周工作记录_week3.md"
+        }
+      ]
+    },
+    {
+      "id": "R022",
+      "member": "E",
+      "week": 4,
+      "path": "records/E-w04-321944fd8e.md",
+      "sha256": "321944fd8ef6db2ecae4ffeeb2e5875501c74abe27741ea966cfcc49ecbc2194",
+      "bytes": 1590,
+      "status": "member_report",
+      "calendarMapping": "dates_in_source",
+      "sources": [
+        {
+          "archive": "original-zips/03-E.zip",
+          "entry": "zhumendi-周工作记录/zhumendi-周工作记录/软工_周工作记录_week4.md"
+        },
+        {
+          "archive": "original-zips/09-E.zip",
+          "entry": "zhumendi-周工作记录/软工_周工作记录_week4.md"
+        }
+      ]
+    },
+    {
+      "id": "R023",
+      "member": "E",
+      "week": 5,
+      "path": "records/E-w05-042d92cdb4.md",
+      "sha256": "042d92cdb4a1c4142637ea49c028c551dfee2138024b389da7bae3d93f091b9f",
+      "bytes": 1416,
+      "status": "member_report",
+      "calendarMapping": "dates_in_source",
+      "sources": [
+        {
+          "archive": "original-zips/03-E.zip",
+          "entry": "zhumendi-周工作记录/zhumendi-周工作记录/软工_周工作记录_week5.md"
+        },
+        {
+          "archive": "original-zips/09-E.zip",
+          "entry": "zhumendi-周工作记录/软工_周工作记录_week5.md"
+        }
+      ]
+    },
+    {
+      "id": "R024",
+      "member": "D",
+      "week": 1,
+      "path": "records/D-w01-e8f57992bb.md",
+      "sha256": "e8f57992bbc786a41e5ac1f3becc0cd9526e7932e38cae68b9f085dcdbdd4d5d",
+      "bytes": 1615,
+      "status": "member_report",
+      "calendarMapping": "dates_in_source",
+      "sources": [
+        {
+          "archive": "original-zips/04-D.zip",
+          "entry": "孙瑞延_周工作记录/软工_周工作记录_week1.md"
+        }
+      ]
+    },
+    {
+      "id": "R025",
+      "member": "D",
+      "week": 2,
+      "path": "records/D-w02-54dfef0caa.md",
+      "sha256": "54dfef0caa4daf15966e33b9180497c82bd24dfd9e36055e35508e96e3a44381",
+      "bytes": 2092,
+      "status": "member_report",
+      "calendarMapping": "dates_in_source",
+      "sources": [
+        {
+          "archive": "original-zips/04-D.zip",
+          "entry": "孙瑞延_周工作记录/软工_周工作记录_week2.md"
+        }
+      ]
+    },
+    {
+      "id": "R026",
+      "member": "D",
+      "week": 3,
+      "path": "records/D-w03-d201dffa37.md",
+      "sha256": "d201dffa37168dfd598f082523baf4dd7448a2c1811685ffa704c28fcd2917c1",
+      "bytes": 2062,
+      "status": "member_report",
+      "calendarMapping": "dates_in_source",
+      "sources": [
+        {
+          "archive": "original-zips/04-D.zip",
+          "entry": "孙瑞延_周工作记录/软工_周工作记录_week3.md"
+        }
+      ]
+    },
+    {
+      "id": "R027",
+      "member": "D",
+      "week": 4,
+      "path": "records/D-w04-943f3e6f5e.md",
+      "sha256": "943f3e6f5ea087ffe33b13f6960ef865903865b3379d5648f705aa884dbd894d",
+      "bytes": 1868,
+      "status": "member_report",
+      "calendarMapping": "dates_in_source",
+      "sources": [
+        {
+          "archive": "original-zips/04-D.zip",
+          "entry": "孙瑞延_周工作记录/软工_周工作记录_week4.md"
+        }
+      ]
+    },
+    {
+      "id": "R028",
+      "member": "D",
+      "week": 5,
+      "path": "records/D-w05-8144939533.md",
+      "sha256": "81449395333636213bc3dafbaaefb0dbde27e8e2888519df1490f9c7990c8f60",
+      "bytes": 2417,
+      "status": "member_report",
+      "calendarMapping": "dates_in_source",
+      "sources": [
+        {
+          "archive": "original-zips/04-D.zip",
+          "entry": "孙瑞延_周工作记录/软工_周工作记录_week5.md"
+        }
+      ]
+    },
+    {
+      "id": "R029",
+      "member": "D",
+      "week": 6,
+      "path": "records/D-w06-c57ab04496.md",
+      "sha256": "c57ab044969fd953e7e1fa8c35de7f6f9a9dd7e63e24e065560034fcd1490b6c",
+      "bytes": 2431,
+      "status": "member_report",
+      "calendarMapping": "dates_in_source",
+      "sources": [
+        {
+          "archive": "original-zips/04-D.zip",
+          "entry": "孙瑞延_周工作记录/软工_周工作记录_week6.md"
+        }
+      ]
+    },
+    {
+      "id": "R030",
+      "member": "A",
+      "week": 1,
+      "path": "records/A-w01-aa91b0203b.md",
+      "sha256": "aa91b0203bcc02d9882f428a35b70c56836b015cef71a6faa8f0cecf7e7cf704",
+      "bytes": 1551,
+      "status": "member_report",
+      "calendarMapping": "dates_in_source",
+      "sources": [
+        {
+          "archive": "original-zips/05-A.zip",
+          "entry": "吴凌云-周工作记录/软工_周工作记录_week1.md"
+        }
+      ]
+    },
+    {
+      "id": "R031",
+      "member": "A",
+      "week": 2,
+      "path": "records/A-w02-e7e375b848.md",
+      "sha256": "e7e375b848694410d8e423c43fd8e34cf75e63edb0fb29c53ba35772e2648000",
+      "bytes": 1504,
+      "status": "member_report",
+      "calendarMapping": "dates_in_source",
+      "sources": [
+        {
+          "archive": "original-zips/05-A.zip",
+          "entry": "吴凌云-周工作记录/软工_周工作记录_week2.md"
+        }
+      ]
+    },
+    {
+      "id": "R032",
+      "member": "A",
+      "week": 3,
+      "path": "records/A-w03-cb40e6f066.md",
+      "sha256": "cb40e6f066f86b6fff0ed709278004edf9b88eaf354abd4ce05da3cb61ff2bb5",
+      "bytes": 1883,
+      "status": "member_report",
+      "calendarMapping": "dates_in_source",
+      "sources": [
+        {
+          "archive": "original-zips/05-A.zip",
+          "entry": "吴凌云-周工作记录/软工_周工作记录_week3.md"
+        }
+      ]
+    },
+    {
+      "id": "R033",
+      "member": "A",
+      "week": 4,
+      "path": "records/A-w04-a1d98feaaf.md",
+      "sha256": "a1d98feaaf0c5dca101839b1f7bd91ecf9009e8cabc6256cc18ef91b3df0e7b4",
+      "bytes": 2146,
+      "status": "member_report",
+      "calendarMapping": "dates_in_source",
+      "sources": [
+        {
+          "archive": "original-zips/05-A.zip",
+          "entry": "吴凌云-周工作记录/软工_周工作记录_week4.md"
+        }
+      ]
+    },
+    {
+      "id": "R034",
+      "member": "A",
+      "week": 5,
+      "path": "records/A-w05-8fbcb3d367.md",
+      "sha256": "8fbcb3d367882b8b07315d45a6d9656e13bec046f18120a4fd884589d84e9d1e",
+      "bytes": 1943,
+      "status": "member_report",
+      "calendarMapping": "dates_in_source",
+      "sources": [
+        {
+          "archive": "original-zips/05-A.zip",
+          "entry": "吴凌云-周工作记录/软工_周工作记录_week5.md"
+        }
+      ]
+    },
+    {
+      "id": "R035",
+      "member": "B",
+      "week": 6,
+      "path": "records/B-w06-842165fcdb.md",
+      "sha256": "842165fcdba999c300502aac3394b5da229d71af3435acece962b9d7ce5fd23b",
+      "bytes": 742,
+      "status": "member_report",
+      "calendarMapping": "week_number_only_ambiguous",
+      "sources": [
+        {
+          "archive": "original-zips/06-B.zip",
+          "entry": "组员B工作记录/第06周.md"
+        }
+      ]
+    },
+    {
+      "id": "R036",
+      "member": "B",
+      "week": 8,
+      "path": "records/B-w08-06ffabb52b.md",
+      "sha256": "06ffabb52bb2727cfd346485b7fa0c997ae03341b912ba4f34b10bbb6ef83d7e",
+      "bytes": 741,
+      "status": "member_report",
+      "calendarMapping": "week_number_only_ambiguous",
+      "sources": [
+        {
+          "archive": "original-zips/06-B.zip",
+          "entry": "组员B工作记录/第08周.md"
+        }
+      ]
+    },
+    {
+      "id": "R037",
+      "member": "B",
+      "week": 9,
+      "path": "records/B-w09-4400d65245.md",
+      "sha256": "4400d65245b552cef33042c974799180ee3fa6170e29c324f11f399ee3732bbd",
+      "bytes": 695,
+      "status": "plan_not_executed",
+      "calendarMapping": "week_number_only_ambiguous",
+      "sources": [
+        {
+          "archive": "original-zips/06-B.zip",
+          "entry": "组员B工作记录/第09周.md"
+        }
+      ]
+    },
+    {
+      "id": "R038",
+      "member": "B",
+      "week": 10,
+      "path": "records/B-w10-663fa35b76.md",
+      "sha256": "663fa35b767ebcef31e2c6b176aa964c3930f313c714eed87a4cf992ca9577b5",
+      "bytes": 655,
+      "status": "plan_not_executed",
+      "calendarMapping": "week_number_only_ambiguous",
+      "sources": [
+        {
+          "archive": "original-zips/06-B.zip",
+          "entry": "组员B工作记录/第10周.md"
+        }
+      ]
+    },
+    {
+      "id": "R039",
+      "member": "B",
+      "week": 11,
+      "path": "records/B-w11-7a31b34332.md",
+      "sha256": "7a31b343322cf47a5f0cd5caf2096f58ed2a9d5fad5e4922f43d0e6b2ed1028b",
+      "bytes": 645,
+      "status": "plan_not_executed",
+      "calendarMapping": "week_number_only_ambiguous",
+      "sources": [
+        {
+          "archive": "original-zips/06-B.zip",
+          "entry": "组员B工作记录/第11周.md"
+        }
+      ]
+    },
+    {
+      "id": "R040",
+      "member": "B",
+      "week": 2,
+      "path": "records/B-w02-332d561943.md",
+      "sha256": "332d561943e63cf052e98e3ffc39b85f160677836b3bc63ce0c263cdb6e602fd",
+      "bytes": 572,
+      "status": "member_report",
+      "calendarMapping": "week_number_only_ambiguous",
+      "sources": [
+        {
+          "archive": "original-zips/07-B.zip",
+          "entry": "组员B_工作记录/第02周.md"
+        }
+      ]
+    },
+    {
+      "id": "R041",
+      "member": "B",
+      "week": 3,
+      "path": "records/B-w03-6b4a809c09.md",
+      "sha256": "6b4a809c09d3e5cf89d2ae573a3c30d88b9b6948bc53767e35deffba46345044",
+      "bytes": 688,
+      "status": "member_report",
+      "calendarMapping": "week_number_only_ambiguous",
+      "sources": [
+        {
+          "archive": "original-zips/07-B.zip",
+          "entry": "组员B_工作记录/第03周.md"
+        }
+      ]
+    },
+    {
+      "id": "R042",
+      "member": "B",
+      "week": 4,
+      "path": "records/B-w04-edd899be3d.md",
+      "sha256": "edd899be3d8e6e28d026004e0c759304f32444b6678d944772bb69dff50ccdcd",
+      "bytes": 753,
+      "status": "member_report",
+      "calendarMapping": "week_number_only_ambiguous",
+      "sources": [
+        {
+          "archive": "original-zips/07-B.zip",
+          "entry": "组员B_工作记录/第04周.md"
+        }
+      ]
+    },
+    {
+      "id": "R043",
+      "member": "B",
+      "week": 5,
+      "path": "records/B-w05-ad442c7f1b.md",
+      "sha256": "ad442c7f1b3852d5e7d2c28369ced4b5fac7279abd3656ed98c8aa15d6e6612c",
+      "bytes": 683,
+      "status": "member_report",
+      "calendarMapping": "week_number_only_ambiguous",
+      "sources": [
+        {
+          "archive": "original-zips/07-B.zip",
+          "entry": "组员B_工作记录/第05周.md"
+        }
+      ]
+    },
+    {
+      "id": "R044",
+      "member": "B",
+      "week": 6,
+      "path": "records/B-w06-2b108e77a1.md",
+      "sha256": "2b108e77a142fb718a9a835e09893c2017012e00cb0925a3608b3b0f652c5f3c",
+      "bytes": 466,
+      "status": "member_report",
+      "calendarMapping": "week_number_only_ambiguous",
+      "sources": [
+        {
+          "archive": "original-zips/07-B.zip",
+          "entry": "组员B_工作记录/第06周.md"
+        }
+      ]
+    },
+    {
+      "id": "R045",
+      "member": "B",
+      "week": 7,
+      "path": "records/B-w07-64d31ea7be.md",
+      "sha256": "64d31ea7be7ab31f1db0926912c3af919ee33775841138a951c777930be5c3d4",
+      "bytes": 843,
+      "status": "member_report",
+      "calendarMapping": "week_number_only_ambiguous",
+      "sources": [
+        {
+          "archive": "original-zips/07-B.zip",
+          "entry": "组员B_工作记录/第07周.md"
+        }
+      ]
+    },
+    {
+      "id": "R046",
+      "member": "B",
+      "week": 8,
+      "path": "records/B-w08-30f987b816.md",
+      "sha256": "30f987b816ef4858bafb95a1c39fda8c2df914ac8eaf924e172931ae469095e7",
+      "bytes": 849,
+      "status": "member_report",
+      "calendarMapping": "week_number_only_ambiguous",
+      "sources": [
+        {
+          "archive": "original-zips/07-B.zip",
+          "entry": "组员B_工作记录/第08周.md"
+        }
+      ]
+    },
+    {
+      "id": "R047",
+      "member": "B",
+      "week": 9,
+      "path": "records/B-w09-2deccbdd23.md",
+      "sha256": "2deccbdd23014762c2ee7e7b75135ab8f45d3cb8cc2e403122e7b20a3d04386a",
+      "bytes": 743,
+      "status": "member_report",
+      "calendarMapping": "week_number_only_ambiguous",
+      "sources": [
+        {
+          "archive": "original-zips/07-B.zip",
+          "entry": "组员B_工作记录/第09周.md"
+        }
+      ]
+    },
+    {
+      "id": "R048",
+      "member": "B",
+      "week": 10,
+      "path": "records/B-w10-1a0625f1e8.md",
+      "sha256": "1a0625f1e8d2172ec7c58b063f39bd9fa31d3da2a5b036bc76e138e6ca70e8cc",
+      "bytes": 716,
+      "status": "plan_not_executed",
+      "calendarMapping": "week_number_only_ambiguous",
+      "sources": [
+        {
+          "archive": "original-zips/07-B.zip",
+          "entry": "组员B_工作记录/第10周.md"
+        }
+      ]
+    },
+    {
+      "id": "R049",
+      "member": "B",
+      "week": 11,
+      "path": "records/B-w11-6329b81aa7.md",
+      "sha256": "6329b81aa7bf1a52040ceaa65e136d048546f3bcd36675e1d8a8f73b846ad19e",
+      "bytes": 666,
+      "status": "plan_not_executed",
+      "calendarMapping": "week_number_only_ambiguous",
+      "sources": [
+        {
+          "archive": "original-zips/07-B.zip",
+          "entry": "组员B_工作记录/第11周.md"
+        }
+      ]
+    },
+    {
+      "id": "R050",
+      "member": "B",
+      "week": 12,
+      "path": "records/B-w12-802db41740.md",
+      "sha256": "802db41740e878adc30088c80c98232b0a9d4051347d76b1d2439ae731ed7366",
+      "bytes": 663,
+      "status": "plan_not_executed",
+      "calendarMapping": "week_number_only_ambiguous",
+      "sources": [
+        {
+          "archive": "original-zips/07-B.zip",
+          "entry": "组员B_工作记录/第12周.md"
+        }
+      ]
+    },
+    {
+      "id": "R051",
+      "member": "A",
+      "week": 10,
+      "path": "records/A-w10-d30a8e6f3c.md",
+      "sha256": "d30a8e6f3c61cd5136188152d8d616c501f5a59f5bac913906876f30b422f00e",
+      "bytes": 2536,
+      "status": "member_report",
+      "calendarMapping": "dates_in_source",
+      "sources": [
+        {
+          "archive": "original-zips/08-A.zip",
+          "entry": "A-吴凌云-周工作记录/软工_周工作记录_week10.md"
+        }
+      ]
+    },
+    {
+      "id": "R052",
+      "member": "A",
+      "week": 11,
+      "path": "records/A-w11-1bd784acb8.md",
+      "sha256": "1bd784acb83d03979c88263e86150379813a142224c2cf4ab6fecb83b53f123c",
+      "bytes": 2449,
+      "status": "member_report",
+      "calendarMapping": "dates_in_source",
+      "sources": [
+        {
+          "archive": "original-zips/08-A.zip",
+          "entry": "A-吴凌云-周工作记录/软工_周工作记录_week11.md"
+        }
+      ]
+    },
+    {
+      "id": "R053",
+      "member": "A",
+      "week": 12,
+      "path": "records/A-w12-ba3f55c208.md",
+      "sha256": "ba3f55c208b6f0fd3389da62c7b252ab7662c1fd5a1c5e4b7aa8a2332338ff4e",
+      "bytes": 2792,
+      "status": "member_report",
+      "calendarMapping": "dates_in_source",
+      "sources": [
+        {
+          "archive": "original-zips/08-A.zip",
+          "entry": "A-吴凌云-周工作记录/软工_周工作记录_week12.md"
+        }
+      ]
+    },
+    {
+      "id": "R054",
+      "member": "A",
+      "week": 6,
+      "path": "records/A-w06-a616dcaeb0.md",
+      "sha256": "a616dcaeb0eb887c5aaee96ba531d78ec0be823b8cc547d578c6bbd131eb274b",
+      "bytes": 2263,
+      "status": "member_report",
+      "calendarMapping": "dates_in_source",
+      "sources": [
+        {
+          "archive": "original-zips/08-A.zip",
+          "entry": "A-吴凌云-周工作记录/软工_周工作记录_week6.md"
+        }
+      ]
+    },
+    {
+      "id": "R055",
+      "member": "A",
+      "week": 7,
+      "path": "records/A-w07-97ce712b15.md",
+      "sha256": "97ce712b155405bd2bd472f8e9f008640823df8d2f3add1c5b37b998e7512d45",
+      "bytes": 2082,
+      "status": "member_report",
+      "calendarMapping": "dates_in_source",
+      "sources": [
+        {
+          "archive": "original-zips/08-A.zip",
+          "entry": "A-吴凌云-周工作记录/软工_周工作记录_week7.md"
+        }
+      ]
+    },
+    {
+      "id": "R056",
+      "member": "A",
+      "week": 8,
+      "path": "records/A-w08-b0be6cf273.md",
+      "sha256": "b0be6cf2738f1483dbb1cd4b1f5c9757760f79c369ba42a5cf6d1295dce65a2f",
+      "bytes": 2558,
+      "status": "member_report",
+      "calendarMapping": "dates_in_source",
+      "sources": [
+        {
+          "archive": "original-zips/08-A.zip",
+          "entry": "A-吴凌云-周工作记录/软工_周工作记录_week8.md"
+        }
+      ]
+    },
+    {
+      "id": "R057",
+      "member": "A",
+      "week": 9,
+      "path": "records/A-w09-1efdd7e396.md",
+      "sha256": "1efdd7e3961d289aee17b47ac22a3e4a568ad2655130fd4645b465a3bae8b88a",
+      "bytes": 2214,
+      "status": "member_report",
+      "calendarMapping": "dates_in_source",
+      "sources": [
+        {
+          "archive": "original-zips/08-A.zip",
+          "entry": "A-吴凌云-周工作记录/软工_周工作记录_week9.md"
+        }
+      ]
+    },
+    {
+      "id": "R058",
+      "member": "E",
+      "week": 10,
+      "path": "records/E-w10-94f58f89c9.md",
+      "sha256": "94f58f89c99a9a087e0cefdd4eaf13536ce2026bea6f420931da378e3ed81173",
+      "bytes": 1171,
+      "status": "member_report",
+      "calendarMapping": "dates_in_source",
+      "sources": [
+        {
+          "archive": "original-zips/09-E.zip",
+          "entry": "zhumendi-周工作记录/软工_周工作记录_week10.md"
+        }
+      ]
+    },
+    {
+      "id": "R059",
+      "member": "E",
+      "week": 11,
+      "path": "records/E-w11-2a38a696ca.md",
+      "sha256": "2a38a696ca8b5575be2f223820775762bc806df7ed04614f504c7af3726df70e",
+      "bytes": 1267,
+      "status": "member_report",
+      "calendarMapping": "dates_in_source",
+      "sources": [
+        {
+          "archive": "original-zips/09-E.zip",
+          "entry": "zhumendi-周工作记录/软工_周工作记录_week11.md"
+        }
+      ]
+    },
+    {
+      "id": "R060",
+      "member": "E",
+      "week": 6,
+      "path": "records/E-w06-f8ffa1944f.md",
+      "sha256": "f8ffa1944f2dbd8cee22f5414fe134742f2bc76fed6efb908b184d9e7eb61fc2",
+      "bytes": 1300,
+      "status": "member_report",
+      "calendarMapping": "dates_in_source",
+      "sources": [
+        {
+          "archive": "original-zips/09-E.zip",
+          "entry": "zhumendi-周工作记录/软工_周工作记录_week6.md"
+        }
+      ]
+    },
+    {
+      "id": "R061",
+      "member": "E",
+      "week": 7,
+      "path": "records/E-w07-1d58e5f0ee.md",
+      "sha256": "1d58e5f0ee15afc7c6e2f58770eb8b4ba6f2c10ce1608d2caa0ea998e829d1d3",
+      "bytes": 1272,
+      "status": "member_report",
+      "calendarMapping": "dates_in_source",
+      "sources": [
+        {
+          "archive": "original-zips/09-E.zip",
+          "entry": "zhumendi-周工作记录/软工_周工作记录_week7.md"
+        }
+      ]
+    },
+    {
+      "id": "R062",
+      "member": "E",
+      "week": 8,
+      "path": "records/E-w08-797c808ce3.md",
+      "sha256": "797c808ce31d8461530e531d2829dbdb6ce6eaaf693efe62e9948cd2182f2017",
+      "bytes": 1234,
+      "status": "member_report",
+      "calendarMapping": "dates_in_source",
+      "sources": [
+        {
+          "archive": "original-zips/09-E.zip",
+          "entry": "zhumendi-周工作记录/软工_周工作记录_week8.md"
+        }
+      ]
+    },
+    {
+      "id": "R063",
+      "member": "E",
+      "week": 9,
+      "path": "records/E-w09-232aaa8b26.md",
+      "sha256": "232aaa8b26ad253bd3e39964056b8b6da1d248a592dd0a0fbb484d2a2a7da195",
+      "bytes": 1188,
+      "status": "member_report",
+      "calendarMapping": "dates_in_source",
+      "sources": [
+        {
+          "archive": "original-zips/09-E.zip",
+          "entry": "zhumendi-周工作记录/软工_周工作记录_week9.md"
+        }
+      ]
+    }
+  ],
+  "exclusions": [
+    "Explicitly unexecuted plans are not completed work.",
+    "B has no reliable calendar mapping; do not map its internal sprint/week labels to course dates.",
+    "B self-reported about 22 points uses an unidentified scope; excluded from the selected 66-point series.",
+    "C overlapping summaries describe the same work; no repeated deductions."
+  ]
+}

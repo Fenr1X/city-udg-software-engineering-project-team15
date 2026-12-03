@@ -1,0 +1,37 @@
+{
+  "status": "PASS",
+  "checkedAt": "2026-11-29T05:49:18.075043+00:00",
+  "credentialScan": {
+    "filesScanned": 382,
+    "exactCredentialMatches": 0,
+    "scope": "Tracked and nonignored new files, plus local .log/.txt logs; UTF-8 and UTF-16LE encodings."
+  },
+  "markdownLinks": {
+    "files": 10,
+    "localTargets": 125,
+    "missing": 0
+  },
+  "whitespaceCheck": "PASS",
+  "health": [
+    {
+      "url": "http://127.0.0.1:5173",
+      "status": 200,
+      "expected": 200
+    },
+    {
+      "url": "http://127.0.0.1:8080/api/users/me",
+      "status": 401,
+      "expected": 401
+    },
+    {
+      "url": "http://127.0.0.1:1234",
+      "status": 200,
+      "expected": 200
+    },
+    {
+      "port": 1235,
+      "tcpListening": true
+    }
+  ],
+  "additionalRealModelRequests": 0
+}

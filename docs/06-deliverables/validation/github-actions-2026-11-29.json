@@ -1,0 +1,41 @@
+{
+  "checkedAt": "2026-11-29T10:11:59.687229+00:00",
+  "status": "PASS",
+  "revision": "9851e7b94869131aae0747e707847bdbd102203c",
+  "runs": [
+    {
+      "id": 46250658322,
+      "html_url": "https://github.com/Fenr1X/city-udg-software-engineering-project-team15/actions/runs/46250658322",
+      "event": "push",
+      "head_sha": "9851e7b94869131aae0747e707847bdbd102203c",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-11-29T10:06:28Z",
+      "jobsHttpStatus": 200,
+      "jobs": [
+        {
+          "id": 141307908351,
+          "name": "frontend",
+          "status": "completed",
+          "conclusion": "success",
+          "html_url": "https://github.com/Fenr1X/city-udg-software-engineering-project-team15/actions/runs/46250658322/job/141307908351"
+        },
+        {
+          "id": 141307908579,
+          "name": "launcher",
+          "status": "completed",
+          "conclusion": "success",
+          "html_url": "https://github.com/Fenr1X/city-udg-software-engineering-project-team15/actions/runs/46250658322/job/141307908579"
+        },
+        {
+          "id": 141307908629,
+          "name": "integration",
+          "status": "completed",
+          "conclusion": "success",
+          "html_url": "https://github.com/Fenr1X/city-udg-software-engineering-project-team15/actions/runs/46250658322/job/141307908629"
+        }
+      ]
+    }
+  ],
+  "scope": "Completed push workflow for this revision only; not human approval or proof of later-revision success."
+}

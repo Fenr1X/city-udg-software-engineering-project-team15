@@ -1,0 +1,20 @@
+﻿{
+    "checkedAt":  "2026-11-29T06:20:49.4043525Z",
+    "status":  "PASS",
+    "services":  [
+                     {
+                         "url":  "http://127.0.0.1:5173",
+                         "status":  200
+                     },
+                     {
+                         "url":  "http://127.0.0.1:1234",
+                         "status":  200
+                     },
+                     {
+                         "url":  "http://127.0.0.1:8080/api/users/me",
+                         "status":  401
+                     }
+                 ],
+    "realModelCalls":  0,
+    "scope":  "Default local stack restored with saved Codex API configuration. Health checks only; no model request or human rehearsal."
+}

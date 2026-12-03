@@ -1,0 +1,167 @@
+{
+  "checkedAt": "2026-11-29T11:25:47.220974+00:00",
+  "status": "PASS",
+  "baseCommit": "73910f7f1083edfdefd43f46ee2f31c8abda2579",
+  "workingTree": true,
+  "report": {
+    "pages": 17,
+    "nonemptyTextPages": 17,
+    "replacementGlyphs": 0,
+    "bodyWords": 11122,
+    "abstractWords": 150
+  },
+  "courseSubmission": {
+    "status": "INCOMPLETE",
+    "deadlineBeijing": "2026-12-01T23:59:00+08:00",
+    "destination": "Canvas / Mini-project Report and Source Code; one member uploads one PDF per group",
+    "firstPageFields": {
+      "groupNumber": true,
+      "projectTitle": true,
+      "allMemberNamesAndStudentIds": true,
+      "confirmedTeamName": false,
+      "githubRepositoryLink": true
+    },
+    "missingFirstPageFields": [
+      "confirmedTeamName"
+    ],
+    "teachingTeamRepositoryAccess": "Anonymous public page, source and history access passed at the recorded time; instructor acceptance is unverified",
+    "sourceAndWeeklyDevelopmentHistoryPublished": "13 branches and 50 existing commits published; complete weekly coverage is unverified",
+    "repositoryPublicationEvidence": {
+      "file": "docs/06-deliverables/validation/github-publication-2026-11-29.json",
+      "checkedAt": "2026-11-29T10:08:03.657387+00:00",
+      "publishedRevision": "9851e7b94869131aae0747e707847bdbd102203c",
+      "anonymousAccessPassed": true
+    },
+    "personalStatementsAndActualBurndown": "Incomplete; see submission-notice-2026-11-29.md",
+    "scope": "Local first-page checks and previously recorded public-access evidence; this validator does not query GitHub or imply instructor acceptance or Canvas submission."
+  },
+  "presentation": {
+    "slides": 10,
+    "pdfPages": 10,
+    "bilingualNotes": 10,
+    "mainSeconds": 300,
+    "outOfBoundsShapes": []
+  },
+  "markdown": {
+    "filesChecked": 100,
+    "localLinksChecked": 619,
+    "missingLinks": [],
+    "scope": "Package inventory: local file/directory must exist and be included; fenced code, anchors and remote URLs omitted"
+  },
+  "jsonErrors": [],
+  "powershellSyntax": [
+    {
+      "file": "scripts/export-presentation.ps1",
+      "errors": 0
+    },
+    {
+      "file": "scripts/security-tests.ps1",
+      "errors": 0
+    },
+    {
+      "file": "scripts/start-local.ps1",
+      "errors": 0
+    },
+    {
+      "file": "scripts/stop-local.ps1",
+      "errors": 0
+    },
+    {
+      "file": "scripts/verify-local.ps1",
+      "errors": 0
+    }
+  ],
+  "texIssues": [],
+  "texWarnings": "Underfull boxes and font shape substitutions; no overfull/missing character errors when texIssues is empty.",
+  "gitDiffCheck": {
+    "exitCode": 0,
+    "output": "warning: in the working copy of 'docs/06-deliverables/SUBMISSION-README.md', LF will be replaced by CRLF the next time Git touches it\nwarning: in the working copy of 'docs/06-deliverables/submission-review-request-2026-11-29.md', LF will be replaced by CRLF the next time Git touches it\nwarning: in the working copy of 'scripts/build-presentation.py', LF will be replaced by CRLF the next time Git touches it\nwarning: in the working copy of 'scripts/export-presentation.ps1', LF will be replaced by CRLF the next time Git touches it\nwarning: in the working copy of 'scripts/package-submission.py', LF will be replaced by CRLF the next time Git touches it\nwarning: in the working copy of 'scripts/validate-deliverables.py', LF will be replaced by CRLF the next time Git touches it\n"
+  },
+  "secretScan": {
+    "status": "PASS",
+    "filesChecked": 409,
+    "activeSavedTokenCompared": true,
+    "officeXmlAndPdfTextInspected": true,
+    "rules": [
+      "private-key-block",
+      "jwt-token",
+      "api-token-pattern",
+      "exact-active-saved-provider-token"
+    ],
+    "findings": [],
+    "limitation": "Limited patterns and exact saved-token comparison; not a complete security audit."
+  },
+  "artifacts": [
+    {
+      "file": "docs/06-deliverables/final-report.md",
+      "bytes": 97303,
+      "sha256": "e59bf4a66491289fccddeb62faa299a2d5576e21c6d0bfe92ca77a5166e2b362",
+      "sha256Utf8LF": "77089f39442e7001fdb085b422776a4e3036ec0e0f53bdaabce0d253ea68a890"
+    },
+    {
+      "file": "docs/06-deliverables/final-report.html",
+      "bytes": 104093,
+      "sha256": "bf032bb154a656585cffd89c5bed7f8e6d7d85a0a33f66f9d02b17d01fea5f3c",
+      "sha256Utf8LF": "29a46c078eed36528b6db81dab4696bbcb32b93999d211aab70eb8e8fe3a6765"
+    },
+    {
+      "file": "docs/06-deliverables/final-report.pdf",
+      "bytes": 262638,
+      "sha256": "28e06b8761368963642b171c902c1183670827fb5a3268b915a27081e76508a4"
+    },
+    {
+      "file": "docs/06-deliverables/word-count.json",
+      "bytes": 564,
+      "sha256": "7a85eaa865475944ce78a9112747222db3ac02af031461809cb219598a371884",
+      "sha256Utf8LF": "287994a0a8711f83168b9e523266bf9cdbf3836273b9905be2cbcdc3ec1bf7c5"
+    },
+    {
+      "file": "docs/06-deliverables/ieee/final-report.tex",
+      "bytes": 101542,
+      "sha256": "9a534f832715dd726c2d64082517da355e1c53c0412033307774d038e21aee62",
+      "sha256Utf8LF": "e315eb903d57bf49a103bd6d85861f3b2df4d2095a24b72cff26f031a87eb849"
+    },
+    {
+      "file": "docs/06-deliverables/presentation-2026-12-01.pptx",
+      "bytes": 186011,
+      "sha256": "ca7c655366fd092191b3459e09e5be6a9624b49297ec7e8eddb9af48e9f57961"
+    },
+    {
+      "file": "docs/06-deliverables/presentation-2026-12-01.pdf",
+      "bytes": 227787,
+      "sha256": "1e0abd10f5abd59a5cc4c9ab439a534c925025440f973af5c749f2b852d2c269"
+    },
+    {
+      "file": "docs/06-deliverables/presentation-2026-12-01.md",
+      "bytes": 22791,
+      "sha256": "49f775f4c7762803f86bab87f60f5ae83f3b47f207b2b93d8c9a514add29297f",
+      "sha256Utf8LF": "467e9aff50e6d59f8b92fedd52df290a17a7c7719e12e508e755c1630350ebf3"
+    },
+    {
+      "file": "docs/06-deliverables/demo-runbook-2026-12-01.md",
+      "bytes": 13260,
+      "sha256": "bd06158f434f09ebcba0eb33ce9e618df3521412cafdc2f1facdb2bdaa20f0cb",
+      "sha256Utf8LF": "a899508d5f9bfc0869c965a1ca555538761ef12396634c5d41635087d1e905ca"
+    },
+    {
+      "file": "docs/06-deliverables/presentation-cues-2026-12-01.json",
+      "bytes": 19163,
+      "sha256": "3201e69ae1eccbf006ebf950d9b9c561c7d720bfada6c57bf8c5aa0b87d87254",
+      "sha256Utf8LF": "3201e69ae1eccbf006ebf950d9b9c561c7d720bfada6c57bf8c5aa0b87d87254"
+    },
+    {
+      "file": "docs/06-deliverables/presenter-cues-2026-12-01.html",
+      "bytes": 28394,
+      "sha256": "8cab86aecd8ef68ff01fdfc87ef832a15d453a1861e1c29df01ed5b5df8f9575",
+      "sha256Utf8LF": "a406b2b077c2c59fe1a6933d95e73f1197f38090ce07d1e7e42be8fbfb6f1f5e"
+    },
+    {
+      "file": "docs/06-deliverables/submission-notice-2026-11-29.md",
+      "bytes": 4859,
+      "sha256": "5de92289783e6abe79de0ba1d13bf57a2fdb9b7413bd738714965c9071d69c0c",
+      "sha256Utf8LF": "5de92289783e6abe79de0ba1d13bf57a2fdb9b7413bd738714965c9071d69c0c"
+    }
+  ],
+  "visualReview": "Agent inspected report and slide contact sheets; no obvious clipping found. Human layout review remains pending.",
+  "scope": "Material consistency checks only; no model requests, human rehearsal, remote CI or external submission."
+}

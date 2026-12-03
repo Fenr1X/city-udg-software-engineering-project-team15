@@ -1,0 +1,33 @@
+{
+  "recoveredOn": "2026-12-01",
+  "originalRequirementsPoints": 66,
+  "originalFourSprintPoints": [
+    27,
+    26,
+    26,
+    26
+  ],
+  "originalFourSprintTotal": 105,
+  "selectedBaseline": 66,
+  "selectedOn": "2026-12-01",
+  "selectionBasis": "user confirmed original 66-point scope and original allocation",
+  "selectedThreeSprintPoints": [
+    15,
+    27,
+    24
+  ],
+  "groupingBasis": "retrospective grouping on 2026-12-01; no dated original three-sprint planning record found",
+  "actualObservationRows": 0,
+  "sources": [
+    {
+      "archive": "docs/02-requirements/archive/original-requirements-scrum-plan.md",
+      "sha256": "16ab9fee32b7cab8a04c4b102e55eae3e983e3c804c3160d99590e336a102b86",
+      "originalPath": "C:/Users/Administrator/Desktop/Software Engineering  Project/Document/需求分析与Scrum计划.md"
+    },
+    {
+      "archive": "docs/02-requirements/archive/original-four-sprint-backlog.md",
+      "sha256": "80bfdb4d5006efcaca15e81ea59006e46cec195d54dcaaa74ba577695ba8615a",
+      "originalPath": "C:/Users/Administrator/Desktop/Software Engineering  Project/Document/Sprint1-Backlog.md"
+    }
+  ]
+}

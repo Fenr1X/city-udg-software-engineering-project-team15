@@ -1,0 +1,143 @@
+{
+  "checkedAt": "2026-11-21T14:29:17.755Z",
+  "browserVersion": "157.0.4341.60",
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "report": {
+    "title": "DevCollab — Integrated Report Draft",
+    "textLength": 79663,
+    "horizontalOverflow": false
+  },
+  "navigation": [
+    {
+      "key": "Home",
+      "expected": "1 / 7",
+      "passed": true
+    },
+    {
+      "key": "ArrowRight",
+      "expected": "2 / 7",
+      "passed": true
+    },
+    {
+      "key": "Space",
+      "expected": "3 / 7",
+      "passed": true
+    },
+    {
+      "key": "ArrowLeft",
+      "expected": "2 / 7",
+      "passed": true
+    },
+    {
+      "key": "End",
+      "expected": "7 / 7",
+      "passed": true
+    }
+  ],
+  "slides": [
+    {
+      "label": "第 1 页：DevCollab",
+      "horizontalOverflow": false,
+      "pageHeight": 720,
+      "contentBottom": 569.734375,
+      "navTop": 659.3125,
+      "overlapped": false
+    },
+    {
+      "label": "第 2 页：设计选择",
+      "horizontalOverflow": false,
+      "pageHeight": 720,
+      "contentBottom": 607.5,
+      "navTop": 659.3125,
+      "overlapped": false
+    },
+    {
+      "label": "第 3 页：功能演示",
+      "horizontalOverflow": false,
+      "pageHeight": 720,
+      "contentBottom": 548.625,
+      "navTop": 659.3125,
+      "overlapped": false
+    },
+    {
+      "label": "第 4 页：权限修复",
+      "horizontalOverflow": false,
+      "pageHeight": 720,
+      "contentBottom": 556.484375,
+      "navTop": 659.3125,
+      "overlapped": false
+    },
+    {
+      "label": "第 5 页：本地验证",
+      "horizontalOverflow": false,
+      "pageHeight": 720,
+      "contentBottom": 491.359375,
+      "navTop": 659.3125,
+      "overlapped": false
+    },
+    {
+      "label": "第 6 页：团队与过程",
+      "horizontalOverflow": false,
+      "pageHeight": 720,
+      "contentBottom": 516.859375,
+      "navTop": 659.3125,
+      "overlapped": false
+    },
+    {
+      "label": "第 7 页：交付边界",
+      "horizontalOverflow": false,
+      "pageHeight": 720,
+      "contentBottom": 482.65625,
+      "navTop": 659.3125,
+      "overlapped": false
+    }
+  ],
+  "printGeometry": [
+    {
+      "label": "第 1 页：DevCollab",
+      "height": 701.5625,
+      "contentBottom": 573.75,
+      "clipped": false
+    },
+    {
+      "label": "第 2 页：设计选择",
+      "height": 701.5625,
+      "contentBottom": 670.875,
+      "clipped": false
+    },
+    {
+      "label": "第 3 页：功能演示",
+      "height": 701.5625,
+      "contentBottom": 569.640625,
+      "clipped": false
+    },
+    {
+      "label": "第 4 页：权限修复",
+      "height": 701.5625,
+      "contentBottom": 582.5,
+      "clipped": false
+    },
+    {
+      "label": "第 5 页：本地验证",
+      "height": 701.5625,
+      "contentBottom": 525.328125,
+      "clipped": false
+    },
+    {
+      "label": "第 6 页：团队与过程",
+      "height": 701.5625,
+      "contentBottom": 560.28125,
+      "clipped": false
+    },
+    {
+      "label": "第 7 页：交付边界",
+      "height": 701.5625,
+      "contentBottom": 517.53125,
+      "clipped": false
+    }
+  ],
+  "pageErrors": []
+}

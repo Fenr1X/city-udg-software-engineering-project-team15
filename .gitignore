@@ -27,6 +27,7 @@ application-local.yml
 *.iml
 .DS_Store
 Thumbs.db
+~$*
 
 # --- Media (大文件用 Git LFS 或外链,不直接入库) ---
 *.mp4
@@ -35,7 +36,12 @@ Thumbs.db
 # --- Others ---
 dist-ssr/
 coverage/
+test-results/
 *.sqlite
+*.mv.db
+*.trace.db
+.local-tools/
+.local-run/
 
 # --- Editor personal config ---
 .obsidian/

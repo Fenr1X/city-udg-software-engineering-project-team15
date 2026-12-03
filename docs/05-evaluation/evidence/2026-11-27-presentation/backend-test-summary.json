@@ -1,0 +1,84 @@
+{
+  "observedAt": "2026-11-27T10:46:16.667505+00:00",
+  "head": "693f2b40ebd2f69ff633ae55d75a746fda4a3c9c",
+  "source": "Existing Surefire XML produced by the local start/build in this task; this aggregation did not execute tests again.",
+  "result": "PASS",
+  "totals": {
+    "tests": 43,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "suites": [
+    {
+      "file": "TEST-com.example.collabdoc.aop.RequireRoleAspectTest.xml",
+      "name": "com.example.collabdoc.aop.RequireRoleAspectTest",
+      "tests": 7,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "sha256": "38141e8a433086e7299e1b2c206b82b156efb817081371fac927ed2e266e9b46",
+      "reportModifiedAt": "2026-11-27T10:31:57.253251+00:00"
+    },
+    {
+      "file": "TEST-com.example.collabdoc.controller.TodoControllerTest.xml",
+      "name": "com.example.collabdoc.controller.TodoControllerTest",
+      "tests": 6,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "sha256": "84736f5ff5b7690ba8e359707f4bf0441b699fd24c45c5a85cf6e4edae015df7",
+      "reportModifiedAt": "2026-11-27T10:31:58.996436+00:00"
+    },
+    {
+      "file": "TEST-com.example.collabdoc.security.JwtTokenProviderTest.xml",
+      "name": "com.example.collabdoc.security.JwtTokenProviderTest",
+      "tests": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "sha256": "18dbc9deacd7a86604d699e410bd8ccd20d0f3f9d139c9564985d2b6d9123a00",
+      "reportModifiedAt": "2026-11-27T10:31:59.183833+00:00"
+    },
+    {
+      "file": "TEST-com.example.collabdoc.service.InternalAuthServiceTest.xml",
+      "name": "com.example.collabdoc.service.InternalAuthServiceTest",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "sha256": "bba0b46a69e4fe072211a02b5c6cc1490d775e91f9292b9efd5ff8727baacf7f",
+      "reportModifiedAt": "2026-11-27T10:31:59.189336+00:00"
+    },
+    {
+      "file": "TEST-com.example.collabdoc.service.PermissionEventServiceTest.xml",
+      "name": "com.example.collabdoc.service.PermissionEventServiceTest",
+      "tests": 6,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "sha256": "2fff121e0231efee72443b3dc443c6c912429ba774fafeb2024659068b7c98ee",
+      "reportModifiedAt": "2026-11-27T10:31:59.203937+00:00"
+    },
+    {
+      "file": "TEST-com.example.collabdoc.service.PermissionServiceTest.xml",
+      "name": "com.example.collabdoc.service.PermissionServiceTest",
+      "tests": 6,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "sha256": "ed9e25b4308b44d4edcac2c04de01d15d1f55fe0909651c7fa7d4819ada1eaf9",
+      "reportModifiedAt": "2026-11-27T10:31:59.397577+00:00"
+    },
+    {
+      "file": "TEST-com.example.collabdoc.service.TodoExtractServiceTest.xml",
+      "name": "com.example.collabdoc.service.TodoExtractServiceTest",
+      "tests": 9,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "sha256": "f195f80c45eb121afd64608d055fe446f1c05bbaac74c4a0e183b3010c653afe",
+      "reportModifiedAt": "2026-11-27T10:31:59.567766+00:00"
+    }
+  ]
+}

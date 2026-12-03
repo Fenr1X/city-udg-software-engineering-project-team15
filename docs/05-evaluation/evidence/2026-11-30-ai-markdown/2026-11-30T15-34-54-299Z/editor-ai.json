@@ -1,0 +1,176 @@
+{
+  "startedAt": "2026-11-30T15:34:54.299Z",
+  "finishedAt": "2026-11-30T15:35:15.376Z",
+  "baseCommit": "28ebe4b67fe70750f1dc40a9286bc094399b81e4",
+  "workingTree": true,
+  "browser": "158.0.4370.45",
+  "llm": "local simulated OpenAI-compatible service; no real key or model call",
+  "checks": [
+    {
+      "name": "both AI endpoints reject anonymous/viewer/outsider, owner-only actions, missing docId and board sources before LLM calls",
+      "status": "PASS"
+    },
+    {
+      "name": "empty source remains invalid for text transforms/tasks and blank instructions never reach the model",
+      "status": "PASS"
+    },
+    {
+      "name": "B/D paginated and filtered list plus legacy editor PATCH/role contract",
+      "status": "PASS"
+    },
+    {
+      "name": "member username add/userId update, owner self-protection and header/query SSE permission events",
+      "status": "PASS"
+    },
+    {
+      "name": "D H2 migration, model/rule extraction, duplicate skip, status/delete and cross-document/role enforcement",
+      "status": "PASS"
+    },
+    {
+      "name": "E internal AI endpoint rejects missing key, non-owner roles and board source",
+      "status": "PASS"
+    },
+    {
+      "name": "editor four actions and owner command/task actions reach local mock through real backend",
+      "status": "PASS"
+    },
+    {
+      "name": "virtual peer HTTP rejects missing token, invalid JSON, missing fields and oversized body",
+      "status": "PASS"
+    },
+    {
+      "name": "empty-document instruction streams a preview; cancellation leaves both documents empty",
+      "status": "PASS"
+    },
+    {
+      "name": "virtual peer can generate directly into an empty document, synchronize and survive reload",
+      "status": "PASS"
+    },
+    {
+      "name": "AI Markdown preview renders headings, lists, bold, quotes, code and tables without writing or executing HTML",
+      "status": "PASS"
+    },
+    {
+      "name": "confirmed Markdown replacement synchronizes, supports undo/redo and preserves formatting after reload",
+      "status": "PASS"
+    },
+    {
+      "name": "Markdown append preserves the existing formatted document",
+      "status": "PASS"
+    },
+    {
+      "name": "virtual peer writes Markdown nodes/marks/tables that synchronize and persist without executable HTML",
+      "status": "PASS"
+    },
+    {
+      "name": "existing plain Markdown converts explicitly, synchronizes, supports undo/redo and survives reload",
+      "status": "PASS"
+    },
+    {
+      "name": "docId, three-member presence, remote username/color/caret and selection highlight",
+      "status": "PASS"
+    },
+    {
+      "name": "viewer editor/tools are read-only and editor cannot use owner command panel",
+      "status": "PASS"
+    },
+    {
+      "name": "collaborative undo/redo removes only own operation and preserves remote edits",
+      "status": "PASS"
+    },
+    {
+      "name": "formatting keyboard shortcut propagates",
+      "status": "PASS"
+    },
+    {
+      "name": "selected text opens floating AI menu and launches polish",
+      "status": "PASS"
+    },
+    {
+      "name": "UTF-8 streaming preview and cancellation do not modify the document",
+      "status": "PASS"
+    },
+    {
+      "name": "explicit AI replacement syncs to collaborator",
+      "status": "PASS"
+    },
+    {
+      "name": "translation language reaches backend and explicit append preserves original",
+      "status": "PASS"
+    },
+    {
+      "name": "remote edits disable stale replacement without discarding collaborator content",
+      "status": "PASS"
+    },
+    {
+      "name": "AI output is inserted as plain text instead of executable HTML",
+      "status": "PASS"
+    },
+    {
+      "name": "owner instruction panel sends instruction and previews result",
+      "status": "PASS"
+    },
+    {
+      "name": "owner virtual peer receives server ACK, writes plain text, syncs to collaborator and survives page refresh",
+      "status": "PASS"
+    },
+    {
+      "name": "upstream failure in direct-write path shows error and preserves document",
+      "status": "PASS"
+    },
+    {
+      "name": "truncated upstream cannot be committed",
+      "status": "PASS"
+    },
+    {
+      "name": "malformed upstream cannot be committed",
+      "status": "PASS"
+    },
+    {
+      "name": "upstream failure cannot be committed",
+      "status": "PASS"
+    },
+    {
+      "name": "stop during stream leaves document unchanged and retry succeeds",
+      "status": "PASS"
+    },
+    {
+      "name": "edited/selected tasks require confirmation, preserve existing cards, link source, persist and resist duplicate import",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid task JSON cannot create cards",
+      "status": "PASS"
+    },
+    {
+      "name": "owner can create a board then explicitly confirm document task import",
+      "status": "PASS"
+    },
+    {
+      "name": "table row edits and HTTP image insertion synchronize and survive refresh",
+      "status": "PASS"
+    },
+    {
+      "name": "synthetic Chinese composition smoke (physical IME still requires human validation)",
+      "status": "PASS"
+    },
+    {
+      "name": "375px editor/AI preview fits viewport",
+      "status": "PASS"
+    },
+    {
+      "name": "live permission downgrade stops AI insertion and disables editor",
+      "status": "PASS"
+    },
+    {
+      "name": "no browser page errors",
+      "status": "PASS"
+    }
+  ],
+  "errors": [],
+  "limitations": [
+    "Not a second human reviewer",
+    "Physical IME and other browsers not certified",
+    "Real-model quality not tested"
+  ]
+}

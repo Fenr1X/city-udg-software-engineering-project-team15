@@ -1,0 +1,65 @@
+{
+  "checkedAt": "2026-11-27T10:36:11.079Z",
+  "head": "693f2b40ebd2f69ff633ae55d75a746fda4a3c9c",
+  "origin": "http://127.0.0.1:5173",
+  "results": [
+    {
+      "name": "default frontend and collaboration service ready; anonymous API rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "both dedicated accounts log in through the actual UI",
+      "status": "PASS"
+    },
+    {
+      "name": "document changes synchronize in both directions",
+      "status": "PASS"
+    },
+    {
+      "name": "remote collaborator caret is visible",
+      "status": "PASS"
+    },
+    {
+      "name": "document retains synchronized content after reload",
+      "status": "PASS"
+    },
+    {
+      "name": "card creation and metadata synchronize to the peer",
+      "status": "PASS"
+    },
+    {
+      "name": "peer edits synchronize title and description",
+      "status": "PASS"
+    },
+    {
+      "name": "pointer drag moves the card to Done in both sessions",
+      "status": "PASS"
+    },
+    {
+      "name": "board content and position survive reload",
+      "status": "PASS"
+    },
+    {
+      "name": "confirmed deletion removes the card in both sessions",
+      "status": "PASS"
+    },
+    {
+      "name": "live role demotion locks writes; reload stays read-only and REST also denies changes",
+      "status": "PASS"
+    },
+    {
+      "name": "peer editor permission restored for the next rehearsal",
+      "status": "PASS"
+    },
+    {
+      "name": "no uncaught page errors during this demo flow",
+      "status": "PASS"
+    }
+  ],
+  "pageErrors": [],
+  "realModelCalls": 0,
+  "scope": "Two isolated headless Edge sessions on the actual default local stack. Does not establish physical IME, human rehearsal, crash durability, external network or real AI quality.",
+  "browser": "158.0.4370.33",
+  "status": "PASS",
+  "demoState": "Dedicated document and three seeded cards retained; peer is editor; temporary CRUD card deleted."
+}

@@ -4,10 +4,15 @@
   "version": "0.1.0",
   "scripts": {
     "dev": "node index.cjs",
-    "start": "node index.cjs"
+    "start": "node index.cjs",
+    "test": "node virtual-peer.test.cjs && node --test virtual-peer-state.test.cjs"
   },
   "dependencies": {
-    "@hocuspocus/server": "^2.14.0",
-    "@hocuspocus/extension-sqlite": "^2.14.0"
+    "@hocuspocus/extension-sqlite": "2.15.3",
+    "@hocuspocus/provider": "2.15.3",
+    "@hocuspocus/server": "2.15.3",
+    "markdown-it": "15.0.3",
+    "ws": "^8.22.1",
+    "yjs": "^13.6.18"
   }
 }

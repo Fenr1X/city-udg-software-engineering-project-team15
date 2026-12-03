@@ -1,0 +1,29 @@
+{
+  "date": "2026-11-27T09:02:00.220Z",
+  "baseCommit": "7d291a85a5866cfeb7fb72697a55cda0d32247d1",
+  "workingTree": true,
+  "backend": "http://127.0.0.1:18082",
+  "node": "v24.21.0",
+  "platform": "win32",
+  "protocol": {
+    "clients": 2
+  },
+  "concurrency": {
+    "board": {
+      "parallelDispatchGapMs": 0.6273000000001048,
+      "winner": "todo",
+      "unique": true,
+      "equalAfterRefresh": true
+    },
+    "doc": {
+      "parallelDispatchGapMs": 0.247799999999188,
+      "merged": "[F02-Editor][F02-Owner]",
+      "equalAfterRefresh": true
+    }
+  },
+  "samples": [],
+  "rounds": [],
+  "errors": [],
+  "convergence": {},
+  "browser": "158.0.4370.33"
+}

@@ -1,0 +1,73 @@
+{
+  "checkedAt": "2026-11-29T11:25:47.220974+00:00",
+  "result": "PASS",
+  "slides": 10,
+  "notesWithChineseAndEnglish": 10,
+  "mainSeconds": 300,
+  "hiddenBackupSlides": [
+    6,
+    7,
+    8,
+    9,
+    10
+  ],
+  "cueSourceMismatches": [],
+  "pdfPages": 10,
+  "nonemptyPdfTextPages": 10,
+  "outOfBoundsShapes": [],
+  "backendTests": {
+    "tests": 63,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "defaultPortDemoEvidence": {
+    "date": "2026-11-27",
+    "checksPassed": 13,
+    "uncaughtPageErrors": 0
+  },
+  "realProviderEvidence": {
+    "date": "2026-11-29, earlier batch",
+    "successfulProjectRequests": 4,
+    "checks": 5,
+    "finalGatewayChangesRetestedWithRealProvider": false
+  },
+  "humanRehearsal": "Not performed",
+  "visualReview": "Agent inspected both contact sheets; no obvious clipping found. Human layout review remains pending.",
+  "artifacts": [
+    {
+      "file": "docs/06-deliverables/presentation-2026-12-01.pptx",
+      "bytes": 186011,
+      "sha256": "ca7c655366fd092191b3459e09e5be6a9624b49297ec7e8eddb9af48e9f57961"
+    },
+    {
+      "file": "docs/06-deliverables/presentation-2026-12-01.pdf",
+      "bytes": 227787,
+      "sha256": "1e0abd10f5abd59a5cc4c9ab439a534c925025440f973af5c749f2b852d2c269"
+    },
+    {
+      "file": "docs/06-deliverables/presentation-2026-12-01.md",
+      "bytes": 22791,
+      "sha256": "49f775f4c7762803f86bab87f60f5ae83f3b47f207b2b93d8c9a514add29297f",
+      "sha256Utf8LF": "467e9aff50e6d59f8b92fedd52df290a17a7c7719e12e508e755c1630350ebf3"
+    },
+    {
+      "file": "docs/06-deliverables/demo-runbook-2026-12-01.md",
+      "bytes": 13260,
+      "sha256": "bd06158f434f09ebcba0eb33ce9e618df3521412cafdc2f1facdb2bdaa20f0cb",
+      "sha256Utf8LF": "a899508d5f9bfc0869c965a1ca555538761ef12396634c5d41635087d1e905ca"
+    },
+    {
+      "file": "docs/06-deliverables/presentation-cues-2026-12-01.json",
+      "bytes": 19163,
+      "sha256": "3201e69ae1eccbf006ebf950d9b9c561c7d720bfada6c57bf8c5aa0b87d87254",
+      "sha256Utf8LF": "3201e69ae1eccbf006ebf950d9b9c561c7d720bfada6c57bf8c5aa0b87d87254"
+    },
+    {
+      "file": "docs/06-deliverables/presenter-cues-2026-12-01.html",
+      "bytes": 28394,
+      "sha256": "8cab86aecd8ef68ff01fdfc87ef832a15d453a1861e1c29df01ed5b5df8f9575",
+      "sha256Utf8LF": "a406b2b077c2c59fe1a6933d95e73f1197f38090ce07d1e7e42be8fbfb6f1f5e"
+    }
+  ]
+}

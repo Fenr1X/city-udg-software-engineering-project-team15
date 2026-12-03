@@ -1,0 +1,114 @@
+{
+  "archivedAtUtc": "2026-11-30T15:37:48.578980+00:00",
+  "baseCommit": "28ebe4b67fe70750f1dc40a9286bc094399b81e4",
+  "branch": "codex/team-integration-20261127",
+  "workingTree": true,
+  "browserRun": {
+    "startedAt": "2026-11-30T15:34:54.299Z",
+    "finishedAt": "2026-11-30T15:35:15.376Z",
+    "pass": 40,
+    "pageErrors": 0,
+    "llm": "local simulated OpenAI-compatible service; no real key or model call"
+  },
+  "completedChecks": [
+    {
+      "command": "npm.cmd test",
+      "directory": "code/frontend",
+      "exitCode": 0,
+      "nodeTestsPassed": 21
+    },
+    {
+      "command": "npm.cmd run typecheck",
+      "directory": "code/frontend",
+      "exitCode": 0
+    },
+    {
+      "command": "npm.cmd run build",
+      "directory": "code/frontend",
+      "exitCode": 0,
+      "note": "Existing bundle size warning above 500 kB"
+    },
+    {
+      "command": "npm.cmd test",
+      "directory": "code/collab-server",
+      "exitCode": 0,
+      "stateTestsPassed": 3,
+      "helperAssertions": "plain text and Markdown structure, marks, table, update restore, literal HTML"
+    },
+    {
+      "command": "npm.cmd run test:editor",
+      "directory": "code/frontend",
+      "exitCode": 0,
+      "checksPassed": 40
+    }
+  ],
+  "checkProvenance": "Commands completed earlier in this same task; browser JSON and screenshots copied byte-for-byte. Shell output summaries are not raw execution transcripts.",
+  "notRun": [
+    "Docker build/container",
+    "New real-model requests",
+    "Maven rerun (no Java changes in this increment)"
+  ],
+  "artifacts": {
+    "editor-ai.json": {
+      "sha256": "164f7e6bbf3e414a10cd21ff5ac9e4a039880a0ec39efb03d72efb90fabceba8",
+      "bytes": 5572
+    },
+    "editor-markdown-preview.png": {
+      "sha256": "a3d4b300ec1001c3e87090f316665318d44a76af5ca7b8a4949f42ccf1252e52",
+      "bytes": 90937
+    },
+    "editor-markdown-direct-write.png": {
+      "sha256": "5ab5a559a39572dabc5ef702cae546d9de48cb39c5a6fc9e6860d3788642573b",
+      "bytes": 118221
+    }
+  },
+  "sourceSha256": {
+    "code/frontend/src/ai/markdown.ts": "a8abdd6f860caa6efc9a1401f513c9582fe45be031e5d46564f5f49758fd4ece",
+    "code/frontend/src/ai/markdown.test.ts": "c358034d7cf1198f95458208238831f061f29fc28acf1a8630a89ab73ca0897b",
+    "code/frontend/src/components/editor/EditorAiPanel.vue": "70967db4e9246e6ec8bdf8ea9caad0f944a29a80c492e7e723859db7866732f0",
+    "code/frontend/src/pages/TiptapEditor.vue": "21e267e38502feb1ac9eabd16f310ade413cc7b2d301e99ac37b8fefe5ef2fe2",
+    "code/frontend/tests/editor-ai.e2e.mjs": "bb13bfda1ebacd730448617fb6e6a2d8b51d0d0c792199f8f7029112339f5d4c",
+    "code/frontend/package.json": "e975d0d2688516c525fa2c112879908f227856f82a0853b842d1703b9dd46454",
+    "code/frontend/package-lock.json": "12964ba70568e61b86d0224ccc8fa68d40313ef820b1ea40f3568604f369c45b",
+    "code/collab-server/ai-markdown.cjs": "f4047f437210c70206b22fbde295237476e7b81977bcf6f01998d51a5f85d4e2",
+    "code/collab-server/virtual-peer.cjs": "5427ef168848eff43e869cdc5916220cae64b42f0ffc04cf4fe25245bafb88a9",
+    "code/collab-server/virtual-peer.test.cjs": "f045f23497f2038343a9fad63700d804de39ad435fc560a996f2f01d5c3c6fd5",
+    "code/collab-server/package.json": "b79261847b4fd60c2bccf6bf8e1f3a31360a21594dd5604188e24e1c76782787",
+    "code/collab-server/package-lock.json": "edb1a1bb0a5348f604b37aa80f9fff763a66636cd34711bd132c302258df7529",
+    "code/collab-server/Dockerfile": "b450985d10c91e5a031b096d08672eb4e86401cb08d4d7b35747798bb49326a2"
+  },
+  "ownerReview": "pending; not accepted by agent",
+  "publication": "local working tree; not committed, pushed or merged",
+  "localServiceRestart": {
+    "checkedAtUtc": "2026-11-30T15:38:13.722131+00:00",
+    "command": "scripts/stop-local.ps1 then scripts/start-local.ps1 -SkipBuild",
+    "apiPreferenceReloaded": true,
+    "databasesRetained": true,
+    "checks": [
+      {
+        "url": "http://127.0.0.1:5173/",
+        "status": 200,
+        "expectedStatus": 200
+      },
+      {
+        "url": "http://127.0.0.1:1234/",
+        "status": 200,
+        "expectedStatus": 200
+      },
+      {
+        "url": "http://127.0.0.1:8080/api/users/me",
+        "status": 401,
+        "expectedStatus": 401
+      },
+      {
+        "port": 1235,
+        "listening": true
+      }
+    ]
+  },
+  "localMarkdownLinks": {
+    "files": 5,
+    "checked": 75,
+    "missing": 0
+  }
+}

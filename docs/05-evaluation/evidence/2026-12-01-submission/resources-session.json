@@ -1,0 +1,46 @@
+{
+  "startedAt": "2026-12-01T09:21:31.684Z",
+  "finishedAt": "2026-12-01T09:22:24.922Z",
+  "version": "28ebe4b67fe70750f1dc40a9286bc094399b81e4",
+  "isolated": true,
+  "origin": "http://127.0.0.1:5174",
+  "results": [
+    {
+      "name": "three accounts in ordinary tabs keep separate HTTP identity across login and refresh; legacy shared auth is ignored",
+      "status": "PASS"
+    },
+    {
+      "name": "ordinary tabs edit collaboratively with distinct presence identities and viewer remains read-only",
+      "status": "PASS"
+    },
+    {
+      "name": "editor and viewer have no delete controls in list/workspace; backend rejects direct deletion of both resource types",
+      "status": "PASS"
+    },
+    {
+      "name": "logout clears only its tab and revokes only its token, including two tabs logged in as the same user",
+      "status": "PASS"
+    },
+    {
+      "name": "401 cleanup and re-login in one tab leave the other account and workspace intact",
+      "status": "PASS"
+    },
+    {
+      "name": "list delete opens a focused confirmation; Escape cancels without opening the resource or issuing DELETE",
+      "status": "PASS"
+    },
+    {
+      "name": "failed deletion retains the resource and allows retry; success removes list/tab and revokes collaborator editing/access",
+      "status": "PASS"
+    },
+    {
+      "name": "workspace whole-board delete supports cancel, returns to list, clears its tab and revokes collaborator editing/access",
+      "status": "PASS"
+    },
+    {
+      "name": "no uncaught browser errors",
+      "status": "PASS"
+    }
+  ],
+  "errors": []
+}

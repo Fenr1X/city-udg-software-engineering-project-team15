@@ -1,0 +1,27 @@
+{
+  "checkedAt": "2026-11-22T13:12:46.884Z",
+  "browserVersion": "158.0.4370.33",
+  "services": [
+    {
+      "url": "http://127.0.0.1:5173",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:1234",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8080/api/users/me",
+      "status": 401
+    }
+  ],
+  "missingKey": {
+    "status": "PASS",
+    "httpStatus": 400,
+    "uiMessage": "未配置 LLM_API_KEY 环境变量,大模型功能暂不可用",
+    "insertionDisabled": true
+  },
+  "realModelCalls": 0,
+  "pageErrors": [],
+  "cleanup": "Temporary document deleted and session logged out in finally; disposable test user remains because no user-delete API exists. Existing resources untouched."
+}

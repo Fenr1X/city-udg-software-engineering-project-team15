@@ -1,0 +1,33 @@
+{
+  "startedAt": "2026-12-01T09:19:43.802505+00:00",
+  "finishedAt": "2026-12-01T09:22:27.217072+00:00",
+  "suites": [
+    {
+      "name": "kanban",
+      "startedAt": "2026-12-01T09:20:24.261618+00:00",
+      "exitCode": 0
+    },
+    {
+      "name": "security",
+      "startedAt": "2026-12-01T09:20:50.292166+00:00",
+      "exitCode": 0
+    },
+    {
+      "name": "editor-ai",
+      "startedAt": "2026-12-01T09:20:57.602295+00:00",
+      "exitCode": 0
+    },
+    {
+      "name": "concurrency",
+      "startedAt": "2026-12-01T09:21:25.149068+00:00",
+      "exitCode": 0
+    },
+    {
+      "name": "resources-session",
+      "startedAt": "2026-12-01T09:21:31.200297+00:00",
+      "exitCode": 0
+    }
+  ],
+  "realModelCalls": 0,
+  "isolatedData": true
+}

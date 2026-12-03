@@ -1,44 +1,89 @@
-# CI 流水线(占位骨架)
-
-> 代码骨架已合入;首次提交 lockfile 后取消注释对应 job 即可启用。当前配置在任何仓库上都能安全通过(不执行构建)。
-
-name: ci
-
+﻿name: ci
 on:
   push:
-    branches: [main]
+    branches: [main, 'codex/**']
   pull_request:
-
+  workflow_dispatch:
+permissions:
+  contents: read
 jobs:
-  detect:
+  launcher:
     runs-on: ubuntu-latest
-    outputs:
-      backend: ${{ steps.filter.outputs.backend }}
-      frontend: ${{ steps.filter.outputs.frontend }}
     steps:
       - uses: actions/checkout@v4
-      - id: filter
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m unittest discover -s scripts -p 'test_*.py' -v
+  frontend:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: code/frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: code/frontend/package-lock.json
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+  integration:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: |
+            code/frontend/package-lock.json
+            code/collab-server/package-lock.json
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: maven
+      # Maven executes the backend JUnit suite before REST/WS regression.
+      - run: mvn -B -ntp -f code/backend/pom.xml package
+      - run: npm ci --prefix code/frontend
+      - run: npm ci --prefix code/collab-server
+      - run: npm test --prefix code/collab-server
+      - run: npx playwright install --with-deps chromium
+        working-directory: code/frontend
+      - name: Browser and REST/WebSocket regression
+        shell: bash
+        env:
+          BACKEND_URL: http://127.0.0.1:18080
         run: |
-          echo "backend=$([ -f code/backend/pom.xml ] && echo true || echo false)" >> "$GITHUB_OUTPUT"
-          echo "frontend=$([ -f code/frontend/package.json ] && echo true || echo false)" >> "$GITHUB_OUTPUT"
-
-  # backend:
-  #   needs: detect
-  #   if: needs.detect.outputs.backend == 'true'
-  #   runs-on: ubuntu-latest
-  #   steps:
-  #     - uses: actions/checkout@v4
-  #     - uses: actions/setup-java@v4
-  #       with: { distribution: temurin, java-version: '17', cache: maven }
-  #     - run: mvn -q -f code/backend/pom.xml test
-
-  # frontend:
-  #   needs: detect
-  #   if: needs.detect.outputs.frontend == 'true'
-  #   runs-on: ubuntu-latest
-  #   steps:
-  #     - uses: actions/checkout@v4
-  #     - uses: actions/setup-node@v4
-  #       with: { node-version: '20', cache: npm, cache-dependency-path: code/frontend/package-lock.json }
-  #     - run: npm ci --prefix code/frontend
-  #     - run: npm run build --prefix code/frontend
+          export SECURITY_TEST_JWT_SECRET="$(openssl rand -hex 48)"
+          mkdir -p .local-run/ci
+          java -Xmx256m -jar code/backend/target/collab-doc-backend-0.1.0-SNAPSHOT.jar \
+            --spring.profiles.active=standalone --server.port=18080 \
+            --spring.datasource.url='jdbc:h2:file:./.local-run/ci/testdb;MODE=MySQL;DATABASE_TO_LOWER=TRUE;DEFAULT_NULL_ORDERING=HIGH' \
+            --collab.jwt.secret="$SECURITY_TEST_JWT_SECRET" > .local-run/ci/backend.log 2>&1 &
+          backend_pid=$!
+          trap 'kill "$backend_pid" 2>/dev/null || true' EXIT
+          ready=false
+          for attempt in {1..60}; do
+            if [ "$(curl -s -o /dev/null -w '%{http_code}' "$BACKEND_URL/api/users/me")" = 401 ]; then ready=true; break; fi
+            sleep 1
+          done
+          [ "$ready" = true ]
+          cd code/frontend
+          npm run test:e2e
+          node tests/security.e2e.mjs
+          npm run test:editor
+          node tests/member-f-browser.e2e.mjs --concurrency-only
+          npm run test:resources -- --isolated
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: regression-evidence
+          path: |
+            code/frontend/test-results/*.json
+            code/frontend/test-results/*.png

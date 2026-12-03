@@ -1,0 +1,12 @@
+{
+  "checkedAt": "2026-11-29T05:39:02.966Z",
+  "origin": "http://127.0.0.1:5173",
+  "provider": "Codex active provider",
+  "results": [],
+  "pageErrors": [],
+  "scope": "Synthetic-text real-provider smoke check; not EVAL-01 or an AI quality/benefit evaluation.",
+  "status": "FAIL",
+  "failure": "API /agent/run failed (400, business code 1202)\n\n1202 !== 0\n",
+  "projectRealModelRequestsAttempted": 1,
+  "finishedAt": "2026-11-29T05:39:13.739Z"
+}

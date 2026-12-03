@@ -1,0 +1,59 @@
+{
+  "checkedAt": "2026-11-29T10:08:03.657387+00:00",
+  "status": "PASS",
+  "repository": "https://github.com/Fenr1X/city-udg-software-engineering-project-team15",
+  "visibility": "public",
+  "defaultBranch": "codex/team-integration-20261127",
+  "publishedRevision": "9851e7b94869131aae0747e707847bdbd102203c",
+  "anonymousChecks": [
+    {
+      "url": "https://api.github.com/repos/Fenr1X/city-udg-software-engineering-project-team15",
+      "httpStatus": 200,
+      "authenticated": false
+    },
+    {
+      "url": "https://github.com/Fenr1X/city-udg-software-engineering-project-team15",
+      "httpStatus": 200,
+      "authenticated": false
+    },
+    {
+      "url": "https://api.github.com/repos/Fenr1X/city-udg-software-engineering-project-team15/contents/README.md?ref=codex%2Fteam-integration-20261127",
+      "httpStatus": 200,
+      "authenticated": false
+    },
+    {
+      "url": "https://api.github.com/repos/Fenr1X/city-udg-software-engineering-project-team15/commits?sha=codex%2Fteam-integration-20261127&per_page=1",
+      "httpStatus": 200,
+      "authenticated": false
+    }
+  ],
+  "branchHistory": {
+    "status": "PASS",
+    "repository": "https://github.com/Fenr1X/city-udg-software-engineering-project-team15",
+    "refs": {
+      "refs/heads/codex/member-c-editor-ai-20261122": "70bee7971ff9560588bc5f5b0e099648aa1658a8",
+      "refs/heads/codex/member-f-ci-20261125": "a52e4ca63145d52f229b9ee51416b4649e9505db",
+      "refs/heads/codex/submission-ready-20261121": "586293cda03c6c2fd2d371a903c8df3e0e6cd013",
+      "refs/heads/codex/team-integration-20261127": "9851e7b94869131aae0747e707847bdbd102203c",
+      "refs/heads/feat/US-110-board-crdt-data-model": "c649b0e9e5607c5af5a47a5f8ea46a8b111e075d",
+      "refs/heads/feat/meberA_sprint3": "9e24835a536ae5b37a29984641a872a7d8571140",
+      "refs/heads/feat/member-b": "72dc74bdc07678438eb47db6dba8bfae76856e96",
+      "refs/heads/feat/member-d": "759c02bc0ab7ff3a662fab3d3d6fc46bf84e9714",
+      "refs/heads/feat/member-f-sprint1-kanban-testing-plan": "1eae8edfe66a09635bb5a7a3d7397430d56300ce",
+      "refs/heads/main": "018a5f7fc2bce53264dfe5aee81ce6bc03ab1d3b",
+      "refs/heads/member_E": "42eed22fd2a0ce2f123fe0fe3a042ba5b50de42f",
+      "refs/heads/sprint1前端骨架": "cbc4f81979b9604019bb37af70369b114c3d2d70",
+      "refs/heads/codex/integrate-team-20261109": "3c572d2938660e592b405f78b9a18c7d60fd5674"
+    },
+    "allPushedRefsMatch": true,
+    "sourceCommits": 50,
+    "scope": "Ref/object transfer only; no new merges, rewritten dates or review approvals."
+  },
+  "review": {
+    "url": "https://github.com/Fenr1X/city-udg-software-engineering-project-team15/pull/1",
+    "state": "open",
+    "draft": true,
+    "humanApproval": "Not recorded"
+  },
+  "scope": "Anonymous repository page, README and commit-history API access, plus published ref SHA comparison. Existing history is preserved; complete weekly coverage and instructor acceptance are not established."
+}
