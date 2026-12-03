@@ -78,4 +78,4 @@ powershell -NoProfile -ExecutionPolicy Bypass `
 | --- | --- |
 | 最终报告 | [Group_15.pdf](docs/06-deliverables/Group_15.pdf) |
 | 演示 PPT（含有声视频） | [Group_15.pptx](docs/06-deliverables/Group_15.pptx) |
-| C 个人反思（肖人元 72610884） | [个人反思 PDF](docs/06-deliverables/member-c-reflection-2026-12-02.pdf) |
+| 全组个人反思（A–F） | [个人反思索引](docs/06-deliverables/personal-reflections/README.md) |
